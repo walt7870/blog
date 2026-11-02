@@ -1,0 +1,111 @@
+{
+  "pages": [
+    {
+      "file": "docs/embedded/multimedia/index.md",
+      "status": "verified",
+      "reviewedHash": "c7cc154edc694d7600f3fb42fc624237b401afcf1589467f2e3ca19d26d6c97a",
+      "pageType": "嵌入式音视频专题导读",
+      "findings": [],
+      "decision": "新增专题导读，承接声学与语音、嵌入式 Linux 和实时协议，按媒体对象、参数、编码容器、直播协议与工具实践组织阅读路径；补媒体处理链 SVG，不复制外部文章全文。",
+      "validation": [
+        "逐页核对外部文章 12 个小节的覆盖落点，记录在 .maintenance/embedded-multimedia/research/facts.md；正文按机制重写并修正容器/编码、PTS/DTS、NV12、RTSP 与硬件加速边界。",
+        "新专题及入口页在 1440/390 浅深色检查通过；media-pipeline.svg 在桌面和窄屏截图中无裁切、破图或横向溢出；npm run docs:build 通过。"
+      ]
+    },
+    {
+      "file": "docs/embedded/multimedia/01-media-pipeline.md",
+      "status": "verified",
+      "reviewedHash": "436954ecc5045e65c5e23c1535afcb0006296da3ae55280261198bebfb54e640",
+      "pageType": "媒体对象与时间戳机制",
+      "findings": [],
+      "decision": "用播放链路解释容器、码流、packet、帧、PTS/DTS 和 time_base，区分转封装与转码，并给出 ffprobe 事实采集入口。",
+      "validation": ["复算 time_base 示例和转封装/转码边界；命令仅做读取或示例，不声称目标硬件已运行。", "1440/390 浅深色检查通过，SVG 引用和本地链接可解析。"]
+    },
+    {
+      "file": "docs/embedded/multimedia/02-parameters-and-memory.md",
+      "status": "verified",
+      "reviewedHash": "2d723aa0ab0efe3bac5b3c7447fd8fff018e85ec9470b640100492b7c6cdb39b",
+      "pageType": "音视频参数与内存格式",
+      "findings": [],
+      "decision": "补分辨率、帧率、码率、YUV/NV12、V4L2、PCM 数据率、ALSA 与 Buffer 预算，明确理论大小和驱动实际 stride/sizeimage 的边界。",
+      "validation": ["复算 1920×1080 NV12 单帧、30 FPS 吞吐和 48 kHz/16 bit/双声道 PCM 数据率；命令参数标明示例设备。", "1440/390 浅深色检查通过，无横向溢出或代码块裁切。"]
+    },
+    {
+      "file": "docs/embedded/multimedia/03-codecs-and-formats.md",
+      "status": "verified",
+      "reviewedHash": "03e0aeae08b6ba532063caec391a67a2ab99d0f6f3e2fb4c7ea8ec3dc3877607",
+      "pageType": "编码、容器与在线格式",
+      "findings": [],
+      "decision": "将 H.264/H.265、I/P/B、GOP/IDR、AAC、MP4、FLV、HLS 放在同一职责边界内，修正浏览器支持、码率与画质的绝对化表达。",
+      "validation": ["逐项核对容器、编码和交付格式的层次；明确 H.265 需按目标设备和质量条件比较。", "1440/390 浅深色检查通过，表格与长文本无横向溢出。"]
+    },
+    {
+      "file": "docs/embedded/multimedia/04-live-streaming.md",
+      "status": "verified",
+      "reviewedHash": "34a122dd72db4dad22be1e83763a39140caa172e3b995643b11a1e24b3689230",
+      "pageType": "直播链路与协议机制",
+      "findings": [],
+      "decision": "拆分推流、源站、CDN、播放器和端到端延迟，比较 RTMP、HTTP-FLV、HLS、RTSP/RTP 与 WebRTC，并保留协议选择的失败条件。",
+      "validation": ["核对 RTSP 控制与 RTP 媒体、UDP/TCP 传输选择、HLS 分片和 WebRTC NAT/TURN 边界；不把文件模拟推流当真实摄像头实测。", "live-streaming.svg 及正文在 1440/390 浅深色检查通过。"]
+    },
+    {
+      "file": "docs/embedded/multimedia/05-ffmpeg-gstreamer-practice.md",
+      "status": "verified",
+      "reviewedHash": "9236f5aca1dc17689bb9321f1d1c9b7bfafd609b9109fad2d7102a178329f35f",
+      "pageType": "媒体工具与嵌入式实践",
+      "findings": [],
+      "decision": "用 ffprobe、转封装、文件模拟推流、H.264→H.265 转码和 GStreamer 测试源形成可复制验证链，补 RK3588 V4L2/MPP/DRM/KMS/ALSA 的分层边界。",
+      "validation": ["命令逐段检查输入、输出和副作用说明；`-c copy`、`-re` 与硬件编解码边界已写明，未声称在本机或目标板运行。", "1440/390 浅深色检查通过，代码块可局部滚动且无整页横向溢出。"]
+    },
+    {
+      "file": "docs/embedded/index.md",
+      "status": "verified",
+      "reviewedHash": "43cbb2dc8999cbad18a06332b32b41bdf5c5ff8cbfe35522e4dd67e81abab738",
+      "pageType": "嵌入式专题入口",
+      "findings": [],
+      "decision": "在问题入口表中加入嵌入式音视频专题，保留原学习路线和平台选择内容。",
+      "validation": ["入口链接在构建产物和浏览器页面中可达；1440/390 浅深色无溢出。"],
+      "dependencyFiles": []
+    },
+    {
+      "file": "docs/embedded/linux-embedded.md",
+      "status": "verified",
+      "reviewedHash": "1a5ea074f9626482814b54c7fc85e6499c15126c61eb98b102f5aeb64a27196d",
+      "pageType": "嵌入式 Linux 子系统入口",
+      "findings": [],
+      "decision": "补 V4L2、ALSA、DRM/KMS 与设备树能力边界，给出先软件路径再接硬件编码/显示的验证顺序。",
+      "validation": ["命令和概念与新专题交叉核对；1440/390 浅深色无破图、脚本错误或横向溢出。"],
+      "dependencyFiles": []
+    },
+    {
+      "file": "docs/basic/acoustics/index.md",
+      "status": "verified",
+      "reviewedHash": "ec7ef4f491e93c1c17d244f776aa35c531861a994b94693030740698857f617d",
+      "pageType": "声学专题相关入口",
+      "findings": [],
+      "decision": "在相关系列表中增加嵌入式音视频入口，明确 PCM 之后的媒体工具和硬件编解码边界。",
+      "validation": ["入口链接可达；1440/390 浅深色无溢出。"],
+      "dependencyFiles": []
+    },
+    {
+      "file": "docs/basic/acoustics/capture-playback.md",
+      "status": "verified",
+      "reviewedHash": "4c0d8214ba505a878b18be163443f13255682b258a98b4654f376092b6d79920",
+      "pageType": "采集播放与媒体边界",
+      "findings": [],
+      "decision": "补 PCM 进入编码和容器的边界说明，链接嵌入式音视频专题，保留本页对设备、声道、增益、播放参考和 AEC 的职责。",
+      "validation": ["新增段落与既有采集链路全文核对；1440/390 浅深色无破图或横向溢出。"],
+      "dependencyFiles": []
+    },
+    {
+      "file": "docs/basic/protocol/application-realtime.md",
+      "status": "verified",
+      "reviewedHash": "81ecfc6dbd63fcd72333c25e69fe2e96cbda90f7e5934cde67be1abfafdf7cce",
+      "pageType": "实时协议相关入口",
+      "findings": [],
+      "decision": "在已有 WebRTC 后补直播媒体协议分层表，区分 RTSP/RTP、RTMP、HLS、HTTP-FLV 与 WebRTC 的方向和排查重点。",
+      "validation": ["新增协议分层与嵌入式音视频专题事实记录交叉核对；1440/390 浅深色无破图或横向溢出。"],
+      "dependencyFiles": []
+    }
+  ]
+}

@@ -120,6 +120,7 @@ date: 2026-05-17
 | [大模型推理优化第 19 篇](../../ai/llm-inference/19-speech-multimodal.md) | 语音模型的推理优化、首音频时延与部署路线 |
 | [流式语音技术实践](../../ai/speech-engineering/) | 一条生产级会议转写服务：分段、角色、热词、调度、回放与离线交付 |
 | [Python 并发第 13、16 篇](../../devlanguage/python/concurrency-series/13-audio-transcode-preprocess.md) | 批量转码预处理与实时语音流水线的并发写法 |
+| [嵌入式音视频专题](/docs/embedded/multimedia/) | 从 PCM、视频帧和容器继续进入 FFmpeg、GStreamer、V4L2、直播协议与硬件编解码 |
 
 ## 总结
 

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="590" viewBox="0 0 1120 590" role="img" aria-labelledby="media-pipeline-title media-pipeline-desc">
+  <title id="media-pipeline-title">嵌入式音视频媒体处理链</title>
+  <desc id="media-pipeline-desc">原始采集经过编码、封装和传输，再解封装、解码并送到播放设备；时间戳贯穿各个阶段。</desc>
+  <defs>
+    <marker id="media-pipeline-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#607568"/></marker>
+    <style>
+      text{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;letter-spacing:0;fill:#253c30}
+      .h{font-size:28px;font-weight:600}.n{font-size:21px;font-weight:600}.s{font-size:17px;fill:#52685b}
+      .node{fill:#fff;stroke:#a6b9ad;stroke-width:1.5}.focus{fill:#e9f4ee;stroke:#397657;stroke-width:1.5}.info{fill:#edf3fb;stroke:#739bbf;stroke-width:1.5}
+      .edge{fill:none;stroke:#607568;stroke-width:2;marker-end:url(#media-pipeline-arrow)}.dash{stroke-dasharray:7 6}
+    </style>
+  </defs>
+  <rect width="1120" height="590" fill="#fff"/>
+  <text x="32" y="44" class="h">从采集到播放：每一层都有自己的媒体对象</text>
+  <text x="32" y="80" class="s">原始格式、压缩码流、容器和传输协议不能互换；时间戳贯穿所有阶段。</text>
+  <path d="M240 190H300" class="edge"/><path d="M520 190H580" class="edge"/><path d="M800 190H860" class="edge"/>
+  <path d="M972 240V350" class="edge"/><path d="M860 400H800" class="edge"/><path d="M580 400H520" class="edge"/><path d="M300 400H240" class="edge"/>
+  <path d="M410 240V300H130V350" class="edge dash"/>
+  <rect x="32" y="140" width="208" height="100" rx="6" class="node"/>
+  <text x="48" y="174" class="n">采集</text><text x="48" y="206" class="s">V4L2 图像 / ALSA PCM</text>
+  <rect x="300" y="140" width="220" height="100" rx="6" class="focus"/>
+  <text x="316" y="174" class="n">编码</text><text x="316" y="206" class="s">H.264 / H.265 / AAC</text>
+  <rect x="580" y="140" width="220" height="100" rx="6" class="node"/>
+  <text x="596" y="174" class="n">封装或复用</text><text x="596" y="206" class="s">MP4 / MKV / FLV</text>
+  <rect x="860" y="140" width="224" height="100" rx="6" class="info"/>
+  <text x="876" y="174" class="n">传输</text><text x="876" y="206" class="s">RTSP / RTMP / HLS</text>
+  <rect x="860" y="350" width="224" height="100" rx="6" class="info"/>
+  <text x="876" y="384" class="n">解封装</text><text x="876" y="416" class="s">轨道、packet、时间基</text>
+  <rect x="580" y="350" width="220" height="100" rx="6" class="focus"/>
+  <text x="596" y="384" class="n">解码</text><text x="596" y="416" class="s">原始帧 / PCM</text>
+  <rect x="300" y="350" width="220" height="100" rx="6" class="node"/>
+  <text x="316" y="384" class="n">同步与缓冲</text><text x="316" y="416" class="s">PTS、时钟、队列深度</text>
+  <rect x="32" y="350" width="208" height="100" rx="6" class="node"/>
+  <text x="48" y="384" class="n">输出</text><text x="48" y="416" class="s">DRM/KMS / DAC / 喇叭</text>
+  <rect x="364" y="276" width="152" height="30" fill="#fff"/><text x="440" y="297" class="s" text-anchor="middle">时间戳与格式合同</text>
+  <text x="32" y="530" class="s">文件打不开：先看容器和轨道；音画不同步：再看 time_base、PTS/DTS 与播放队列。</text>
+  <text x="32" y="562" class="s">虚线表示播放参考或回传信息，实际是否存在取决于产品链路。</text>
+</svg>

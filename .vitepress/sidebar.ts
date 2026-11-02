@@ -166,6 +166,18 @@ export const sidebar: DefaultTheme.Sidebar = {
         { text: '实时操作系统', link: '/docs/embedded/rtos' },
         { text: '通信协议实战', link: '/docs/embedded/communication' },
         { text: '嵌入式 Linux', link: '/docs/embedded/linux-embedded' },
+        {
+          text: '嵌入式音视频',
+          collapsed: true,
+          items: [
+            { text: '专题导读', link: '/docs/embedded/multimedia/' },
+            { text: '01. 媒体链路与时间戳', link: '/docs/embedded/multimedia/01-media-pipeline' },
+            { text: '02. 音视频参数与内存格式', link: '/docs/embedded/multimedia/02-parameters-and-memory' },
+            { text: '03. 编码、容器与在线格式', link: '/docs/embedded/multimedia/03-codecs-and-formats' },
+            { text: '04. 直播链路与协议', link: '/docs/embedded/multimedia/04-live-streaming' },
+            { text: '05. FFmpeg 与 GStreamer 实战', link: '/docs/embedded/multimedia/05-ffmpeg-gstreamer-practice' },
+          ],
+        },
         { text: '硬件设计入门', link: '/docs/embedded/hardware-design' },
         { text: '主流平台实战', link: '/docs/embedded/platforms' },
         { text: '综合项目案例', link: '/docs/embedded/projects' },
