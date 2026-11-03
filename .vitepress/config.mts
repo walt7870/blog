@@ -66,8 +66,8 @@ export default  defineConfig({
   },
   // logo: 'logo.png',)
   head: [
-    ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
-    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }]
+    ['link', { rel: 'icon', type: 'image/png', href: '/blog/favicon.png' }],
+    ['link', { rel: 'apple-touch-icon', href: '/blog/apple-touch-icon.png' }]
   ],
   themeConfig: {
     logo: {

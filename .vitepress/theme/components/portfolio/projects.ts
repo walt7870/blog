@@ -206,6 +206,15 @@ const allProjects: Project[] = [
 ];
 const infrastructureProjects: Project[] = [
   {
+    id: 'eval-platform', title: '语音评测与压测平台', subtitle: '数据集、分布式执行与版本对比',
+    category: '公司基础设施', status: '持续迭代', color: 'mint', tags: ['Go', 'React', 'Kubernetes', 'Redis', 'Python'],
+    summary: '以不可变数据集、跨区域执行和统一计分连接语音质量评测与分布式压测，让版本差异和失败有据可查。',
+    business: '语音模型迭代同时面对识别质量、接口协议和并发容量问题：不同环境无法共享本地文件，参考标注可能有误，多个 Worker 的启动时刻也会影响压测结论。平台通过固定数据版本、跨区域副本校验、统一结果合同和同步发压，使每次运行能追溯输入、执行与评分条件。',
+    scope: ['测试集版本、参考资格与跨区域副本', '协议适配、Kubernetes 调度与同步发压', '统一计分、样本配对与异常覆盖', '分类结果处理、历史查询与运行验收'],
+    stack: [['控制台', 'React · Ant Design · Vite'], ['调度与执行', 'Go · Gin · Kubernetes Job · Python'], ['状态与文件', 'Redis · 对象存储 · 持久卷'], ['评测', 'CER / WER / DER · 逐样例对比 · 并发与延迟']],
+    architecture: [], connections: [], flow: [], decisions: [], results: [], caption: '数据集、执行任务与结果分析。',
+  },
+  {
     id: 'gitlab-platform', title: 'GitLab 搭建与代码治理', subtitle: '自托管协作平台与双仓迁移',
     category: '公司基础设施', status: '持续维护', color: 'mint', tags: ['GitLab', 'Nginx', 'Docker Compose', 'Git LFS'],
     summary: '从实例、TLS 和成员规则到双仓同步，用提交祖先关系与 LFS 校验保护迁移中的代码历史。',

@@ -1,5 +1,6 @@
 export type ProjectMedia = { id: string; label: string; kind?: 'flow' | 'phone' };
 export const projectMedia: Record<string, ProjectMedia[]> = {
+  'eval-platform': [{ id: 'eval-platform', label: '数据集管理 · 版本与参考' }, { id: 'eval-runs', label: '版本验收 · 测试配置' }],
   'amphion-cloud': [{ id: 'amphion-cloud', label: '开发者控制台 · 用量与消费趋势' }, { id: 'cloud-entitlements', label: '企业控制台 · 权益与授权' }, { id: 'cloud-licenses', label: '企业控制台 · 离线许可证' }, { id: 'cloud-devices', label: '企业控制台 · 在线激活与设备' }],
   'livecode-duplex': [{ id: 'livecode', label: '管理后台 · 在线会话与手机下发的任务', kind: 'phone' }, { id: 'livecode-call', label: '手机网页 · 通话与连接详情', kind: 'phone' }, { id: 'livecode-login', label: '手机网页 · 邀请码登录', kind: 'phone' }],
   'memo-ai': [{ id: 'memo-ai', label: '会议记录 · 转写与纪要并排' }, { id: 'memo-workspace', label: '工作台 · 快速会议与最近会议' }, { id: 'memo-search', label: '会议集合与检索 · 查原文 / 语义 / 问会议' }],
