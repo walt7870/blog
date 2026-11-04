@@ -206,6 +206,15 @@ const allProjects: Project[] = [
 ];
 const infrastructureProjects: Project[] = [
   {
+    id: 'vpn-console', title: 'VPN 订阅管理与自动部署', subtitle: '从员工开户到整机安装的可验证闭环',
+    category: '公司基础设施', status: '阶段验证', color: 'mint', tags: ['Hysteria2', 'Shadowsocks', 'SSO', '幂等安装', 'Docker Compose'],
+    summary: '把个人订阅、权限审批与双协议代理整合为独立服务，以预检、状态回执和重复执行处理安装中断。',
+    business: '员工订阅由脚本和文档分散维护时，开户、离职停用与权限审批缺少统一入口。项目将订阅生命周期管理与代理服务部署一起交付，让管理员能在界面操作，也能明确判断一台服务器是否安装完成。',
+    scope: ['订阅账号增删查改与凭据轮换', '企业 SSO、权限申请与审批', '双协议代理与独立订阅链接', '安装预检、故障恢复与备份还原'],
+    stack: [['管理服务', 'Python 标准库 · SQLite · 原生 Web 界面'], ['访问与认证', 'Nginx · TLS · 企业 SSO · 角色权限'], ['代理', 'Hysteria2 / QUIC · Shadowsocks / WebSocket / TLS'], ['部署', 'Shell · Docker Compose · Certbot · JSON 回执']],
+    architecture: [], connections: [], flow: [], decisions: [], results: [], caption: '订阅账号管理与服务状态。',
+  },
+  {
     id: 'eval-platform', title: '语音评测与压测平台', subtitle: '数据集、分布式执行与版本对比',
     category: '公司基础设施', status: '持续迭代', color: 'mint', tags: ['Go', 'React', 'Kubernetes', 'Redis', 'Python'],
     summary: '以不可变数据集、跨区域执行和统一计分连接语音质量评测与分布式压测，让版本差异和失败有据可查。',

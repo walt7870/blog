@@ -1,0 +1,44 @@
+{
+  "pages": [
+    {
+      "file": "projects/vpn-console.md",
+      "status": "verified",
+      "pageType": "独立项目经验",
+      "decision": "新增 VPN 订阅管理与自动部署案例，说明登记和独立模式、身份与角色、停用和轮换、预检与最终核验、失败重试的真实行为。逐项对照项目安装、架构、权限与验证记录；仅公开通用组件与测试账号截图，区分嵌套容器、测试 CA、公网与真实裸机验证范围。",
+      "findings": [],
+      "validation": [
+        "作品集构建通过；37 张图示 657 个标签零违规；192 项页面及 26 项媒体回归通过。",
+        "新增案例与列表在博客 1440/390、浅深色下无溢出、破图或运行错误；搜索与跳转、两图切换、放大及 Escape 关闭通过。",
+        "截图来自实际应用测试环境，无真实员工、密码或订阅令牌；PNG 到 WebP 回读像素一致。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/portfolio/projects.ts",
+        ".vitepress/theme/components/portfolio/infrastructureCases.ts",
+        ".vitepress/theme/components/portfolio/media.ts",
+        "public/projects/screenshots/vpn-console.webp",
+        "public/projects/diagrams/vpn-console.svg",
+        "public/projects/diagrams/vpn-console-install.svg"
+      ],
+      "reviewedHash": "e8ab567075f874780962fee9b6d4fd2e83da9911100604f1975777817dd54247"
+    },
+    {
+      "file": "projects/index.md",
+      "status": "verified",
+      "pageType": "作品集列表",
+      "decision": "增加独立 VPN 案例，基础设施从四项增至五项；其余条目内容未改。检查列表与网格、分类、搜索空态和新案例跳转。既有低分辨率 SDK 图问题保留在原审查记录，不在本次修改。",
+      "validation": [
+        "17 个项目、5 项基础设施、分类与搜索空态回归通过；新案例 Hysteria2 搜索唯一匹配。",
+        "1440/390 浅深色无破图与横向溢出，新案例详情入口可达。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/portfolio/projects.ts",
+        ".vitepress/theme/components/portfolio/infrastructureCases.ts",
+        ".vitepress/theme/components/portfolio/media.ts",
+        "public/projects/screenshots/vpn-console.webp",
+        "public/projects/diagrams/vpn-console.svg",
+        "public/projects/diagrams/vpn-console-install.svg"
+      ],
+      "reviewedHash": "64d191afe14af89ff3e70226d0a4f1df9c5c45358ae0a860ac333fd79bb6b863"
+    }
+  ]
+}

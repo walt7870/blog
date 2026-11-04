@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="vpn-console-install-title vpn-console-install-desc" data-layout="editorial">
+<title id="vpn-console-install-title">最终核验通过，才写入安装完成</title>
+<desc id="vpn-console-install-desc">同一参数重试保留账号、密钥和证书；冲突状态停止并报告，安装不承诺整体事务回滚</desc>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;letter-spacing:0;fill:#203c31}.title{font-size:28px;font-weight:600}.subtitle{font-size:14px;fill:#53685f}.zone-title{font-size:14px;font-weight:600}.node-title{font-size:18px;font-weight:600}.node-detail{font-size:14px;fill:#53685f}.tag{font-size:11px;fill:#357457}.arrow-label{font-size:13px;fill:#4b718c}.note{font-size:13px;fill:#53685f}</style>
+<defs>
+<marker id="arrow-blue" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 8 4 L 0 8 Z" fill="#4b718c">
+</path>
+</marker>
+<marker id="arrow-muted" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 8 4 L 0 8 Z" fill="#6c8379">
+</path>
+</marker>
+</defs>
+<rect width="1280" height="720" fill="#fff">
+</rect>
+<text x="48" y="48" class="title">最终核验通过，才写入安装完成</text>
+<text x="48" y="76" class="subtitle">同一参数重试保留账号、密钥和证书；冲突状态停止并报告，安装不承诺整体事务回滚</text>
+<g class="edge" data-from="input" data-to="check">
+<path data-points="[[348,216],[488,216]]" d="M 348 216 L 488 216" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="check" data-to="install">
+<path data-points="[[788,216],[928,216]]" d="M 788 216 L 928 216" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="install" data-to="verify">
+<path data-points="[[1000,272],[1000,344],[638,344],[638,448]]" d="M 1000 272 L 1000 336 Q 1000 344 992 344 L 646 344 Q 638 344 638 352 L 638 448" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="verify" data-to="done">
+<path data-points="[[488,504],[348,504]]" d="M 488 504 L 348 504" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="verify" data-to="fail">
+<path data-points="[[788,504],[928,504]]" d="M 788 504 L 928 504" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="install" data-to="fail">
+<path data-points="[[1148,272],[1148,448]]" d="M 1148 272 L 1148 448" fill="none" stroke="#6c8379" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-muted)">
+</path>
+</g>
+<g class="edge" data-from="check" data-to="fail">
+<path data-points="[[788,188],[824,188],[824,116],[1240,116],[1240,600],[1180,600],[1180,560]]" d="M 788 188 L 816 188 Q 824 188 824 180 L 824 124 Q 824 116 832 116 L 1232 116 Q 1240 116 1240 124 L 1240 592 Q 1240 600 1232 600 L 1188 600 Q 1180 600 1180 592 L 1180 560" fill="none" stroke="#6c8379" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-muted)">
+</path>
+</g>
+<g class="edge" data-from="fail" data-to="input">
+<path data-points="[[1078,560],[1078,616],[32,616],[32,136],[198,136],[198,160]]" d="M 1078 560 L 1078 608 Q 1078 616 1070 616 L 40 616 Q 32 616 32 608 L 32 144 Q 32 136 40 136 L 190 136 Q 198 136 198 144 L 198 160" fill="none" stroke="#6c8379" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-muted)">
+</path>
+</g>
+<g class="edge-label" data-edge="0">
+<rect x="397" y="181" width="42" height="22" fill="#fff">
+</rect>
+<text x="418" y="196" text-anchor="middle" class="arrow-label">输入</text>
+</g>
+<g class="edge-label" data-edge="1">
+<rect x="837" y="181" width="42" height="22" fill="#fff">
+</rect>
+<text x="858" y="196" text-anchor="middle" class="arrow-label">通过</text>
+</g>
+<g class="edge-label" data-edge="2">
+<rect x="769.5" y="309" width="81" height="22" fill="#fff">
+</rect>
+<text x="810" y="324" text-anchor="middle" class="arrow-label">启动后核验</text>
+</g>
+<g class="edge-label" data-edge="3">
+<rect x="397" y="469" width="42" height="22" fill="#fff">
+</rect>
+<text x="418" y="484" text-anchor="middle" class="arrow-label">通过</text>
+</g>
+<g class="edge-label" data-edge="4">
+<rect x="837" y="469" width="42" height="22" fill="#fff">
+</rect>
+<text x="858" y="484" text-anchor="middle" class="arrow-label">失败</text>
+</g>
+<g class="edge-label" data-edge="5">
+<rect x="1158" y="345" width="68" height="22" fill="#fff">
+</rect>
+<text x="1192" y="360" text-anchor="middle" class="arrow-label">执行失败</text>
+</g>
+<g class="edge-label" data-edge="6">
+<rect x="1046" y="85" width="68" height="22" fill="#fff">
+</rect>
+<text x="1080" y="100" text-anchor="middle" class="arrow-label">冲突停止</text>
+</g>
+<g class="edge-label" data-edge="7">
+<rect x="483" y="585" width="146" height="22" fill="#fff">
+</rect>
+<text x="556" y="600" text-anchor="middle" class="arrow-label">修复后重跑，同一参数</text>
+</g>
+<g class="node" data-id="input">
+<title>目标参数</title>
+<rect class="node-box" x="48" y="160" width="300" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="64" y="182" class="tag">输入</text>
+<text x="64" y="210" class="node-title">目标参数</text>
+<text x="64" y="235" class="node-detail">模式 · 域名 · 端口</text>
+<text x="64" y="256" class="node-detail">证书方式 · 安装目录</text>
+</g>
+<g class="node" data-id="check">
+<title>安装预检 --check</title>
+<rect class="node-box" x="488" y="160" width="300" height="112" rx="6" fill="#eef6f1" stroke="#357457" stroke-width="1.6">
+</rect>
+<text x="504" y="182" class="tag">先检查</text>
+<text x="504" y="210" class="node-title">安装预检 --check</text>
+<text x="504" y="235" class="node-detail">已有状态 · 项目归属</text>
+<text x="504" y="256" class="node-detail">参数冲突与端口占用</text>
+</g>
+<g class="node" data-id="install">
+<title>安装与启动</title>
+<rect class="node-box" x="928" y="160" width="300" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="944" y="182" class="tag">执行</text>
+<text x="944" y="210" class="node-title">安装与启动</text>
+<text x="944" y="235" class="node-detail">依赖 · 制品摘要 · TLS</text>
+<text x="944" y="256" class="node-detail">Compose 构建与启动</text>
+</g>
+<g class="node" data-id="done">
+<title>完成回执 complete</title>
+<rect class="node-box" x="48" y="448" width="300" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="64" y="470" class="tag">完成</text>
+<text x="64" y="498" class="node-title">完成回执 complete</text>
+<text x="64" y="523" class="node-detail">仅核验通过后写入</text>
+<text x="64" y="544" class="node-detail">保留私有日志与状态</text>
+</g>
+<g class="node" data-id="verify">
+<title>最终核验 --verify</title>
+<rect class="node-box" x="488" y="448" width="300" height="112" rx="6" fill="#eef6f1" stroke="#357457" stroke-width="1.6">
+</rect>
+<text x="504" y="470" class="tag">检查实态</text>
+<text x="504" y="498" class="node-title">最终核验 --verify</text>
+<text x="504" y="523" class="node-detail">应用 · 数据库 · 代理</text>
+<text x="504" y="544" class="node-detail">TLS · 续期钩子 · 回执</text>
+</g>
+<g class="node" data-id="fail">
+<title>失败回执 failed</title>
+<rect class="node-box" x="928" y="448" width="300" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="944" y="470" class="tag">恢复入口</text>
+<text x="944" y="498" class="node-title">失败回执 failed</text>
+<text x="944" y="523" class="node-detail">阶段 · 行号 · 退出码</text>
+<text x="944" y="544" class="node-detail">修复原因后原参数重跑</text>
+</g>
+<line x1="48" x2="1232" y1="652" y2="652" stroke="#dce5df">
+</line>
+<text x="48" y="676" class="note">已验证：构建退出码 73 后恢复重跑，原账号、管理员与证书摘要保持一致。</text>
+<text x="48" y="700" class="note">SIGTERM / SIGINT 可记录失败；掉电或 SIGKILL 可能留下 running，需重新检查实际状态。</text>
+</svg>

@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="vpn-console-title vpn-console-desc" data-layout="editorial">
+<title id="vpn-console-title">个人订阅与代理授权共用账号状态</title>
+<desc id="vpn-console-desc">独立部署模式：企业身份认证与应用角色分开判断，代理数据不经过管理 API</desc>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;letter-spacing:0;fill:#203c31}.title{font-size:28px;font-weight:600}.subtitle{font-size:14px;fill:#53685f}.zone-title{font-size:14px;font-weight:600}.node-title{font-size:18px;font-weight:600}.node-detail{font-size:14px;fill:#53685f}.tag{font-size:11px;fill:#357457}.arrow-label{font-size:13px;fill:#4b718c}.note{font-size:13px;fill:#53685f}</style>
+<defs>
+<marker id="arrow-blue" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 8 4 L 0 8 Z" fill="#4b718c">
+</path>
+</marker>
+<marker id="arrow-muted" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 8 4 L 0 8 Z" fill="#6c8379">
+</path>
+</marker>
+</defs>
+<rect width="1280" height="720" fill="#fff">
+</rect>
+<text x="48" y="48" class="title">个人订阅与代理授权共用账号状态</text>
+<text x="48" y="76" class="subtitle">独立部署模式：企业身份认证与应用角色分开判断，代理数据不经过管理 API</text>
+<g class="cluster">
+<rect x="340" y="112" width="600" height="480" rx="6" fill="#f7f9f8" stroke="#b5c8be" stroke-dasharray="5 4">
+</rect>
+<text x="356" y="137" class="zone-title">服务器 · 本项目容器与内部接口</text>
+</g>
+<g class="edge" data-from="browser" data-to="nginx">
+<path data-points="[[288,216],[360,216]]" d="M 288 216 L 360 216" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="nginx" data-to="app">
+<path data-points="[[600,216],[672,216]]" d="M 600 216 L 672 216" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="app" data-to="sso">
+<path data-points="[[912,216],[984,216]]" d="M 912 216 L 984 216" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="client" data-to="hy">
+<path data-points="[[288,504],[360,504]]" d="M 288 504 L 360 504" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="nginx" data-to="ss">
+<path data-points="[[560,272],[560,392],[792,392],[792,448]]" d="M 560 272 L 560 384 Q 560 392 568 392 L 784 392 Q 792 392 792 400 L 792 448" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="app" data-to="ss">
+<path data-points="[[864,272],[864,448]]" d="M 864 272 L 864 448" fill="none" stroke="#6c8379" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-muted)">
+</path>
+</g>
+<g class="edge" data-from="hy" data-to="target">
+<path data-points="[[480,560],[480,616],[1104,616],[1104,560]]" d="M 480 560 L 480 608 Q 480 616 488 616 L 1096 616 Q 1104 616 1104 608 L 1104 560" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="ss" data-to="target">
+<path data-points="[[912,504],[984,504]]" d="M 912 504 L 984 504" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="client" data-to="nginx">
+<path data-points="[[168,448],[168,328],[392,328],[392,272]]" d="M 168 448 L 168 336 Q 168 328 176 328 L 384 328 Q 392 328 392 320 L 392 272" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge-label" data-edge="0">
+<rect x="294.5" y="181" width="59" height="22" fill="#fff">
+</rect>
+<text x="324" y="196" text-anchor="middle" class="arrow-label">HTTPS</text>
+</g>
+<g class="edge-label" data-edge="1">
+<rect x="618" y="181" width="36" height="22" fill="#fff">
+</rect>
+<text x="636" y="196" text-anchor="middle" class="arrow-label">API</text>
+</g>
+<g class="edge-label" data-edge="2">
+<rect x="927" y="181" width="42" height="22" fill="#fff">
+</rect>
+<text x="948" y="196" text-anchor="middle" class="arrow-label">登录</text>
+</g>
+<g class="edge-label" data-edge="3">
+<rect x="302.5" y="469" width="43" height="22" fill="#fff">
+</rect>
+<text x="324" y="484" text-anchor="middle" class="arrow-label">UDP</text>
+</g>
+<g class="edge-label" data-edge="4">
+<rect x="646.5" y="357" width="67" height="22" fill="#fff">
+</rect>
+<text x="680" y="372" text-anchor="middle" class="arrow-label">WS 回退</text>
+</g>
+<g class="edge-label" data-edge="5">
+<rect x="864" y="337" width="68" height="22" fill="#fff">
+</rect>
+<text x="898" y="352" text-anchor="middle" class="arrow-label">配置同步</text>
+</g>
+<g class="edge-label" data-edge="6">
+<rect x="751.5" y="585" width="81" height="22" fill="#fff">
+</rect>
+<text x="792" y="600" text-anchor="middle" class="arrow-label">主节点出口</text>
+</g>
+<g class="edge-label" data-edge="7">
+<rect x="927" y="469" width="42" height="22" fill="#fff">
+</rect>
+<text x="948" y="484" text-anchor="middle" class="arrow-label">出口</text>
+</g>
+<g class="edge-label" data-edge="8">
+<rect x="223" y="293" width="94" height="22" fill="#fff">
+</rect>
+<text x="270" y="308" text-anchor="middle" class="arrow-label">HTTPS / WS</text>
+</g>
+<g class="node" data-id="browser">
+<title>管理员浏览器</title>
+<rect class="node-box" x="48" y="160" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="64" y="182" class="tag">管理端</text>
+<text x="64" y="210" class="node-title">管理员浏览器</text>
+<text x="64" y="235" class="node-detail">账号 CRUD · 权限审批</text>
+<text x="64" y="256" class="node-detail">复制个人订阅链接</text>
+</g>
+<g class="node" data-id="nginx">
+<title>Nginx / TLS</title>
+<rect class="node-box" x="360" y="160" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="376" y="182" class="tag">公网入口</text>
+<text x="376" y="210" class="node-title">Nginx / TLS</text>
+<text x="376" y="235" class="node-detail">管理与订阅 HTTPS 入口</text>
+<text x="376" y="256" class="node-detail">WebSocket 回退入口</text>
+</g>
+<g class="node" data-id="app">
+<title>管理服务 / SQLite</title>
+<rect class="node-box" x="672" y="160" width="240" height="112" rx="6" fill="#eef6f1" stroke="#357457" stroke-width="1.6">
+</rect>
+<text x="688" y="182" class="tag">控制面</text>
+<text x="688" y="210" class="node-title">管理服务 / SQLite</text>
+<text x="688" y="235" class="node-detail">角色 · 账号 · 审计</text>
+<text x="688" y="256" class="node-detail">订阅生成 · 内部认证</text>
+</g>
+<g class="node" data-id="sso">
+<title>企业 SSO</title>
+<rect class="node-box" x="984" y="160" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="1000" y="182" class="tag">外部身份</text>
+<text x="1000" y="210" class="node-title">企业 SSO</text>
+<text x="1000" y="235" class="node-detail">验证企业身份</text>
+<text x="1000" y="256" class="node-detail">应用独立决定角色</text>
+</g>
+<g class="node" data-id="client">
+<title>员工代理客户端</title>
+<rect class="node-box" x="48" y="448" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="64" y="470" class="tag">数据端</text>
+<text x="64" y="498" class="node-title">员工代理客户端</text>
+<text x="64" y="523" class="node-detail">个人双协议订阅</text>
+<text x="64" y="544" class="node-detail">选择主节点或回退节点</text>
+</g>
+<g class="node" data-id="hy">
+<title>Hysteria2</title>
+<rect class="node-box" x="360" y="448" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="376" y="470" class="tag">代理</text>
+<text x="376" y="498" class="node-title">Hysteria2</text>
+<text x="376" y="523" class="node-detail">UDP / QUIC 主节点</text>
+<text x="376" y="544" class="node-detail">内部 HTTP → 管理服务认证</text>
+</g>
+<g class="node" data-id="ss">
+<title>Shadowsocks</title>
+<rect class="node-box" x="672" y="448" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="688" y="470" class="tag">代理</text>
+<text x="688" y="498" class="node-title">Shadowsocks</text>
+<text x="688" y="523" class="node-detail">WebSocket / TLS 回退</text>
+<text x="688" y="544" class="node-detail">按账号同步代理配置</text>
+</g>
+<g class="node" data-id="target">
+<title>目标网站</title>
+<rect class="node-box" x="984" y="448" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="1000" y="470" class="tag">外部网络</text>
+<text x="1000" y="498" class="node-title">目标网站</text>
+<text x="1000" y="523" class="node-detail">代理出口请求</text>
+<text x="1000" y="544" class="node-detail">响应沿原连接返回</text>
+</g>
+<line x1="48" x2="1232" y1="652" y2="652" stroke="#dce5df">
+</line>
+<text x="48" y="676" class="note">实线：请求或代理数据；虚线：配置。HY2 内部认证请求管理服务，响应沿请求连接返回。</text>
+<text x="48" y="700" class="note">登记模式只记录外部订阅，不包含图中的代理生命周期控制；公共 UDP 连通需另行验证。</text>
+</svg>
