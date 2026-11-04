@@ -19,7 +19,7 @@
         "public/projects/diagrams/vpn-console.svg",
         "public/projects/diagrams/vpn-console-install.svg"
       ],
-      "reviewedHash": "e8ab567075f874780962fee9b6d4fd2e83da9911100604f1975777817dd54247"
+      "reviewedHash": "911dcb5fc31537a56a890efca825ddb566b2838048432166afdab206eac03951"
     },
     {
       "file": "projects/index.md",
@@ -38,7 +38,7 @@
         "public/projects/diagrams/vpn-console.svg",
         "public/projects/diagrams/vpn-console-install.svg"
       ],
-      "reviewedHash": "64d191afe14af89ff3e70226d0a4f1df9c5c45358ae0a860ac333fd79bb6b863"
+      "reviewedHash": "6a953ad6a1d37d4aee5c5ed9ae46d232385afc2c4357c8afa00a0b3c5782327a"
     }
   ]
 }

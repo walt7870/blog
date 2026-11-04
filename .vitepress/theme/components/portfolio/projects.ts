@@ -206,7 +206,7 @@ const allProjects: Project[] = [
 ];
 const infrastructureProjects: Project[] = [
   {
-    id: 'vpn-console', title: 'VPN 订阅管理与自动部署', subtitle: '从员工开户到整机安装的可验证闭环',
+    id: 'vpn-console', title: 'VPN 订阅与自动部署', subtitle: '从员工开户到整机安装的可验证闭环',
     category: '公司基础设施', status: '阶段验证', color: 'mint', tags: ['Hysteria2', 'Shadowsocks', 'SSO', '幂等安装', 'Docker Compose'],
     summary: '把个人订阅、权限审批与双协议代理整合为独立服务，以预检、状态回执和重复执行处理安装中断。',
     business: '员工订阅由脚本和文档分散维护时，开户、离职停用与权限审批缺少统一入口。项目将订阅生命周期管理与代理服务部署一起交付，让管理员能在界面操作，也能明确判断一台服务器是否安装完成。',
