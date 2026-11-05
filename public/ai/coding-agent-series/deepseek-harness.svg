@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 2390" role="img" aria-labelledby="dsh-title dsh-desc" id="deepseek-harness-root">
+<title id="dsh-title">DeepSeek Harness 组成与任务执行详解</title><desc id="dsh-desc">总览智能体入口、执行循环、模型、工具、会话与外部资源，展示一次任务的执行、审批、反馈及插件配置和安全边界。</desc>
+<defs>
+      <style>
+      #deepseek-harness-root { color: #172d39; font-family: 'PingFang SC','Microsoft YaHei',sans-serif; }
+      #deepseek-harness-root .hint { display:none;padding:12px 16px;font-size:14px;color:#425965 }
+      #deepseek-harness-root .wrap { max-width:1600px;margin:auto;overflow-x:auto }
+      #deepseek-harness-root .hint { display:block }
+      #deepseek-harness-root .wrap { overflow:visible }
+      #deepseek-harness-root .hint { display:none }
+      #deepseek-harness-root .bg { fill:#f8fafb }
+      #deepseek-harness-root .heading { fill:#142f3a;font-size:52px;font-weight:700 }
+      #deepseek-harness-root .sub { fill:#566d78;font-size:21px }
+      #deepseek-harness-root .h2 { fill:#182f3a;font-size:30px;font-weight:700 }
+      #deepseek-harness-root .h3 { fill:#19343d;font-size:23px;font-weight:700 }
+      #deepseek-harness-root .text { fill:#425965;font-size:19px }
+      #deepseek-harness-root .small { fill:#596f79;font-size:17px }
+      #deepseek-harness-root .tiny { fill:#60737e;font-size:15px }
+      #deepseek-harness-root .mono { font-family:Menlo,monospace;font-size:15px;fill:#516578 }
+      #deepseek-harness-root .panel { fill:#fff;stroke:#d4e0e3;stroke-width:2 }
+      #deepseek-harness-root .core { fill:#e9f1ff;stroke:#b9c8f1;stroke-width:2 }
+      #deepseek-harness-root .light { fill:#f3f8f7;stroke:#c9e3dc;stroke-width:2 }
+      #deepseek-harness-root .warm { fill:#fff3e9;stroke:#f1d3bd;stroke-width:2 }
+      #deepseek-harness-root .rule { stroke:#d7e1e4;stroke-width:2 }
+      #deepseek-harness-root .edge { fill:none;stroke:#5b7280;stroke-width:2.5;marker-end:url(#deepseek-harness-arrow) }
+      #deepseek-harness-root .loop { fill:none;stroke:#4865c9;stroke-width:2.5;stroke-dasharray:9 7;marker-end:url(#deepseek-harness-bluearrow) }</style><marker id="deepseek-harness-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#5b7280"/></marker><marker id="deepseek-harness-bluearrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#4865c9"/></marker></defs>
+<style>
+  .bg{fill:#f8fafb}.heading{fill:#142f3a;font-size:52px;font-weight:700}.sub{fill:#566d78;font-size:21px}.eyebrow{font-size:18px;font-weight:700;fill:#4664bf}.h2{fill:#182f3a;font-size:30px;font-weight:700}.h3{fill:#19343d;font-size:23px;font-weight:700}.text{fill:#425965;font-size:19px}.small{fill:#596f79;font-size:17px}.tiny{fill:#60737e;font-size:15px}.mono{font-family:Menlo,monospace;font-size:15px;fill:#516578}.panel{fill:#fff;stroke:#d4e0e3;stroke-width:2}.core{fill:#e9f1ff;stroke:#b9c8f1;stroke-width:2}.light{fill:#f3f8f7;stroke:#c9e3dc;stroke-width:2}.warm{fill:#fff3e9;stroke:#f1d3bd;stroke-width:2}.rule{stroke:#d7e1e4;stroke-width:2}.edge{fill:none;stroke:#5b7280;stroke-width:2.5;marker-end:url(#deepseek-harness-arrow)}.loop{fill:none;stroke:#4865c9;stroke-width:2.5;stroke-dasharray:9 7;marker-end:url(#deepseek-harness-bluearrow)}
+</style>
+<rect class="bg" width="1600" height="2390"/>
+<text x="80" y="86" class="eyebrow">DEEPSEEK HARNESS  /  开源智能体框架</text>
+<text x="80" y="156" class="heading">从大模型回答，到智能体完成任务</text>
+<text x="80" y="203" class="sub">模型负责生成判断与工具调用；Harness 组织上下文、工具执行、权限和会话。</text>
+<text x="80" y="277" class="eyebrow">01  /  架构总览</text><text x="80" y="316" class="h2">谁负责什么？</text>
+<!-- Architecture group: internal logical capabilities, not a claim about process boundaries. -->
+<rect x="400" y="346" width="828" height="580" rx="12" fill="#f5f8fb" stroke="#c3d2dc" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="426" y="383" class="small">DSH 插件组合  ·  逻辑边界</text>
+<!-- connections behind nodes -->
+<path d="M340 510 H432" class="edge"/><path d="M800 469 H844 Q856 469 856 457 V455 H905" class="edge"/>
+<path d="M800 552 H844 Q856 552 856 564 V610 H905" class="edge"/>
+<path d="M620 626 V730" class="edge"/><path d="M1190 455 H1260" class="edge"/><path d="M1190 610 H1260" class="edge"/>
+<rect x="80" y="438" width="260" height="144" rx="8" class="panel"/>
+<text x="105" y="481" class="h3">用户与应用入口</text><text x="105" y="516" class="text">Web / Desktop</text><text x="105" y="549" class="small">Headless / SDK / ACP</text>
+<rect x="432" y="419" width="368" height="207" rx="8" class="core"/>
+<text x="458" y="463" class="h3">Agent Loop</text><text x="458" y="498" class="text">组装上下文与工具描述</text><text x="458" y="532" class="text">调用模型，接收工具请求</text><text x="458" y="566" class="text">等待结果并继续，直到结束</text><text x="458" y="601" class="mono">ctx.agents / ctx.agentLoop</text>
+<rect x="905" y="397" width="285" height="116" rx="8" class="panel"/>
+<text x="929" y="438" class="h3">模型适配器</text><text x="929" y="472" class="small">路由、协议与模型配置</text><text x="929" y="495" class="mono">ctx.llm</text>
+<rect x="905" y="554" width="285" height="116" rx="8" class="light"/>
+<text x="929" y="594" class="h3">工具注册与执行</text><text x="929" y="627" class="small">策略检查 → 执行 → 结果</text><text x="929" y="652" class="mono">ctx.tools</text>
+<rect x="432" y="730" width="368" height="130" rx="8" class="panel"/>
+<text x="458" y="772" class="h3">Session 会话事件</text><text x="458" y="808" class="small">记录对话、调用与结果；支持恢复</text><text x="458" y="835" class="mono">ctx.sessions / persistence</text>
+<rect x="1260" y="397" width="260" height="116" rx="8" class="panel"/>
+<text x="1282" y="438" class="h3">模型服务</text><text x="1282" y="472" class="small">DeepSeek / 其他提供方</text><text x="1282" y="496" class="tiny">或配置企业网关</text>
+<rect x="1260" y="554" width="260" height="116" rx="8" class="panel"/>
+<text x="1282" y="594" class="h3">工具可访问资源</text><text x="1282" y="627" class="small">工作区、命令、网络等</text><text x="1282" y="651" class="tiny">取决于配置与权限</text>
+<text x="84" y="965" class="small">注：虚线框表示逻辑组件分组，不表示网络、进程或安全隔离边界。</text>
+<line x1="80" y1="1014" x2="1520" y2="1014" class="rule"/>
+<text x="80" y="1072" class="eyebrow">02  /  一次任务的执行过程</text><text x="80" y="1116" class="h2">从一句指令到结果</text>
+<text x="80" y="1151" class="small">示例：分析一个项目，并在获准时执行测试</text>
+<!-- Straight process; upper branch and lower feedback use separate corridors. -->
+<path d="M292 1295 H320" class="edge"/><path d="M522 1295 H550" class="edge"/><path d="M752 1295 H780" class="edge"/><path d="M982 1295 H1010" class="edge"/>
+<path d="M651 1208 V1177 H1341 V1208" class="loop"/><path d="M1111 1382 V1445 H421 V1382" class="loop"/>
+<text x="918" y="1166" text-anchor="middle" class="small">模型给出最终回答</text><text x="765" y="1478" text-anchor="middle" class="small">工具结果返回模型，继续下一步</text>
+<rect x="90" y="1208" width="202" height="174" rx="8" class="panel"/><text x="110" y="1244" class="eyebrow">01</text><text x="110" y="1278" class="h3">接收任务</text><text x="110" y="1310" class="small">选工作区</text><text x="110" y="1338" class="small">接纳用户输入</text>
+<rect x="320" y="1208" width="202" height="174" rx="8" class="panel"/><text x="340" y="1244" class="eyebrow">02</text><text x="340" y="1278" class="h3">组装请求</text><text x="340" y="1310" class="small">历史与上下文</text><text x="340" y="1338" class="small">可用工具描述</text>
+<rect x="550" y="1208" width="202" height="174" rx="8" class="core"/><text x="570" y="1244" class="eyebrow">03</text><text x="570" y="1278" class="h3">模型生成</text><text x="570" y="1310" class="small">输出文字或</text><text x="570" y="1338" class="small">提出工具调用</text>
+<rect x="780" y="1208" width="202" height="174" rx="8" class="warm"/><text x="800" y="1244" class="eyebrow">04</text><text x="800" y="1278" class="h3">策略检查</text><text x="800" y="1310" class="small">权限 / 沙箱</text><text x="800" y="1338" class="small">必要时请求批准</text>
+<rect x="1010" y="1208" width="202" height="174" rx="8" class="light"/><text x="1030" y="1244" class="eyebrow">05</text><text x="1030" y="1278" class="h3">执行工具</text><text x="1030" y="1310" class="small">文件、命令等</text><text x="1030" y="1338" class="small">返回结果或错误</text>
+<rect x="1240" y="1208" width="202" height="174" rx="8" class="panel"/><text x="1260" y="1244" class="eyebrow">06</text><text x="1260" y="1278" class="h3">返回结果</text><text x="1260" y="1310" class="small">展示结果</text><text x="1260" y="1338" class="small">保存会话事件</text>
+<text x="80" y="1530" class="small">拒绝或取消：不会继续被拒绝的操作；错误与中断按运行状态记录，是否重试取决于具体流程。</text>
+<line x1="80" y1="1570" x2="1520" y2="1570" class="rule"/>
+<text x="80" y="1630" class="eyebrow">03  /  能力与边界</text><text x="80" y="1674" class="h2">开箱即用、按需扩展，以及使用前要知道的事</text>
+<rect x="80" y="1710" width="440" height="398" rx="8" class="panel"/><rect x="552" y="1710" width="440" height="398" rx="8" class="light"/><rect x="1024" y="1710" width="496" height="398" rx="8" class="warm"/>
+<text x="108" y="1760" class="h3">默认基础能力</text><text x="108" y="1803" class="text">文件读写、命令、网页搜索</text><text x="108" y="1838" class="text">HTTP(S) 抓取、子智能体</text><text x="108" y="1873" class="text">任务与目标、持久会话</text><text x="108" y="1924" class="small">基础 profile：web / headless /</text><text x="108" y="1952" class="small">sdk / acp；不同组合可改变能力。</text><text x="108" y="2011" class="small">Agent Teams 需要显式启用。</text>
+<text x="580" y="1760" class="h3">配置或开发后扩展</text><text x="580" y="1803" class="text">切换模型、协议与企业网关</text><text x="580" y="1838" class="text">配置 MCP，接入外部工具</text><text x="580" y="1873" class="text">插件替换模型、工具或存储</text><text x="580" y="1924" class="small">Profile + Bundle + Patch 组合插件；</text><text x="580" y="1952" class="small">MCP 不会自动获得业务系统权限。</text><text x="580" y="2011" class="small">按需接入子智能体与其他后端。</text>
+<text x="1052" y="1760" class="h3">安全与数据边界</text><text x="1052" y="1803" class="text">默认限制工作区写入，风险操作审批</text><text x="1052" y="1838" class="text">沙箱与审批不能保证完全隔离</text><text x="1052" y="1873" class="text">模型、网络与插件可能接触授权数据</text><text x="1052" y="1924" class="small">开发者预览，官方提示尚未经安全审计。</text><text x="1052" y="1952" class="small">建议隔离环境、最小权限、备份与审查插件。</text><text x="1052" y="2011" class="small">提交反馈前核对会话与遥测设置。</text>
+<text x="80" y="2170" class="h2">运行环境</text><text x="80" y="2214" class="text">DSH 是可组合的智能体运行系统：把模型、工具、执行策略和会话串起来，让任务能执行、反馈并继续。</text>
+<line x1="80" y1="2250" x2="1520" y2="2250" class="rule"/>
+<text x="80" y="2323" class="tiny">说明：这是逻辑架构与典型流程示意，不是运行环境的部署图；功能与默认策略可能随版本、profile 和配置变化。</text>
+</svg>
