@@ -585,6 +585,7 @@ export const sidebar: DefaultTheme.Sidebar = {
             { text: '01. 任务闭环与自治边界', link: '/docs/ai/coding-agent-series/01-ai-coding-agent-era' },
             { text: '02. Coding Agent 怎样工作', link: '/docs/ai/coding-agent-series/02-coding-agent-internals' },
             { text: '03. 工具工作流选型', link: '/docs/ai/coding-agent-series/03-ai-coding-tool-landscape-2026' },
+            { text: 'DeepSeek Harness', link: '/docs/ai/coding-agent-series/deepseek-harness' },
             { text: '04. Vibe、Agentic 与 Spec-Driven', link: '/docs/ai/coding-agent-series/04-vibe-agentic-spec-driven' },
             { text: '05. Agent 可执行的任务契约', link: '/docs/ai/coding-agent-series/05-executable-task-contract' },
             { text: '06. Context Engineering', link: '/docs/ai/coding-agent-series/06-context-engineering' },
