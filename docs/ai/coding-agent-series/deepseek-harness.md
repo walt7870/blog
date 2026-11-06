@@ -1,55 +1,80 @@
-# DeepSeek Harness：可组合的智能体运行框架
+<script setup>
+import DeepSeekTrace from '../../../.vitepress/theme/components/coding-agent/DeepSeekTrace.vue'
+import { withBase } from 'vitepress'
+</script>
 
-面对一个陌生代码仓库，开发者往往需要先找到入口、阅读调用链、运行测试，再决定是否修改。聊天模型可以解释贴给它的代码，但要完成整个任务，还需要能够访问工作目录、调用工具、接收执行结果并继续判断的运行环境。DeepSeek Harness 提供了这样一套可组合的环境，既有现成的 Web 助手，也能作为开发智能体应用的基础。
+# DeepSeek Harness：让模型连接工具与工作环境
 
-本文介绍它能承担哪些工作、插件怎样组成运行环境，以及试用时如何判断结果和控制权限。以下能力依据截至 2026 年 11 月 5 日的官方公开资料整理；项目处于开发者预览，接口和默认行为可能变化，文中的应用场景是教学示例，并非实测结果。
+<div class="dsh-lead">
+<p class="dsh-lead-label">DEEPSEEK HARNESS / 智能体运行框架</p>
+<p class="dsh-lead-title">模型负责判断。<br>Harness 组织行动。</p>
+<p>它把模型、文件、命令、会话和执行策略连接起来，让一次提问可以发展成一项有反馈的任务。</p>
+<div class="dsh-lead-path"><span>提出任务</span><b>→</b><span>模型判断</span><b>→</b><span>工具执行</span><b>→</b><span>结果反馈</span></div>
+</div>
 
-## 从回答问题到完成一项任务
+一项订单测试失败时，开发者需要找到测试、阅读实现、运行命令，再根据输出修改代码。DeepSeek Harness（简称 **DSH**）提供这条工作链：它组织上下文和工具，由模型决定下一步，并把工具结果送回模型。开发者仍负责确定任务边界、审查修改和验证证据。
 
-假设一个订单服务的测试失败，需要找出原因并提出修复。使用者给出工作目录、失败命令和修改范围后，智能体可以搜索代码、读取测试与实现、提出修改、运行测试，再根据命令输出决定是否继续修正。最后，开发者检查差异和验证证据，决定是否接受。
+它既可以作为本地助手使用，也可以作为构建智能体应用的框架。下面先看一次任务如何运转，再看哪些能力已经提供，哪些需要自行接入。
 
-![智能体从任务、工具执行到验证的闭环](/ai/agent-verification-loop.svg)
+## 一项任务怎样从提问走到结果
 
-图中的模型负责根据上下文生成下一步建议；运行环境提供文件、命令等工具并返回实际结果。测试结果由测试程序产生，模型的解释仍需结合退出状态和具体输出检查。若环境缺少依赖或测试连接了真实服务，任务可能无法安全完成，此时应停下并报告缺少的条件，而不是把没有运行的测试写成通过。
+假设订单取消测试失败，任务是定位原因并提出修复。选择工作目录后，DSH 将任务、上下文和工具说明交给模型；模型提出工具调用，运行环境执行后把结果返回；模型根据结果继续，直到回答或遇到阻塞。
 
-DeepSeek Harness（简称 DSH）将模型、工具、会话和执行循环组合起来，提供这类工作方式。它与 [Coding Agent 的通用机制](./02-coding-agent-internals.md)属于同一个问题域，但 DSH 同时提供插件化框架，开发者可以调整组成部分。
+<DeepSeekTrace />
 
-## 现成助手能做什么
+这个例子中，**测试程序**产生退出码和输出，模型负责解释证据。若测试无法运行，正确的结果是报告原因和未完成的验证；一段看似合理的解释不能代替测试结果。
 
-在配置模型和工作目录后，DSH 可以围绕文件和代码执行多轮任务：查找与阅读文件、修改代码、运行命令、根据输出继续处理，并保存会话。它也提供网页检索和获取内容的能力；实际能使用哪些工具取决于启用的插件、配置及授权。
+## 它能处理哪些工作
 
-它支持把任务交给子智能体，并提供多智能体协作模式。适合并行的工作需要边界清楚，例如一个子任务只检查测试覆盖，另一个只梳理调用关系，最后由主任务整合。若多个智能体同时改同一份接口，冲突与审查成本可能抵消并行收益；是否有效应在相同任务集上比较完成率、耗时、调用费用和人工修正量。
+<div class="dsh-capabilities">
+<div><span>01 / 代码与文件</span><strong>阅读、修改、验证</strong><p>搜索仓库、阅读代码、编辑文件、运行命令，并结合返回结果继续处理。</p></div>
+<div><span>02 / 资料与上下文</span><strong>检索、整理、续接</strong><p>使用配置好的网页工具查找资料，在会话中保留任务过程和工具结果。</p></div>
+<div><span>03 / 任务协作</span><strong>拆分、委派、汇合</strong><p>把边界明确的工作交给子智能体；Agent Teams 提供共享任务板式协作，需显式启用。</p></div>
+<div><span>04 / 外部能力</span><strong>接入模型与工具</strong><p>配置不同模型接口、MCP 服务或自定义插件，将能力接入同一个工作环境。</p></div>
+</div>
 
-模型方面，除 DeepSeek 外，官方提供其他供应商和兼容接口的接入方式。能配置接口并不意味着每个模型都支持相同的工具调用、图像输入或推理参数；连接企业网关时，还需核对协议兼容性、数据去向、凭证和模型实际能力。
+可用能力取决于所选 profile、插件和权限。接入 MCP 只是提供连接方式，业务系统仍需单独配置与授权；换用模型时也要检查接口是否支持工具调用等所需能力。
 
-## 插件怎样组成运行环境
+## 模型、工具与会话如何配合
 
-DSH 基于 Cordis 组织插件。官方架构将模型适配器、工具注册、会话日志以及 Agent 循环本身都作为插件；插件向共享上下文提供服务或响应事件，卸载时撤销自身注册。这样，扩展可以增加能力，也可以替换已有实现。
+DSH 的一个关键设计是**插件化**：模型适配器、工具注册、会话日志，甚至组织调用的 Agent Loop 都是插件。下面的图从入口开始，展开一次任务的执行和权限检查，再区分默认能力与需要配置的扩展。
 
-启动时，**profile** 选择一组插件组合，**bundle** 打包一组配置和对应代码，后续配置层可以调整这些组合。官方提供 Web、无界面运行、SDK 和 ACP 等入口。换一种入口并不自动改变模型的可靠性或赋予外部系统权限，具体可用能力仍由所选组合决定。
+<figure class="dsh-figure">
+  <div class="dsh-figure-scroll" tabindex="0" role="region" aria-label="DSH 架构详图，可横向滚动"><a :href="withBase('/ai/coding-agent-series/deepseek-harness.svg')" target="_blank" rel="noopener"><img :src="withBase('/ai/coding-agent-series/deepseek-harness.svg')" width="1600" height="2390" alt="DeepSeek Harness 架构组成、任务执行过程与能力边界" loading="lazy"></a></div>
+  <figcaption>DSH 的逻辑架构与典型执行过程。图示可横向滚动，点击可在新窗口放大；具体能力和策略随配置变化。</figcaption>
+</figure>
 
-[查看 DSH 架构与任务执行流程详图](/ai/coding-agent-series/deepseek-harness.svg)：图中展开了模型适配、工具执行、会话记录和策略检查的关系，可以放大查看。
+图中虚线框表示**逻辑组件组合**，不是网络或安全隔离边界。模型生成工具请求，工具执行结果再回到模型；如果请求被拒绝或执行失败，运行环境会返回对应状态，后续处理取决于实际流程。
 
-例如，团队希望让助手查询测试平台：可以实现一个只读查询工具，把任务编号作为输入，返回状态、日志地址和明确的错误信息；运行环境将工具结果交回模型，再由模型解释。查询超时应作为失败返回，不能由模型猜测测试通过。若进一步开放重跑或发布操作，还要由服务端实施身份校验、权限检查、幂等与审计，必要时由人确认。[MCP 与工具工程](./08-mcp-agent-tool-engineering.md)进一步解释工具合同和信任边界。
+### 插件、Bundle 和 Profile
 
-插件化降低了替换和集成的结构性障碍，但团队仍需开发、维护和测试插件。支持 MCP 客户端也不意味着已经连接飞书、数据库或内部平台；每个服务都需要独立配置、授权与验证。
+插件提供一个能力，例如模型适配或工具；**bundle** 将一组插件及配置打包；**profile** 选择启动时使用的组合。Web、无界面运行、SDK 和 ACP 是不同入口，选用哪个入口并不自动改变模型能力或外部权限。
 
-## 适合怎样试用
+例如，团队想让助手查询测试平台，可以提供只读工具：输入任务编号，返回状态、日志地址或错误。查询超时时，工具应明确返回失败；模型不能据此猜测测试通过。若再开放重跑或发布，服务端还需要独立处理身份、权限、幂等和审计；高风险操作应保留明确的确认流程。具体设计见 [MCP 与 Agent 工具工程](./08-mcp-agent-tool-engineering.md)。
 
-可以先选一个没有敏感信息的测试仓库，让助手完成一项可独立验收的小任务：找出一个失败测试的原因，提出修改并给出复现命令。事先保留干净基线，限制可访问目录和网络，再检查修改范围、测试退出码、实际输出与人工审查时间。对同一任务更换模型或工具配置时，保持输入和验收条件一致。
+## 自己试用，还是搭建团队助手
 
-如果目标是建设内部助手，先从只读知识检索、测试结果查询等低权限工具开始，再考虑有副作用的操作。自建的收益是可以调整模型和运行组件，代价是需要承担集成、升级、权限、日志和运维工作。与 Codex 等现成产品比较时，应使用真实工作流测量结果，而不是仅比较功能清单。
+<div class="dsh-choice">
+<div><span>个人试用</span><h3>从一个小任务开始</h3><p>选用没有敏感数据的测试仓库，让它定位一个失败测试。保留基线，检查修改范围、测试退出码、输出与人工审查时间。</p></div>
+<div><span>团队集成</span><h3>先连接只读能力</h3><p>从内部知识检索或测试结果查询开始，验证权限与结果，再逐步考虑有副作用的工具。自建也意味着维护插件、升级、日志和运行环境。</p></div>
+</div>
 
-## 启动与安全边界
+与 Codex 等产品比较时，使用相同任务、仓库基线和验收标准，记录完成率、耗时、模型调用费用与人工修正量。功能清单能帮助筛选候选，不能证明某个方案在团队实际任务中更可靠。
 
-官方提供的启动方式是在已安装 Node.js 的隔离测试环境中执行：
+## 启动与使用边界
+
+截至 2026 年 11 月 5 日，项目处于**开发者预览**，接口和默认行为可能发生破坏性变化。官方提供的本地启动命令如下，运行前需安装 Node.js，并确认软件包来源与版本：
 
 ```bash
 npx @deepseek-ai/dsh web
 ```
 
-按官方当前说明，命令默认在本机打开 `http://127.0.0.1:3080`。随后配置可用模型与凭证，并选择测试工作目录。`npx` 会获取并执行软件包，首次运行前应核对包来源、版本和依赖风险；具体安装条件与设置以[项目使用指南](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/index.md)为准。这里没有对该命令或模型接口进行本地实测。
+官方说明默认地址为 `http://127.0.0.1:3080`。启动后配置模型与凭证，选择测试工作目录；安装条件和当前设置方式见[使用指南](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/index.md)。本文没有实测该命令或模型接口。
 
-官方[安全说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md)指出，项目尚未经安全审计，不能视作生产就绪。模型生成的命令、第三方插件和恶意输入可能影响被授予的文件、凭证与网络。试用时使用独立环境和最小权限，备份可访问文件，审查插件及命令，避免接入生产凭证；沙箱和审批可以降低风险，不能代替系统本身的权限控制。提交反馈前也应核对可能包含的会话内容。
+官方[安全说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md)指出项目尚未经安全审计，不能视作生产就绪。工具和插件能访问被授予的文件、网络和凭证：先使用独立环境、最小权限与备份，审查插件和命令，避免直接接入生产凭证。沙箱与审批可以降低风险，业务系统仍须自行执行权限检查。提交反馈前还应检查会话中是否包含敏感内容。
 
-回到订单服务案例：DSH 能把阅读、行动和反馈组织到同一会话，插件使这条链路可以适配不同环境；最终能否放心交付，仍取决于工具权限、测试证据和人工审查。进一步选择团队工作流时，可参照[AI 编程工具的工作流选型](./03-ai-coding-tool-landscape-2026.md)。
+回到订单案例，DSH 的价值在于把模型判断和真实工具反馈连成一次持续工作；可靠交付还需要清楚的任务范围、可观察的测试结果和开发者审查。要进一步了解不同工具的工作方式，可继续阅读 [AI 编程工具的工作流选型](./03-ai-coding-tool-landscape-2026.md)。
+
+<style>
+.dsh-lead{margin:28px 0;padding:30px 32px;background:#14232b;color:#e9f3f1;border-radius:6px;overflow:hidden}.dsh-lead-label{margin:0!important;color:#80d8c0;font-size:12px;font-weight:700}.dsh-lead-title{margin:18px 0 12px!important;color:white;font-size:32px;line-height:1.3;font-weight:750}.dsh-lead>p:not(.dsh-lead-title):not(.dsh-lead-label){max-width:34em;color:#c6d8d5;font-size:15px}.dsh-lead-path{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:24px;padding-top:16px;border-top:1px solid #40575a;font-size:13px}.dsh-lead-path span{color:#e8f4f2}.dsh-lead-path b{color:#7cdac0}.dsh-capabilities{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:24px 0;background:var(--vp-c-divider);border:1px solid var(--vp-c-divider)}.dsh-capabilities>div{padding:20px;background:var(--vp-c-bg)}.dsh-capabilities span,.dsh-choice span{font-size:12px;font-weight:700;color:var(--vp-c-brand-1)}.dsh-capabilities strong{display:block;margin-top:7px;font-size:17px}.dsh-capabilities p,.dsh-choice p{margin:8px 0 0!important;font-size:14px;line-height:1.7;color:var(--vp-c-text-2)}.dsh-figure{margin:26px 0}.dsh-figure-scroll{overflow-x:auto;border:1px solid var(--vp-c-divider)}.dsh-figure img{display:block;width:100%;min-width:1000px;max-width:none}.dsh-figure figcaption{margin-top:8px;color:var(--vp-c-text-2);font-size:13px;line-height:1.6}.dsh-choice{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:20px 0;border-block:1px solid var(--vp-c-divider)}.dsh-choice h3{margin:5px 0 0!important;font-size:18px}@media(max-width:600px){.dsh-lead{padding:24px 20px}.dsh-lead-title{font-size:27px}.dsh-capabilities,.dsh-choice{grid-template-columns:1fr}.dsh-choice{gap:20px}}
+</style>
