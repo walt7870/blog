@@ -1,0 +1,1271 @@
+{
+  "date": "2026-11-16",
+  "scope": "现有正文与未提交的 DeepInfer 页面；关键词命中仅为盘点线索，不等于逐页审查",
+  "files": [
+    {
+      "file": "docs/latest-tech/deepinfer.md",
+      "matches": [
+        {
+          "line": 10,
+          "text": "**DeepInfer** 是 DeepSeek 公开的推理框架，负责组织模型参数、设备和计算。本文从一次摘要请求出发，介绍模型如何处理输入、逐步生成回答，以及 DeepInfer 如何安排这些计算。读完后，你可以理解缓存和多卡协作为什么重要，也能分清推理框架与完整在线服务各自负责什么。"
+        },
+        {
+          "line": 65,
+          "text": "按当前仓库说明，公开版本提供离线推理，列出的模型是 `DeepSeek-V4.1-Flash`，支持 NVIDIA SM100 GPU 与华为昇腾 950 NPU。离线示例接收输入并生成结果；面向大量用户的服务还要解决更广的协作问题："
+        },
+        {
+          "line": 75,
+          "text": "仓库基准分别使用 4 张 SM100 卡测 Prefill、64 张测 Decode，属于作者给出的不同测试配置，不能直接当作一台机器或端到端服务的成绩。当前仓库要求 Linux、Python 3.12、GCC 13 及以上，并按平台分别要求 CUDA 13 或 CANN 9.2；默认模型首次运行可能需要下载。本文没有在目标硬件上构建或复测，最新条件见[项目仓库](https://github.com/deepseek-ai/DeepInfer)。"
+        }
+      ],
+      "classification": "整体迁移",
+      "chapters": [
+        10
+      ],
+      "decision": "保留交互和大小屏图，旧地址跳转",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/index.md",
+      "matches": [
+        {
+          "line": 73,
+          "text": "  { title: '大模型架构', href: '/docs/ai/llm-architecture/', icon: 'network', description: '从 2017 年的 Transformer 讲起，跟着一个 token 走过分词、注意力、FFN、归一化、位置编码和输出层，再拆解 MoE、MLA、混合架构与 Llama、Qwen、DeepSeek 等主流模型。' },"
+        }
+      ],
+      "classification": "导航提及",
+      "chapters": [
+        1
+      ],
+      "decision": "按原专题职责保留导航；AI、架构、编程入口已接入新系列",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/model-training/13-distill-merge.md",
+      "matches": [
+        {
+          "line": 48,
+          "text": "它对词表没有要求，也不需要老师的内部概率，所以是今天最常用的做法。DeepSeek-R1 的蒸馏模型就是这样做的：用 R1 整理了约 80 万条样本（约 60 万条推理、20 万条非推理），对 Qwen2.5-Math-1.5B、Qwen2.5-Math-7B、Qwen2.5-14B、Qwen2.5-32B、Llama-3.1-8B、Llama-3.3-70B-Instruct 这些底座只做 SFT，不做强化学习。论文还做了一个对比：在 Qwen2.5-32B 上直接做大规模强化学习，效果明显不如从 R1 蒸馏出来的同尺寸模型。对小模型，先从强老师那里蒸馏，通常比自己从头探索更划算。"
+        },
+        {
+          "line": 75,
+          "text": "- **混合来源**：DeepSeek-R1 本身是 MIT 许可、允许蒸馏，但它基于 Llama 的蒸馏版仍受 Llama 许可证约束。数据从哪个模型来、学生基于哪个底座，两边都要查。"
+        }
+      ],
+      "classification": "专题抽取",
+      "chapters": [
+        1,
+        6
+      ],
+      "decision": "蒸馏样本、底座区别、许可边界",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/model-training/22-engineering.md",
+      "matches": [
+        {
+          "line": 15,
+          "text": "**任务与模型库**提供模型定义和训练器。Transformers 收录了主流模型的结构和权重加载方式，并带一个通用的 `Trainer`；PEFT 实现 LoRA 等参数高效微调方法（[第 10 篇](./10-lora-qlora.md)）；TRL 在 Transformers 之上提供 SFT、DPO、GRPO 等训练器（[第 09](./09-sft.md)、[11](./11-preference.md)、[12 篇](./12-rl-reasoning.md)）；diffusers 是扩散模型的流水线和训练脚本（[第 19 篇](./19-diffusion.md)）；sentence-transformers 专门训练向量模型和重排模型（[第 20 篇](./20-embedding.md)）。"
+        },
+        {
+          "line": 19,
+          "text": "**强化学习编排**要在“用推理引擎大量生成回答”和“用训练框架更新权重”之间来回切换，并把新权重同步给推理引擎（[第 12 篇](./12-rl-reasoning.md)）。verl 源自字节跳动的 HybridFlow 论文，现在在 verl-project 组织下维护；OpenRLHF 基于 Ray 调度。小规模实验用 TRL 的 GRPO 训练器就够。"
+        },
+        {
+          "line": 47,
+          "text": "| TRL | 1.16.0 | 2026-10-15 | 支持 AWS Trainium；异步 GRPO 按前缀树打包样本 |"
+        }
+      ],
+      "classification": "背景或对照提及",
+      "chapters": [
+        1
+      ],
+      "decision": "保留所属专题，避免重复搬移其他模型或通用技术",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/model-training/index.md",
+      "matches": [
+        {
+          "line": 40,
+          "text": "| [12. 强化学习与推理模型](./12-rl-reasoning.md) | 可验证奖励和 GRPO 怎样训练出会推理的模型？奖励为什么会被钻空子？ |"
+        }
+      ],
+      "classification": "导航提及",
+      "chapters": [
+        1
+      ],
+      "decision": "按原专题职责保留导航；AI、架构、编程入口已接入新系列",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/model-training/12-rl-reasoning.md",
+      "matches": [
+        {
+          "line": 3,
+          "text": "上一篇的偏好对齐靠人（或奖励模型）判断“哪个回答更好”，而这种判断本身是近似，优化过头就会被钻空子。资料助手里还有一类问题不需要这种判断：小林问“这个月休息日加了两天班，没补休，加班费多少？”，答案只有一个，程序就能算出对错。对这类问题，强化学习可以直接拿程序的判定当奖励，放开手脚训练很多步。2025 年初 DeepSeek-R1 让大家看到，这样训练出来的模型会自己学会写很长的推理过程，这就是现在所说的“推理模型”的主要来源。"
+        },
+        {
+          "line": 5,
+          "text": "这一篇讲可验证奖励和学出来的奖励有什么不同、GRPO 怎样在没有价值模型的情况下更新策略、R1-Zero 和 R1 分别是怎样训练的、奖励设计里有哪些常见的作弊方式，以及什么时候不值得做强化学习。读完你应该能为一个有标准答案的任务设计奖励函数，并估算一次训练的生成开销。"
+        },
+        {
+          "line": 25,
+          "text": "检查函数要规定答案写在哪里，只认那一处。下面是按 TRL `GRPOTrainer`（v1.16）自定义奖励函数接口写的示意代码，没有实际运行过："
+        },
+        {
+          "line": 45,
+          "text": "## GRPO：同一道题做几遍，和自己比"
+        },
+        {
+          "line": 49,
+          "text": "2024 年 DeepSeekMath 论文提出的 **GRPO**（Group Relative Policy Optimization，组相对策略优化）换了一种基线：同一道题让策略采样一组回答，用这组回答的平均分当基线。比平均好的回答，概率调高；比平均差的，概率调低。"
+        },
+        {
+          "line": 51,
+          "text": "![同一道加班费题让当前策略采样 8 个回答，检查器抽取最终数字与标准答案 1600 比对，答对得 1、答错或没有答案得 0；8 个奖励的均值 0.5、标准差 0.5，归一化后答对的优势为 +1.0、答错的为 −1.0，再按优势更新策略并用 KL 拉住参考模型](/ai/model-training/rl-grpo-loop.svg)"
+        },
+        {
+          "line": 65,
+          "text": "这个优势会赋给该回答里的每一个 token，然后像 PPO 一样更新：优势为正的回答，每个 token 的概率都被提高；为负的被降低。更新幅度也用 PPO 的裁剪机制限制，一步不能改太多。DeepSeekMath 的原始设置里还在损失中加了一项与参考模型的 KL 惩罚，作用和上一篇相同。"
+        },
+        {
+          "line": 69,
+          "text": "DeepSeekMath 用的设置是每题采样 64 个回答、KL 系数 0.04、学习率 1e-6，在约 14.4 万道数学题上训练。论文还观察到一个现象：强化学习提高了“多次采样投票”的准确率（Maj@K），却没有提高“多次采样至少一次对”的比例（Pass@K）。也就是说，它主要把模型原本就能偶尔做对的答案变得更稳定，而不是教会模型原本完全不会的东西。"
+        },
+        {
+          "line": 71,
+          "text": "框架的默认值已经和原始论文不同了。TRL v1.16 的 `GRPOTrainer` 默认每题生成 8 个回答、KL 系数为 0（默认不加参考模型）、损失按整组 token 数归一（`loss_type=\"dapo\"`）。后一个改动的原因是：原始 GRPO 先在每个回答内部按长度取平均，后续研究指出这会带来长度偏差（错误回答越长，每个 token 受到的惩罚越轻，模型倾向于把错误回答写长）。照搬论文公式或框架默认值之前，要先弄清是哪个版本。"
+        },
+        {
+          "line": 75,
+          "text": "2025 年 1 月发布的 DeepSeek-R1 论文做了一个大胆的实验：**R1-Zero** 不做任何 SFT，直接在 DeepSeek-V3-Base 基础模型上用 GRPO 训练。奖励只有两种，都由规则判定："
+        },
+        {
+          "line": 84,
+          "text": "**长思维链是从哪里来的？** 奖励只看最终答案，不看过程。对难题来说，写得更长、在中途检查和回溯的回答，答对的概率更高，于是这类回答一次次获得正优势，相应的行为被不断强化。没有人教模型“要反思”，这是“答对才给分”加上足够多训练步数的结果。但结合 DeepSeekMath 的观察，更准确的理解是：这些行为在强大的基础模型里本来就以小概率存在，强化学习把它们挑出来并放大了。基础模型较弱时，同样的训练未必会出现同样的现象。"
+        },
+        {
+          "line": 92,
+          "text": "为了解决 R1-Zero 的可读性问题，并让模型在写作、问答等非推理任务上也好用，正式的 DeepSeek-R1 用了四个阶段："
+        },
+        {
+          "line": 97,
+          "text": "| 2. 推理强化学习 | 与 R1-Zero 相同的大规模 GRPO，额外加一项语言一致性奖励（思维链里目标语言词汇的比例） | 提升推理能力，减少中英混写 |"
+        },
+        {
+          "line": 138,
+          "text": "可验证奖励的强化学习用程序代替奖励模型打分；GRPO 用同题一组回答的平均分当基线，省掉了价值模型，但全对或全错的题目不提供信号；R1-Zero 证明只靠“答对给分”就能在强大的基础模型上逼出长思维链，R1 再用冷启动、拒绝采样和多轮训练把它变成可读、通用的助手。奖励里的每个漏洞都会被找到，而训练的大部分成本花在生成上。R1 的实验也说明，小模型获得推理能力最划算的方式往往是从大模型那里学，下一篇讲怎样做：[蒸馏、继续预训练与模型合并](./13-distill-merge.md)。"
+        }
+      ],
+      "classification": "专题抽取",
+      "chapters": [
+        6
+      ],
+      "decision": "抽取奖励、GRPO、R1-Zero、四阶段、失败案例与生成成本",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-inference/04-memory-budget.md",
+      "matches": [
+        {
+          "line": 109,
+          "text": "- **MLA**（多头潜在注意力，DeepSeek-V2/V3 使用）：不直接缓存每个头的 K、V，而是缓存一个压缩后的潜在向量，计算时再还原。DeepSeek-V3 每个 token 每层只存 512 维的压缩向量加 64 维的位置编码部分，共 576 个数；61 层、BF16 下每个 token 约 68.6 KiB，比参数量小得多的 Llama-3.1-8B 还少。"
+        }
+      ],
+      "classification": "专题抽取",
+      "chapters": [
+        2,
+        9
+      ],
+      "decision": "MLA 的缓存账；显存通则链接原页",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-inference/15-speculative-decoding.md",
+      "matches": [
+        {
+          "line": 78,
+          "text": "- **DeepSeek-V3** 的 MTP 只额外预测 1 个 token，这个 token 的接受率在 85%—90%，解码速度提高到约 1.8 倍。"
+        }
+      ],
+      "classification": "专题抽取",
+      "chapters": [
+        4
+      ],
+      "decision": "接受与回退；详细校正算法链接原页",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-inference/vllm-quickstart.md",
+      "matches": [
+        {
+          "line": 356,
+          "text": "NVIDIA GPU 上常见的有 `FLASH_ATTN`、`FLASHINFER`、`TRITON_ATTN`，DeepSeek 这类使用 MLA（多头潜在注意力，第 4 篇）的模型有专门的后端；AMD GPU 上有 `ROCM_ATTN`、`ROCM_AITER_FA`、`TRITON_ATTN` 等。强制指定一个不支持当前模型或数据类型的后端，启动会直接报错。"
+        }
+      ],
+      "classification": "框架关联",
+      "chapters": [
+        9
+      ],
+      "decision": "MLA 后端选择；具体命令保留框架专题",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-inference/16-distributed.md",
+      "matches": [
+        {
+          "line": 76,
+          "text": "**MoE**（混合专家）模型的每一层 MLP 换成了很多个“专家”，每个 token 只经过其中少数几个。比如 DeepSeek-V3 总共约 6710 亿参数，每个 token 只激活约 370 亿。计算量看激活参数，显存却要放下全部参数。"
+        }
+      ],
+      "classification": "专题抽取",
+      "chapters": [
+        3,
+        9
+      ],
+      "decision": "总参数与激活参数、多卡通信",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-inference/08-paged-attention.md",
+      "matches": [
+        {
+          "line": 73,
+          "text": "vLLM 在 NVIDIA GPU 上常见的块大小是 16，具体由注意力后端决定，比如 DeepSeek 的 MLA 后端用 64；nano-vllm 默认用 256，换来实现上的简单。一般用引擎的默认值即可。"
+        }
+      ],
+      "classification": "框架关联",
+      "chapters": [
+        9,
+        12
+      ],
+      "decision": "页大小随后端；不把历史块大小写成 DeepSeek 固定规格",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-architecture/11-moe.md",
+      "matches": [
+        {
+          "line": 5,
+          "text": "混合专家（Mixture of Experts，MoE）换了个思路：把一层的 FFN 拆成很多份，每个 token 只挑其中几份来算。这一篇回答几个问题：路由器怎样挑、为什么 DeepSeek-V3 总共 6710 亿参数，每个 token 只用 370 亿、专家用得不均匀会出什么事、怎样把负载拉平，以及这种设计在推理时把成本转移到了哪里。读完你应该能拿到一个 MoE 模型的 `config.json`，算出它的总参数和激活参数，并判断它属于哪一类 MoE 设计。"
+        },
+        {
+          "line": 44,
+          "text": "sigmoid 门控（DeepSeek-V3、Kimi Linear）"
+        },
+        {
+          "line": 47,
+          "text": "  选 E1、E2，归一化：0.546、0.454；DeepSeek-V3 再乘 routed_scaling_factor 2.5 → 1.366、1.134"
+        },
+        {
+          "line": 50,
+          "text": "z 是路由器的原始分数，p 和 s 是两种换算后的分数。两种门控选出的专家一样，差别在分数的含义。softmax 把 4 个分数放在一起竞争，和为 1，一个专家分数高，其他专家就被压低；分数差 1，概率就差 e 倍，容易出现“一家独大”。sigmoid 让每个专家独立给出 0 到 1 之间的“合适程度”，专家数从 8 增加到 256 时，单个专家的分数也不会因为分母变大而被摊薄。归一化之后，两种方式都保证选中专家的权重之和固定（softmax 为 1，DeepSeek-V3 为 2.5），输出的数值尺度不随选中哪几个专家而大幅波动。"
+        },
+        {
+          "line": 52,
+          "text": "top-k 里的 k 是 `config.json` 里的 `num_experts_per_tok`：Mixtral 是 2，DeepSeek-V3 和 Qwen3-235B-A22B 是 8，Qwen3.5-397B-A17B 是 10。k 越大，每个 token 的计算越多，组合也越灵活。"
+        },
+        {
+          "line": 74,
+          "text": "DeepSeek-V3 的配置更复杂：前 3 层（`first_k_dense_replace` 3）是普通稠密 FFN，其余 58 层是 MoE，每层 256 个路由专家选 8 个，外加 1 个共享专家；每个专家的中间维度只有 2048（`moe_intermediate_size`），注意力用 MLA（见 [第 06 篇](./06-multi-head.md)）。按同样方法逐项代入："
+        },
+        {
+          "line": 88,
+          "text": "这就是“6710 亿为什么每个 token 只用 370 亿”的答案：97% 的参数在路由专家里，每个 token 每层只碰 256 个里的 8 个。另外约 140 亿参数的 MTP 模块（多 token 预测，[第 17 篇](./17-deepseek.md)）在官方口径里单独计。"
+        },
+        {
+          "line": 97,
+          "text": "| DeepSeek-V3 | 2024-12 | 256 | 8 | 1 | 4404 万 | 671.0B | 37.6B |"
+        },
+        {
+          "line": 146,
+          "text": "辅助损失的代价是它和语言模型目标在“抢”梯度。系数太小压不住坍缩，太大则路由器为了均匀而把 token 发给不合适的专家，模型质量下降。Wang 等人 2024 年的 Loss-Free Balancing 论文（DeepSeek-V3 偏置方法的来源）专门讨论了这一点：较大的辅助损失会引入干扰训练的梯度，降低模型效果。Qwen3 的折中是把 f 和 P 的统计范围从单个小批次放大到全局批次（global-batch load balancing），只要求整体均匀，允许某段代码文本集中用某几个专家，给专家分工留出空间。"
+        },
+        {
+          "line": 148,
+          "text": "## DeepSeek-V3 的无辅助损失偏置"
+        },
+        {
+          "line": 150,
+          "text": "DeepSeek-V3 换了个思路：不改损失函数，直接在“选专家”这一步加一个可调的偏置。每个专家 i 有一个偏置 bᵢ，选专家时用 `sᵢ + bᵢ` 排序，但算权重时仍用原始分数 sᵢ。每个训练步结束后，看各专家这一步收到多少 token：超载的专家 bᵢ 减 γ，不足的加 γ。偏置不参与梯度计算，语言模型的损失里没有任何“均衡项”。"
+        },
+        {
+          "line": 160,
+          "text": "E1 一开始几乎包揽所有 token，偏置一降，原本以微弱差距选它的 token 就转去了第二合适的专家；而 0.95、0.90 这种明显偏好 E1 的 token 仍然留在 E1。门控权重始终用原始分数，被“劝走”的 token 拿到的是它对新专家的真实打分。再往后几步，负载会在均衡点附近来回摆动，γ 越大调得越快、摆得也越厉害。DeepSeek-V3 的技术报告给出的设置是 γ = 0.001，训练最后 5000 亿 token 时设为 0；另外保留一个系数只有 0.0001 的序列级平衡损失，防止单条序列内部极端偏斜。"
+        },
+        {
+          "line": 162,
+          "text": "源码里能直接看到这套设计。`config.json` 的 `topk_method` 是 `noaux_tc`，`DeepseekV3TopkRouter` 里有一个叫 `e_score_correction_bias` 的缓冲区（不是可训练参数），选择用 `scores + e_score_correction_bias`，权重用 `scores.gather(...)` 取回原始 sigmoid 分数。还有一层分组：256 个专家分成 8 组（`n_group` 8），先按每组最高两个分数之和选出 4 组（`topk_group` 4），再在这 4 组里选 8 个专家。这对应报告里的**节点受限路由**：训练时 256 个专家分布在 8 个节点上，一个 token 最多发往 4 个节点，跨节点通信量有上限。靠这两层控制，DeepSeek-V3 在训练和推理中都不丢 token。"
+        },
+        {
+          "line": 166,
+          "text": "回到前面那条演进线：专家为什么越切越细？DeepSeekMoE（2024 年 1 月）给出了两个理由，也提出了两种对应的结构。"
+        },
+        {
+          "line": 168,
+          "text": "**细粒度专家**（fine-grained experts）：把每个专家切小，数量相应增加，激活的个数也成比例增加，总参数和激活参数都不变。好处是组合数暴涨。16 个专家选 2 个只有 120 种组合；切成 64 个、选 8 个，计算量相同，组合有 4,426,165,368 种。Mixtral 的 8 选 2 只有 28 种，DeepSeek-V3 的 256 选 8 约 4.1 × 10¹⁴ 种。组合越多，每个专家可以只负责更窄的一类模式，再由路由器拼出 token 需要的那一套，而不是让一个大专家同时记住很多不相干的东西。"
+        },
+        {
+          "line": 170,
+          "text": "**共享专家**（shared expert）：留一个或几个专家给所有 token 必经，不参与路由。语言里有大量所有 token 都需要的通用处理（基本语法、常见搭配），如果每个路由专家都各学一份，就是重复存储。共享专家把这部分集中起来，路由专家专心学有区分度的部分。DeepSeek-V3 有 1 个共享专家，输出直接加到路由专家的结果上；Qwen3.5 也有 1 个，但先乘一个由当前 token 决定的 sigmoid 门控（源码里的 `shared_expert_gate`），让模型自己决定这个 token 要多少通用处理。"
+        },
+        {
+          "line": 172,
+          "text": "这两种结构不是必选项。Qwen3 的技术报告明确说 Qwen3-MoE 去掉了 Qwen2.5-MoE 用过的共享专家，改用前面提到的全局批次均衡损失；到 Qwen3.5 又加了回来。共享专家的利弊目前没有一边倒的结论，各家仍在根据自己的实验取舍。另一个常见选择是前几层不用 MoE：DeepSeek-V3 前 3 层、Kimi Linear 第 1 层是稠密 FFN，浅层的表示还比较“通用”，按 token 分流的收益相对小，这几层留给稠密 FFN 的参数也不多。"
+        },
+        {
+          "line": 186,
+          "text": "- **显存要装下全部专家。** Mixtral-8x7B 按 BF16 存是 93.4 GB（87.0 GiB），一张 80 GB 的卡放不下，虽然它每个 token 只用 129 亿参数。Qwen3-235B-A22B 按 BF16 是 470 GB；DeepSeek-V3 官方发布的是 FP8 权重，每个参数约 1 字节，也要 671 GB 左右，必须多卡。"
+        },
+        {
+          "line": 187,
+          "text": "- **单个 token 的计算按激活参数算。** DeepSeek-V3 每个 token 前向约 2 × 375 亿 ≈ 75 GFLOPs，和一个 37B 左右的稠密模型相当，远低于 671B 稠密模型的 1.3 TFLOPs。"
+        },
+        {
+          "line": 188,
+          "text": "- **批量一大，几乎所有专家都会被用到。** Decode 时一次处理一批请求，每个请求的当前 token 各选各的专家。假设路由均匀且相互独立，DeepSeek-V3 一层 256 选 8，批里有 8 个 token 时约 22% 的专家被用到，32 个时约 64%，64 个时约 87%。也就是说，小批量时 MoE 每步只需从显存读一小部分专家权重，速度接近同等激活参数的稠密模型；批量变大后要读的权重接近全部，Decode 的访存压力回到总参数的量级，只是计算仍按激活参数算。"
+        },
+        {
+          "line": 194,
+          "text": "MoE 把 FFN 拆成多个专家，路由器为每个 token 在每层挑出 k 个，总参数决定存储，激活参数决定计算。路由器用 softmax 或 sigmoid 打分，再对选中的专家归一化。它最大的风险是负载不均：坍缩让专家闲置，容量上限会丢 token；辅助损失、全局批次统计和 DeepSeek-V3 的偏置调整分别从不同角度拉平负载。细粒度专家和共享专家让专家越切越细，激活比例越来越低。MoE 解决的是“参数多、计算少”，没有解决上下文变长时注意力越来越贵的问题。下一篇换到注意力这一侧：[长上下文与高效注意力](./12-efficient-attention.md)，看把整本员工手册放进上下文时成本花在哪里，以及滑动窗口和稀疏注意力怎样省下这部分。"
+        }
+      ],
+      "classification": "专题抽取",
+      "chapters": [
+        3,
+        9
+      ],
+      "decision": "抽取细粒度、共享、分组、均衡和参数账；原页修正损失表述",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-architecture/06-multi-head.md",
+      "matches": [
+        {
+          "line": 3,
+          "text": "上一篇用 4 个 token、每头 2 维的小向量手算了一次注意力：“申请”拿自己的 Q 去和前面每个 token 的 K 比分数，softmax 之后按权重把 V 加起来。真实模型不是只算一次，Llama-3.1-8B 每层同时算 32 份，这就是多头注意力。这一篇回答三个问题：为什么要拆成多个头；为什么 K、V 的头可以比 Q 少，少了省什么、丢什么；DeepSeek 的 MLA 怎样把 K、V 压成一个小向量再存。读完你应该能从任意模型的 `config.json` 判断它用的是哪种注意力，并算出每个 token 的 KV Cache 字节数。"
+        },
+        {
+          "line": 84,
+          "text": "![BF16 下每 token 的 KV Cache：Llama-3.1-8B 若用 MHA 为 512 KiB，实际 GQA 为 128 KiB，MQA 为 16 KiB；DeepSeek-V3 的 MLA 为 68.6 KiB](/ai/llm-architecture/mha-kv-bytes.svg)"
+        },
+        {
+          "line": 86,
+          "text": "最下面一行值得多看一眼：DeepSeek-V3 是 6710 亿参数的模型，每层 128 个注意力头，每 token 的 KV 却只有 68.6 KiB，比 80 亿参数、8 个 KV 头的 Llama-3.1-8B 还少一半。它没有减少头数，用的是另一种办法。"
+        },
+        {
+          "line": 90,
+          "text": "GQA 省 KV 的方式是让头共用，代价是头之间的 K、V 不再独立。DeepSeek-V2 提出的**多头潜在注意力**（Multi-head Latent Attention，MLA）换了个思路：每个头仍有自己的 K、V，但它们都由同一个低维向量算出来，缓存里只存这个低维向量。"
+        },
+        {
+          "line": 92,
+          "text": "**低秩压缩**是核心。以 DeepSeek-V3 的配置为例（`kv_lora_rank` 512，128 个头，每头 K 的“内容部分” 128 维、V 128 维）："
+        },
+        {
+          "line": 102,
+          "text": "**解耦 RoPE** 解决位置编码的问题。RoPE 按 token 的位置旋转 Q 和 K（第 09 篇讲），旋转角度和位置有关。如果对展开后的 k_nope 做 RoPE，就必须先展开再旋转，缓存压缩向量的意义打了折扣，下一节的矩阵吸收也做不了。MLA 的做法是把位置信息单独拿出来：每个头的 Q 额外有 64 维 `q_rope`，K 额外有 64 维 `k_rope`，只有这两部分做 RoPE；`k_rope` 由输入直接算出、所有头共用一份，也存进缓存。所以 DeepSeek-V3 每层每 token 存 512 + 64 = 576 个数："
+        },
+        {
+          "line": 112,
+          "text": "![DeepSeek-V3 的 MLA：KV 路径把 7168 维压到 512 维 c_kv 和 64 维 k_rope 存进缓存，用时经 kv_b_proj 展开；Q 路径压到 1536 维再展开成每头 192 维](/ai/llm-architecture/mha-mla-flow.svg)"
+        },
+        {
+          "line": 120,
+          "text": "右边先把 Q 乘上 `W_UK` 的转置，得到一个 512 维的向量，再直接和缓存里的 c_kv 点积。V 一侧同理：先在 512 维上按注意力权重加权求和，最后再乘 `W_UV`（也可以并进 `o_proj`）。这样 Decode 时 128 个头都在同一份 576 维缓存上计算，访存模式像 MQA，每个头的 K、V 却仍是各自的。DeepSeek 官方推理代码 `inference/model.py` 的默认实现 `attn_impl = \"absorb\"` 就是这样算的。代价是每个头的点积从 192 维变成 576 维，计算更多；Decode 本来受显存带宽限制，多出的计算基本被空闲算力吸收。有的推理引擎在 Prefill 阶段仍走展开路径，在 Decode 阶段走吸收路径。"
+        },
+        {
+          "line": 122,
+          "text": "读 Transformers 源码时要注意：`modeling_deepseek_v3.py` 的 `DeepseekV3Attention` 已经把压缩后的 c_kv 和 k_rope 写进缓存，但计算前调用 `expand_kv` 展开成 128 个头，没有做矩阵吸收。它的缓存大小是对的，计算方式是“参考实现”。"
+        },
+        {
+          "line": 124,
+          "text": "MLA 的问题也很具体：结构比 GQA 复杂，位置编码要单独拆一路，上下文扩展方法要跟着改；算子需要专门实现，早期很多推理引擎不支持或很慢；它解决的是 KV 大小，不改变注意力随上下文平方增长的计算量。质量方面，DeepSeek-V2 报告里的对比实验显示 MLA 不差于甚至好于 MHA，这是作者自己的结果，其他模型改用 MLA 时仍要用自己的评测确认。"
+        },
+        {
+          "line": 137,
+          "text": "| DeepSeek-V3 | MLA | 128 头，缓存 512 + 64 | 192 / 128 | 61 | 68.6 KiB |"
+        },
+        {
+          "line": 141,
+          "text": "表中数据来自各模型 2026 年 10 月时 Hugging Face 上的 `config.json`。看配置时：`num_key_value_heads` 等于 `num_attention_heads` 是 MHA，等于 1 是 MQA（老模型可能写成 `multi_query: true`），介于两者之间是 GQA；出现 `kv_lora_rank` 和 `qk_rope_head_dim` 就是 MLA，每层缓存 `kv_lora_rank + qk_rope_head_dim` 个数，此时 `num_key_value_heads` 不再表示缓存的头数。gpt-oss 一半的层只看最近 128 个 token，这些层的 KV 不随上下文增长，滑动窗口在[第 12 篇](./12-efficient-attention.md)讲；DeepSeek 系列的完整结构见[第 17 篇](./17-deepseek.md)。"
+        }
+      ],
+      "classification": "专题抽取",
+      "chapters": [
+        2
+      ],
+      "decision": "保留通用注意力教学；抽取 MLA 与矩阵吸收",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-architecture/09-position.md",
+      "matches": [
+        {
+          "line": 21,
+          "text": "**转动 q 和 k（RoPE）。** 2021 年的 RoFormer 提出另一种做法：不加任何东西，而是在算点积之前，把 q 和 k 按各自的位置旋转一个角度。下一节会看到，旋转之后的点积自然只取决于相对距离。Llama、Qwen、Mistral、DeepSeek、gpt-oss 等主流开源模型都用 RoPE 或它的变体。"
+        },
+        {
+          "line": 29,
+          "text": "| RoPE | 旋转 q 和 k | 无硬上限，但超出训练长度会失效，要靠缩放 | Llama、Qwen、DeepSeek 等 |"
+        },
+        {
+          "line": 146,
+          "text": "RoPE 还有几种变体会在后面出现：DeepSeek 的 MLA 把 RoPE 单独放在一小部分维度上，以便压缩 KV（[第 17 篇](./17-deepseek.md)）；多模态模型的 M-RoPE 把旋转维度分给时间、高、宽三个方向（[第 14 篇](./14-multimodal.md)）；有些模型只对 head_dim 的一部分做旋转，`config.json` 里对应 `partial_rotary_factor`。"
+        }
+      ],
+      "classification": "基础关联",
+      "chapters": [
+        2,
+        7,
+        8
+      ],
+      "decision": "解耦与部分 RoPE；通用位置编码仍在原专题",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-architecture/15-deepseek.md",
+      "matches": [
+        {
+          "line": 8,
+          "text": "onMounted(() => location.replace(withBase('/docs/ai/llm-architecture/17-deepseek.html')))"
+        },
+        {
+          "line": 13,
+          "text": "大模型架构系列在 2026 年 10 月 28 日重新编排了篇目顺序，这篇文章现在是[17. DeepSeek：MLA、MoE 与 MTP](./17-deepseek.md)。页面会自动跳转，没有跳转时请点击链接。"
+        }
+      ],
+      "classification": "兼容入口",
+      "chapters": [
+        1
+      ],
+      "decision": "继续进入保留锚点的 17 号旧入口",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-architecture/12-efficient-attention.md",
+      "matches": [
+        {
+          "line": 89,
+          "text": "**NSA**（Native Sparse Attention，DeepSeek 与北京大学等，2025 年 2 月）让每个查询同时走三条路：把历史 K、V 每 32 个压成一个粗粒度块（步长 16）做压缩注意力；根据压缩分支的分数挑出 16 个 64 token 的细粒度块（其中固定包含开头 1 块和最近 2 块）做精确注意力；再加一个 512 的滑动窗口。三路结果用 sigmoid 门控加权。它的重点是“原生”：从预训练开始就用稀疏结构训练，而且按 GPU 的访存方式设计块大小。论文在 64K 长度、A100 上报告前向最快 9.0 倍、反向 6.0 倍，解码按访存量估计最多 11.6 倍。"
+        },
+        {
+          "line": 91,
+          "text": "**DSA**（DeepSeek Sparse Attention）是 DeepSeek-V3.2-Exp（2025 年 9 月）和 V3.2 用的方案，挑选粒度从块细化到单个 token。它在 MLA 前面加一个**闪电索引器**（lightning indexer），对每对“当前 token t、历史 token s”打一个分："
+        },
+        {
+          "line": 102,
+          "text": "每个查询取分数最高的 2048 个位置（`index_topk`），MLA 只在这 2048 个位置上算完整注意力。Transformers 的 `DeepseekV32Indexer` 里能看到全过程：`wq_b` 和 `wk` 是索引器自己的小投影，分数经过 ReLU 后按头加权求和，加上因果掩码，最后 `topk` 返回位置编号；索引键有自己的缓存。官方实现还用 Hadamard 变换和 FP8 计算索引分数，Transformers 版本为了可读性用 BF16 直接算：Hadamard 是正交变换，不改变点积，FP8 只是降低精度换速度，所以两者只在数值精度上有差别。"
+        },
+        {
+          "line": 115,
+          "text": "DSA 不是从头训出来的。V3.2 的报告描述了两个阶段：先冻结主模型、保持稠密注意力，只训练索引器 1000 步（约 21 亿 token），用 KL 散度让索引器的打分分布贴近主注意力的分布；再打开稀疏选择，主模型和索引器一起训练 15000 步（约 9437 亿 token）。V3.2-Exp 与训练配置对齐的 V3.1-Terminus 相比，公开基准大体持平。这说明稀疏化可以作为后续训练加到已有模型上，但需要专门的训练，不能直接给一个稠密模型打开。之后的模型也在沿用这条路：智谱 GLM-5 的 `config.json`（Transformers 里的 `glm_moe_dsa`）同样有 `index_topk` 2048 和一组索引器参数，DeepSeek-V4 则把滑动窗口、压缩稀疏和重度压缩三种注意力层组合在一起，细节分别在 [第 17 篇](./17-deepseek.md) 和 [第 18 篇](./18-open-models.md)。"
+        }
+      ],
+      "classification": "专题抽取",
+      "chapters": [
+        7,
+        8
+      ],
+      "decision": "抽取 NSA、DSA、Hadamard、索引器训练和边界",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-architecture/03-overview.md",
+      "matches": [
+        {
+          "line": 117,
+          "text": "- **MoE 模型**把 FFN 换成几十到几百个“专家”，每个 token 只走其中几个。DeepSeek-V3 总参数 6710 亿，每个 token 只激活 370 亿，“每 token 计算 ≈ 2 × 参数”要换成激活参数（第 11 篇）。"
+        }
+      ],
+      "classification": "背景或对照提及",
+      "chapters": [
+        1
+      ],
+      "decision": "保留所属专题，避免重复搬移其他模型或通用技术",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-architecture/18-open-models.md",
+      "matches": [
+        {
+          "line": 3,
+          "text": "上一篇看到 DeepSeek 一家把 MLA、细粒度 MoE、MTP 和稀疏注意力一路做下来。其他开源模型面对的是同一组问题：KV Cache 太大、长上下文太贵、大模型训练不稳、MoE 路由怎样均衡。它们给出的答案各不相同。这一篇按家族读 Mistral、Gemma、GLM、Kimi、gpt-oss 和 MiniMax 的 `config.json` 与 Transformers 源码，每家只讲架构上与众不同的选择，最后用一张规格表对齐，并说明 GPT、Claude、Gemini 这些闭源模型官方公开过什么。"
+        },
+        {
+          "line": 19,
+          "text": "**Mixtral 8x7B**（2023 年 12 月）和 **Mixtral 8x22B**（2024 年 4 月）把每层 FFN 换成 8 个专家、每个 token 选 2 个，注意力不变，也没有共享专家。路由在 `MixtralTopKRouter` 里是先对 8 个分数做 softmax，取最高的 2 个再重新归一化。按配置复算，8x7B 总参数 467.0 亿、激活 128.8 亿，8x22B 总参数 1406.2 亿、激活 391.5 亿。这是“粗粒度专家”路线：专家少而大，每个专家的中间维度和一个完整的密集 FFN 一样（14336、16384），与 DeepSeek 拆成上百个小专家的做法正好相反，两者的对比见[第 11 篇](./11-moe.md)。"
+        },
+        {
+          "line": 21,
+          "text": "2025 年 12 月的 **Mistral 3** 一代转向了 DeepSeek 式结构。Transformers 里的 `mistral3` 只是多模态外壳（视觉编码器 + 投影层 + 语言模型），真正的语言模型看 `text_config.model_type`："
+        },
+        {
+          "line": 23,
+          "text": "- **Mistral Large 3**（6750 亿总参数、激活 410 亿，Apache 2.0）的仓库只有 Mistral 自己格式的 `params.json`：61 层、128 个头，`kv_lora_rank` 512、`qk_rope_head_dim` 64 的 MLA，128 个路由专家选 4 个加 1 个共享专家，前 3 层密集。形状几乎就是 DeepSeek-V3，只是专家数减半、每 token 选得更少、每个专家更大（中间维度 4096）。"
+        },
+        {
+          "line": 25,
+          "text": "- **Mistral Small 4**（2026 年 3 月，1190 亿总参数、激活 65 亿，Apache 2.0）对应 `mistral4`：`Mistral4Attention` 直接继承 `DeepseekV3Attention`，是 MLA（潜向量只有 256 维）；36 层全是 MoE，128 个专家选 4 个加 1 个共享专家。和 DeepSeek 不同的是路由仍用 softmax 而不是 sigmoid 加偏置。"
+        },
+        {
+          "line": 49,
+          "text": "## GLM：从深而窄的 GQA 到 DeepSeek 式稀疏注意力"
+        },
+        {
+          "line": 51,
+          "text": "**GLM-4.5**（2025 年 7 月，MIT，3550 亿总参数、激活 320 亿）在 `glm4_moe` 里有几处少见的选择：92 层、隐藏维度只有 5120，却有 96 个 128 维的 Q 头，注意力内部宽 12288，比残差流宽一倍多；GQA 8 个 KV 头；只对一半的头维度做 RoPE（`partial_rotary_factor` 0.5）；Q、K、V 投影带偏置，并开启 QK-Norm（GLM-4.5-Air 的配置里 `use_qk_norm` 是 `false`）。MoE 部分照搬 DeepSeek-V3 的做法：160 个路由专家选 8 个加 1 个共享专家，前 3 层密集，`Glm4MoeTopkRouter` 继承自 `DeepseekV3TopkRouter`，sigmoid 打分加无辅助损失偏置，还带 1 层 MTP。GLM-4.6、4.7 结构相同，上下文从 128K 扩到约 200K。"
+        },
+        {
+          "line": 53,
+          "text": "**GLM-5**（2026 年 2 月，MIT，7440 亿总参数、激活 400 亿）的 `glm_moe_dsa` 直接继承 `DeepseekV32Config`：MLA（潜向量 512、RoPE 64 维，每头 Q/K 共 256 维、V 256 维，比 DeepSeek 的 192/128 宽）加 DeepSeek Sparse Attention 的闪电索引器（每个查询选 2048 个位置），78 层、256 个专家选 8 个。GLM-5.2（2026 年 6 月）在此基础上提出跨层共享索引器：78 层里只有 21 层自己跑索引器，其余层直接复用前面算出的 top-k 位置，模型卡报告在 100 万 token 时每 token 计算量降为 1/2.9，上下文扩到 1M。GLM-5.3 与 5.2 用同一个基础模型，只改后训练，许可证却从 MIT 换成了自定义的 GLM-5.3 许可。"
+        },
+        {
+          "line": 55,
+          "text": "**GLM-5.3-Flash**（2026 年 8 月，MIT，3200 亿总参数、激活 180 亿）对应 `glm5_next`，是 GLM 第一次用线性注意力的混合结构：45 层里 34 层是 Kimi 式的 KDA 线性注意力，11 层是 MLA + 稀疏索引，比例 3:1；这些 MLA 层完全不用 RoPE（`qk_rope_head_dim` 为 0），残差连接用和 DeepSeek-V4 同类的 mHC（4 条残差流）。一个模型里同时能看到 Kimi Linear 和 DeepSeek-V4 的设计，这是 2026 年开源架构互相借鉴的典型例子。"
+        },
+        {
+          "line": 57,
+          "text": "## Kimi：放大 DeepSeek-V3，再换成线性注意力"
+        },
+        {
+          "line": 59,
+          "text": "**Kimi K2**（2025 年 7 月，修改版 MIT，1 万亿总参数、激活 320 亿）的 `config.json` 里写着 `architectures: DeepseekV3ForCausalLM`，结构就是 DeepSeek-V3，改的是几个配置：注意力头从 128 减到 64，路由专家从 256 加到 384（仍选 8 个），密集层从 3 层减到 1 层，词表 163,840，没有发布 MTP 权重。MLA 配置和层数与 V3 相同，所以每 token 的 KV 也是 68.6 KiB。头数减半直接减少解码时吸收后 MLA 的计算（上一篇算过，它和头数成正比）；专家加多让总参数涨到 1 万亿，每 token 的激活量却和 V3 差不多。模型卡里着重介绍的 MuonClip 是优化器，属于训练配方。之后的 K2-Thinking（2025 年 11 月）结构不变，用量化感知训练把专家权重做成 INT4，上下文 256K；K2.5（2026 年 1 月）和 K2.6（2026 年 4 月）对应 `kimi_k25`，在 K2 的语言模型前接上 4 亿参数的 MoonViT 视觉编码器，并在 K2-Base 上用约 15T 图文混合 token 继续预训练，接法见[第 14 篇](./14-multimodal.md)。"
+        },
+        {
+          "line": 82,
+          "text": "相对大小不变，只是整体可以小于 1，头可以“少看一点”而不必硬塞给某个 token。这个参数不对应任何 token，也不占 KV Cache。DeepSeek-V4 用了同样的设计。"
+        },
+        {
+          "line": 96,
+          "text": "**MiniMax-M3**（2026 年 6 月，约 4280 亿总参数、激活 230 亿，原生多模态，1M 上下文）又换成了稀疏注意力 MSA，但选的单位和 DeepSeek 不同：`MiniMaxM3VLIndexer` 把键按 128 个 token 一块做最大值池化，每个 GQA 组为每个查询挑 16 块，再加上紧挨着查询的一块；KV 头减到 4 个，前 3 层保持完整注意力。按块选比按 token 选更适合 GPU 成块读取显存，代价是一块里只有几个 token 有用时也要整块读进来。M3 还用了和 gpt-oss 相同的截断 SwiGLU。"
+        },
+        {
+          "line": 133,
+          "text": "把这几家放在一起看，注意力上有三条路线：Mistral 早期和 Gemma、gpt-oss 用局部层加少量全局层压低 KV；MiniMax-Text-01、Kimi Linear、GLM-5.3-Flash 用线性注意力层替换大部分层；Mistral 3、GLM-5、Kimi K2 则直接采用 DeepSeek 的 MLA，GLM-5 和 MiniMax-M3 再加上按 token 或按块挑选的稀疏注意力。MoE 路由上，sigmoid 加无辅助损失偏置已经成为 GLM、Kimi、MiniMax 的默认选择，Mistral 和 gpt-oss 仍用 softmax。稳定性上，Gemma 从软截断换到 QK-Norm、又在输出端保留软截断，gpt-oss 用汇聚项和截断 SwiGLU。MiniMax-M2 的回撤提醒读者，高效注意力的收益要在目标任务上用专门的召回和多跳推理评测验证。这四篇里的每一个数字，都是从各模型的 `config.json` 和源码里读出来的。下一篇[读懂 config 与源码](./19-reading-models.md)把这套读法系统化：逐字段读真实配置，用一个小脚本只读配置就算出参数量、计算量和 KV Cache，并给出拿到新模型时的阅读顺序。"
+        }
+      ],
+      "classification": "背景或对照提及",
+      "chapters": [
+        1
+      ],
+      "decision": "保留所属专题，避免重复搬移其他模型或通用技术",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-architecture/19-reading-models.md",
+      "matches": [
+        {
+          "line": 47,
+          "text": "DeepSeek-V3 的配置字段更多，几处关键的读法是：`q_lora_rank` 1536、`kv_lora_rank` 512 是 MLA 的压缩维度，`qk_nope_head_dim` 128 + `qk_rope_head_dim` 64 是每个头 Q、K 的 192 维，`v_head_dim` 128；`num_key_value_heads` 写着 128，但在 MLA 里 KV 先压成一个 512 维向量，这个字段并不代表要缓存 128 个头（见[第 17 篇](./17-deepseek.md)）。`first_k_dense_replace` 3 表示前 3 层用稠密 FFN（`intermediate_size` 18432），之后 58 层是 MoE：`n_routed_experts` 256 个路由专家选 8 个，加 `n_shared_experts` 1 个共享专家；`n_group` 8、`topk_group` 4 是先选 4 个专家组再在组内选；`scoring_func` 为 sigmoid、`topk_method` 为 `noaux_tc`，就是无辅助损失的偏置负载均衡；`num_nextn_predict_layers` 1 是一个 MTP 模块；`quantization_config` 说明权重以 128×128 分块的 FP8（E4M3）发布。"
+        },
+        {
+          "line": 49,
+          "text": "这三个配置也说明了读 `config.json` 的一个边界：**字段的含义由 modeling 代码决定，不由名字决定。** 同一个“专家数”，Qwen 叫 `num_experts`，DeepSeek 叫 `n_routed_experts`，gpt-oss 和 Mixtral 叫 `num_local_experts`；Transformers 5 起新模型把 `rope_theta`、`rope_scaling` 合并成 `rope_parameters`；`intermediate_size` 在稠密模型里是 FFN 宽度，在全 MoE 的模型里可能根本没用。拿不准时，到 `configuration_<名字>.py` 找默认值和 `attribute_map`，再到 `modeling_<名字>.py` 看它在哪里被读取。"
+        },
+        {
+          "line": 53,
+          "text": "把上面的读法写成代码，就是一个一百多行、只用 Python 标准库的脚本：<a :href=\"withBase('/ai/llm-architecture/tools/arch_calc.py')\" download>arch_calc.py</a>。它不需要 torch，也不下载权重，逐项按源码里每个 `nn.Linear`、`nn.Parameter`、RMSNorm 的形状相加。支持 Llama、Mistral、Qwen2/Qwen3 一类稠密模型，Qwen2-MoE/Qwen3-MoE，DeepSeek-V2/V3（MLA、共享专家、MTP），以及 gpt-oss（带偏置的专家、注意力汇聚、滑动窗口层）；多模态模型只算 `text_config` 里的语言模型。三个量的口径是："
+        },
+        {
+          "line": 92,
+          "text": "| DeepSeek-V3 | 671,026,419,200，另有 MTP 13,463,426,304 | 37.552 B | 总 671B，激活 37B；主模型加 MTP 共 685B | 684,489,845,504 |"
+        },
+        {
+          "line": 95,
+          "text": "四个总参数都和权重文件逐位一致，DeepSeek-V3 要把 MTP 模块加上（671,026,419,200 + 13,463,426,304 = 684,489,845,504；Transformers 加载时会跳过第 61 层，也就是 MTP 的权重）。脚本的 671,026,419,200 比[第 17 篇](./17-deepseek.md)的 671,026,404,352 多 14,848，是 58 个 MoE 层各 256 个负载均衡偏置 `e_score_correction_bias`，它们存在权重文件里，但按规则调整、不经梯度训练；脚本的 MTP 一项也包含检查点里为 MTP 单独存的一份词嵌入和输出头。激活参数要注意**各家口径不同**：Qwen 和 DeepSeek 的数字接近“含词嵌入”的算法，gpt-oss 的 3.6B 对上的是“不含词嵌入、含输出层”的 3.608B。比较两个 MoE 模型的激活参数前，先确认它们是不是同一个口径。"
+        },
+        {
+          "line": 145,
+          "text": "用 Mistral Small 4（`mistralai/Mistral-Small-4-119B-2603`，Transformers 里的 `mistral4`）走一遍。它的 `text_config` 和 DeepSeek-V3 比，字段几乎一一对应，值不同："
+        },
+        {
+          "line": 147,
+          "text": "| 字段 | DeepSeek-V3 | Mistral Small 4 |"
+        },
+        {
+          "line": 158,
+          "text": "只看配置已经能判断：这是一个缩小版的 MLA + MoE 骨架，压缩维度减半，专家更少但不分组，上下文目标更长（`max_position_embeddings` 1,048,576），而 `llama_4_scaling_beta` 是 DeepSeek-V3 没有的新字段。再打开 `modular_mistral4.py`："
+        },
+        {
+          "line": 160,
+          "text": "![modular_mistral4.py 中 RMSNorm、旋转编码继承 Llama，MLP 继承 Qwen2-MoE，专家、MoE、解码器层、模型继承 DeepSeek-V3，原样继承；路由器继承 DeepSeek-V2 并改为 softmax 打分，注意力继承 DeepSeek-V3 并加入按位置的 query 缩放](/ai/llm-architecture/reading-modular-diff.svg)"
+        },
+        {
+          "line": 162,
+          "text": "改写了 `forward` 的只有两个类（`Mistral4DecoderLayer` 只重写 `__init__`，把子模块换成本模型的类）。`Mistral4TopkRouter` 的 `forward` 用 softmax 给专家打分，而 DeepSeek-V3 用 sigmoid 加偏置；`Mistral4Attention` 的 `forward` 在 RoPE 之后把 query 乘上 `get_llama_4_attn_scale` 给出的系数："
+        },
+        {
+          "line": 171,
+          "text": "这个方法的边界是：modular 文件只在模型被 Transformers 合入后才有；改动如果藏在没有被改写的共享工具函数里，或者训练方法变了而结构没变（例如 DeepSeek-R1 和 V3 结构完全相同），diff 会显示“没有变化”。这时就要看技术报告。"
+        },
+        {
+          "line": 185,
+          "text": "| DeepSeek-V3 | 61 | 7168 | 128 × 192 | 2048（0.29 倍）× 8 + 1 个共享 | 129280 |"
+        },
+        {
+          "line": 193,
+          "text": "**FFN 比例。** SwiGLU 有三个矩阵，为了和两矩阵的 FFN 参数持平，原论文把中间宽度设为 4 × 2/3 ≈ 2.67 倍，各家再按需要放大并取整，于是有 3.0、3.5、4.0 倍这些值（推导见[第 07 篇](./07-ffn.md)）。MoE 模型的单个专家则窄得多，DeepSeek-V3 每个专家只有 0.29 倍，靠“细粒度专家、一次选 8 个”保持总容量。"
+        }
+      ],
+      "classification": "专题抽取",
+      "chapters": [
+        12,
+        3,
+        4
+      ],
+      "decision": "配置、参数与检查点元素口径；复用现有计算器入口",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-architecture/index.md",
+      "matches": [
+        {
+          "line": 5,
+          "text": "这个系列讲清主流大语言模型的内部结构和工作原理：每个部件做什么、输入输出是什么形状、参数和计算花在哪里；GQA、MLA、MoE、RoPE 外推、滑动窗口、线性注意力这些改动分别为了解决什么问题、付出了什么代价；Llama、Qwen、DeepSeek、Mistral、Gemma、GLM、Kimi、gpt-oss 这些模型具体选了哪些设计。读完以后，你应该能看懂任意一个开源模型的 `config.json` 和 Transformers 里的模型源码，手算它的参数量、每个 token 的计算量和 KV Cache 大小，并在新模型发布时判断它在架构上改了什么、为什么改。"
+        },
+        {
+          "line": 57,
+          "text": "| [17. DeepSeek：MLA、MoE 与 MTP](./17-deepseek.md) | MLA、DeepSeekMoE、多 token 预测、稀疏注意力在 DeepSeek 各代里怎样组合？ |"
+        }
+      ],
+      "classification": "导航提及",
+      "chapters": [
+        1
+      ],
+      "decision": "按原专题职责保留导航；AI、架构、编程入口已接入新系列",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-architecture/16-qwen.md",
+      "matches": [
+        {
+          "line": 115,
+          "text": "**MTP。** 训练时额外学习预测更远的 token，模型卡说它既提升预训练效果，也加速推理。`config.json` 里能看到相关字段，但 Transformers 加载时会忽略 `mtp.*` 权重；模型卡给出的 vLLM、SGLang 启动命令里，MTP 模块作为投机解码的草稿模型使用（[推理系列第 15 篇](../llm-inference/15-speculative-decoding.md)）。MTP 的结构在 [DeepSeek 一篇](./17-deepseek.md)里展开。"
+        },
+        {
+          "line": 131,
+          "text": "- **Qwen 稀疏注意力（QSA）**。12 个全局注意力层前加了一个小的索引器：4 个查询头、1 个共享键头，维度 128。它把可见的历史 token 每 4 个分成一块，块内的键取平均作为块的代表，和当前 token 的查询打分，选出得分最高的 512 块（共 2,048 个 token），再加上末尾凑不满一块的几个 token，生成一张掩码交给门控注意力。于是每个全局层每一步最多只看约 2,048 个位置，而不是全部历史。这是“按块选”而不是“按 token 选”，和 DeepSeek 的稀疏注意力的比较见[第 12 篇](./12-efficient-attention.md)。"
+        },
+        {
+          "line": 199,
+          "text": "读这两张表，Qwen 的主线很清楚：Qwen1.5 到 2.5 是带 QKV 偏置的 Llama 式结构，靠 GQA 把 KV 压小；Qwen3 用 QK-Norm 换掉偏置、把 head_dim 固定为 128，MoE 走向更细的专家；Qwen3-Next 开始把四分之三的注意力层换成 Gated DeltaNet，MoE 稀疏到 3.75% 的激活比例，并在 Qwen3.5 以后成为主线；Qwen3.8-Flash-Next 又把剩下的全局注意力改成按块选择的稀疏注意力。思考模式贯穿 Qwen3 之后的各代，但它是训练和对话模板的产物，config 里找不到它。小模型共享词嵌入，是因为 15 万到 25 万行的词表在 1B 以下的模型里会吃掉四分之一以上的参数。下一篇拆解 [DeepSeek](./17-deepseek.md)：它在 KV 压缩上走了另一条路，用 MLA 把每个 token 的缓存压成一个低秩向量，再配合细粒度 MoE 和 MTP。"
+        }
+      ],
+      "classification": "背景或对照提及",
+      "chapters": [
+        1
+      ],
+      "decision": "保留所属专题，避免重复搬移其他模型或通用技术",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-architecture/08-residual-norm.md",
+      "matches": [
+        {
+          "line": 40,
+          "text": "原始 Transformer 用 **LayerNorm**：减去均值、除以标准差，再乘一个可学习的缩放 γ、加一个偏移 β。Llama、Qwen、DeepSeek、Mistral、Gemma 都换成了更简单的 **RMSNorm**（Zhang 与 Sennrich，2019）：不减均值、没有偏移，只除以均方根（root mean square）："
+        },
+        {
+          "line": 83,
+          "text": "**Pre-Norm** 把归一化移到子层入口：`x ← x + Sublayer(Norm(x))`，并在最后一层之后补一个 Norm。GPT-2 就这样改了，今天的 Llama、Qwen、DeepSeek、Mistral 都是这种结构。主干上只有加法，梯度有完整的直通路径，训练稳定得多，Xiong 等的实验里可以去掉学习率预热。最后那个 Norm 必不可少，因为主干从头到尾没有被归一化过，送进输出层之前要拉回尺度。"
+        },
+        {
+          "line": 140,
+          "text": "| DeepSeek-V3 | RMSNorm | Pre-Norm | 2（MLA 内部另有 2 个） | MLA 的压缩向量 c_q、c_kv 各过一次 RMSNorm |"
+        }
+      ],
+      "classification": "基础关联",
+      "chapters": [
+        2,
+        8
+      ],
+      "decision": "RMSNorm 与残差；通用推导仍在原专题",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-architecture/07-ffn.md",
+      "matches": [
+        {
+          "line": 41,
+          "text": "ReLU 在 0 点有一个硬拐角，负数一侧梯度恒为 0。BERT 和 GPT-2 改用 **GELU**，它在负数一侧平滑地趋近 0，允许很小的负输出。Llama、Qwen、DeepSeek、Mistral 用的是 **SwiGLU**，Gemma 用它的近亲 GeGLU（`hidden_activation: gelu_pytorch_tanh`）。"
+        },
+        {
+          "line": 92,
+          "text": "Qwen2/Qwen3、Mistral、DeepSeek 的稠密 FFN 几乎一字不差，差别只在维度。"
+        },
+        {
+          "line": 158,
+          "text": "| DeepSeek-V3 稠密层 | 7168 | 18432 | 2.57 | 只有前 3 层 |"
+        },
+        {
+          "line": 159,
+          "text": "| DeepSeek-V3 每个专家 | 7168 | 2048 | 0.29 | MoE，每 token 激活 8 个路由专家 + 1 个共享专家 |"
+        },
+        {
+          "line": 213,
+          "text": "DeepSeek-V3 的前 3 层是普通稠密 FFN（中间维度 18432），其余 58 层每层有 256 个路由专家和 1 个共享专家，每个专家是中间维度 2048 的 SwiGLU，每个 token 选 8 个路由专家再加共享专家："
+        }
+      ],
+      "classification": "基础关联",
+      "chapters": [
+        3
+      ],
+      "decision": "SwiGLU 专家形状和前部稠密层",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-architecture/10-output-decoding.md",
+      "matches": [
+        {
+          "line": 129,
+          "text": "有些方法看起来一步出了多个 token，但没有改变这条规则。DeepSeek-V3 的多 token 预测（MTP）在训练时额外加了预测更远位置的模块，推理时可以拿它来猜后面几个 token（[第 17 篇](./17-deepseek.md)）；投机解码用一个快的草稿模型先猜几个，再让目标模型一次验证，猜错的部分丢掉重来，最终每个 token 仍然服从目标模型的分布（[推理系列第 15 篇](../llm-inference/15-speculative-decoding.md)）。它们省的是“每步都要读一遍全部权重”的时间，不是跳过了逐 token 的条件依赖。"
+        }
+      ],
+      "classification": "基础关联",
+      "chapters": [
+        4
+      ],
+      "decision": "MTP 与逐 token 条件依赖",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-architecture/20-comparison.md",
+      "matches": [
+        {
+          "line": 3,
+          "text": "前面十九篇先讲清 Transformer 的骨架，把一个 decoder-only 模型拆成部件，接着看各种改动，最后逐个拆解了 Llama、Qwen、DeepSeek 和其他开源模型。这一篇把它们放在一起比较：哪些设计已经成了所有人的默认选择，哪些地方各家走了不同的路，这几年的改动朝着什么方向，以及拿到一个新模型时，怎样用这些对比快速判断它的位置。"
+        },
+        {
+          "line": 24,
+          "text": "骨架统一意味着读新模型时可以只看差异。[第 19 篇](./19-reading-models.md)讲的“先 diff 配置和 modular 文件”就是基于这一点：绝大多数新模型在 Transformers 里都是从 Llama、Qwen 或 DeepSeek 的实现继承下来，改动集中在少数几个类里。"
+        },
+        {
+          "line": 30,
+          "text": "![八个代表模型在注意力与 KV、FFN、位置编码、稳定性四个模块上的选择：Llama-3.1-8B 全是基线配方；Qwen3 和 DeepSeek-V3 在 FFN 上改用 MoE，DeepSeek 还压缩了 KV；Gemma 3、gpt-oss、Llama 4 改为局部与全局层交替；Qwen3.5 用线性注意力混合；DeepSeek-V4 改用压缩注意力和多路残差](/ai/llm-architecture/comparison-matrix.svg)"
+        },
+        {
+          "line": 37,
+          "text": "| 压缩 KV | MLA 缓存低秩潜向量 | DeepSeek-V2/V3、Kimi K2、GLM-5、Mistral Large 3 | 每层每 token 只存 576 个数 | 实现复杂；解码时计算更多 |"
+        },
+        {
+          "line": 41,
+          "text": "在这四条路线之上，还有一层“只算一部分”的稀疏注意力：DeepSeek-V3.2 和 GLM-5 用索引器为每个 token 挑出 2048 个历史位置，Qwen3.8-Flash-Next 和 MiniMax-M3 按块挑选。它们省的是计算和读取量，缓存仍要保存全部位置（[第 12 篇](./12-efficient-attention.md)）。DeepSeek-V4 则走得更远，远处的历史只保留压缩后的摘要（[第 17 篇](./17-deepseek.md)）。"
+        },
+        {
+          "line": 47,
+          "text": "**稳定性措施** 的差别最细，也最容易被忽略。QK-Norm 在 Qwen3、Gemma 3、GLM-4.5 等模型里取代了 QKV 偏置或 soft-capping，用来限制注意力分数；gpt-oss 给每个头加了可学习的汇聚项，并截断 SwiGLU 的激活；DeepSeek-V4 把单条残差流换成多路残差（mHC）。这些改动在推理时几乎不增加成本，但会影响推理引擎能否直接使用现成的注意力内核，例如 soft-capping 会让一部分融合内核无法使用（[第 08 篇](./08-residual-norm.md)）。"
+        },
+        {
+          "line": 53,
+          "text": "![把 10 万 token 的员工手册放进上下文，各模型需要随长度增长保存的缓存：MiniMax-M2 约 23.7 GiB，Qwen3-8B 13.7，Llama-3.1-8B 12.2，Gemma 3 27B 7.6，DeepSeek-V3 6.5，Llama 4 Maverick 4.6，gpt-oss-120b 3.4，Qwen3.5-397B 2.9，Kimi Linear 0.8](/ai/llm-architecture/comparison-kv-100k.svg)"
+        },
+        {
+          "line": 60,
+          "text": "DeepSeek-V3： 61 层 × 576 个数 × 2 字节 = 70,272 字节/token → 6.5 GiB"
+        },
+        {
+          "line": 66,
+          "text": "这张图里有两点容易误读。第一，模型大不等于缓存大：DeepSeek-V3 有 6710 亿参数，缓存只有 80 亿参数的 Llama-3.1-8B 的一半；MiniMax-M2 每层都是完整的 GQA 注意力，缓存是 Llama-3.1-8B 的近两倍。第二，缓存小不等于读得好：局部层看不到远处，线性层的固定状态会把历史压缩到记不清，它们要靠少数全局层完成“回到第 37 页找年假规定”这类精确召回。MiniMax 从 Text-01 的线性混合回到 M2 的完整注意力，官方给出的原因就是放大以后多跳推理出现缺陷（[第 18 篇](./18-open-models.md)）。选哪条路线，最后要用自己的长文档任务实测，[第 12 篇](./12-efficient-attention.md)给了资料助手的自测方法。"
+        },
+        {
+          "line": 72,
+          "text": "**一是 KV 越来越省。** 从 MHA 到 GQA，再到 MLA 的低秩压缩、局部与全局交替、线性注意力混合和压缩注意力，目标都是让上下文变长时缓存不要线性地吃掉显存。Llama 2 7B 每 token 的 KV 是 512 KiB，Llama 3 8B 用 GQA 降到 128 KiB，DeepSeek-V3 用 MLA 降到 68.6 KiB，Kimi Linear 的增长部分只剩 7.9 KiB。这条线的驱动力来自推理：长上下文、多轮对话和 Agent 任务都要求在同样显存里放下更多 token 和更多并发请求。"
+        },
+        {
+          "line": 76,
+          "text": "![按发布时间排列的 MoE 模型激活参数占比：Mixtral 8x22B 27.7%，DeepSeek-V3 5.5%，Qwen3-235B 9.4%，Llama 4 Maverick 4.3%，Kimi K2 3.2%，gpt-oss-120b 4.4%，Qwen3-Next 3.8%，MiniMax-M2 4.3%，GLM-5 5.4%，Qwen3.5-397B 4.3%，DeepSeek-V4-Pro 3.1%](/ai/llm-architecture/comparison-moe-ratio.svg)"
+        },
+        {
+          "line": 80,
+          "text": "**三是层与层不再相同。** 早期模型的每一层结构完全一样；现在越来越多的模型按固定比例交替不同类型的层：Gemma 3 的 5 个局部层接 1 个全局层，Qwen3.5 的 3 个 Gated DeltaNet 层接 1 个注意力层，Llama 4 Maverick 的密集层和 MoE 层交替，DeepSeek 的前几层是密集 FFN 或哈希路由。读这类模型的 config 时，要先找到 `layer_types`、`layer_pattern`、`first_k_dense_replace` 这类描述层排列的字段，再按层分别计算参数和缓存。"
+        },
+        {
+          "line": 84,
+          "text": "也有一些没有成为趋势的方向。纯线性注意力和纯状态空间模型在大规模语言模型上没有取代 Transformer，留下来的是混合架构；编码器-解码器结构在通用大模型里没有回来，但在语音识别和翻译类模型里仍是主流；MTP（多 token 预测）在 DeepSeek、Qwen3-Next、GLM 等模型里出现，用于训练信号和推理时的投机解码，但还不是所有人的标配。"
+        },
+        {
+          "line": 97,
+          "text": "这六步只能告诉你一个模型“可能”适合什么场景。架构决定的是成本结构和能力的上限，质量还取决于训练数据和训练方法：R1 和 V3 的配置完全相同，能力却差别很大（[第 17 篇](./17-deepseek.md)）。最终的选择要回到自己的任务上评测，方法见[训练系列第 21 篇](../model-training/21-evaluation.md)。"
+        },
+        {
+          "line": 101,
+          "text": "本系列各篇的模型配置以 2026 年 10 月 28 日能读到的 Hugging Face 官方 `config.json`、官方模型卡和技术报告，以及 Transformers 5.21.0 的源码为准。各家发布节奏很快：本系列写作期间，Qwen 已经发布到 Qwen3.8，DeepSeek 发布了 V4-Pro 正式版，Transformers 里还出现了尚未正式发布的模型目录。读到这里时，规格表里的“最新一代”可能已经不是最新；判断新模型的方法不会因此过时。"
+        }
+      ],
+      "classification": "背景或对照提及",
+      "chapters": [
+        1
+      ],
+      "decision": "保留所属专题，避免重复搬移其他模型或通用技术",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-architecture/01-transformer.md",
+      "matches": [
+        {
+          "line": 3,
+          "text": "本系列讲到的几乎所有大语言模型都是 Transformer：Llama、Qwen、DeepSeek、Mistral、Gemma、gpt-oss，以及 BERT、Whisper、多模态模型里的视觉编码器。它们在 MoE、MLA、混合注意力上各有改动，但骨架都来自 2017 年 Google 的论文《Attention Is All You Need》。这一篇先把这副骨架完整地讲一遍：它要解决什么问题，原始结构由哪几块组成，一句话怎样流过编码器和解码器，以及今天的大模型保留了什么、换掉了什么。"
+        }
+      ],
+      "classification": "背景或对照提及",
+      "chapters": [
+        1
+      ],
+      "decision": "保留所属专题，避免重复搬移其他模型或通用技术",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-architecture/02-transformer-family.md",
+      "matches": [
+        {
+          "line": 30,
+          "text": "到 2023 年以后，Llama、Qwen、DeepSeek、Mistral、Gemma、gpt-oss 这些主流开源大语言模型全部是 decoder-only。闭源模型的结构大多没有公开，不能直接算进来。这个结果背后有实验证据，也有工程和生态上的原因，两者要分开看。"
+        }
+      ],
+      "classification": "背景或对照提及",
+      "chapters": [
+        1
+      ],
+      "decision": "保留所属专题，避免重复搬移其他模型或通用技术",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-architecture/17-deepseek.md",
+      "matches": [
+        {
+          "line": 1,
+          "text": "# 17. DeepSeek：MLA、MoE 与 MTP"
+        },
+        {
+          "line": 3,
+          "text": "上一篇看了 Qwen 各代怎样在 Llama 式骨架上逐项调整。DeepSeek 走得更远：从 2024 年的 V2 开始，它同时改了注意力（MLA）和 FFN（DeepSeekMoE），之后每一代都在这两块上继续动刀。这一篇按 V2 → V3 → R1 → V3.1/V3.2 → V4 的顺序读各代的 `config.json` 和 Transformers 源码，回答几个具体问题：DeepSeek-V3 的 6710 亿参数怎样算出来、为什么每个 token 只用到其中约 370 亿；MLA 让 KV Cache 小到什么程度、代价是什么；MTP 是什么、为什么能拿来做投机解码；R1 和 V3.1 到底改没改架构；V3.2 和 V4 的稀疏注意力分别怎样挑位置。MLA 和 MoE 的通用机制分别在[第 06 篇](./06-multi-head.md)和[第 11 篇](./11-moe.md)推导过，这里只讲 DeepSeek 的具体取舍和数字。"
+        },
+        {
+          "line": 5,
+          "text": "读完你应该能拿到任意一个 DeepSeek 检查点，从配置判断它属于哪一代结构，手算它的参数量和每 token 的 KV Cache，并分清哪些能力来自架构、哪些来自训练。"
+        },
+        {
+          "line": 9,
+          "text": "“DeepSeek 又发新模型了”这句话背后，有时是一套新结构，有时只是同一套权重骨架换了训练方法。判断方法很朴素：把新旧两份 `config.json` 逐项比较，看有没有新增字段；再看 Transformers 里是否为它新建了模型类。"
+        },
+        {
+          "line": 11,
+          "text": "![DeepSeek 各代中，V2、V3、V3.2、V4 改了网络结构，R1 和 V3.1 与 V3 结构相同、只改了训练](/ai/llm-architecture/deepseek-timeline.svg)"
+        },
+        {
+          "line": 13,
+          "text": "按这个标准，六个版本分成两类。V2、V3、V3.2、V4 都改了结构：V3.2 的配置多出 `index_*` 三个字段，模型类从 `DeepseekV3ForCausalLM` 变成 `DeepseekV32ForCausalLM`；V4 换成了全新的 `deepseek_v4`。R1 的 `config.json` 与 V3 逐项相同，一个字段都没变；V3.1 只在 `quantization_config` 里多了 `scale_fmt: ue8m0`，那是 FP8 缩放因子的存储格式，不是网络结构。R1 的长思维链和 V3.1 的“思考/非思考”切换，都要到训练和对话模板里找原因。"
+        },
+        {
+          "line": 15,
+          "text": "## V2：MLA 和 DeepSeekMoE 第一次组合"
+        },
+        {
+          "line": 17,
+          "text": "DeepSeek-V2（2024 年 5 月发布）总参数 2360 亿、每 token 激活 210 亿，60 层、隐藏维度 5120、128 个注意力头。它的两项改动后来一直沿用。"
+        },
+        {
+          "line": 19,
+          "text": "**MLA**（Multi-head Latent Attention，多头潜在注意力）把每个 token 的 K、V 压成一个 `kv_lora_rank` = 512 维的潜向量，再加一个所有头共用的 `qk_rope_head_dim` = 64 维位置分量，缓存里只存这 576 个数；查询侧也先压到 `q_lora_rank` = 1536 维再展开。低秩压缩、解耦 RoPE 和矩阵吸收的推导见[第 06 篇](./06-multi-head.md)，这里只看 DeepSeek 为它付出和换回了什么。"
+        },
+        {
+          "line": 21,
+          "text": "**DeepSeekMoE** 把 FFN 拆成很多个小专家：V2 每个 MoE 层有 160 个路由专家、2 个共享专家，每个 token 选 6 个路由专家，每个专家的中间维度只有 1536（`moe_intermediate_size`），第 1 层保留普通密集 FFN（`first_k_dense_replace` = 1）。细粒度专家让组合更多，共享专家专门承担所有 token 都需要的通用变换。V2 的负载均衡靠三项辅助损失（专家级、设备级、通信量），并限制每个 token 最多发往 3 台设备（`topk_group` = 3）。"
+        },
+        {
+          "line": 44,
+          "text": "V2 论文用“等价于 2.25 组的 GQA”描述这件事，(512 + 64) ÷ (2 × 128) = 2.25；论文报告相比 DeepSeek 67B，KV Cache 减少 93.3%、最大生成吞吐提高到 5.76 倍。"
+        },
+        {
+          "line": 53,
+          "text": "240 已经接近 H800 这类 GPU 的算力与带宽之比（约 990 TFLOPS ÷ 3.35 TB/s ≈ 295）。MLA 把解码注意力从“等显存读数据”推到“快要等算力”，所以要专门的算子（如 DeepSeek 开源的 FlashMLA）才能跑出效果；用通用实现先把潜向量展开成完整的 K、V，省下的显存又花回去了。另一个代价在多卡部署：所有头共用同一个潜向量，按头切分的张量并行没法把缓存分到各张卡，每张卡都要存一份完整的，所以部署 DeepSeek 时注意力部分常改用数据并行。显存账和多卡并行见推理系列的[第 04 篇](../llm-inference/04-memory-budget.md)和[第 16 篇](../llm-inference/16-distributed.md)。"
+        },
+        {
+          "line": 57,
+          "text": "DeepSeek-V3（2024 年 12 月发布）把 V2 的骨架放大：隐藏维度 7168、61 层，前 3 层是密集 FFN（中间维度 18432），后 58 层是 MoE。每个 MoE 层有 256 个路由专家、1 个共享专家，每个 token 选 8 个，每个专家的中间维度 2048。路由方式也换了：V2 用 softmax 打分，V3 改成 sigmoid 打分，并引入无辅助损失的负载均衡偏置。"
+        },
+        {
+          "line": 59,
+          "text": "![DeepSeek-V3 的路由：sigmoid 打分，加偏置后先按组分选出 4 组，再在 128 个专家里选 8 个，权重用不含偏置的原始分数](/ai/llm-architecture/deepseek-moe-routing.svg)"
+        },
+        {
+          "line": 61,
+          "text": "按 Transformers 里 `DeepseekV3TopkRouter.forward` 的逻辑，简化后是这样："
+        },
+        {
+          "line": 76,
+          "text": "这段代码里有两个 DeepSeek 特有的取舍。"
+        },
+        {
+          "line": 80,
+          "text": "**偏置只管选择，不管加权。** 每个专家有一个不经梯度的偏置，过载就调低、空闲就调高（机制和模拟见[第 11 篇](./11-moe.md)）。V3 的具体设置是：调整步长 γ 在前 14.3T token 取 0.001，最后 500B token 取 0；另外只留一项系数 α = 0.0001 的序列级辅助损失，防止单条序列内极端不均衡。论文的消融实验里，同样规模的模型改用无辅助损失方案后，多数评测好于纯辅助损失方案；另一组 1B 模型的对照中，验证损失是 2.253，序列级辅助损失方案是 2.258。这是 DeepSeek 自己的对照，差距不大，能说明“去掉主要的辅助损失不会更差”，不能说明它在所有规模、所有数据上都更好。"
+        },
+        {
+          "line": 82,
+          "text": "**负载失衡怎样看出来。** 和所有 MoE 一样，均衡失败会表现为路由坍缩（[第 11 篇](./11-moe.md)）；对 DeepSeek-V3，除了监控每个专家接到的 token 比例，还要看 `e_score_correction_bias` 是否持续朝一个方向漂移。"
+        },
+        {
+          "line": 86,
+          "text": "把 V3 的配置逐项代入（计算脚本按 `config.json` 字段写成，每个模块的形状来自 `modeling_deepseek_v3.py`）："
+        },
+        {
+          "line": 107,
+          "text": "![DeepSeek-V3 的 671B 参数中 97.4% 是路由专家；每个 token 用到的 37.6B 里，8 个路由专家占 20.4B，注意力占 11.4B](/ai/llm-architecture/deepseek-params.svg)"
+        },
+        {
+          "line": 109,
+          "text": "图里最显眼的是两个比例。第一，路由专家占了总参数的 97.4%，模型“大”几乎全大在专家上；注意力只有 114 亿，在总量里不到 2%。第二，到了每 token 的激活参数里，注意力占了三成。这和 Llama-3.1-8B 很不一样，那里 FFN 占 70%。MoE 把 FFN 的激活量压下来以后，注意力变成了不可忽视的计算来源，这也是 DeepSeek 后来在注意力上继续做稀疏化的背景。"
+        },
+        {
+          "line": 117,
+          "text": "![MTP 模块把主模型的最后隐藏状态和下一个 token 的词嵌入拼接，经过一个 Transformer 块和共用输出头，预测再下一个 token](/ai/llm-architecture/deepseek-mtp.svg)"
+        },
+        {
+          "line": 121,
+          "text": "这个模块的参数约 116 亿（不含共用的词嵌入和输出头，官方文档写 11.5B），检查点里它存在 `model.layers.61`。Transformers 的 `DeepseekV3PreTrainedModel` 把 `model.layers.61.*` 列为加载时忽略的权重，用 Transformers 直接加载时只得到 61 层主模型。"
+        },
+        {
+          "line": 138,
+          "text": "DeepSeek-R1（2025 年 1 月 20 日发布，MIT 许可证）的 `config.json` 和 V3 逐项相同。它是在 DeepSeek-V3-Base 上做强化学习得到的：R1-Zero 直接用 GRPO 训练，奖励只看答案对错和格式；正式的 R1 先用少量长思维链样例做冷启动 SFT，再做推理强化学习、拒绝采样 SFT 和全场景强化学习。“会先想很久再回答”是训练出来的行为，不是某个新模块带来的。完整的训练过程见[训练系列第 12 篇](../model-training/12-rl-reasoning.md)。"
+        },
+        {
+          "line": 144,
+          "text": "V3 解决了 KV Cache 存不下的问题，但没解决长上下文算得慢的问题：资料助手把 10 万 token 的手册放进来，每生成一个 token，61 层的 MLA 都要和全部 10 万个位置做点积。DeepSeek-V3.2-Exp（2025 年 9 月 29 日）和正式版 V3.2（2025 年 12 月 1 日）在每层 MLA 前面加了一个**闪电索引器**（lightning indexer），只挑出最相关的一部分位置交给主注意力，这套机制叫 DeepSeek Sparse Attention（DSA）。"
+        },
+        {
+          "line": 146,
+          "text": "![V3.2 的闪电索引器给前面全部位置打分，只把分数最高的 2048 个位置交给 MLA；索引器仍是平方复杂度但单价很低](/ai/llm-architecture/deepseek-dsa.svg)"
+        },
+        {
+          "line": 148,
+          "text": "配置里新增的三个字段说明了索引器的规模：`index_n_heads` = 64、`index_head_dim` = 128、`index_topk` = 2048。对照 Transformers 的 `DeepseekV32Indexer`："
+        },
+        {
+          "line": 163,
+          "text": "DeepSeek-V4 预览版在 2026 年 4 月 24 日发布，V4-Pro 在 8 月 13 日正式上线，权重为 MIT 许可证。它分两个尺寸：V4-Flash 总参数 2840 亿、激活 130 亿，V4-Pro 总参数 1.6 万亿、激活 490 亿，上下文都是 100 万 token。官方说明在 100 万 token 上下文时，V4-Pro 每生成一个 token 的计算量是 V3.2 的 27%，KV Cache 是 V3.2 的 10%。"
+        },
+        {
+          "line": 165,
+          "text": "V4 的注意力不再是 MLA。读 `DeepseekV4Attention` 可以看到四处变化："
+        },
+        {
+          "line": 174,
+          "text": "![DeepSeek-V4 的 CSA 层每 4 个 token 压成一个条目并由索引器挑选，HCA 层每 128 个 token 压成一个条目并全部参与注意力，两者都保留最近 128 个 token 原样](/ai/llm-architecture/deepseek-v4-attention.svg)"
+        },
+        {
+          "line": 192,
+          "text": "FFN 和残差也有变化。V4 的每一层都是 MoE，没有密集层（V3 有 3 层）；Flash 每层 256 个路由专家、Pro 384 个，都只选 6 个，外加 1 个共享专家。前 3 层改用**哈希路由**：选哪些专家由一张按 token 编号固定的表 `tid2eid` 决定，不再由路由器学习，路由器只负责给选中的专家算权重。其余层仍用无辅助损失偏置，打分函数从 sigmoid 换成 `sqrtsoftplus`（softplus 再开方），不再分组限制。残差连接换成 **mHC**（Manifold-Constrained Hyper-Connections）：每个 token 的残差流从一条扩成 `hc_mult` = 4 条并行的流，进入注意力或 FFN 前加权合成一条，出来后再分回 4 条，流之间的混合矩阵用 Sinkhorn 迭代约束成双随机矩阵，防止信号在几十层里被放大。残差流的基本概念见[第 08 篇](./08-residual-norm.md)。"
+        },
+        {
+          "line": 196,
+          "text": "2026 年 9 月发布的 V4.1-Flash 在模型卡上描述了更多结构改动（因果编码器-解码器、跨层共享 KV、Engram 条件记忆等），但 Transformers 5.21.0 里还没有对应的模型实现，这里不展开。"
+        },
+        {
+          "line": 213,
+          "text": "| 许可证 | DeepSeek 模型许可 | 代码 MIT、模型许可协议（R1 起为 MIT） | MIT | MIT | MIT |"
+        },
+        {
+          "line": 217,
+          "text": "DeepSeek 这几代的主线很清楚：V2 用 MLA 把 KV Cache 压到每层 576 个数，用细粒度专家加共享专家把 FFN 稀疏化；V3 把专家放大到 256 个、用分组路由封住通信量，用不经梯度的偏置代替辅助损失做均衡，再用 MTP 同时服务训练和投机解码；R1 和 V3.1 证明同一副骨架靠训练就能长出推理和混合思考能力；V3.2 和 V4 则在注意力的计算和存储上继续做减法，从“挑 2048 个位置”走到“远处只存压缩摘要”。读新的 DeepSeek 检查点时，先比 `config.json` 里的 `kv_lora_rank`、`index_*`、`compress_ratios`、`n_routed_experts` 这几组字段，就能判断它属于哪一代结构。下一篇换到 [Mistral、Gemma、GLM、Kimi、gpt-oss 和 MiniMax](./18-open-models.md)，看其他开源模型在同样的问题上做了哪些不同的选择。"
+        }
+      ],
+      "classification": "按技术拆分",
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        12
+      ],
+      "decision": "保留全部旧二级标题，逐节链接新篇",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/llm-architecture/15-llama.md",
+      "matches": [
+        {
+          "line": 114,
+          "text": "**MoE 怎样配置。** 每个专家是一个中间维 8,192 的 SwiGLU，参数 `3 × 5120 × 8192 = 125,829,120`。MoE 层里每个 token 走两个专家：一个人人都走的**共享专家**，加上路由器从 16 个（Scout）或 128 个（Maverick）里选出的 1 个**路由专家**。源码 `Llama4Router` 先算每个专家的分数，取 top-1，再对这个分数取 sigmoid；`Llama4TextMoe` 把输入先乘以这个门控值再送进专家，最后和共享专家的输出相加。这和 Mixtral、DeepSeek 那种“在输出端按权重加和”的写法不同，[第 11 篇](./11-moe.md)比较了各家的路由方式。"
+        }
+      ],
+      "classification": "背景或对照提及",
+      "chapters": [
+        1
+      ],
+      "decision": "保留所属专题，避免重复搬移其他模型或通用技术",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/coding-agent-series/deepseek-harness.md",
+      "matches": [
+        {
+          "line": 2,
+          "text": "import DeepSeekTrace from '../../../.vitepress/theme/components/coding-agent/DeepSeekTrace.vue'"
+        },
+        {
+          "line": 6,
+          "text": "# DeepSeek Harness：让模型连接工具与工作环境"
+        },
+        {
+          "line": 9,
+          "text": "<p class=\"dsh-lead-label\">DEEPSEEK HARNESS / 智能体运行框架</p>"
+        },
+        {
+          "line": 15,
+          "text": "一项订单测试失败时，开发者需要找到测试、阅读实现、运行命令，再根据输出修改代码。DeepSeek Harness（简称 **DSH**）提供这条工作链：它组织上下文和工具，由模型决定下一步，并把工具结果送回模型。开发者仍负责确定任务边界、审查修改和验证证据。"
+        },
+        {
+          "line": 23,
+          "text": "<DeepSeekTrace />"
+        },
+        {
+          "line": 43,
+          "text": "  <div class=\"dsh-figure-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"DSH 架构详图，可横向滚动\"><a :href=\"withBase('/ai/coding-agent-series/deepseek-harness.svg')\" target=\"_blank\" rel=\"noopener\"><img :src=\"withBase('/ai/coding-agent-series/deepseek-harness.svg')\" width=\"1600\" height=\"2390\" alt=\"DeepSeek Harness 架构组成、任务执行过程与能力边界\" loading=\"lazy\"></a></div>"
+        },
+        {
+          "line": 69,
+          "text": "npx @deepseek-ai/dsh web"
+        },
+        {
+          "line": 72,
+          "text": "官方说明默认地址为 `http://127.0.0.1:3080`。启动后配置模型与凭证，选择测试工作目录；安装条件和当前设置方式见[使用指南](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/index.md)。本文没有实测该命令或模型接口。"
+        },
+        {
+          "line": 74,
+          "text": "官方[安全说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md)指出项目尚未经安全审计，不能视作生产就绪。工具和插件能访问被授予的文件、网络和凭证：先使用独立环境、最小权限与备份，审查插件和命令，避免直接接入生产凭证。沙箱与审批可以降低风险，业务系统仍须自行执行权限检查。提交反馈前还应检查会话中是否包含敏感内容。"
+        }
+      ],
+      "classification": "整体迁移",
+      "chapters": [
+        11
+      ],
+      "decision": "保留交互与详图，旧地址跳转",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/coding-agent-series/index.md",
+      "matches": [
+        {
+          "line": 21,
+          "text": "想了解可组合的智能体运行框架，可以选读 [DeepSeek Harness](./deepseek-harness.md)，了解它的助手能力、插件架构和试用边界。"
+        }
+      ],
+      "classification": "导航提及",
+      "chapters": [
+        1
+      ],
+      "decision": "按原专题职责保留导航；AI、架构、编程入口已接入新系列",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/inference-engines/08-orchestration.md",
+      "matches": [
+        {
+          "line": 109,
+          "text": "| Wide Expert-Parallelism | DeepSeek 一类大 MoE 的大规模 EP 部署 |"
+        }
+      ],
+      "classification": "框架关联",
+      "chapters": [
+        9,
+        10,
+        12
+      ],
+      "decision": "抽取注意力 DP、专家并行、EPLB、算子与模板边界；命令/支持矩阵留在框架专题并链接",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/inference-engines/04-lmdeploy.md",
+      "matches": [
+        {
+          "line": 28,
+          "text": "| 模型覆盖 | 0.18.0 只认 19 个架构名：Llama、InternLM2/3、Qwen2/2.5/3/3.5（含 MoE 和 VL）、InternVL、Intern-S1/S2、Mixtral、gpt-oss、GLM-4.7-Flash | 支持表上百个条目，包括 DeepSeek-V2/V3/V3.2/V4、GLM-5、Kimi-K2.6、Gemma、Phi 等 |"
+        },
+        {
+          "line": 31,
+          "text": "| 投机解码 | 不支持 | EAGLE、EAGLE3、DeepSeek MTP、DFlash 等 |"
+        },
+        {
+          "line": 75,
+          "text": "| DeepSeek-V3、GLM-5 | 不在表中 | PyTorch |"
+        },
+        {
+          "line": 77,
+          "text": "这里有一个文档和代码不一致的地方需要注意。官方的支持模型页面里，TurboMind 的表格仍然列着 Mistral、DeepSeek-V2、LLaVA、MiniCPM-V、GLM4、Molmo 等模型，但 0.18.0 的代码只认上表那些架构名。0.14 和 0.15 两个版本重写了 TurboMind 的模型层，并移除了一批旧模型的支持，文档表格没有跟着更新。所以判断一个模型实际走哪台引擎，**以启动日志为准**：看到 `Fallback to pytorch engine` 就说明它在用 PyTorch 引擎，性能特征和可用参数都要按 PyTorch 引擎来理解。"
+        },
+        {
+          "line": 116,
+          "text": "- **模型覆盖**：新模型通常先在这里支持，大型 MoE 模型（DeepSeek-V3/V3.2/V4、GLM-5、Kimi-K2.6）只能走这条路。新模型接入只要写 Python 的模型文件，不需要改 C++ 算子。"
+        },
+        {
+          "line": 117,
+          "text": "- **投机解码**：`--speculative-algorithm` 可选 `eagle`、`eagle3`、`deepseek_mtp`、`hy3_mtp`、`qwen3_5_mtp`、`dflash`，配合 `--speculative-draft-model` 和 `--speculative-num-draft-tokens`（默认 1）。对 TurboMind 设置投机解码只会得到一条警告，不会生效。原理见[投机解码](../llm-inference/15-speculative-decoding.md)。"
+        },
+        {
+          "line": 119,
+          "text": "- **大规模并行**：除张量并行 `--tp` 外，还有数据并行 `--dp`、专家并行 `--ep`，以及面向 DeepSeek 类 MoE 的 `--enable-microbatch`、`--enable-eplb`；多机可用 Ray（`--distributed-executor-backend ray`）。并行方式的原理见[分布式推理](../llm-inference/16-distributed.md)。"
+        },
+        {
+          "line": 262,
+          "text": "**不适合的场景。** 如果主力模型是 DeepSeek-V3 这类大型 MoE，LMDeploy 只能用 PyTorch 引擎，这时它和 vLLM、SGLang 比没有 TurboMind 那样的性能优势，而后两者在大规模专家并行、P/D 分离和社区部署经验上积累更多，通常应优先评估后两者。需要向量化接口、需要 AMD GPU 上开箱即用、或者依赖 Kubernetes 生态里成熟的 KV 感知路由时，LMDeploy 也不是首选。反过来，主力模型是 InternVL、Qwen-VL 或 InternLM，或者要在昇腾上快速跑起来，LMDeploy 值得放在候选名单前面。"
+        }
+      ],
+      "classification": "框架关联",
+      "chapters": [
+        9,
+        10,
+        12
+      ],
+      "decision": "抽取注意力 DP、专家并行、EPLB、算子与模板边界；命令/支持矩阵留在框架专题并链接",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/inference-engines/03-tensorrt-llm.md",
+      "matches": [
+        {
+          "line": 284,
+          "text": "| MTP | DeepSeek V3/R1（另有 EAGLE 式 MTP） | — | `MTPDecodingConfig` / `MTP` |"
+        },
+        {
+          "line": 316,
+          "text": "“注意力 DP + MoE EP”是 DeepSeek、Qwen3 MoE 这类模型在大批量吞吐场景的常用组合，官方 Qwen3 推荐配置就开了 `enable_attention_dp: true`。Wide-EP 的通信内核专门针对 GB200 的多节点 NVLink（MNNVL）优化，这是 NVIDIA 在自己硬件上的独门优势，也意味着在普通 InfiniBand 集群上收益不同。"
+        },
+        {
+          "line": 388,
+          "text": "**模型。** 1.2.1 文档的 PyTorch 后端文本模型表约 23 个架构：DeepSeek-V3/V3.2、GPT-OSS、Llama 2/3/3.1/4、Qwen2/Qwen3/Qwen3 MoE/Qwen3-Next、Gemma 3、Phi-4、Mistral/Mixtral、Nemotron 系列、EXAONE 4.0、MiniMax M2 等，另有 BERT 分类、Qwen2 奖励模型；多模态表有 Qwen2/2.5-VL、LLaVA-NeXT、Llama 4、Gemma 3、Mistral 3、Phi-4-multimodal、Nemotron Nano VL 等。重点模型还有一张特性矩阵，列出每个架构是否支持重叠调度、CUDA Graph、注意力 DP、P/D 分离、分块预填充、MTP、EAGLE-3，并带脚注（比如 MLA 的分块预填充只在 SM100/SM103 上可用）。"
+        },
+        {
+          "line": 390,
+          "text": "和 vLLM 上百种架构相比，这个名单短得多，但覆盖了主流开源模型，NVIDIA 也以“热门模型第一天支持”为目标，常在新模型发布当天跟进 DeepSeek、GPT-OSS、Qwen 这类大模型。名单之外的模型要自己按 `docs/source/models/adding-new-model.md` 用 PyTorch 写模型类，比旧流程写 TensorRT 网络简单很多，但仍需要理解它的注意力元数据、KV 管理和权重加载接口。"
+        },
+        {
+          "line": 405,
+          "text": "| 首次启动 | 预热和 GEMM 内核自动调优（`enable_autotuner` 默认开启）会拉长启动时间，大模型更久（DeepSeek V3 的 Triton 示例写明首次加载约一小时）；就绪探针的超时要放宽 |"
+        },
+        {
+          "line": 426,
+          "text": "| `moe_config.backend` | `CUTLASS` | 按模型和 GPU 试 `TRTLLM`、`DEEPGEMM`、`WIDEEP` 等 |"
+        },
+        {
+          "line": 443,
+          "text": "换来的是：NVIDIA 新硬件和新格式（NVFP4、MNNVL 上的 Wide-EP、Blackwell 专用内核）通常在这里最早、最充分地可用，NVIDIA 公布的 DeepSeek-R1、Llama 4 等模型在 Blackwell 上的纪录性能都基于它；和 Dynamo、ModelOpt、NGC 容器同出一家，组合起来的集成度高。"
+        },
+        {
+          "line": 466,
+          "text": "**1.2（2026-03-12）** 的主要内容：新增 Qwen3-Next、Qwen3-VL、Nemotron Nano V3 等模型的 beta 支持；B300/GB300 与 SM120/SM121/SM103 路径；DeepSeek V3.2 的 MTP>1；P/D 分离加入服务发现、请求取消、NIXL-LibFabric 和 Mooncake 传输后端；FlashInfer 采样成为默认（不兼容变化）、TorchSampler 支持束搜索；PDL 默认开启、NUMA 感知的 CPU 亲和性自动配置；Helix 并行、Ray 编排器、DGX Spark（beta）。基础镜像升级到 `nvcr.io/nvidia/pytorch:25.12-py3`，PyTorch 2.9.1。"
+        }
+      ],
+      "classification": "框架关联",
+      "chapters": [
+        9,
+        10,
+        12
+      ],
+      "decision": "抽取注意力 DP、专家并行、EPLB、算子与模板边界；命令/支持矩阵留在框架专题并链接",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/inference-engines/01-vllm.md",
+      "matches": [
+        {
+          "line": 141,
+          "text": "**注意力后端**由平台按 GPU 架构和模型结构自动选择。非 MLA 模型在 Hopper、Ampere 上按 FlashAttention、FlashInfer、Triton、FlexAttention 的顺序尝试，在 Blackwell（SM100）上 FlashInfer 排第一；DeepSeek 这类 MLA 模型有 FlashMLA、FlashInfer-MLA、CUTLASS-MLA 等专用后端；AMD 上有 ROCm 和 AITER 系列。用 `--attention-backend` 可以强制指定，指定一个不支持当前模型或 KV 类型的后端会直接启动失败。0.32.0 删除了 cascade attention，`--disable-cascade-attn` 只会打印警告。"
+        },
+        {
+          "line": 220,
+          "text": "- `--enable-auto-tool-choice` 让模型在 `tool_choice: \"auto\"` 时自行决定是否调用工具，必须配合 `--tool-call-parser`。0.32.0 注册了 54 个工具解析器名，大多按模型家族命名（`llama3_json`、`mistral`、`deepseek_v3`、`qwen3_coder`、`openai` 等）。Qwen3 通用模型的模板沿用 Hermes 风格的 `<tool_call>` 标签，用 `hermes`；`qwen3_json` 目前就是它的别名。0.32.0 新增的 `hf` 解析器读取模型仓库里的 `response_template`，带这个模板的模型不再需要专用解析器。"
+        },
+        {
+          "line": 247,
+          "text": "| `mtp` | 模型自带的多 token 预测层（DeepSeek、GLM、Qwen3-Next 等） | 模型原生支持时首选；各模型专用名（如 `deepseek_mtp`）已统一为 `mtp` |"
+        },
+        {
+          "line": 311,
+          "text": "**数据并行**在 vLLM 里有两种部署方式。内部负载均衡：`--data-parallel-size 4` 起一个入口，API 服务进程按各 rank 的排队和 KV 占用分发请求，跨机时其他节点用 `--headless --data-parallel-start-rank` 加入；外部负载均衡：每个 rank 单独暴露端口，由上层路由器分配。对于能放进一张卡的稠密模型，DP 的效果和“起几个独立副本、前面挂负载均衡”差不多，后者在 Kubernetes 上更好管理。DP 真正不可替代的场景是 **MoE 模型**：注意力部分用 DP，专家部分用专家并行（`--enable-expert-parallel`，EP 规模 = TP × DP），所有 rank 每一步必须一起前向，没有请求的 rank 也要跑空步，DP 协调进程就是为此存在的。专家间的 all-to-all 通信用 `--all2all-backend` 选择，默认 `allgather_reducescatter`，多机预填充可选 DeepEP 高吞吐模式，解码可选低延迟模式；`--enable-eplb` 打开专家负载均衡。"
+        }
+      ],
+      "classification": "框架关联",
+      "chapters": [
+        9,
+        10,
+        12
+      ],
+      "decision": "抽取注意力 DP、专家并行、EPLB、算子与模板边界；命令/支持矩阵留在框架专题并链接",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    },
+    {
+      "file": "docs/ai/inference-engines/02-sglang.md",
+      "matches": [
+        {
+          "line": 3,
+          "text": "资料助手的请求有一个明显的特点：几乎每个请求都以同一段系统提示和几千个 token 的员工手册开头，多轮对话还会把前几轮原样带上。[前缀缓存篇](../llm-inference/10-prefix-cache.md)讲过，这类负载的大部分 Prefill 都是重复计算。SGLang 正是从“怎样让共享前缀只算一次”这个问题起家的：它的论文提出了 RadixAttention，用一棵基数树管理所有请求的 KV Cache。几年下来，它已经长成和 vLLM 并列的通用推理引擎，能跑 DeepSeek、Qwen、Kimi 这类大型 MoE 模型的多机部署，也被不少强化学习框架拿来生成训练数据。"
+        },
+        {
+          "line": 18,
+          "text": "和 vLLM 相比，SGLang 有几个一直保持的特点：前缀缓存以基数树为核心，粒度细到单个 token；调度器默认开启 CPU 与 GPU 的重叠；对 DeepSeek 这类 MLA + MoE 大模型，DP Attention、专家并行和 P/D 分离的组合投入很深，大规模部署的公开案例多；新模型发布时经常同步提供启动配方。两者的基础能力高度重叠，选哪一个仍要按[第 18 篇](../llm-inference/18-vllm-sglang.md)的三道关实测。"
+        },
+        {
+          "line": 133,
+          "text": "- **粒度是一个 token。** `--page-size` 默认解析为 1，所以匹配可以停在任意 token 上，不像块哈希那样向下取整到块边界。部分注意力后端要求更大的页（FlashMLA、TensorRT-LLM MLA 用 64，FA4 在 Blackwell 上用 128），这时匹配按页对齐。"
+        },
+        {
+          "line": 204,
+          "text": "| 条件 | 普通多头注意力（Llama、Qwen） | MLA（DeepSeek 等） |"
+        },
+        {
+          "line": 212,
+          "text": "DeepSeek-V4、Qwen3.5 等新架构在各自的模型覆盖规则里还会另选后端，以启动日志打印的为准。可以用 `--attention-backend` 整体指定，也可以用 `--prefill-attention-backend` 和 `--decode-attention-backend` 分别指定。换后端最常见的原因是遇到某个模型和默认后端的兼容问题，换完要重新做质量回归。"
+        },
+        {
+          "line": 238,
+          "text": "OpenAI 接口里用 `response_format`（`json_schema` 类型）传入约束；原生 `/generate` 接口的采样参数里用 `json_schema`、`regex` 或 `ebnf`，一个请求只能给其中一种。对 Qwen3、DeepSeek-R1 这类带思考段的模型，设置了 `--reasoning-parser` 后，约束只作用在思考结束之后的正文上，`<think>` 内部可以自由生成。"
+        },
+        {
+          "line": 240,
+          "text": "工具调用由 `--tool-call-parser` 解析，按模型家族选择（Qwen 系列用 `qwen`，Qwen3-Coder 用 `qwen3_coder`，还有 Llama、DeepSeek、Kimi、GLM 等多种）。格式合法不代表内容正确：资料助手调用“查询假期余额”工具时，员工编号是否属于当前用户，仍然要由业务代码校验。"
+        },
+        {
+          "line": 250,
+          "text": "| `EAGLE` + 小步数（或别名 `NEXTN`） | 模型自带的 MTP 层 | DeepSeek、MiMo 等带 MTP 的模型 |"
+        },
+        {
+          "line": 285,
+          "text": "**DP Attention** 是 SGLang 为 DeepSeek 这类 MLA 模型引入的做法。MLA 的 KV 只有一个“头”，按 TP 切分时每张卡都要存一份完整的 KV，TP=8 等于把 KV 存了 8 遍。DP Attention 让注意力层按数据并行运行——每个组处理不同的请求、各自只存自己请求的 KV，FFN/MoE 层仍然按张量并行或专家并行计算，两者之间用集合通信交换激活。要求 `tp_size` 能被 `attn_dp_size` 整除。官方给 DeepSeek 的推荐组合是："
+        },
+        {
+          "line": 288,
+          "text": "sglang serve deepseek-ai/DeepSeek-V3 --trust-remote-code \\"
+        },
+        {
+          "line": 290,
+          "text": "  --moe-a2a-backend deepep --moe-runner-backend deep_gemm"
+        },
+        {
+          "line": 295,
+          "text": "**专家并行**把 MoE 的专家分散到各卡，`--moe-a2a-backend` 选择 token 分发的通信方式（默认 `none`，即用 all-reduce/all-gather；大规模用 `deepep`，弹性部署用 `mooncake` 或 `nixl`，AMD 用 `mori`，昇腾用 `ascend_fuseep`），`--moe-runner-backend` 选择专家计算内核。配套的还有专家负载均衡 `--enable-eplb`、双批重叠 `--enable-two-batch-overlap`（让一个微批的通信和另一个微批的计算重叠）等，默认都关闭。"
+        },
+        {
+          "line": 358,
+          "text": "**多模态。** Qwen-VL（含 Qwen3-VL）、DeepSeek-VL2、Gemma 3、Llama 3.2 Vision、Kimi-VL、GLM-4.5V、MiniCPM-V 等视觉语言模型可以直接加载，图片通过 OpenAI 格式的 `image_url` 传入。相关参数有 `--mm-attention-backend`、`--enable-prefix-mm-cache` 等；多模态模型的 `mem_fraction_static` 会自动调低，为图像处理留出显存。"
+        },
+        {
+          "line": 396,
+          "text": "README 还列出了正在接入的平台（AWS Trainium、寒武纪 MLU、海光等），这些不应视为可用。硬件“受支持”和“你的模型 × 量化格式 × 并行方式在这块卡上可用”是两回事：DeepSeek 的 FP8 MoE、FP4 KV、某种注意力后端，在不同平台上的覆盖差别很大，以对应平台文档和 Cookbook 里的启动命令为准，自己再做质量和压测回归。"
+        }
+      ],
+      "classification": "框架关联",
+      "chapters": [
+        9,
+        10,
+        12
+      ],
+      "decision": "抽取注意力 DP、专家并行、EPLB、算子与模板边界；命令/支持矩阵留在框架专题并链接",
+      "reviewScope": "关键词与相关技术段落核对；不代表该页全部内容已审查"
+    }
+  ]
+}

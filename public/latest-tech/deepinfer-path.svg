@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 370" role="img" aria-labelledby="title desc">
+  <title id="title">DeepInfer 模型执行与服务能力边界</title>
+  <desc id="desc">输入经过编码、Prefill 和 Decode 形成输出。DeepInfer 开源包提供离线执行；完整服务需要另行提供 KV 缓存系统、阶段分离和副本负载均衡。</desc>
+  <rect width="1000" height="370" fill="#f5f9f8"/>
+  <g font-family="system-ui, sans-serif" fill="#263d45">
+    <text x="36" y="44" font-size="23" font-weight="700">一次离线推理</text>
+    <text x="36" y="248" font-size="20" font-weight="700">完整在线服务还需要</text>
+    <text x="36" y="338" font-size="16" fill="#536c73">完整服务能力需另行提供；图示表达职责，不指定实际部署拓扑</text>
+  </g>
+  <rect x="198" y="66" width="550" height="130" rx="4" fill="#e1f0e9" stroke="#8db9aa"/>
+  <text x="216" y="91" font-family="system-ui, sans-serif" font-size="16" fill="#287658">模型执行</text>
+  <g fill="none" stroke="#64818a" stroke-width="2"><path d="M178 132h45M384 132h47M591 132h203"/><path d="M216 127l7 5-7 5M424 127l7 5-7 5M787 127l7 5-7 5"/></g>
+  <g font-family="system-ui, sans-serif" font-size="19" text-anchor="middle" fill="#263d45">
+    <rect x="36" y="103" width="142" height="58" rx="3" fill="#e1ecef"/><text x="107" y="139">输入与编码</text>
+    <rect x="223" y="103" width="161" height="58" rx="3" fill="#fff"/><text x="303" y="127">Prefill</text><text x="303" y="149" font-size="15">处理输入</text>
+    <rect x="431" y="103" width="160" height="58" rx="3" fill="#fff"/><text x="511" y="127">Decode</text><text x="511" y="149" font-size="15">逐步生成</text>
+    <text x="477" y="184" font-size="15">调度、算子与设备协作贯穿计算</text>
+    <rect x="794" y="103" width="166" height="58" rx="3" fill="#e1ecef"/><text x="877" y="139">输出 token</text>
+    <rect x="36" y="269" width="270" height="45" rx="3" fill="#fff0d7"/><text x="171" y="298" font-size="17">KV 缓存系统</text>
+    <rect x="329" y="269" width="270" height="45" rx="3" fill="#fff0d7"/><text x="464" y="298" font-size="17">阶段分离</text>
+    <rect x="622" y="269" width="338" height="45" rx="3" fill="#fff0d7"/><text x="791" y="298" font-size="17">跨副本负载均衡</text>
+  </g>
+</svg>

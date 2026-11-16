@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="540" viewBox="0 0 1120 540" role="img" aria-labelledby="mtp-title mtp-desc" id="mtp-root">
+<title id="mtp-title">MTP：主模型之外再学一个预测目标</title>
+<desc id="mtp-desc">训练时用真实的后续 token；推理时使用已生成或起草的 token，并交给主模型验证。</desc>
+<defs><style>
+#mtp-root text { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #172b3a; }
+#mtp-root .h { font-size: 26px; font-weight: 700; }
+#mtp-root .t { font-size: 19px; font-weight: 600; }
+#mtp-root .s { font-size: 15px; fill: #475569; }
+#mtp-root .xs { font-size: 13px; fill: #64748b; }
+#mtp-root .k { font-size: 13px; font-weight: 700; letter-spacing: .04em; fill: #64748b; }
+#mtp-root .m { font-family: 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 14px; fill: #172b3a; }
+#mtp-root .node { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+#mtp-root .blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+#mtp-root .green { fill: #ecfdf5; stroke: #20a28c; stroke-width: 2; }
+#mtp-root .red { fill: #fff1f2; stroke: #e88191; stroke-width: 2; }
+#mtp-root .amber { fill: #fffbeb; stroke: #e0a63a; stroke-width: 2; }
+#mtp-root .violet { fill: #f5f3ff; stroke: #9b87f5; stroke-width: 2; }
+#mtp-root .gray { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 2; }
+#mtp-root .fblue { fill: #93c5fd; } #mtp-root .fgreen { fill: #6ee7b7; } #mtp-root .fred { fill: #fda4af; }
+#mtp-root .famber { fill: #fcd34d; } #mtp-root .fviolet { fill: #c4b5fd; } #mtp-root .fgray { fill: #e2e8f0; }
+#mtp-root .edge { fill: none; stroke: #64748b; stroke-width: 2; marker-end: url(#mtp-arrow); }
+#mtp-root .dash { fill: none; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 7 6; marker-end: url(#mtp-arrow); }
+#mtp-root .line { stroke: #cbd5e1; stroke-width: 1.5; fill: none; }
+#mtp-root .axis { stroke: #64748b; stroke-width: 2; fill: none; }
+</style><marker id="mtp-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+<rect width="1120" height="540" fill="#f8fafc"/>
+<text x="32" y="46" class="h">MTP：主模型之外再学一个预测目标</text>
+<text x="32" y="78" class="s">训练时用真实的后续 token；推理时使用已生成或起草的 token，并交给主模型验证。</text>
+<path d="M280 180H360" class="edge"/><path d="M280 364H472Q480 364 480 356V244" class="edge"/><path d="M624 180H696" class="edge"/><path d="M868 244V324" class="edge"/><g data-node="hidden"><rect x="40" y="116" width="240" height="128" rx="8" class="blue"/><text x="58" y="152" class="t">主模型隐藏状态</text><text x="58" y="180" class="s">已经读到“？”</text><text x="58" y="203" class="s">h：7168 维</text></g><g data-node="embedding"><rect x="40" y="300" width="240" height="128" rx="8" class="blue"/><text x="58" y="336" class="t">后续 token 的嵌入</text><text x="58" y="364" class="s">示意 token：“根据”</text><text x="58" y="387" class="s">e：7168 维</text></g><g data-node="projection"><rect x="360" y="116" width="264" height="128" rx="8" class="amber"/><text x="378" y="152" class="t">两路归一化并拼接</text><text x="378" y="180" class="s">RMSNorm(h)、RMSNorm(e)</text><text x="378" y="203" class="s">14336 → 7168 投影</text></g><g data-node="block"><rect x="696" y="116" width="344" height="128" rx="8" class="green"/><text x="714" y="152" class="t">MTP Transformer 块</text><text x="714" y="180" class="s">MLA + MoE</text><text x="714" y="203" class="s">V3 检查点 layers.61</text></g><g data-node="head"><rect x="696" y="324" width="344" height="128" rx="8" class="green"/><text x="714" y="360" class="t">共享输出头</text><text x="714" y="388" class="s">预测“根据”之后的 token</text><text x="714" y="411" class="s">示意候选：“员工”</text></g><text x="336" y="400" class="s">接受草稿 → 提交对应缓存</text><text x="336" y="432" class="s">拒绝草稿 → 回退后缀状态</text><text x="40" y="492" class="s">箭头表示附加模块的输入输出；“根据”“员工”为示意 token，不是真实分词结果。</text>
+</svg>

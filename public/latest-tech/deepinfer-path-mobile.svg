@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 490" role="img" aria-labelledby="title desc">
+  <title id="title">DeepInfer 模型执行与服务能力边界</title><desc id="desc">输入经过编码、Prefill 和 Decode 形成输出；完整服务另需 KV 缓存系统、阶段分离和跨副本负载均衡。</desc>
+  <rect width="400" height="490" fill="#f5f9f8"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#263d45">
+    <text x="200" y="35" font-size="20" font-weight="700">一次离线推理</text>
+    <rect x="35" y="50" width="330" height="46" rx="3" fill="#e1ecef"/><text x="200" y="79" font-size="18">输入与编码</text>
+    <rect x="35" y="116" width="330" height="162" rx="3" fill="#e1f0e9" stroke="#8db9aa"/>
+    <text x="54" y="139" font-size="14" text-anchor="start" fill="#287658">模型执行</text>
+    <rect x="67" y="150" width="266" height="43" rx="3" fill="#fff"/><text x="200" y="177" font-size="17">Prefill · 处理输入</text>
+    <rect x="67" y="212" width="266" height="43" rx="3" fill="#fff"/><text x="200" y="239" font-size="17">Decode · 逐步生成</text>
+    <text x="200" y="273" font-size="13">调度、算子和设备协作贯穿计算</text>
+    <rect x="35" y="298" width="330" height="44" rx="3" fill="#e1ecef"/><text x="200" y="326" font-size="18">输出 token</text>
+    <text x="200" y="382" font-size="18" font-weight="700">完整在线服务还需要</text>
+    <text x="200" y="412" font-size="16">KV 缓存系统 · 阶段分离</text>
+    <text x="200" y="440" font-size="16">跨副本负载均衡</text>
+    <text x="200" y="469" font-size="13" fill="#536c73">以上服务能力需另行提供</text>
+  </g>
+  <g stroke="#64818a" stroke-width="2" fill="none"><path d="M200 96v20M200 193v19M200 278v20"/><path d="M195 109l5 7 5-7M195 205l5 7 5-7M195 291l5 7 5-7"/></g>
+</svg>

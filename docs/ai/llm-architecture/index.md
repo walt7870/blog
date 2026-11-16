@@ -54,7 +54,7 @@
 | --- | --- |
 | [15. Llama 家族](./15-llama.md) | 从 Llama 1 到 Llama 4，每一代改了哪些结构？一层 `LlamaDecoderLayer` 的代码怎样读？ |
 | [16. Qwen 家族](./16-qwen.md) | Qwen 各代在 QKV 偏置、QK-Norm、MoE、混合注意力上怎样选择？思考模式是架构吗？ |
-| [17. DeepSeek：MLA、MoE 与 MTP](./17-deepseek.md) | MLA、DeepSeekMoE、多 token 预测、稀疏注意力在 DeepSeek 各代里怎样组合？ |
+| [DeepSeek 技术解析（独立系列）](../deepseek/index.md) | MLA、DeepSeekMoE、多 token 预测、稀疏注意力在 DeepSeek 各代里怎样组合？ |
 | [18. 其他主流开源模型](./18-open-models.md) | Mistral、Gemma、GLM、Kimi、gpt-oss、MiniMax 各有什么与众不同的设计？闭源模型公开了什么？ |
 
 **第五部分：读懂与对比。** 把前面的方法变成可以复用的工具，再把所有模型放在一起看趋势。

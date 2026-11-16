@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" role="img" aria-labelledby="inference-layout-title inference-layout-desc" id="inference-layout-root">
+<title id="inference-layout-title">注意力按请求分，专家按设备分</title>
+<desc id="inference-layout-desc">逻辑划分示意：专家池可以跨卡；请求组与设备映射由具体部署决定。</desc>
+<defs><style>
+#inference-layout-root text { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #172b3a; }
+#inference-layout-root .h { font-size: 26px; font-weight: 700; }
+#inference-layout-root .t { font-size: 19px; font-weight: 600; }
+#inference-layout-root .s { font-size: 15px; fill: #475569; }
+#inference-layout-root .xs { font-size: 13px; fill: #64748b; }
+#inference-layout-root .k { font-size: 13px; font-weight: 700; letter-spacing: .04em; fill: #64748b; }
+#inference-layout-root .m { font-family: 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 14px; fill: #172b3a; }
+#inference-layout-root .node { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+#inference-layout-root .blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+#inference-layout-root .green { fill: #ecfdf5; stroke: #20a28c; stroke-width: 2; }
+#inference-layout-root .red { fill: #fff1f2; stroke: #e88191; stroke-width: 2; }
+#inference-layout-root .amber { fill: #fffbeb; stroke: #e0a63a; stroke-width: 2; }
+#inference-layout-root .violet { fill: #f5f3ff; stroke: #9b87f5; stroke-width: 2; }
+#inference-layout-root .gray { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 2; }
+#inference-layout-root .fblue { fill: #93c5fd; } #inference-layout-root .fgreen { fill: #6ee7b7; } #inference-layout-root .fred { fill: #fda4af; }
+#inference-layout-root .famber { fill: #fcd34d; } #inference-layout-root .fviolet { fill: #c4b5fd; } #inference-layout-root .fgray { fill: #e2e8f0; }
+#inference-layout-root .edge { fill: none; stroke: #64748b; stroke-width: 2; marker-end: url(#inference-layout-arrow); }
+#inference-layout-root .dash { fill: none; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 7 6; marker-end: url(#inference-layout-arrow); }
+#inference-layout-root .line { stroke: #cbd5e1; stroke-width: 1.5; fill: none; }
+#inference-layout-root .axis { stroke: #64748b; stroke-width: 2; fill: none; }
+</style><marker id="inference-layout-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+<rect width="1120" height="620" fill="#f8fafc"/>
+<text x="32" y="46" class="h">注意力按请求分，专家按设备分</text>
+<text x="32" y="78" class="s">逻辑划分示意：专家池可以跨卡；请求组与设备映射由具体部署决定。</text>
+<path d="M312 184H400Q408 184 408 192V268" class="edge"/><path d="M312 424H336Q344 424 344 416V328Q344 320 352 320H368" class="edge"/><path d="M368 404H352Q344 392 336 404Q328 404 328 396V284Q328 276 320 276H184Q176 276 176 268V248" class="edge"/><path d="M368 448H312" class="edge"/><path d="M648 308H720Q728 308 728 300V184H792" class="edge"/><path d="M648 332H696Q704 332 704 340V424H792" class="edge"/><path d="M1072 200H1088Q1096 200 1096 208V532Q1096 540 1088 540H528Q520 540 520 532V468" class="dash"/><path d="M1072 440H1076Q1084 440 1084 448V508Q1084 516 1076 516H552Q544 516 544 508V468" class="dash"/><g data-node="a"><rect x="40" y="120" width="272" height="128" rx="8" class="blue"/><text x="58" y="156" class="t">请求组 A · 注意力</text><text x="58" y="184" class="s">只读写 A 组请求的 KV</text><text x="58" y="207" class="s">注意力参数在组内复用</text></g><g data-node="b"><rect x="40" y="360" width="272" height="128" rx="8" class="blue"/><text x="58" y="396" class="t">请求组 B · 注意力</text><text x="58" y="424" class="s">只读写 B 组请求的 KV</text><text x="58" y="447" class="s">避免按头重复存同一请求</text></g><g data-node="dispatch"><rect x="368" y="268" width="280" height="80" rx="8" class="amber"/><text x="386" y="304" class="t">路由与 dispatch</text><text x="386" y="332" class="s">按专家编号发送 token</text></g><g data-node="combine"><rect x="368" y="388" width="280" height="80" rx="8" class="green"/><text x="386" y="424" class="t">combine</text><text x="386" y="452" class="s">汇总后返回所属请求</text></g><g data-node="e1"><rect x="792" y="120" width="280" height="128" rx="8" class="green"/><text x="810" y="156" class="t">设备上的专家集合 1</text><text x="810" y="184" class="s">接收被选中的 token</text><text x="810" y="207" class="s">DeepGEMM 等执行计算</text></g><g data-node="e2"><rect x="792" y="360" width="280" height="128" rx="8" class="green"/><text x="810" y="396" class="t">设备上的专家集合 2</text><text x="810" y="424" class="s">接收被选中的 token</text><text x="810" y="447" class="s">热门专家可另行复制</text></g><text x="40" y="584" class="s">实线：分发与返回请求     虚线：专家输出汇总；请求缓存按请求身份隔离。</text>
+</svg>

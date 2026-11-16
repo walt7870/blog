@@ -2,6 +2,31 @@
 import type { DefaultTheme } from 'vitepress';
 
 export const sidebar: DefaultTheme.Sidebar = {
+  '/docs/ai/deepseek/': [
+    { text: 'DeepSeek 技术解析', collapsed: false, items: [
+      { text: '系列导读', link: '/docs/ai/deepseek/' },
+      { text: '一、架构与计算', collapsed: true, items: [
+        { text: '01. DeepSeek 的版本与技术演进', link: '/docs/ai/deepseek/01-evolution' },
+        { text: '02. MLA：把 KV 缓存压成潜向量', link: '/docs/ai/deepseek/02-mla' },
+        { text: '03. DeepSeekMoE：细粒度专家、路由与参数账', link: '/docs/ai/deepseek/03-moe' },
+        { text: '04. MTP：多 token 预测与投机解码', link: '/docs/ai/deepseek/04-mtp' },
+      ] },
+      { text: '二、训练与长上下文', collapsed: true, items: [
+        { text: '05. FP8 与训练工程：精度、通信和 DualPipe', link: '/docs/ai/deepseek/05-training-systems' },
+        { text: '06. R1 与 GRPO：推理能力怎样训练出来', link: '/docs/ai/deepseek/06-r1-grpo' },
+        { text: '07. NSA 与 DSA：长上下文怎样少算一些位置', link: '/docs/ai/deepseek/07-sparse-attention' },
+        { text: '08. V4 与 V4.1：压缩注意力、mHC 和条件记忆', link: '/docs/ai/deepseek/08-v4-memory' },
+      ] },
+      { text: '三、工程与工具', collapsed: true, items: [
+        { text: '09. 推理系统：并行、算子与版本边界', link: '/docs/ai/deepseek/09-inference-systems' },
+        { text: '10. DeepInfer：大模型怎样在加速卡上运行', link: '/docs/ai/deepseek/10-deepinfer' },
+        { text: '11. DeepSeek Harness：让模型连接工具与工作环境', link: '/docs/ai/deepseek/11-harness' },
+        { text: '12. 读懂检查点：配置、参数与验证', link: '/docs/ai/deepseek/12-inspection' },
+      ] },
+    ] },
+  ],
+
+
   // 网络代理
   '/docs/network-proxy/': [
     {
@@ -329,7 +354,7 @@ export const sidebar: DefaultTheme.Sidebar = {
               items: [
                 { text: '15. Llama 家族', link: '/docs/ai/llm-architecture/15-llama' },
                 { text: '16. Qwen 家族', link: '/docs/ai/llm-architecture/16-qwen' },
-                { text: '17. DeepSeek：MLA、MoE 与 MTP', link: '/docs/ai/llm-architecture/17-deepseek' },
+                { text: 'DeepSeek 技术解析（独立系列）', link: '/docs/ai/deepseek/' },
                 { text: '18. 其他主流开源模型', link: '/docs/ai/llm-architecture/18-open-models' },
               ],
             },
@@ -585,7 +610,7 @@ export const sidebar: DefaultTheme.Sidebar = {
             { text: '01. 任务闭环与自治边界', link: '/docs/ai/coding-agent-series/01-ai-coding-agent-era' },
             { text: '02. Coding Agent 怎样工作', link: '/docs/ai/coding-agent-series/02-coding-agent-internals' },
             { text: '03. 工具工作流选型', link: '/docs/ai/coding-agent-series/03-ai-coding-tool-landscape-2026' },
-            { text: 'DeepSeek Harness', link: '/docs/ai/coding-agent-series/deepseek-harness' },
+            { text: 'DeepSeek Harness', link: '/docs/ai/deepseek/11-harness' },
             { text: '04. Vibe、Agentic 与 Spec-Driven', link: '/docs/ai/coding-agent-series/04-vibe-agentic-spec-driven' },
             { text: '05. Agent 可执行的任务契约', link: '/docs/ai/coding-agent-series/05-executable-task-contract' },
             { text: '06. Context Engineering', link: '/docs/ai/coding-agent-series/06-context-engineering' },

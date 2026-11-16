@@ -1,0 +1,50 @@
+[
+  [
+    "01-evolution",
+    "01. DeepSeek 的版本与技术演进"
+  ],
+  [
+    "02-mla",
+    "02. MLA：把 KV 缓存压成潜向量"
+  ],
+  [
+    "03-moe",
+    "03. DeepSeekMoE：细粒度专家、路由与参数账"
+  ],
+  [
+    "04-mtp",
+    "04. MTP：多 token 预测与投机解码"
+  ],
+  [
+    "05-training-systems",
+    "05. FP8 与训练工程：精度、通信和 DualPipe"
+  ],
+  [
+    "06-r1-grpo",
+    "06. R1 与 GRPO：推理能力怎样训练出来"
+  ],
+  [
+    "07-sparse-attention",
+    "07. NSA 与 DSA：长上下文怎样少算一些位置"
+  ],
+  [
+    "08-v4-memory",
+    "08. V4 与 V4.1：压缩注意力、mHC 和条件记忆"
+  ],
+  [
+    "09-inference-systems",
+    "09. 推理系统：并行、算子与版本边界"
+  ],
+  [
+    "10-deepinfer",
+    "10. DeepInfer：大模型怎样在加速卡上运行"
+  ],
+  [
+    "11-harness",
+    "11. DeepSeek Harness：让模型连接工具与工作环境"
+  ],
+  [
+    "12-inspection",
+    "12. 读懂检查点：配置、参数与验证"
+  ]
+]

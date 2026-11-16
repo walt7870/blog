@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640" role="img" aria-labelledby="technology-map-title technology-map-desc" id="technology-map-root">
+<title id="technology-map-title">从训练参数到一次资料任务</title>
+<desc id="technology-map-desc">上方改变模型参数；下方使用参数生成回答，并与受控工具交换结果。</desc>
+<defs><style>
+#technology-map-root text { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #172b3a; }
+#technology-map-root .h { font-size: 26px; font-weight: 700; }
+#technology-map-root .t { font-size: 19px; font-weight: 600; }
+#technology-map-root .s { font-size: 15px; fill: #475569; }
+#technology-map-root .xs { font-size: 13px; fill: #64748b; }
+#technology-map-root .k { font-size: 13px; font-weight: 700; letter-spacing: .04em; fill: #64748b; }
+#technology-map-root .m { font-family: 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 14px; fill: #172b3a; }
+#technology-map-root .node { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+#technology-map-root .blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+#technology-map-root .green { fill: #ecfdf5; stroke: #20a28c; stroke-width: 2; }
+#technology-map-root .red { fill: #fff1f2; stroke: #e88191; stroke-width: 2; }
+#technology-map-root .amber { fill: #fffbeb; stroke: #e0a63a; stroke-width: 2; }
+#technology-map-root .violet { fill: #f5f3ff; stroke: #9b87f5; stroke-width: 2; }
+#technology-map-root .gray { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 2; }
+#technology-map-root .fblue { fill: #93c5fd; } #technology-map-root .fgreen { fill: #6ee7b7; } #technology-map-root .fred { fill: #fda4af; }
+#technology-map-root .famber { fill: #fcd34d; } #technology-map-root .fviolet { fill: #c4b5fd; } #technology-map-root .fgray { fill: #e2e8f0; }
+#technology-map-root .edge { fill: none; stroke: #64748b; stroke-width: 2; marker-end: url(#technology-map-arrow); }
+#technology-map-root .dash { fill: none; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 7 6; marker-end: url(#technology-map-arrow); }
+#technology-map-root .line { stroke: #cbd5e1; stroke-width: 1.5; fill: none; }
+#technology-map-root .axis { stroke: #64748b; stroke-width: 2; fill: none; }
+</style><marker id="technology-map-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+<rect width="1120" height="640" fill="#f8fafc"/>
+<text x="32" y="46" class="h">从训练参数到一次资料任务</text>
+<text x="32" y="78" class="s">上方改变模型参数；下方使用参数生成回答，并与受控工具交换结果。</text>
+<path d="M272 180H344" class="edge"/><path d="M616 180H692" class="edge"/><path d="M828 244V296Q828 304 820 304H548Q540 304 540 312V352" class="edge"/><path d="M272 420H344" class="edge"/><path d="M616 420H692" class="edge"/><path d="M828 480V520Q828 528 820 528H548Q540 528 540 520V480" class="dash"/><g data-node="data"><rect x="40" y="116" width="232" height="128" rx="8" class="blue"/><text x="58" y="152" class="t">训练文本与奖励</text><text x="58" y="180" class="s">问答、正确性检查</text><text x="58" y="203" class="s">SFT / GRPO</text></g><g data-node="training"><rect x="344" y="116" width="272" height="128" rx="8" class="amber"/><text x="362" y="152" class="t">更新参数</text><text x="362" y="180" class="s">FP8：数值计算</text><text x="362" y="203" class="s">DualPipe：计算与通信调度</text></g><g data-node="weights"><rect x="692" y="116" width="272" height="128" rx="8" class="green"/><text x="710" y="152" class="t">模型检查点</text><text x="710" y="180" class="s">结构、参数、分词器</text><text x="710" y="203" class="s">MTP 等附加权重</text></g><g data-node="request"><rect x="40" y="352" width="232" height="128" rx="8" class="blue"/><text x="58" y="388" class="t">资料请求</text><text x="58" y="416" class="s">手册 + 问题</text><text x="58" y="439" class="s">历史状态写入缓存</text></g><g data-node="model"><rect x="344" y="352" width="272" height="128" rx="8" class="green"/><text x="362" y="388" class="t">模型执行 · 推理引擎</text><text x="362" y="416" class="s">MLA / 稀疏或压缩注意力</text><text x="362" y="439" class="s">MoE / MTP</text></g><g data-node="tools"><rect x="692" y="352" width="376" height="128" rx="8" class="amber"/><text x="710" y="388" class="t">工具环境 · Harness</text><text x="710" y="416" class="s">程序检查权限并执行工具</text><text x="710" y="439" class="s">成功、拒绝或失败均返回状态</text></g><text x="704" y="510" class="s">工具结果反馈；模型可继续生成</text><text x="40" y="588" class="s">实线：输入、参数与请求流向     虚线：工具执行结果反馈</text>
+</svg>

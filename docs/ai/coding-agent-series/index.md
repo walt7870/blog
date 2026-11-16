@@ -18,7 +18,7 @@ AI 编程已经从代码补全发展到能够搜索仓库、修改文件、运�
 
 想先看这些方法在真实项目里怎样落地，可以读 [AI 编程实战手记](../ai-coding-practice/)：多会话分工、仓库规则、验证证据和出错复盘都来自实际交付。
 
-想了解可组合的智能体运行框架，可以选读 [DeepSeek Harness](./deepseek-harness.md)，了解它的助手能力、插件架构和试用边界。
+想了解可组合的智能体运行框架，可以选读 [DeepSeek Harness](../deepseek/11-harness.md)，了解它的助手能力、插件架构和试用边界。
 
 如果准备做 Brownfield 改造，可以从 09 开始连续阅读三篇实战。<a :href="withBase('/ai/examples/coding-order-lab.zip')" download>下载订单实战源码</a>后，从只支持创建的基线加入取消合同，观察红灯，再比较最终实现并重跑测试和 HTTP。源码包含基线与最终两份快照，不需要额外仓库或历史标签。
 

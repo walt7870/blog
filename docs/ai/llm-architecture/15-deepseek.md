@@ -5,11 +5,9 @@ search: false
 <script setup>
 import { onMounted } from 'vue'
 import { withBase } from 'vitepress'
-onMounted(() => location.replace(withBase('/docs/ai/llm-architecture/17-deepseek.html')))
+onMounted(() => location.replace(withBase('/docs/ai/llm-architecture/17-deepseek.html') + location.hash))
 </script>
 
-# 本文已移动
+# DeepSeek 技术解析
 
-大模型架构系列在 2026 年 10 月 28 日重新编排了篇目顺序，这篇文章现在是[17. DeepSeek：MLA、MoE 与 MTP](./17-deepseek.md)。页面会自动跳转，没有跳转时请点击链接。
-
-系列目录见[大模型架构导读](./index.md)。
+本文已纳入 [DeepSeek 技术解析](/docs/ai/deepseek/)系列。页面会自动跳转，也可以[查看原章节入口](/docs/ai/llm-architecture/17-deepseek.html)。
