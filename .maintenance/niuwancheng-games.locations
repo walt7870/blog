@@ -1,0 +1,2 @@
+# 由 www.niuwancheng.cn 的 server 块引入。旧书签保留游戏名及查询参数。
+rewrite ^/static/files/webfile/games(?:/(index\.html|mahjong\.html|snake\.html|tetris\.html|match3\.html|divination\.html)?)?$ /blog/games/$1 redirect;
