@@ -1,5 +1,6 @@
 <script setup>
 import PredictionLab from '../../../.vitepress/theme/components/foundations/PredictionLab.vue'
+import SquareLossLab from '../../../.vitepress/theme/components/foundations/SquareLossLab.vue'
 </script>
 
 # 06. 怎样衡量预测好坏
@@ -35,6 +36,10 @@ import PredictionLab from '../../../.vitepress/theme/components/foundations/Pred
 乘 `0.5` 像是把同一张评分表上的所有分数打五折：两个模型谁高谁低不会变，零分的位置也不会变。它是人为选定的缩放系数，取 1 也能用来评分。这里选择一半，是因为后面求平方的变化率时会产生一个系数 2，二者刚好抵消，计算式会简洁一些。第 07 篇会展开这一步；现在只需知道，它统一缩放了分数。
 
 例如预测 3 元、目标 5 元，残差是 `-2`，平方为 4，单条损失就是 2。如果先固定 `b=0`，上面的式子就简化为 `L=0.5(wx-y)²`。括号里始终是“预测减目标”，只是把当前模型代入了同一套评分规则。
+
+把偏差的绝对值看作正方形边长，面积就是平方误差。调整下面的残差，比较 `-2` 与 `2`，再比较 `1` 与 `2`：两种方向的偏差得到相同面积，边长翻倍时面积变为四倍。深色三角形占正方形的一半，对应这里选用的半平方损失。
+
+<SquareLossLab />
 
 ## 多条记录怎样合成一个分数
 

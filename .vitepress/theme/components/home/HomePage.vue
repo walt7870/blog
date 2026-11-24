@@ -52,7 +52,7 @@ function openSearch() {
         <div class="hero-copy">
           <p class="sc-eyebrow"><span class="sc-pulse" aria-hidden="true"></span>工程实践知识库 · 持续更新</p>
           <h1 id="home-title" class="sc-title">稻草<span>小站</span></h1>
-          <p class="sc-lead">从协议、Linux、容器和数据库，到 Java、架构设计、AI 与语音工程。每个专题先讲清概念边界，再给出配置入口、典型场景和排查路径。</p>
+          <p class="sc-lead">这里是牛万成（万成，niuwancheng）的技术博客。从协议、Linux、容器和数据库，到 Java、架构设计、AI 与语音工程，每个专题先讲清概念边界，再给出配置入口、典型场景和排查路径。</p>
           <button type="button" class="hero-search" @click="openSearch">
             <Search :size="18" aria-hidden="true" />
             <span>搜索文章、命令或概念</span>

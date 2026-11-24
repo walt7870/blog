@@ -7,7 +7,7 @@ const svg = readdirSync(root).filter(name => name.endsWith('.svg')).map(name => 
   assert.ok(data.length <= 32 * 1024, `${name}超过32KiB`)
   return { name, bytes: data.length, gzipBytes: gzipSync(data).length }
 })
-assert.equal(svg.length, 12)
+assert.equal(svg.length, 13)
 assert.ok(svg.reduce((sum, asset) => sum + asset.bytes, 0) <= 180 * 1024)
 const video = statSync(new URL('video/gradient-learning-rate.mp4', root)).size
 const poster = statSync(new URL('video/gradient-poster.webp', root)).size

@@ -18,7 +18,7 @@
 | [Clash Verge 使用](./clash-verge.md) | 解释 Clash Verge 各菜单怎么用、系统代理和 TUN 如何选择 |
 | [运维与排查](./operations.md) | 说明日志、容量、证书、凭据、版本和故障排查闭环 |
 | [跨境链路慢与不稳定的诊断](./cross-border-diagnosis.md) | 服务器正常但体验忽快忽慢时，如何用证据收敛到链路问题，并用固定探针验证 |
-| [Hysteria2 落地与订阅编排](./hysteria2-practice.md) | QUIC 优先、TCP 兜底的双通道方案，以及账号自动化、批量下发和事故复盘 |
+| [Hysteria2 落地与订阅编排](./hysteria2-practice.md) | 双通道原理、测试部署、客户端导入、订阅下发与故障排查 |
 
 ## 整体架构
 

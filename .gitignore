@@ -18,6 +18,7 @@ dist-ssr
 
 # Large media should be published on external video platforms, not committed.
 public/**/*.mp4
+!public/ai/foundations/video/gradient-learning-rate.mp4
 public/**/*.mov
 public/**/*.m4v
 

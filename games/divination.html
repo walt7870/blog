@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>圣杯占卜 · 休闲一下</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="js/common.js"></script>
+    <script defer src="js/divination.js"></script>
+  </head>
+  <body class="divination">
+    <main class="shell">
+      <nav class="topline">
+        <a class="back-link" href="index.html">‹　休闲一下</a>
+      </nav>
+      <header class="page-heading">
+        <div><h1>圣杯占卜</h1></div>
+      </header>
+      <div class="play-layout">
+        <section class="stage" aria-label="圣杯占卜游戏区">
+          <div class="cup-table">
+            <canvas
+              id="cups"
+              width="560"
+              height="330"
+              aria-label="两枚木质筊杯"
+            ></canvas>
+            <h2 id="outcome">心中默念一事</h2>
+            <p id="reading">投下两杯，听一声落定。</p>
+          </div>
+        </section>
+        <section class="console" aria-label="圣杯占卜操作">
+          <div class="status-line">
+            <p id="status" role="status">准备就绪</p>
+          </div>
+          <div class="actions">
+            <button type="button" id="cast" class="primary">投掷筊杯</button
+            ><button type="button" id="resetBtn">收起结果</button>
+          </div>
+          <details class="rules">
+            <summary>玩法与操作</summary>
+            <p>
+              每次投出两枚筊杯。一平一凸为圣筊，两平为笑筊，两凸为阴筊。结果仅供娱乐。
+            </p>
+          </details>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

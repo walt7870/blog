@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>俄罗斯方块 · 休闲一下</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="js/common.js"></script>
+    <script defer src="js/tetris.js"></script>
+  </head>
+  <body class="tetris">
+    <main class="shell">
+      <nav class="topline">
+        <a class="back-link" href="index.html">‹　休闲一下</a>
+      </nav>
+      <header class="page-heading">
+        <div><h1>俄罗斯方块</h1></div>
+        <dl class="stats">
+          <div>
+            <dt>得分</dt>
+            <dd id="score">0</dd>
+          </div>
+          <div>
+            <dt>消行</dt>
+            <dd id="lines">0</dd>
+          </div>
+          <div>
+            <dt>等级</dt>
+            <dd id="level">1</dd>
+          </div>
+        </dl>
+      </header>
+      <div class="play-layout">
+        <section class="stage" aria-label="俄罗斯方块游戏区">
+          <div class="board-wrap block-board">
+            <canvas
+              id="board"
+              tabindex="0"
+              width="300"
+              height="600"
+              aria-label="俄罗斯方块棋盘"
+            ></canvas>
+          </div>
+        </section>
+        <section class="console" aria-label="俄罗斯方块操作">
+          <div class="status-line">
+            <p id="status" role="status">准备就绪</p>
+          </div>
+          <button type="button" id="play" class="primary">开始游戏</button>
+
+          <div class="next">
+            <span>下一块</span
+            ><canvas
+              id="next"
+              width="120"
+              height="120"
+              aria-label="下一块预览"
+            ></canvas>
+          </div>
+          <div class="actions move">
+            <button type="button" id="leftBtn" aria-label="左移">←</button
+            ><button type="button" id="rotateBtn">旋转</button
+            ><button type="button" id="rightBtn" aria-label="右移">→</button>
+          </div>
+          <div class="actions">
+            <button type="button" id="downBtn">下移</button
+            ><button type="button" id="dropBtn">直接落下</button
+            ><button type="button" id="resetBtn">重置</button>
+          </div>
+          <details class="rules">
+            <summary>玩法与操作</summary>
+            <p>
+              填满一行即可消除，每行得当前等级 × 100
+              分，每消十行升一级。左右移动，向下软降，向上或空格旋转，回车直接落下，P
+              暂停。
+            </p>
+          </details>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

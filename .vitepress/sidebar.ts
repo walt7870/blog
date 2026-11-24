@@ -27,6 +27,25 @@ export const sidebar: DefaultTheme.Sidebar = {
   ],
 
 
+  // 阅读笔记
+  '/docs/reading/': [
+    {
+      text: '阅读笔记',
+      collapsed: false,
+      items: [
+        { text: '阅读路径', link: '/docs/reading/' },
+        {
+          text: '个人管理与关系',
+          collapsed: false,
+          items: [
+            { text: '高效能人士的七个习惯', link: '/docs/reading/2022-07-31/高效能人士的7个习惯' },
+            { text: '被讨厌的勇气', link: '/docs/reading/2026-11-06/被讨厌的勇气' },
+          ],
+        },
+      ],
+    },
+  ],
+
   // 网络代理
   '/docs/network-proxy/': [
     {
@@ -209,6 +228,17 @@ export const sidebar: DefaultTheme.Sidebar = {
         { text: '职业发展与进阶', link: '/docs/embedded/career' },
       ]
     }
+  ],
+
+  '/docs/latest-tech/': [
+    {
+      text: '最新技术', collapsed: false,
+      items: [
+        { text: '栏目导读', link: '/docs/latest-tech/' },
+        { text: 'Harness²：改进智能体工作方式', link: '/docs/latest-tech/harness2' },
+        { text: 'DeepInfer：大模型推理执行', link: '/docs/ai/deepseek/10-deepinfer' },
+      ],
+    },
   ],
 
   '/docs/ai/': [

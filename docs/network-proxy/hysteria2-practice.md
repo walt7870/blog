@@ -2,6 +2,8 @@
 
 [跨境链路诊断](./cross-border-diagnosis.md)说明了怎样验证上传停顿，而不是仅凭延迟选择协议。本页讨论通过对照实验后的一种部署：Hysteria2 承载适合 QUIC 的流量，保留 TCP 通道，并将账号与订阅变更作为一次可检查、可恢复的发布。普通流代理不能直接等同于 IP 层 TCP-over-TCP 隧道。
 
+从订阅下发和客户端导入开始，可按需展开独立测试部署；后文说明回程、带宽和故障处理。示例使用占位地址与独立测试机，不直接覆盖现有服务。2026 年 11 月 3 日核对的 Hysteria 发行版为 `v2.13.0`，Mihomo 为 `v1.19.33`；安装前仍需检查发行说明、安全公告及客户端兼容性。
+
 ## 方案取舍
 
 | 通道 | 核心约束 | 适合的判断条件 |
@@ -26,6 +28,177 @@ QUIC 对可靠流分别排序和交付，减少跨流字节排序等待，但流
 ![Hysteria2 与 TCP 双通道及独立订阅控制面](/network-proxy/hysteria2-architecture.svg)
 
 应用流量进入 Mihomo，规则可选择 DIRECT，也可选择 `PROXY`。故障切换组为新连接选择可用通道；两条通道在远端分别终止，再访问目标。订阅发布只传递配置，不是业务请求的中转站。下面以已有 Trojan/TLS 服务作为完整可引用的 TCP 兜底；已有 Shadowsocks/WebSocket 部署可保留，但必须独立验证插件配置。
+
+## 订阅怎么下发
+
+![个人订阅从生成到使用](/network-proxy/v2-subscription-flow.svg)
+
+1. **创建账号**：为每位使用者准备独立凭据，分别登记主、备用线路。先备份现有配置，避免修改覆盖其他账号。
+2. **生成并检查**：生成包含节点、`PROXY` 组和规则的个人 YAML；用目标内核检查格式、组名和节点引用，并核对认证配置。
+3. **发布并交付**：将该用户的 YAML 发布到受控 HTTPS 订阅地址，回读确认内容正确；通过私密渠道将个人链接交给对应使用者。链接及其内容都含凭据，不发到群公告或公开仓库。
+4. **导入并验收**：使用者在客户端导入链接、更新并选中配置；管理员和使用者确认实际网页及业务访问。更新成功仅代表配置已下载，仍要检查是否生效。
+
+变更失败时，先确认账号、认证和订阅各自完成到哪一步，再恢复相应的受限备份。泄漏的链接或密码需要撤销和轮换，不能直接恢复已泄漏凭据。批量变更与回滚见[账号自动化与下发](#账号自动化与下发)。
+
+## 选择客户端并导入
+
+| 客户端 | 系统 | 本页 Mihomo YAML | 操作入口 |
+| --- | --- | --- | --- |
+| Clash Verge Rev | Windows、macOS、Linux | 支持，需使用支持 Hysteria2 的 Mihomo 内核 | 配置页导入订阅，更新后选为当前配置 |
+| FlClash | Windows、macOS、Linux、Android | 面向 Clash/Mihomo 配置；以实际版本和导入校验为准 | 添加配置时选择 URL，下载后启用 |
+| sing-box 官方客户端 | Windows、macOS、Linux、Android、iOS 等 | 配置格式不同，不能直接套用本页 YAML | 使用 sing-box 格式配置或由管理端提供兼容订阅 |
+| Hysteria 官方客户端 | 多平台命令行 | 使用自己的配置格式，不能导入整份 Mihomo YAML | 按官方客户端配置连接单个 Hysteria2 服务 |
+
+客户端版本和菜单可能变化，先确认应用实际使用的内核；旧版 Clash 不支持 Hysteria2 节点时，整份配置可能无法加载。不要把私人链接提交给不受信任的订阅转换网站。
+
+### Clash Verge Rev 操作顺序
+
+1. 安装并打开 [Clash Verge Rev](https://www.clashverge.dev/)，确认内核已经启动。
+2. 打开**配置**页，在订阅输入框粘贴个人链接并导入；等待下载完成，选择这份配置。已有订阅时使用其更新操作，不要重复创建多个副本。
+3. 打开**代理**页，查看 `PROXY` 组及其中的 HY2、备用节点；按配置使用自动选择或手动选择。保持规则模式。
+4. 打开**系统代理**，用浏览器访问测试目标；查看连接记录中的规则与节点，再测试实际业务上传。命令行或不遵循系统代理的应用可能需要单独设置本机代理。
+5. 订阅变更后在配置页更新并确认当前配置仍被选中；链接失效联系管理员重新签发。需要接管更多应用时再评估 TUN 与现有企业 VPN 的路由冲突。
+
+导入失败先检查链接能否获取、是否为 Mihomo YAML，以及内核版本和日志；节点出现但无法访问时，检查证书名称、账号、UDP 连通性与命中规则。详细说明见 [Clash Verge 客户端](./clash-verge.md)。
+
+## 独立测试部署
+
+下面保留从零部署的配置示例。实际已有服务时先对照现状，不直接覆盖；现网使用 HTTP 认证时不能套用静态账号配置。
+
+<details>
+<summary>展开服务器安装与客户端配置</summary>
+
+### 1. 准备测试环境
+
+在服务器执行，先确认系统架构、已有端口和服务，再准备域名、证书及防火墙。以下以 UDP `8443` 测试，避免直接占用已有 `443`；客户端也必须使用相同端口。
+
+```bash
+uname -m
+systemctl --version | head -1
+sudo ss -lunp | grep ':8443 ' || true
+sudo ss -lntp | grep ':443 ' || true
+```
+
+在云安全组和主机防火墙放行测试用 UDP `8443`。域名 `proxy.example.com` 需解析到测试机公网地址，证书的名称也须覆盖该域名。证书申请、续期及权限检查见[证书申请与续期](./certificate.md)。多网卡机器先核对 `ip addr`、`ip rule` 和 `ip route get`，再在两端抓包验证回程，不能仅凭超时就修改路由。
+
+### 2. 安装并配置 Hysteria2
+
+从 [Hysteria 官方发行页](https://github.com/HyNetwork/hysteria/releases)选择与系统架构匹配的 `v2.13.0` 文件和校验信息，核对来源及摘要后安装；不要把未知来源的二进制直接放入生产路径。以 Linux x86-64 为例，在下载目录执行：
+
+```bash
+# 已下载并校验 hysteria-linux-amd64 后执行
+sudo install -m 755 hysteria-linux-amd64 /usr/local/bin/hysteria
+/usr/local/bin/hysteria version
+sudo install -d -m 700 /etc/hysteria /etc/hysteria/certs
+```
+
+将证书链和私钥通过受控方式放入下列路径。创建 `/etc/hysteria/config.yaml`，用独立随机密码替换占位值；配置和私钥不能提交到仓库，也不能放进订阅发布目录。
+
+```yaml
+listen: :8443
+tls:
+  cert: /etc/hysteria/certs/fullchain.pem
+  key: /etc/hysteria/certs/privkey.pem
+auth:
+  type: userpass
+  userpass:
+    test01: REPLACE_WITH_RANDOM_PASSWORD
+```
+
+将文件设为 root 可读，先以前台方式启动以观察报错。此命令持续运行，按 `Ctrl-C` 结束；如果端口已被占用或证书不可读，修复后再继续。
+
+```bash
+sudo chmod 600 /etc/hysteria/config.yaml /etc/hysteria/certs/privkey.pem
+sudo /usr/local/bin/hysteria server -c /etc/hysteria/config.yaml
+```
+
+验证前台启动后，创建 `/etc/systemd/system/hysteria-v2.service`：
+
+```ini
+[Unit]
+Description=Hysteria2 test server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/hysteria server -c /etc/hysteria/config.yaml
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now hysteria-v2
+sudo systemctl status hysteria-v2 --no-pager
+sudo journalctl -u hysteria-v2 -n 50 --no-pager
+sudo ss -lunp | grep ':8443 '
+```
+
+该示例以 root 运行以便说明文件权限；投入长期使用时应设置专用服务身份和最小文件权限，限制远端可访问的内部网络。`active` 只证明进程存在，还需要从客户端验证认证和业务访问。静态 `userpass` 修改后需安排重启，现有连接会中断；证书续期后检查新连接取得的证书与到期时间。
+
+### 3. 配置客户端与备用节点
+
+先按 [systemd 部署](./server-systemd.md)准备独立 Trojan/TLS 备用服务。下面是 Mihomo 本地测试配置的完整骨架，`test01` 与服务端账号一致，两个密码各自替换。Trojan 示例只承诺 TCP 兜底；已有 Shadowsocks/WebSocket 应保留其原有已验证节点及插件配置。
+
+```yaml
+mixed-port: 7890
+bind-address: 127.0.0.1
+allow-lan: false
+mode: rule
+proxies:
+  - name: HY2
+    type: hysteria2
+    server: proxy.example.com
+    port: 8443
+    password: 'test01:REPLACE_WITH_RANDOM_PASSWORD'
+    sni: proxy.example.com
+    skip-cert-verify: false
+  - name: TCP
+    type: trojan
+    server: proxy.example.com
+    port: 443
+    password: REPLACE_WITH_TROJAN_PASSWORD
+    sni: proxy.example.com
+    skip-cert-verify: false
+    udp: false
+proxy-groups:
+  - name: PROXY
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 60
+    lazy: false
+    expected-status: 204
+    proxies: [HY2, TCP]
+rules:
+  - DOMAIN-SUFFIX,internal.example,DIRECT
+  - MATCH,PROXY
+```
+
+在测试客户端导入配置，确认实际内核支持 `hysteria2` 和上述策略字段。`internal.example` 仅作规则示意，需按实际内网域名和 DNS 调整。不要用 `skip-cert-verify: true` 绕过证书错误；应修复域名、证书链和系统时间。
+
+</details>
+
+## 实际请求与切换验收
+
+在客户端机器执行，替换为自己控制的 HTTPS 测试目标。显式清除绕过代理的设置，以免请求直接出去：
+
+```bash
+curl --proxy http://127.0.0.1:7890 --noproxy '' \
+  --connect-timeout 5 --max-time 30 -I https://example.com/
+```
+
+在连接记录核对规则、选中节点和实际出口，再用浏览器完成页面加载与搜索，用实际业务接口完成一次上传。对照相同文件、目标、客户端和网络，多轮记录完成率、耗时和失败阶段；上行、下行分别测量。204 探测、进程状态、订阅 HTTP 200 都不能单独证明业务可用。
+
+选定测试窗口后，停止测试机的 `hysteria-v2`，等待探测并确认**新连接**选中 TCP，恢复服务后再次验证新连接。已有上传可能失败，不能盲目重试非幂等操作。最后用错误密码验证认证拒绝，再恢复测试凭据。若 UDP 被网络阻断，检查客户端与服务器抓包、安全组和回程；若代理握手成功而目标返回 401，则继续检查目标业务认证。
+
+## 认证与变更边界
+
+服务端采用 HTTP 认证时，Hysteria2 在认证阶段调用认证服务；认证服务、凭据存储和订阅生成是额外依赖，需独立验证超时、拒绝和恢复行为。静态 `userpass` 示例不能描述这种部署，也不能用只解析 `userpass` 的旧脚本判断 HTTP 认证的密码是否一致。新增账号若分步写入备用线路、认证服务和订阅，部分失败可能留下半成品，应先识别已完成的阶段再恢复，不能假定自动回滚。具体认证接口以运行版本的官方文档及实际实现为准。
+
+双通道能为不同网络条件提供选择，但故障检测、真实业务验证和凭据生命周期仍需共同完成。下面继续检查多网卡回程、路径 MTU 和批量发布。
 
 ## 服务端要点
 
@@ -76,81 +249,6 @@ quic:
 
 Mihomo 支持 `up: '16'`（默认 Mbps），也支持 `up: '16 Mbps'`。遇到字段未生效，先查运行内核是否加载了该份订阅，而不是断言带单位字符串都无效。声明值应低于路径可持续能力；无声明时也可正常运行，但传输行为不同。服务端带宽限制的覆盖范围随模式而异，不能把它当成所有算法和全部用户的统一总限速。
 
-### 完整示例（占位值）
-
-```yaml
-listen: 192.0.2.12:443           # 替换为实际本地入口地址
-tls:
-  cert: /etc/hysteria/certs/fullchain.pem
-  key: /etc/hysteria/certs/privkey.pem
-obfs:
-  type: salamander
-  salamander:
-    password: REPLACE_WITH_OBFS_PASSWORD
-auth:
-  type: userpass
-  userpass:
-    user01: REPLACE_WITH_UNIQUE_PASSWORD
-```
-
-这是独立 Hysteria2 服务端的完整最小起点，配置语法不适用于 sing-box 入站。需先安装并固定选定版本，核对 `hysteria version`、`hysteria server --help`、实际 unit 的配置路径、运行身份和证书读取权限。证书安装与续期机制见 [证书页](./certificate.md)，但其 sing-box 重启命令不能原样套用；Hysteria2 的文件证书在握手时读取，仍要验证新连接看到新证书。
-
-示例省略 masquerade，不配置不受控的 HTTPS 后端，更不关闭证书验证。若不启用混淆且需要展示静态内容，可按实际用途另配文件或字符串模式。修改静态 `userpass` 后，本流程按重启应用处理，既有连接会中断；自动化仅在有效配置变化时重启，之后验证新旧凭据，而不是仅检查进程状态。
-
-## 订阅模板
-
-以下是完整 Mihomo 本地配置起点。TCP 兜底依赖已按 [systemd](./server-systemd.md) 或 [Docker](./server-docker.md) 部署的 Trojan 服务；两服务可使用相同数字端口，因为这里分别监听 UDP 与 TCP。两份配置中的密码分别替换，证书覆盖 `proxy.example.com`。
-
-```yaml
-mixed-port: 7890
-bind-address: 127.0.0.1
-allow-lan: false
-mode: rule
-log-level: info
-
-proxies:
-- name: user01-HY2
-  type: hysteria2
-  server: 203.0.113.10            # 对外网卡对应的公网 IP
-  port: 443
-  password: user01:REPLACE_WITH_UNIQUE_PASSWORD
-  sni: proxy.example.com
-  obfs: salamander
-  obfs-password: REPLACE_WITH_OBFS_PASSWORD
-  up: '16 Mbps'
-  down: '30 Mbps'
-  skip-cert-verify: false
-- name: user01-TCP
-  type: trojan
-  server: proxy.example.com
-  port: 443
-  password: REPLACE_WITH_TROJAN_PASSWORD
-  sni: proxy.example.com
-  skip-cert-verify: false
-  udp: false
-
-proxy-groups:
-- name: PROXY
-  type: fallback
-  url: https://www.gstatic.com/generate_204
-  interval: 60
-  lazy: false
-  expected-status: 204
-  proxies:
-  - user01-HY2
-  - user01-TCP
-
-rules:
-- DOMAIN-SUFFIX,internal.example,DIRECT
-- MATCH,PROXY
-```
-
-`fallback` 按候选顺序选可用节点，`lazy: false` 让未使用时也定期探测。204 探测只证明该目标的当前探测通过，不证明上传或长连接正常，60 秒间隔也不是固定的业务恢复时长。内部域名的 DNS 需要另行配置，DIRECT 规则不会创建企业 DNS。
-
-订阅不加入未经运行版本确认的连接中断字段。组切换主要影响后续连接，已有连接需要通过客户端连接管理按需关闭；即使某版本能自动中断，也只是断开，不会重放业务。上传请求需应用自行处理幂等和重试。示例 TCP 兜底不支持 UDP 业务，不能由 TCP 代理探测通过推导 UDP 也能回退。
-
-例如中转 API 原来命中 DIRECT，切换后仍需在连接记录里确认命中 `PROXY` 和实际节点，再按完整上传探针验收；不能因组名改了就写成问题已解决。
-
 ## 速率与容量
 
 出口容量按同时活跃的负载估计。例如 150 Mbit/s 出口上，5 个持续下载各请求 30 Mbit/s，名义需求已经占满出口，还没有给协议开销、重传和其他业务留余量。20 个账号中只有一个活跃，与5个持续下载是完全不同的容量场景。
@@ -182,25 +280,6 @@ rules:
 | 备份被发布 | 服务端配置进入订阅目录 | 通配符恢复把含凭据文件一并复制 | 立即撤下并处理缓存，按可能泄漏轮换凭据；访问日志没有下载记录不能证明未泄漏 |
 | 长连接留在兜底 | QUIC 恢复后业务仍走 TCP | 组选择恢复不迁移已有连接 | 确认连接实际节点，按业务窗口关闭旧连接并验证应用重试；只在必要时重启服务 |
 | 测试中连接中断 | 复验结果反复变化 | 并发写入或重启改变测试条件 | 对发布使用互斥锁和版本校验，记录操作者与变更时间；日志检查不能代替互斥 |
-
-## 客户端兼容性
-
-| 客户端内核 | 是否支持 hysteria2 | 说明 |
-| --- | --- | --- |
-| Mihomo，如 Clash Verge Rev 所用内核 | 支持 | 本页 YAML 以此为例，仍需核对实际版本 |
-| 官方 Hysteria2、兼容的 sing-box | 支持 | 使用各自配置格式，不能导入本页整份 YAML |
-| 原版 Clash、Clash Premium 等旧内核 | 不支持该节点类型 | 不能向它们统一下发本模板；GUI 名字不足以判断运行内核 |
-
-下发前要确认所有使用者的客户端。不支持的客户端不是“少一个节点”，而是原本可用的订阅也加载不了。
-
-## 验收清单
-
-- 同一探针经 QUIC 通道和 TCP 通道各跑多轮，比较完成率和耗时分布。
-- 两端配置与实际算法选择一致，上传和下载分别测量；不以 `tx` 非零代替吞吐验收。
-- `PROXY` 组当前选中 HY2 节点；人为停止服务后能回落到兜底节点，恢复后新连接回到 HY2。
-- 已有连接中断后的应用行为符合预期，非幂等上传不会被盲目重复提交。
-- 订阅链接 HTTP 返回 200，且订阅目录里没有备份或服务端配置文件。
-- 未变化的候选配置不会重复重启，失败阶段可恢复，恢复不会重新启用泄漏凭据。
 
 ## 适用边界
 

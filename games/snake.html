@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>贪吃蛇 · 休闲一下</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="js/common.js"></script>
+    <script defer src="js/snake.js"></script>
+  </head>
+  <body class="snake">
+    <main class="shell">
+      <nav class="topline">
+        <a class="back-link" href="index.html">‹　休闲一下</a>
+      </nav>
+      <header class="page-heading">
+        <div><h1>贪吃蛇</h1></div>
+        <dl class="stats">
+          <div>
+            <dt>得分</dt>
+            <dd id="score">0</dd>
+          </div>
+          <div>
+            <dt>最高分</dt>
+            <dd id="best">0</dd>
+          </div>
+        </dl>
+      </header>
+      <div class="play-layout">
+        <section class="stage" aria-label="贪吃蛇游戏区">
+          <div class="board-wrap snake-board">
+            <canvas
+              id="snakeCanvas"
+              tabindex="0"
+              width="600"
+              height="600"
+              aria-label="贪吃蛇棋盘"
+            ></canvas>
+          </div>
+        </section>
+        <section class="console" aria-label="贪吃蛇操作">
+          <div class="status-line">
+            <p id="status" role="status">准备就绪</p>
+          </div>
+          <button type="button" id="play" class="primary">开始游戏</button>
+
+          <div class="field">
+            <label for="speed">起步速度</label
+            ><select id="speed">
+              <option value="360">慢速 · 练习</option>
+              <option value="280" selected>中速 · 标准</option>
+              <option value="200">快速 · 挑战</option>
+              <option value="130">极速 · 专家</option>
+            </select>
+          </div>
+          <p id="buff" class="buff">中速 · 苹果</p>
+          <div class="pad" aria-label="方向控制">
+            <button data-dir="up" aria-label="向上">↑</button
+            ><button data-dir="left" aria-label="向左">←</button
+            ><button data-dir="down" aria-label="向下">↓</button
+            ><button data-dir="right" aria-label="向右">→</button>
+          </div>
+          <div class="actions">
+            <button type="button" id="boostBtn">快走一步</button
+            ><button type="button" id="resetBtn">重置</button>
+          </div>
+          <details class="rules">
+            <summary>玩法与操作</summary>
+            <p>
+              吃到食物得分并长大。苹果加 10 分，礼盒加 30 至 80
+              分，骷髅缩短蛇身。闪电加速，乌龟减速，盾牌可暂时穿过边墙和蛇身。方向键或
+              WASD 转向，空格前进一步，P 暂停。
+            </p>
+          </details>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

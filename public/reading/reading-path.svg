@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-labelledby="t d">
+  <title id="t">个人管理与关系阅读路径</title>
+  <desc id="d">先整理目标和协作，再处理评价压力，最后回到一次可观察的实践。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#607568"/></marker>
+    <style>
+      text{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;letter-spacing:0;fill:#253c30}
+      .title{font-size:28px;font-weight:650}.eyebrow{font-size:14px;font-weight:600;letter-spacing:1px;fill:#607568}
+      .label{font-size:22px;font-weight:650}.body{font-size:17px;fill:#52685b}.small{font-size:15px;fill:#607568}
+      .line{fill:none;stroke:#607568;stroke-width:2.5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1120" height="520" fill="#fbfcfa"/>
+  <rect x="32" y="28" width="1056" height="464" rx="10" fill="#f2f7f3" stroke="#d5e2d9"/>
+  <text x="64" y="72" class="eyebrow">READING ROUTE / PERSONAL MANAGEMENT</text>
+  <text x="64" y="112" class="title">从把事情排顺，到把评价放回边界</text>
+  <text x="64" y="144" class="body">两本书回答同一个协作问题的两面：怎样行动，怎样在不控制他人的前提下继续行动。</text>
+  <path d="M456 262H592" class="line"/>
+  <path d="M824 356V410H704" class="line"/>
+  <path d="M416 410H312V356" class="line"/>
+  <g>
+    <rect x="64" y="198" width="392" height="158" rx="8" fill="#e9f4ee" stroke="#397657" stroke-width="1.6"/>
+    <text x="88" y="228" class="eyebrow">01 · 组织行动</text>
+    <text x="88" y="264" class="label">七个习惯</text>
+    <text x="88" y="296" class="body">目标、优先级、倾听与共同解题</text>
+    <text x="88" y="326" class="small">先把“要交付什么”说清楚</text>
+  </g>
+  <g>
+    <rect x="592" y="198" width="392" height="158" rx="8" fill="#edf3fb" stroke="#739bbf" stroke-width="1.6"/>
+    <text x="616" y="228" class="eyebrow">02 · 处理关系压力</text>
+    <text x="616" y="264" class="label">被讨厌的勇气</text>
+    <text x="616" y="296" class="body">课题分离、自我接纳与共同体贡献</text>
+    <text x="616" y="326" class="small">再把“谁要承担什么”分清楚</text>
+  </g>
+  <g>
+    <rect x="312" y="410" width="512" height="54" rx="7" fill="white" stroke="#a6b9ad" stroke-width="1.4"/>
+    <text x="336" y="444" class="label" style="font-size:19px">03 · 只改一个动作，观察结果与边界</text>
+  </g>
+  <text x="64" y="482" class="small">实践例：明确验收条件 → 说明风险与替代方案 → 记录返工、决定和可持续节奏</text>
+</svg>

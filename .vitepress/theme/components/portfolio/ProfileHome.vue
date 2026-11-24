@@ -34,10 +34,13 @@ const domainCounts = categories.slice(1).map(category => ({
 const strengths = [
   { title: '技术管理与系统架构', icon: Layers3, tone: 'blue', text: '在思为科技承担后端负责人、架构设计与团队管理工作，围绕营销云业务划分服务边界，推进微服务与云原生改造；近期项目中建设代码治理、持续集成与发布流程。' },
   { title: '全栈开发与产品建设', icon: Code2, tone: 'violet', text: '覆盖前端工作台、后端服务、数据与消息链路，以及桌面和移动端适配，处理权限、状态一致性、数据恢复和跨端交互等贯穿系统的问题。' },
-  { title: 'AI 应用与工程化', icon: BrainCircuit, tone: 'green', text: '在科大讯飞参与行业 AI 方案与私有化项目，近期延伸至 AI 能力云平台、语音 SDK 和模型服务，连接模型能力、业务系统和不同运行环境。' },
+  { title: '语音 AI 与实时交互', icon: BrainCircuit, tone: 'green', text: '围绕语音识别、合成、声纹和说话人处理，参与流式会话、断句、热词与延迟分析；将模型服务接入会议转写和实时语音应用，并通过问题音频与回归样本验证变化。' },
+  { title: '跨端 SDK 与私有化交付', icon: Code2, tone: 'violet', text: '参与 Android、HarmonyOS 语音 SDK 的接口对齐、模型资源集成与设备验证，也覆盖服务器及 Windows 环境的模型服务、授权、打包和接入文档。' },
+  { title: '评测与质量工程', icon: Layers3, tone: 'blue', text: '围绕测试集、参考文本和结果口径组织语音质量评测，结合 CER、WER、延迟与并发测试定位问题；区分失败样本、实验结果和实际交付范围。' },
+  { title: '云平台与研发基础设施', icon: GitFork, tone: 'green', text: '参与多服务平台的接口、数据与消息链路建设，覆盖容器部署、持续集成、日志追踪、数据库排查以及发布回滚。' },
   { title: 'AI Agent 协作开发', icon: Bot, tone: 'orange', text: '把 Claude Code、Codex 等 Coding Agent 纳入十几个项目的日常交付：仓库规则约束生产操作，交接文档支撑多会话接力，测试、真机与线上回读分级验证，发布与对外发送按单次授权执行。' },
 ];
-const stack = [['服务端', ['Java / Spring Cloud', 'Go', 'Rust']], ['前端与跨端', ['Vue / TypeScript', 'Flutter', '原生桥接']], ['数据与消息', ['MySQL', 'PostgreSQL', 'Redis', 'RocketMQ']], ['工程平台', ['Docker', 'Kubernetes', 'GitLab CI']]] as const;
+const stack = [['服务端', ['Java / Spring Cloud', 'Go', 'Rust', 'Python']], ['前端与跨端', ['Vue / TypeScript', 'Flutter', 'Android', 'HarmonyOS', '原生桥接']], ['语音与模型', ['ASR', 'TTS', 'VAD', '声纹', '说话人分离', '音频鉴伪']], ['接口与评测', ['HTTP / WebSocket', 'CER / WER', '延迟与并发测试']], ['数据与消息', ['MySQL', 'PostgreSQL', 'Redis', 'RocketMQ']], ['工程平台', ['Docker', 'Kubernetes', 'GitLab CI', 'Linux', 'GPU / 昇腾']], ['自动化与协作', ['飞书开放平台', 'MCP', 'Coding Agent']]] as const;
 const topics = [
   { title: 'AI 工程', description: '模型接入、Agent、RAG 与语音工程', path: '/docs/ai/' },
   { title: '架构设计', description: '领域建模、服务边界与系统演进', path: '/docs/design/architecture/' },
@@ -130,7 +133,7 @@ const shot = (id?: string) => withBase(`/projects/screenshots/${id}.webp`);
       </section>
 
       <section class="block" aria-labelledby="strength-title">
-        <header class="sc-head"><h2 id="strength-title"><span class="sc-idx">03</span>能力与技术栈</h2></header>
+        <header class="sc-head"><h2 id="strength-title"><span class="sc-idx">03</span>能力与技术栈</h2><a v-if="showKnowledge" :href="withBase('/profile/capabilities')">能力集汇总 <ArrowRight :size="15" aria-hidden="true" /></a></header>
         <div class="strengths">
           <div v-for="s in strengths" :key="s.title" class="strength" :data-tone="s.tone">
             <span class="strength-icon"><component :is="s.icon" :size="22" aria-hidden="true" /></span>

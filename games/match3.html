@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>开心消消乐 · 休闲一下</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="js/common.js"></script>
+    <script defer src="js/match3.js"></script>
+  </head>
+  <body class="match3">
+    <main class="shell">
+      <nav class="topline">
+        <a class="back-link" href="index.html">‹　休闲一下</a>
+      </nav>
+      <header class="page-heading">
+        <div><h1>开心消消乐</h1></div>
+        <dl class="stats">
+          <div>
+            <dt>关卡</dt>
+            <dd id="level">1</dd>
+          </div>
+          <div>
+            <dt>得分</dt>
+            <dd id="score">0</dd>
+          </div>
+          <div>
+            <dt>余步</dt>
+            <dd id="moves">25</dd>
+          </div>
+          <div>
+            <dt>目标</dt>
+            <dd id="target">2000</dd>
+          </div>
+        </dl>
+      </header>
+      <div class="play-layout">
+        <section class="stage" aria-label="开心消消乐游戏区">
+          <div
+            class="board-wrap board8"
+            id="board"
+            role="group"
+            aria-label="水果棋盘"
+          ></div>
+        </section>
+        <section class="console" aria-label="开心消消乐操作">
+          <progress
+            id="progress"
+            max="1"
+            value="0"
+            aria-label="关卡得分进度"
+          ></progress>
+          <p id="goalText" class="goal-text" role="status"></p>
+          <p id="combo" class="combo-text" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" id="hintBtn">提示一步</button
+            ><button type="button" id="shuffleBtn">换新盘</button
+            ><button type="button" id="restartBtn">重玩本关</button
+            ><button type="button" id="nextBtn" class="primary">下一关</button>
+          </div>
+          <details class="rules">
+            <summary>玩法与操作</summary>
+            <p>
+              点选两个相邻水果，横竖连成三个才能交换，每次有效交换用一步。四连生成条纹，五连生成清屏星，交叉可生成范围炸弹。无可走步会自动换盘。
+            </p>
+          </details>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

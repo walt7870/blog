@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { RotateCcw } from '@lucide/vue'
 import { samples, evaluate, format } from './math.mjs'
+import { withBase } from 'vitepress'
 const w = ref(0), b = ref(0)
 const result = computed(() => evaluate(w.value, b.value))
 const px = x => 48 + x / 4 * 464
@@ -10,6 +11,10 @@ const py = y => 264 - y / 14 * 224
 
 <template>
   <section class="prediction-lab" aria-label="运费预测实验">
+    <div class="sample-focus">
+      <div class="instrument" aria-hidden="true"><img :src="withBase('/ai/foundations/parameter-instrument.svg')" alt="" width="360" height="220" loading="lazy" /><div class="instrument-scale"><span>w 0</span><div class="track"><i :style="{ left: `${w / 3 * 100}%` }"></i></div><span>3</span></div></div>
+      <div class="sample-reading"><span>观察 2 千克的包裹</span><strong>{{ format(w) }} × 2 + {{ format(b) }} = {{ format(w * 2 + b) }} 元</strong><span>目标 5 元 · 残差 {{ format(w * 2 + b - 5) }} 元</span></div>
+    </div>
     <svg viewBox="0 0 560 304" role="img" aria-label="三条教学样本、当前预测线与残差">
       <path d="M48 24V264H528" fill="none" stroke="var(--vp-c-text-3)" />
       <g v-for="v in [0, 4, 8, 12]" :key="v"><line x1="48" x2="520" :y1="py(v)" :y2="py(v)" stroke="var(--vp-c-divider)" /><text x="38" :y="py(v) + 5" text-anchor="end">{{ v }}</text></g>
@@ -25,6 +30,7 @@ const py = y => 264 - y / 14 * 224
 
 <style scoped>
 .prediction-lab { margin: 24px 0; padding: 16px 0; border-block: 1px solid var(--vp-c-divider); }
+.sample-focus { display: flex; align-items: center; gap: 16px; background: var(--vp-c-bg-soft); padding: 8px 16px; }.sample-focus .instrument { display: block; width: min(36%, 180px); flex: none; }.instrument img { display: block; width: 100%; height: auto; }.sample-focus .instrument-scale { display: flex; align-items: center; gap: 8px; margin: -8px 8px 4px; }.instrument-scale span { font-size: 11px; color: var(--vp-c-text-2); }.sample-focus .track { display: block; position: relative; height: 2px; flex: 1; background: var(--vp-c-divider); }.track i { position: absolute; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: #287658; transform: translate(-50%, -50%); }.sample-focus .sample-reading { display: grid; gap: 6px; min-width: 0; }.sample-reading span { color: var(--vp-c-text-2); font-size: 14px; }.sample-focus strong { font-size: 18px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 svg { display: block; width: 100%; overflow: visible; font: 14px var(--vp-font-family-base); fill: var(--vp-c-text-2); }
 .knobs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 18px 0; }
 label { display: grid; grid-template-columns: 1fr 40px; gap: 8px; font-size: 14px; } input { grid-column: 1; width: 100%; accent-color: var(--vp-c-brand-1); min-height: 36px; } output { grid-column: 2; grid-row: 2; align-self: center; text-align: right; font-variant-numeric: tabular-nums; }

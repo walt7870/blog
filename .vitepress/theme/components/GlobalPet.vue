@@ -21,7 +21,7 @@ const messages = [
   '先同步认知，再异步推进。',
 ]
 
-const gameUrl = 'https://niuwancheng.cn/static/files/webfile/games/index.html'
+const gameUrl = withBase('/games/')
 
 const route = useRoute()
 const index = ref(0)

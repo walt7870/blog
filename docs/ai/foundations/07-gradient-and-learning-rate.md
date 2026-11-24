@@ -3,6 +3,7 @@ import FoundationVideo from '../../../.vitepress/theme/components/foundations/Fo
 import { gradientVideo } from '../../../.vitepress/theme/components/foundations/video-catalog.mjs'
 import LossLandscape from '../../../.vitepress/theme/components/foundations/LossLandscape.vue'
 import FoundationFigure from '../../../.vitepress/theme/components/foundations/FoundationFigure.vue'
+import SingleStepLab from '../../../.vitepress/theme/components/foundations/SingleStepLab.vue'
 </script>
 
 # 07. 梯度与学习率
@@ -79,6 +80,10 @@ dL/dw = (wx-y) × x
 学习率取 `0.1`，改动量为 `-0.1×(-4)=+0.4`，所以新参数 `w'=1.4`。这里撇号表示“更新后的”，不是另一个要求导的符号。新预测是 `1.4×2=2.8`，再按原来的规则评分，得到 `0.5×(2.8-4)²=0.72`，确实比 2 小。
 
 如果把学习率改为 `1`，这次就会增加 4，得到 `w'=5`。新预测为 10，损失升至 `0.5×(10-4)²=18`。方向起初正确，却一步越过了最低处 `w=2`，走得太远。
+
+从同一起点试这两种学习率。红点是实际更新后的参数与损失；虚线只连接两个落点，不表示程序沿途做了额外更新。
+
+<SingleStepLab />
 
 这就是为什么“知道下坡方向”还不够。梯度描述脚边的坡，学习率影响下一步落点；落点好不好，要重新计算损失。`0.1` 只是在这个例子里合适，换一种模型或数据尺度，还需要重新选择。
 

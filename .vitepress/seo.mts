@@ -2,8 +2,10 @@ import MarkdownIt from 'markdown-it';
 import { createContentLoader } from 'vitepress';
 import type { HeadConfig, PageData } from 'vitepress';
 
-export const siteUrl = 'https://niuwancheng.cn/blog/';
-export const siteDescription = '稻草小站：面向工程实践的技术知识库，涵盖人工智能与语音、开发语言、系统架构、云原生、数据工程及项目实践。';
+// The public server redirects the bare domain to www. Keep every discovery
+// signal on the final URL so crawlers do not have to reconcile two hosts.
+export const siteUrl = 'https://www.niuwancheng.cn/blog/';
+export const siteDescription = '牛万成（万成，niuwancheng）的个人技术博客稻草小站，记录人工智能与语音、开发语言、系统架构、云原生、数据工程及项目实践。';
 const markdown = new MarkdownIt({ html: true });
 
 export function pageRoute(source: string) {
@@ -22,6 +24,29 @@ export function canonicalUrl(source: string) {
 export function pageHead(page: PageData): HeadConfig[] {
   const url = canonicalUrl(page.relativePath);
   const title = !page.title || page.title === '稻草小站' ? '稻草小站' : `${page.title} | 稻草小站`;
+  const isArticle = page.relativePath.startsWith('docs/');
+  const person = { '@type': 'Person', name: '牛万成', alternateName: ['万成', 'niuwancheng'], url: new URL('profile/', siteUrl).href };
+  const structuredData = isArticle
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'TechArticle',
+        headline: page.title || '稻草小站',
+        description: page.description,
+        url,
+        inLanguage: 'zh-CN',
+        isPartOf: { '@type': 'WebSite', name: '稻草小站', url: siteUrl },
+      }
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: title,
+        description: page.description,
+        url,
+        inLanguage: 'zh-CN',
+        isPartOf: { '@type': 'WebSite', name: '稻草小站', url: siteUrl },
+        ...(page.relativePath === 'index.md' ? { about: person } : {}),
+        ...(page.relativePath === 'profile/index.md' ? { mainEntity: person } : {}),
+      };
   return [
     ['link', { rel: 'canonical', href: url }],
     ['meta', { name: 'robots', content: publicRoute(pageRoute(page.relativePath)) ? 'index, follow' : 'noindex, follow' }],
@@ -34,15 +59,16 @@ export function pageHead(page: PageData): HeadConfig[] {
     ['meta', { name: 'twitter:card', content: 'summary' }],
     ['meta', { name: 'twitter:title', content: title }],
     ['meta', { name: 'twitter:description', content: page.description }],
+    ['script', { type: 'application/ld+json' }, JSON.stringify(structuredData).replace(/</g, '\\u003c')],
   ];
 }
 
 export async function pageMetadata(page: PageData) {
-  if (page.relativePath === 'index.md') return { description: siteDescription };
+  if (page.relativePath === 'index.md') return { title: '牛万成的技术博客', description: siteDescription };
   if (page.relativePath === 'profile/index.md') {
     return {
       title: '牛万成 · 个人概览',
-      description: '牛万成，10 年以上软件研发经验，兼具技术管理、系统架构与全栈开发能力。项目涉及 AI 与语音、云平台、跨端应用及商业系统。',
+      description: '牛万成（万成，niuwancheng），10 年以上软件研发经验，兼具技术管理、系统架构与全栈开发能力。项目涉及 AI 与语音、云平台、跨端应用及商业系统。',
     };
   }
   const title = page.title || page.filePath.split('/').at(-1)!.replace(/\.md$/, '');

@@ -9,7 +9,7 @@
   },
   "scripts": {
     "docs:dev": "vitepress dev",
-    "docs:build": "vitepress build && node script/build-search.mjs",
+    "docs:build": "vitepress build && node script/copy-games.mjs && node script/build-search.mjs",
     "docs:preview": "vitepress preview"
   },
   "dependencies": {

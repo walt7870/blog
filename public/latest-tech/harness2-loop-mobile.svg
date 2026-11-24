@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 550" role="img" aria-labelledby="title desc">
+  <title id="title">Harness² 的两层改进</title><desc id="desc">针对同一任务，依次提出候选、试跑比较、组合采用，记录经验供后续任务参考。</desc>
+  <rect width="400" height="550" fill="#f5f9f8"/>
+  <g font-family="system-ui, sans-serif" fill="#263d45" text-anchor="middle">
+    <text x="200" y="37" font-size="20" font-weight="700">当前任务：比较工作方式</text>
+    <rect x="35" y="55" width="330" height="65" rx="4" fill="#e1ecef"/><text x="200" y="82" font-size="19" font-weight="700">任务与原方案</text><text x="200" y="106" font-size="15">输入与工作方式</text>
+    <rect x="35" y="146" width="330" height="65" rx="4" fill="#e8f1e7"/><text x="200" y="173" font-size="19" font-weight="700">提出候选</text><text x="200" y="197" font-size="15">修改工具或说明</text>
+    <rect x="35" y="237" width="330" height="65" rx="4" fill="#fff0d7"/><text x="200" y="264" font-size="19" font-weight="700">试跑与比较</text><text x="200" y="288" font-size="15">记录行为和产物</text>
+    <rect x="35" y="328" width="330" height="65" rx="4" fill="#e0eeeb"/><text x="200" y="355" font-size="19" font-weight="700">组合与采用</text><text x="200" y="379" font-size="15">结合执行证据</text>
+    <rect x="35" y="435" width="330" height="58" rx="4" fill="#dcebe6"/><text x="200" y="471" font-size="19" font-weight="700">记录经验 → 后续任务</text>
+    <text x="200" y="523" font-size="14" fill="#536c73">模型参数固定，经验供后续同领域任务参考</text>
+  </g>
+  <g stroke="#64818a" stroke-width="2" fill="none"><path d="M200 120v26M200 211v26M200 302v26M200 393v42"/><path d="M195 139l5 7 5-7M195 230l5 7 5-7M195 321l5 7 5-7M195 428l5 7 5-7"/></g>
+</svg>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>麻将消消乐 · 休闲一下</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="js/common.js"></script>
+    <script defer src="js/mahjong.js"></script>
+  </head>
+  <body class="mahjong">
+    <main class="shell">
+      <nav class="topline">
+        <a class="back-link" href="index.html">‹　休闲一下</a>
+      </nav>
+      <header class="page-heading">
+        <div><h1>麻将消消乐</h1></div>
+        <dl class="stats">
+          <div>
+            <dt>剩余牌</dt>
+            <dd id="remain">0</dd>
+          </div>
+          <div>
+            <dt>用时</dt>
+            <dd id="time">00:00</dd>
+          </div>
+        </dl>
+      </header>
+      <div class="play-layout">
+        <section class="stage" aria-label="麻将消消乐游戏区">
+          <div
+            id="board"
+            class="board-wrap stacks"
+            role="group"
+            aria-label="麻将牌堆"
+          ></div>
+          <div class="tray-title">暂存槽 <span id="slotCount">0 / 7</span></div>
+          <div id="slots" class="slots" aria-label="暂存槽"></div>
+        </section>
+        <section class="console" aria-label="麻将消消乐操作">
+          <div class="status-line">
+            <p id="status" role="status">准备就绪</p>
+          </div>
+          <button type="button" id="play" class="primary">开始游戏</button>
+
+          <div class="field">
+            <label for="difficulty">牌局难度</label
+            ><select id="difficulty">
+              <option>黑铁 · 39 张</option>
+              <option>青铜 · 48 张</option>
+              <option>白银 · 90 张</option>
+              <option>黄金 · 108 张</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button type="button" id="shuffleBtn">换一组牌</button
+            ><button type="button" id="resetBtn">重新发牌</button>
+          </div>
+          <details class="rules">
+            <summary>玩法与操作</summary>
+            <p>
+              牌面包括万、筒、条，以及风牌和箭牌。取走可点击的顶牌，牌面和点数都相同的三张牌可以腾出槽位。第七格先判消除，仍占满七格即结束。
+            </p>
+          </details>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

@@ -3,62 +3,67 @@
     {
       "name": "data-split-mobile.svg",
       "bytes": 2582,
-      "gzipBytes": 1006
+      "gzipBytes": 1017
     },
     {
       "name": "data-split.svg",
       "bytes": 2569,
-      "gzipBytes": 1005
+      "gzipBytes": 1016
     },
     {
       "name": "loss-contours-mobile.svg",
-      "bytes": 30005,
-      "gzipBytes": 11682
+      "bytes": 32097,
+      "gzipBytes": 11843
     },
     {
       "name": "loss-contours.svg",
-      "bytes": 30185,
-      "gzipBytes": 11828
+      "bytes": 32277,
+      "gzipBytes": 12049
+    },
+    {
+      "name": "parameter-instrument.svg",
+      "bytes": 7272,
+      "gzipBytes": 2070
     },
     {
       "name": "prediction-residuals-mobile.svg",
       "bytes": 3079,
-      "gzipBytes": 1015
+      "gzipBytes": 1024
     },
     {
       "name": "prediction-residuals.svg",
       "bytes": 2955,
-      "gzipBytes": 997
+      "gzipBytes": 1008
     },
     {
       "name": "single-update-mobile.svg",
       "bytes": 4001,
-      "gzipBytes": 1707
+      "gzipBytes": 1727
     },
     {
       "name": "single-update.svg",
       "bytes": 3976,
-      "gzipBytes": 1706
+      "gzipBytes": 1713
     },
     {
       "name": "tensor-layout-mobile.svg",
-      "bytes": 6809,
-      "gzipBytes": 1173
+      "bytes": 11247,
+      "gzipBytes": 1545
     },
     {
       "name": "tensor-layout.svg",
-      "bytes": 6788,
-      "gzipBytes": 1141
+      "bytes": 11234,
+      "gzipBytes": 1520
     },
     {
       "name": "training-cycle-mobile.svg",
       "bytes": 2685,
-      "gzipBytes": 1067
+      "gzipBytes": 1077
     },
     {
       "name": "training-cycle.svg",
       "bytes": 2661,
-      "gzipBytes": 1068
+      "gzipBytes": 1076
     }
   ],
   "video": {
@@ -73,7 +78,7 @@
     {
       "name": "three.module.C8enonVg.js",
       "bytes": 736440,
-      "gzipBytes": 184536
+      "gzipBytes": 185282
     }
   ],
   "note": "gzip为本地计算结果，线上压缩头尚未验收；浏览器按需请求另行记录。"

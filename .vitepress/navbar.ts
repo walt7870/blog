@@ -17,6 +17,7 @@ export const nav: DefaultTheme.NavItem[] = [
     text: '关于我', activeMatch: '^/(profile|projects)(/|$)',
     items: [
       { text: '个人概览', link: '/profile/' },
+      { text: '能力集汇总', link: '/profile/capabilities' },
       { text: '项目实践', link: '/projects/' },
     ],
   },

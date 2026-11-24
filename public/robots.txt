@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /blog/
 
-Sitemap: https://niuwancheng.cn/blog/sitemap.xml
+Sitemap: https://www.niuwancheng.cn/blog/sitemap.xml

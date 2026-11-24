@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" role="img" aria-labelledby="title desc">
+  <title id="title">Harness² 的两层改进</title>
+  <desc id="desc">针对同一个任务，先提出候选修改，再进行试跑比较和组合；采用的工作方式与经验用于后续同领域任务。</desc>
+  <rect width="1000" height="340" fill="#f5f9f8"/>
+  <g font-family="system-ui, sans-serif" fill="#263d45">
+    <text x="36" y="41" font-size="23" font-weight="700">当前任务：比较工作方式</text>
+    <text x="36" y="190" font-size="17" fill="#536c73">同一个任务，比较真实执行过程</text>
+    <text x="36" y="335" font-size="15" fill="#536c73">模型参数保持固定；经验供后续同领域任务参考</text>
+  </g>
+  <g fill="none" stroke="#64818a" stroke-width="2">
+    <path d="M220 105h45M459 105h45M698 105h45"/>
+    <path d="M258 100l7 5-7 5M497 100l7 5-7 5M736 100l7 5-7 5"/>
+    <path d="M840 148v72H480v34"/>
+    <path d="M475 247l5 7 5-7"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="21" font-weight="600" fill="#263d45">
+    <rect x="36" y="66" width="184" height="82" rx="4" fill="#e1ecef"/><text x="128" y="99" text-anchor="middle">任务与原方案</text><text x="128" y="126" text-anchor="middle" font-size="16" font-weight="400">输入与工作方式</text>
+    <rect x="265" y="66" width="194" height="82" rx="4" fill="#e8f1e7"/><text x="362" y="99" text-anchor="middle">提出候选</text><text x="362" y="126" text-anchor="middle" font-size="16" font-weight="400">修改工具或说明</text>
+    <rect x="504" y="66" width="194" height="82" rx="4" fill="#fff0d7"/><text x="601" y="99" text-anchor="middle">试跑与比较</text><text x="601" y="126" text-anchor="middle" font-size="16" font-weight="400">记录行为和产物</text>
+    <rect x="743" y="66" width="194" height="82" rx="4" fill="#e0eeeb"/><text x="840" y="99" text-anchor="middle">组合与采用</text><text x="840" y="126" text-anchor="middle" font-size="16" font-weight="400">结合执行证据</text>
+    <rect x="333" y="254" width="294" height="58" rx="4" fill="#dcebe6"/><text x="480" y="290" text-anchor="middle">记录经验 → 后续任务</text>
+  </g>
+</svg>

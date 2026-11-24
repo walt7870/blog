@@ -1,0 +1,46 @@
+{
+  "pages": [
+    {
+      "file": "docs/reading/index.md",
+      "status": "verified",
+      "reviewedHash": "50077405f6e7f79e54809c45d5e6b46a341fa7defb2504c7c392b4c521eb7292",
+      "pageType": "专题导读",
+      "decision": "从单篇书摘入口改为个人管理与关系阅读路径，补两本书的分工、实践读法和横向 SVG。",
+      "dependencyFiles": ["public/reading/reading-path.svg", ".vitepress/sidebar.ts"],
+      "findings": [],
+      "validation": [
+        "完整阅读入口、两篇笔记与 SVG；入口与文章中的阅读顺序、案例和边界一致",
+        "SVG XML 解析通过；桌面 1440、手机 390、浅色/深色共 4 种布局检查通过，整页无横向溢出、坏图或页面错误",
+        "npm run docs:build 通过，Pagefind 索引 722 个页面；侧边栏入口与两条中文路径实际打开成功"
+      ]
+    },
+    {
+      "file": "docs/reading/2022-07-31/高效能人士的7个习惯.md",
+      "status": "verified",
+      "reviewedHash": "fedbecb0b5349ef741eede2dba1c9c264e3dff9edd39982790695bb7da7a2f19",
+      "pageType": "阅读笔记",
+      "decision": "保留七个习惯的核心判断，改用订单导出贯穿案例，补验收条件、失败边界和下一篇衔接。",
+      "dependencyFiles": ["public/reading/seven-habits-action.svg"],
+      "findings": [],
+      "validation": [
+        "全文重读并核对订单导出贯穿案例、七个习惯的分工、失败边界和下一篇衔接",
+        "桌面 1440、手机 390、浅色/深色共 4 种布局检查通过，关系图加载正常且无横向溢出",
+        "npm run docs:build 通过"
+      ]
+    },
+    {
+      "file": "docs/reading/2026-11-06/被讨厌的勇气.md",
+      "status": "verified",
+      "reviewedHash": "b11e21a20f3fdd9662149e81f323cff293e4fccf2acfcd0e87d6658fd46a437a",
+      "pageType": "阅读笔记",
+      "decision": "新增原创阅读笔记，以协作中的评价压力为入口，解释课题分离、目的论、自我接纳、信赖与贡献，并明确心理、法律和组织边界。",
+      "dependencyFiles": [],
+      "findings": [],
+      "validation": [
+        "全文重读并核对课题分离、目的论、自我接纳、信赖与共同体贡献的工作场景解释",
+        "桌面 1440、手机 390、浅色/深色共 4 种布局检查通过，页面无横向溢出、坏图或客户端错误",
+        "npm run docs:build 通过"
+      ]
+    }
+  ]
+}
