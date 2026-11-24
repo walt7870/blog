@@ -1,0 +1,160 @@
+{
+  "pages": [
+    {
+      "file": "docs/devlanguage/index.md",
+      "status": "verified",
+      "reviewedHash": "bdee994b62a9123df6b06950f6c49fc69da7f919456ce9e1f445f97c3d937724",
+      "pageType": "专题导读",
+      "findings": [],
+      "decision": "沿用开发语言与运行平台分类，增加专题入口。",
+      "validation": [
+        "2026-11-24 发布候选以 Node 24 全站构建通过，浏览器逐页检查 1440、390 宽与浅深色四种组合。",
+        "专题导航、正文标题、搜索与图示点击已验证。业务接口的账号依赖和模拟范围见 .maintenance/wechat-ecosystem/README.md。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/adjacent-capabilities.md",
+      "status": "verified",
+      "reviewedHash": "2c0d3387493ce64e684e884b7643f59684afd32fc77143bce9335385c7d1516f",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "区分小游戏、移动应用和企业微信身份，另说明搜索与广告来源。",
+      "validation": [
+        "2026-11-24 发布候选以 Node 24 全站构建通过，浏览器逐页检查 1440、390 宽与浅深色四种组合。",
+        "专题导航、正文标题、搜索与图示点击已验证。业务接口的账号依赖和模拟范围见 .maintenance/wechat-ecosystem/README.md。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/architecture-and-delivery.md",
+      "status": "verified",
+      "reviewedHash": "64699c2983fd8f76bd1277fa89f2b9465a5b404891e66c94759c373331a550a4",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "用同一预约检查身份、争用、通知重复及发布验收。",
+      "validation": [
+        "2026-11-24 发布候选以 Node 24 全站构建通过，浏览器逐页检查 1440、390 宽与浅深色四种组合。",
+        "专题导航、正文标题、搜索与图示点击已验证。业务接口的账号依赖和模拟范围见 .maintenance/wechat-ecosystem/README.md。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/channels-and-content.md",
+      "status": "verified",
+      "reviewedHash": "fb603a3d82c1775060d39f28d6fffcd914ec23951774f81d2d23643ca6d37cde",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "对照发文、直播和预约，说明原生后台与外接服务。",
+      "validation": [
+        "2026-11-24 发布候选以 Node 24 全站构建通过，浏览器逐页检查 1440、390 宽与浅深色四种组合。",
+        "专题导航、正文标题、搜索与图示点击已验证。业务接口的账号依赖和模拟范围见 .maintenance/wechat-ecosystem/README.md。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/cloud-development.md",
+      "status": "verified",
+      "reviewedHash": "bc897c8386a9fd3727e27c79b0c31844cca7cbf030eb560a18fb5e2b1795cb2b",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "用单时段记录展示云环境初始化、条件更新、重复提交与账号冲突。",
+      "validation": [
+        "2026-11-24 发布候选以 Node 24 全站构建通过，浏览器逐页检查 1440、390 宽与浅深色四种组合。",
+        "专题导航、正文标题、搜索与图示点击已验证。业务接口的账号依赖和模拟范围见 .maintenance/wechat-ecosystem/README.md。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/identity-and-login.md",
+      "status": "verified",
+      "reviewedHash": "197652ce8e26cf3e673d8b21ae6464ba7fa29ca878d07f78b552059723fbee53",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "从主体和实际提交物区分备案、应用审核、登录权限与商户进件。",
+      "validation": [
+        "2026-11-24 发布候选以 Node 24 全站构建通过，浏览器逐页检查 1440、390 宽与浅深色四种组合。",
+        "专题导航、正文标题、搜索与图示点击已验证。业务接口的账号依赖和模拟范围见 .maintenance/wechat-ecosystem/README.md。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/index.md",
+      "status": "verified",
+      "reviewedHash": "61961f23aab9ab777d129837c958bafca5ba25dfc17fe7d69f4ac8783f417463",
+      "pageType": "专题导读",
+      "findings": [],
+      "decision": "从发文、预约与小店卖货辨认记录归属，提供十一篇选读路径。",
+      "validation": [
+        "2026-11-24 发布候选以 Node 24 全站构建通过，浏览器逐页检查 1440、390 宽与浅深色四种组合。",
+        "专题导航、正文标题、搜索与图示点击已验证。业务接口的账号依赖和模拟范围见 .maintenance/wechat-ecosystem/README.md。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/mini-program-development.md",
+      "status": "verified",
+      "reviewedHash": "c76626c960723c42a2849893113b21aaeadc67e7161bfcf6c43b23065d77ff8a",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "从 WXML 和页面事件入手，说明本地选择、真机预览与正式预约的边界。",
+      "validation": [
+        "2026-11-24 发布候选以 Node 24 全站构建通过，浏览器逐页检查 1440、390 宽与浅深色四种组合。",
+        "专题导航、正文标题、搜索与图示点击已验证。业务接口的账号依赖和模拟范围见 .maintenance/wechat-ecosystem/README.md。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/official-account-development.md",
+      "status": "verified",
+      "reviewedHash": "7d9e084d265fe47a56debfc850374ecd8348efe40348588dab3dc9a36c1b0f05",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "解释菜单类型、事件推送与被动回复，并校正网页授权条件和签名 URL。",
+      "validation": [
+        "2026-11-24 发布候选以 Node 24 全站构建通过，浏览器逐页检查 1440、390 宽与浅深色四种组合。",
+        "专题导航、正文标题、搜索与图示点击已验证。业务接口的账号依赖和模拟范围见 .maintenance/wechat-ecosystem/README.md。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/open-platform-and-identity.md",
+      "status": "verified",
+      "reviewedHash": "c8e245d91b558c3da549231c8c07a8b07fa85b31cc8ecd9314756172ef8bf401",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "以按应用保存的 openid 解释跨应用身份，区分第三方平台与支付服务商。",
+      "validation": [
+        "2026-11-24 发布候选以 Node 24 全站构建通过，浏览器逐页检查 1440、390 宽与浅深色四种组合。",
+        "专题导航、正文标题、搜索与图示点击已验证。业务接口的账号依赖和模拟范围见 .maintenance/wechat-ecosystem/README.md。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/video-channel-and-shop.md",
+      "status": "verified",
+      "reviewedHash": "4d361386aa16d507a86a0db5a21fa94ec5c6a08bb2186ef16c1d0af648ed381e",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "从发布、上架到仓库接单，区分店铺原生操作、履约接口与售后。",
+      "validation": [
+        "2026-11-24 发布候选以 Node 24 全站构建通过，浏览器逐页检查 1440、390 宽与浅深色四种组合。",
+        "专题导航、正文标题、搜索与图示点击已验证。业务接口的账号依赖和模拟范围见 .maintenance/wechat-ecosystem/README.md。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/website-login-and-payment.md",
+      "status": "verified",
+      "reviewedHash": "42ae622bd4f124753b155cc1335b94064da795e741e9659e1a3b39b1a12294ee",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "区分电脑网站扫码与微信内 H5，按实际功能选定授权域名和配置。",
+      "validation": [
+        "2026-11-24 发布候选以 Node 24 全站构建通过，浏览器逐页检查 1440、390 宽与浅深色四种组合。",
+        "专题导航、正文标题、搜索与图示点击已验证。业务接口的账号依赖和模拟范围见 .maintenance/wechat-ecosystem/README.md。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/wechat-pay.md",
+      "status": "verified",
+      "reviewedHash": "307343e1c13a8c8dd326a1a7abef71d85cd105096208fe153edc60d2c8b1771f",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "按普通商户 API v3 跟踪收款、退款与跨日账单，计算部分退款后的净额。",
+      "validation": [
+        "2026-11-24 发布候选以 Node 24 全站构建通过，浏览器逐页检查 1440、390 宽与浅深色四种组合。",
+        "专题导航、正文标题、搜索与图示点击已验证。业务接口的账号依赖和模拟范围见 .maintenance/wechat-ecosystem/README.md。"
+      ]
+    }
+  ]
+}
