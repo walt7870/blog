@@ -19,6 +19,7 @@ export const nav: DefaultTheme.NavItem[] = [
       { text: '个人概览', link: '/profile/' },
       { text: '能力集汇总', link: '/profile/capabilities' },
       { text: '项目实践', link: '/projects/' },
+      { text: '休闲一下', link: '/games/', target: '_blank', rel: 'noopener' },
     ],
   },
 ];
