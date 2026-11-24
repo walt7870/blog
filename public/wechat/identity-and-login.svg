@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="526" viewBox="0 0 760 526" role="img" aria-labelledby="t d">
+<title id="t">两种登录如何关联同一位会员</title><desc id="d">两种应用各自换取身份，在服务端关联业务会员。</desc>
+<defs><marker id="end" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#729588"/></marker></defs>
+<rect width="760" height="526" fill="#fafcfb"/><g fill="#1b4438" font-family="system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<text x="24" y="40" text-anchor="start" font-size="27" font-weight="650">两种登录如何关联同一位会员</text>
+<text x="189" y="83" text-anchor="middle" font-size="22" font-weight="650">网站应用</text>
+<g class="node"><rect x="24" y="98" width="332" height="56" rx="6" fill="white" stroke="#729588"/><text x="190" y="133" text-anchor="middle" font-size="22" font-weight="650">网站请求微信登录</text></g>
+<path d="M190 154v22" fill="none" stroke="#729588" stroke-width="2"  marker-end="url(#end)"/>
+<g class="node"><rect x="24" y="176" width="332" height="56" rx="6" fill="white" stroke="#729588"/><text x="190" y="211" text-anchor="middle" font-size="22" font-weight="650">用户确认后返回 code</text></g>
+<path d="M190 232v22" fill="none" stroke="#729588" stroke-width="2"  marker-end="url(#end)"/>
+<g class="node"><rect x="24" y="254" width="332" height="56" rx="6" fill="white" stroke="#729588"/><text x="190" y="289" text-anchor="middle" font-size="22" font-weight="650">网站验证 state 后换取身份</text></g>
+<path d="M190 310v22" fill="none" stroke="#729588" stroke-width="2"  marker-end="url(#end)"/>
+<g class="node"><rect x="24" y="332" width="332" height="56" rx="6" fill="#e4f1eb" stroke="#729588"/><text x="190" y="367" text-anchor="middle" font-size="22" font-weight="650">网站 AppID + openid</text></g>
+<text x="569" y="83" text-anchor="middle" font-size="22" font-weight="650">小程序</text>
+<g class="node"><rect x="404" y="98" width="332" height="56" rx="6" fill="white" stroke="#729588"/><text x="570" y="133" text-anchor="middle" font-size="22" font-weight="650">小程序调用 wx.login</text></g>
+<path d="M570 154v22" fill="none" stroke="#729588" stroke-width="2"  marker-end="url(#end)"/>
+<g class="node"><rect x="404" y="176" width="332" height="56" rx="6" fill="white" stroke="#729588"/><text x="570" y="211" text-anchor="middle" font-size="22" font-weight="650">客户端将 code 发给后端</text></g>
+<path d="M570 232v22" fill="none" stroke="#729588" stroke-width="2"  marker-end="url(#end)"/>
+<g class="node"><rect x="404" y="254" width="332" height="56" rx="6" fill="white" stroke="#729588"/><text x="570" y="289" text-anchor="middle" font-size="22" font-weight="650">后端调用 code2Session</text></g>
+<path d="M570 310v22" fill="none" stroke="#729588" stroke-width="2"  marker-end="url(#end)"/>
+<g class="node"><rect x="404" y="332" width="332" height="56" rx="6" fill="#e4f1eb" stroke="#729588"/><text x="570" y="367" text-anchor="middle" font-size="22" font-weight="650">小程序 AppID + openid</text></g>
+<path d="M190 388V425" fill="none" stroke="#729588" stroke-width="2"  marker-end="url(#end)"/>
+<path d="M570 388V425" fill="none" stroke="#729588" stroke-width="2"  marker-end="url(#end)"/>
+<g class="node"><rect x="24" y="425" width="712" height="78" rx="6" fill="#e4f1eb" stroke="#729588"/><text x="380" y="461" text-anchor="middle" font-size="22" font-weight="650">按应用内标识查找业务账号</text><text x="380" y="489" text-anchor="middle" font-size="18" font-weight="450">跨应用时使用同一开放平台的 UnionID，或验证原会员账号</text></g>
+</g></svg>

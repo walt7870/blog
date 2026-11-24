@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="409" viewBox="0 0 760 409" role="img" aria-labelledby="t d">
+<title id="t">一次菜单点击如何到达预约服务</title><desc id="d">网页型菜单会直接打开网址；需要微信身份的网页再单独发起网页授权。</desc>
+<defs><marker id="end" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#729588"/></marker></defs>
+<rect width="760" height="409" fill="#fafcfb"/><g fill="#1b4438" font-family="system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<text x="24" y="40" text-anchor="start" font-size="27" font-weight="650">一次菜单点击如何到达预约服务</text>
+<g class="node"><rect x="15" y="63" width="206" height="52" rx="6" fill="white" stroke="#729588"/><text x="118" y="96" text-anchor="middle" font-size="22" font-weight="650">顾客的微信</text></g>
+<path d="M118 115v236" stroke="#729588" stroke-dasharray="4 5"/>
+<g class="node"><rect x="277" y="63" width="206" height="52" rx="6" fill="#e4f1eb" stroke="#729588"/><text x="380" y="96" text-anchor="middle" font-size="22" font-weight="650">公众号平台</text></g>
+<path d="M380 115v236" stroke="#729588" stroke-dasharray="4 5"/>
+<g class="node"><rect x="539" y="63" width="206" height="52" rx="6" fill="white" stroke="#729588"/><text x="642" y="96" text-anchor="middle" font-size="22" font-weight="650">门店服务端</text></g>
+<path d="M642 115v236" stroke="#729588" stroke-dasharray="4 5"/>
+<g paint-order="stroke" stroke="#fafcfb" stroke-width="5"><text x="249" y="156" text-anchor="middle" font-size="18" font-weight="450">点击事件型菜单</text></g>
+<path d="M118 165H380" fill="none" stroke="#729588" stroke-width="2"  marker-end="url(#end)"/>
+<g paint-order="stroke" stroke="#fafcfb" stroke-width="5"><text x="511" y="211" text-anchor="middle" font-size="18" font-weight="450">推送菜单点击事件</text></g>
+<path d="M380 220H642" fill="none" stroke="#729588" stroke-width="2"  marker-end="url(#end)"/>
+<g paint-order="stroke" stroke="#fafcfb" stroke-width="5"><text x="511" y="266" text-anchor="middle" font-size="18" font-weight="450">验签后返回被动回复</text></g>
+<path d="M642 275H380" fill="none" stroke="#729588" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#end)"/>
+<g paint-order="stroke" stroke="#fafcfb" stroke-width="5"><text x="249" y="321" text-anchor="middle" font-size="18" font-weight="450">展示预约说明</text></g>
+<path d="M380 330H118" fill="none" stroke="#729588" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#end)"/>
+<text x="24" y="383" text-anchor="start" font-size="17" font-weight="450">网页型菜单会直接打开网址；需要微信身份的网页再单独发起网页授权。</text>
+</g></svg>

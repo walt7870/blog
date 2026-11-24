@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="629" viewBox="0 0 760 629" role="img" aria-labelledby="t d">
+<title id="t">一笔小程序订单如何确认收款</title><desc id="d">通知延迟时，商户服务端主动查单；查到成功后走同一入账流程。</desc>
+<defs><marker id="end" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#729588"/></marker></defs>
+<rect width="760" height="629" fill="#fafcfb"/><g fill="#1b4438" font-family="system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<text x="24" y="40" text-anchor="start" font-size="27" font-weight="650">一笔小程序订单如何确认收款</text>
+<g class="node"><rect x="15" y="63" width="206" height="52" rx="6" fill="white" stroke="#729588"/><text x="118" y="96" text-anchor="middle" font-size="22" font-weight="650">顾客的小程序</text></g>
+<path d="M118 115v456" stroke="#729588" stroke-dasharray="4 5"/>
+<g class="node"><rect x="277" y="63" width="206" height="52" rx="6" fill="#e4f1eb" stroke="#729588"/><text x="380" y="96" text-anchor="middle" font-size="22" font-weight="650">商户服务端</text></g>
+<path d="M380 115v456" stroke="#729588" stroke-dasharray="4 5"/>
+<g class="node"><rect x="539" y="63" width="206" height="52" rx="6" fill="white" stroke="#729588"/><text x="642" y="96" text-anchor="middle" font-size="22" font-weight="650">微信支付</text></g>
+<path d="M642 115v456" stroke="#729588" stroke-dasharray="4 5"/>
+<g paint-order="stroke" stroke="#fafcfb" stroke-width="5"><text x="249" y="156" text-anchor="middle" font-size="18" font-weight="450">提交预约编号</text></g>
+<path d="M118 165H380" fill="none" stroke="#729588" stroke-width="2"  marker-end="url(#end)"/>
+<g paint-order="stroke" stroke="#fafcfb" stroke-width="5"><text x="511" y="211" text-anchor="middle" font-size="18" font-weight="450">校验价格后下单</text></g>
+<path d="M380 220H642" fill="none" stroke="#729588" stroke-width="2"  marker-end="url(#end)"/>
+<g paint-order="stroke" stroke="#fafcfb" stroke-width="5"><text x="511" y="266" text-anchor="middle" font-size="18" font-weight="450">返回 prepay_id</text></g>
+<path d="M642 275H380" fill="none" stroke="#729588" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#end)"/>
+<g paint-order="stroke" stroke="#fafcfb" stroke-width="5"><text x="249" y="321" text-anchor="middle" font-size="18" font-weight="450">返回商户签名参数</text></g>
+<path d="M380 330H118" fill="none" stroke="#729588" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#end)"/>
+<g paint-order="stroke" stroke="#fafcfb" stroke-width="5"><text x="380" y="376" text-anchor="middle" font-size="18" font-weight="450">调起收银台，顾客确认付款</text></g>
+<path d="M118 385H642" fill="none" stroke="#729588" stroke-width="2"  marker-end="url(#end)"/>
+<g paint-order="stroke" stroke="#fafcfb" stroke-width="5"><text x="511" y="431" text-anchor="middle" font-size="18" font-weight="450">发送支付成功通知</text></g>
+<path d="M642 440H380" fill="none" stroke="#729588" stroke-width="2"  marker-end="url(#end)"/>
+<g paint-order="stroke" stroke="#fafcfb" stroke-width="5"><text x="511" y="486" text-anchor="middle" font-size="18" font-weight="450">核验并记录后应答</text></g>
+<path d="M380 495H642" fill="none" stroke="#729588" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#end)"/>
+<g paint-order="stroke" stroke="#fafcfb" stroke-width="5"><text x="249" y="541" text-anchor="middle" font-size="18" font-weight="450">重开预约页，查询结果</text></g>
+<path d="M118 550H380" fill="none" stroke="#729588" stroke-width="2"  marker-end="url(#end)"/>
+<text x="24" y="603" text-anchor="start" font-size="17" font-weight="450">通知延迟时，商户服务端主动查单；查到成功后走同一入账流程。</text>
+</g></svg>
