@@ -212,7 +212,7 @@ onMounted(() => {
   .wx-board { margin-inline: -8px; padding: 16px 12px; border-radius: 14px; }
   .wx-ask span { display: block; margin: 2px 0 0; }
   .wx-tasks { grid-template-columns: 1fr 1fr; }
-  .wx .wx-tasks button { padding: 6px 8px; border-radius: 10px; font-size: 13.5px; line-height: 1.4; }
+  .wx .wx-tasks button { padding: 6px 8px; border-radius: 10px; font-size: 13.5px; line-height: 1.4; text-wrap: balance; }
   .wx-map { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px;
     grid-template-areas:
       'l1 l1' 'video oa' 'mini web' 'app app'

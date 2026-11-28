@@ -1,45 +1,21 @@
 {
   "schemaVersion": 2,
   "summary": {
-    "pages": 808,
-    "bytes": 5955269,
+    "pages": 813,
+    "bytes": 5945380,
     "batches": 96,
-    "scanned": 808,
-    "reviewed": 780,
-    "pending": 5,
+    "scanned": 813,
+    "reviewed": 813,
+    "pending": 0,
     "changesRequired": 0,
-    "stale": [
-      "AGENTS.md",
-      "docs/ai/foundations/04-linear-prediction.md",
-      "docs/ai/foundations/06-loss-and-objective.md",
-      "docs/ai/foundations/07-gradient-and-learning-rate.md",
-      "docs/ai/llm-inference/06-gpu-roofline.md",
-      "docs/network-proxy/hysteria2-practice.md",
-      "docs/network-proxy/index.md",
-      "projects/amphion-cloud.md",
-      "projects/audio-forensics.md",
-      "projects/commerce.md",
-      "projects/delivery-platform.md",
-      "projects/feishu-workflow.md",
-      "projects/gitlab-platform.md",
-      "projects/livecode-duplex.md",
-      "projects/marketing-cloud-private.md",
-      "projects/materials-website.md",
-      "projects/memo-ai.md",
-      "projects/private-asr.md",
-      "projects/siwei-marketing-cloud.md",
-      "projects/speech-playground.md",
-      "projects/speech-sdk.md",
-      "projects/sub2api-platform.md",
-      "projects/voice-platform.md"
-    ],
+    "stale": [],
     "missing": [],
     "brokenLocalReferences": 0,
     "openFindings": 3,
-    "themeReviewed": false,
+    "themeReviewed": true,
     "releaseReady": false
   },
-  "sharedHash": "191b089870d902bea4c45ddf678ad40c4983615ac11ec06c5e3da2b049ad2d25",
+  "sharedHash": "0e061e9ef9ee13c1c1c860e402559c95e26f38485b81f0defe3546a096e013ae",
   "sharedInputs": [
     [
       ".vitepress/config.mts",
@@ -55,7 +31,7 @@
     ],
     [
       ".vitepress/sidebar.ts",
-      "e3592818d704a7381673d71d1e7b1d359a961c386c3390da2869b4152eb4235f"
+      "4dc19bd5726973c0a789baa4ffabe31f208835a9427db846ab6a80cc7139f174"
     ],
     [
       ".vitepress/theme/components/AccumulationLab.vue",
@@ -103,7 +79,7 @@
     ],
     [
       ".vitepress/theme/components/foundations/SingleStepLab.vue",
-      "ba3d54f606261749acfb140df26fca73521f9fbf0fced91c02ecf23d38a18ab5"
+      "9b6b0d5ae022a98d1d5dbe844ba17064ebd2954c5864f2655c88311459eac00b"
     ],
     [
       ".vitepress/theme/components/foundations/SquareLossLab.vue",
@@ -175,7 +151,7 @@
     ],
     [
       ".vitepress/theme/components/portfolio/caseStudies.ts",
-      "23fb79b1ddf65dc31839b7a4949e6112799acb584d4da8a685cab0f794f43156"
+      "da3eaaab85db2bdb26f63ca23e0d0e516445619eb37b2b4768607b6f37c0730b"
     ],
     [
       ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -183,7 +159,7 @@
     ],
     [
       ".vitepress/theme/components/portfolio/media.ts",
-      "9b738060e1eea3405ca03a0761309c939c14bf3d91c3af39277f0bd0b96b9be2"
+      "264ff344a5486330c315ea3cab7cba76edd5f53e39bc0d5d6c8ca334f8c92b70"
     ],
     [
       ".vitepress/theme/components/portfolio/portfolio-browser.css",
@@ -242,20 +218,24 @@
       "ce0cbc9c49b4cb495ad3df331d855679d4f80e25017dad42bc58dd2105e053ab"
     ],
     [
-      ".vitepress/theme/components/wechat/mapData.mjs",
-      "b8ab31a2ddfd6858108defb949d6accbeacae0dcd0ea0cb9c21ab61152171721"
+      ".vitepress/theme/components/wechat/flows.mjs",
+      "70f5cdc3523b96a698fd5ebaa0249955255404becf59d1177fa9d1442d5c9451"
     ],
     [
-      ".vitepress/theme/components/wechat/WechatLoginFlow.vue",
-      "a293d2920bf81a9ab76972431a926f7da0c12a27c33d75db21787b5018ae2a94"
+      ".vitepress/theme/components/wechat/mapData.mjs",
+      "6d94e7e942084064746b1660e7d2b4953b388aa939968aee83922dbddd77923b"
+    ],
+    [
+      ".vitepress/theme/components/wechat/WechatFlow.vue",
+      "03ab4cb21122ff5ce115212ca8057cdd9a218d363c0529519c675f7056d668dd"
     ],
     [
       ".vitepress/theme/components/wechat/WechatMap.vue",
-      "fbaa9546e4f90f0058c68ba6f9e86283d36b2d468d3bb3e65d6b467b96172230"
+      "e619c9bfd7e30b32870da71508937e0ea386caebf69901f22962b64aa0e6d5a0"
     ],
     [
       ".vitepress/theme/index.ts",
-      "0c3e6b999dd01fbdfe95e25e4f513135353279c4e962f77c2411a4718085e342"
+      "cee2c40f1cfc840be8d778e2ab1175e75859dfc64463f420b14e5c3a462bba35"
     ],
     [
       ".vitepress/theme/reading.css",
@@ -288,7 +268,7 @@
         "projects/eval-platform.md",
         "projects/feishu-workflow.md"
       ],
-      "bytes": 43072
+      "bytes": 43016
     },
     {
       "id": "B002",
@@ -751,7 +731,7 @@
         "docs/ai/llm-inference/08-paged-attention.md",
         "docs/ai/llm-inference/09-continuous-batching.md"
       ],
-      "bytes": 94488
+      "bytes": 94605
     },
     {
       "id": "B031",
@@ -1619,7 +1599,7 @@
         "docs/network-proxy/server-docker.md",
         "docs/network-proxy/server-systemd.md"
       ],
-      "bytes": 91646
+      "bytes": 91854
     },
     {
       "id": "B085",
@@ -1730,26 +1710,31 @@
       "pages": [
         "docs/wechat/adjacent-capabilities.md",
         "docs/wechat/architecture-and-delivery.md",
+        "docs/wechat/booking-mini-program.md",
         "docs/wechat/channels-and-content.md",
         "docs/wechat/cloud-development.md",
+        "docs/wechat/content-publishing.md",
         "docs/wechat/identity-and-login.md",
+        "docs/wechat/in-app-payment.md",
         "docs/wechat/index.md",
+        "docs/wechat/menu-web-service.md",
         "docs/wechat/mini-program-development.md",
-        "docs/wechat/official-account-development.md",
-        "docs/wechat/open-platform-and-identity.md",
-        "docs/wechat/video-channel-and-shop.md",
-        "docs/wechat/website-login-and-payment.md",
-        "docs/wechat/website-scan-login.md"
+        "docs/wechat/official-account-development.md"
       ],
-      "bytes": 74918
+      "bytes": 44520
     },
     {
       "id": "B096",
       "topic": "docs/wechat",
       "pages": [
+        "docs/wechat/open-platform-and-identity.md",
+        "docs/wechat/shop-sales.md",
+        "docs/wechat/video-channel-and-shop.md",
+        "docs/wechat/website-login-and-payment.md",
+        "docs/wechat/website-scan-login.md",
         "docs/wechat/wechat-pay.md"
       ],
-      "bytes": 6167
+      "bytes": 26407
     }
   ],
   "pages": [
@@ -3160,8 +3145,12 @@
     {
       "file": "docs/ai/foundations/04-linear-prediction.md",
       "contentHash": "2f807e46e4ed7c9050bf3c557e076f10be31294b96f93bd120ab6a3b6c2a1ce5",
-      "reviewHash": "a1446c3bed91e914246578e1facef28badada69838704d9a3616071cdec2eaa5",
-      "dependencies": [],
+      "reviewHash": "8bc07a69ec96c4c91743be206d650c5fbf49b260aabf9d47f4998cb08a176e4b",
+      "dependencies": [
+        "public/ai/foundations/parameter-instrument.svg",
+        "public/ai/foundations/prediction-residuals-mobile.svg",
+        "public/ai/foundations/prediction-residuals.svg"
+      ],
       "bytes": 4794,
       "lines": 55,
       "proseChars": 1508,
@@ -3190,8 +3179,10 @@
     {
       "file": "docs/ai/foundations/06-loss-and-objective.md",
       "contentHash": "56bb86f7e9827abcb26afe3dbdbafb5396b96779bd7f77dcb0a0e968f5037aba",
-      "reviewHash": "7283b208927f4f2874f26081f3a7b8b402cb8f385e973bc91a4756d071afc8ea",
-      "dependencies": [],
+      "reviewHash": "f258e964df298409e86897a499610e94c21161bb6914dd87addb86e99464ded9",
+      "dependencies": [
+        "public/ai/foundations/parameter-instrument.svg"
+      ],
       "bytes": 5935,
       "lines": 81,
       "proseChars": 1931,
@@ -3205,8 +3196,10 @@
     {
       "file": "docs/ai/foundations/07-gradient-and-learning-rate.md",
       "contentHash": "25175c899cc44f4ab21526c668f36a4f5898f43eae49d1d4995dd3a012a6f340",
-      "reviewHash": "a36575c502e0db8f4e3b83f5c3828e7d15bca2243323817f261ae4c7fd25027d",
-      "dependencies": [],
+      "reviewHash": "1d3826eb7f4ed565f204dcd94e6fc551811d36b48a8d606e448c084c0b9e5ea5",
+      "dependencies": [
+        ".vitepress/theme/components/foundations/SingleStepLab.vue"
+      ],
       "bytes": 8692,
       "lines": 119,
       "proseChars": 2794,
@@ -5057,15 +5050,15 @@
     },
     {
       "file": "docs/ai/llm-inference/06-gpu-roofline.md",
-      "contentHash": "f1d8d9991c07021955c53f404931d11c799f375a7cdb4b06d65bd67f15a8b7f2",
-      "reviewHash": "599d44d7859a9e38e97925bbf8dce305188910ff87b88e96ca01e9cc5746ea3f",
+      "contentHash": "052312a882751eb15ae7cc35b119e430dfce6f5a09472eaadb821f5857675453",
+      "reviewHash": "d57ea62f12952ba14fde224f091526ce464a189f10e2e8a580e38a7d870ad1de",
       "dependencies": [
         "public/ai/llm-inference/gpu-anatomy.svg",
         "public/ai/llm-inference/roofline.svg"
       ],
-      "bytes": 10139,
+      "bytes": 10256,
       "lines": 141,
-      "proseChars": 3442,
+      "proseChars": 3479,
       "headings": 9,
       "codeLines": 11,
       "visualCount": 2,
@@ -14557,8 +14550,11 @@
     {
       "file": "docs/latest-tech/harness2.md",
       "contentHash": "64451e4407994e8b8bc1fcad94fdcb9f1620e74fa873ce21661556505b9fd6ff",
-      "reviewHash": "ae251e4f1304fb4f303a4ad1c35e48549c2b6ba8f9c95daa2198a1fb06a1e1b0",
-      "dependencies": [],
+      "reviewHash": "ee6843cfa39b430c16b891591c6810ca07bbb6c998037c56388e2f9609c5f585",
+      "dependencies": [
+        "public/latest-tech/harness2-loop-mobile.svg",
+        "public/latest-tech/harness2-loop.svg"
+      ],
       "bytes": 7383,
       "lines": 84,
       "proseChars": 2298,
@@ -15297,16 +15293,16 @@
     },
     {
       "file": "docs/network-proxy/hysteria2-practice.md",
-      "contentHash": "cc01f60a6cb9f67851d8fbbafdc5eacb60ac463fe939486585f74d0d61333d74",
-      "reviewHash": "4135b7c8d5862d23142b1537151a1f5a95612b5f74cba8ecdc1ca8c6aef05643",
+      "contentHash": "cd83bc9805422fd943161a05562e5c0323c9cf5aac02c59dceb5ad568e91731a",
+      "reviewHash": "0081ce9ebd4053e4bcf7d876108f525cb5f3779cd6b7aebcbf232c25608251cd",
       "dependencies": [
         "public/network-proxy/hysteria2-architecture.svg",
         "public/network-proxy/subscription-rollout.svg",
         "public/network-proxy/v2-subscription-flow.svg"
       ],
-      "bytes": 19977,
-      "lines": 289,
-      "proseChars": 6418,
+      "bytes": 20185,
+      "lines": 291,
+      "proseChars": 6487,
       "headings": 22,
       "codeLines": 78,
       "visualCount": 3,
@@ -15334,7 +15330,7 @@
     {
       "file": "docs/network-proxy/index.md",
       "contentHash": "2c292f49b4ab9fb374429520d94f5034a75e2c0bc96264a2780b42b3c91deff7",
-      "reviewHash": "d6187e93bc100760b1e76aabf46178ead723a1ca4777f635de2f7668d8d60be2",
+      "reviewHash": "fcb483bff5527a0c4bc59ee1d99d233774b40eb469c58452353d4c99089cd6b0",
       "dependencies": [
         "public/network-proxy/architecture-overview.svg"
       ],
@@ -16041,13 +16037,13 @@
     },
     {
       "file": "docs/wechat/adjacent-capabilities.md",
-      "contentHash": "c0804b96e9266ed0bf18f41386956bb17be4866bf47f2bd956f0b1b438f2fac9",
-      "reviewHash": "2c0d3387493ce64e684e884b7643f59684afd32fc77143bce9335385c7d1516f",
+      "contentHash": "9f2eebf13b80268205336c6dc394e647b719c10efab57b5898d806c8de809bb5",
+      "reviewHash": "718b312e3d24bb6d416c69aae25a95f55079c45d4adf9b1c388f494372e4ec03",
       "dependencies": [],
-      "bytes": 6770,
-      "lines": 64,
-      "proseChars": 2196,
-      "headings": 7,
+      "bytes": 3507,
+      "lines": 46,
+      "proseChars": 1142,
+      "headings": 6,
       "codeLines": 0,
       "visualCount": 0,
       "htmlComponents": false,
@@ -16062,34 +16058,17 @@
     },
     {
       "file": "docs/wechat/architecture-and-delivery.md",
-      "contentHash": "a510335a89cef82f39570381d9d28fcb1434f01a04ffa57d781c00bc2638392a",
-      "reviewHash": "64699c2983fd8f76bd1277fa89f2b9465a5b404891e66c94759c373331a550a4",
-      "dependencies": [
-        "public/wechat/project-delivery-lifecycle.svg"
-      ],
-      "bytes": 7673,
-      "lines": 122,
-      "proseChars": 2103,
-      "headings": 9,
-      "codeLines": 22,
-      "visualCount": 1,
-      "htmlComponents": false,
-      "localReferences": 2,
-      "findings": []
-    },
-    {
-      "file": "docs/wechat/channels-and-content.md",
-      "contentHash": "34563b22cb032ffec4da20336b4c11170a71a5df34b8f36f990436d7f9fa01a6",
-      "reviewHash": "fb603a3d82c1775060d39f28d6fffcd914ec23951774f81d2d23643ca6d37cde",
+      "contentHash": "0896c21419e1b878973f700cbd3641f30a7b33ad1d26f2db44c65561a671e212",
+      "reviewHash": "f316f490486d6f863eedbc353667f3ebc291d4995c8234f76f72a6c63a85d3f8",
       "dependencies": [],
-      "bytes": 2971,
-      "lines": 33,
-      "proseChars": 895,
-      "headings": 4,
-      "codeLines": 0,
+      "bytes": 4444,
+      "lines": 73,
+      "proseChars": 1140,
+      "headings": 5,
+      "codeLines": 5,
       "visualCount": 0,
       "htmlComponents": false,
-      "localReferences": 0,
+      "localReferences": 3,
       "findings": [
         {
           "kind": "visual-review",
@@ -16099,15 +16078,39 @@
       ]
     },
     {
-      "file": "docs/wechat/cloud-development.md",
-      "contentHash": "bc89a34ea4672db21762d3baf9fc2afc41c5a8695ce9da36db0aaf3e1181a9ef",
-      "reviewHash": "bc897c8386a9fd3727e27c79b0c31844cca7cbf030eb560a18fb5e2b1795cb2b",
+      "file": "docs/wechat/booking-mini-program.md",
+      "contentHash": "e6024f04f356b5db6fbe1eb311dc34786107c5badc162abddc76a7fafd14331e",
+      "reviewHash": "01708df28534fa2147b3a3def588ac5f1d3dad9a1fb7f2222fddf3d4687435fa",
+      "dependencies": [
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
+      ],
+      "bytes": 2216,
+      "lines": 45,
+      "proseChars": 547,
+      "headings": 5,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 3,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "docs/wechat/channels-and-content.md",
+      "contentHash": "c94009dcc4aa199ef1e89b554ac9f29394db6a6928d31f4ebd9407f53650ec9f",
+      "reviewHash": "f3fba36447751a385abefa2a12592784b723d0ec1049fa0ddcf4bf50d5fa7be8",
       "dependencies": [],
-      "bytes": 9495,
-      "lines": 125,
-      "proseChars": 2622,
-      "headings": 9,
-      "codeLines": 23,
+      "bytes": 2408,
+      "lines": 33,
+      "proseChars": 678,
+      "headings": 4,
+      "codeLines": 0,
       "visualCount": 0,
       "htmlComponents": false,
       "localReferences": 1,
@@ -16120,15 +16123,60 @@
       ]
     },
     {
+      "file": "docs/wechat/cloud-development.md",
+      "contentHash": "21f491b1c09dab98e89f25eff30785caeecbac9d8adf966a7edd0ff62711587c",
+      "reviewHash": "d0b3019194a2aac6b1ca2fb45c20ba287a15252b74fc65c4c02d90331786150e",
+      "dependencies": [],
+      "bytes": 6438,
+      "lines": 89,
+      "proseChars": 1726,
+      "headings": 4,
+      "codeLines": 18,
+      "visualCount": 0,
+      "htmlComponents": false,
+      "localReferences": 1,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        }
+      ]
+    },
+    {
+      "file": "docs/wechat/content-publishing.md",
+      "contentHash": "79cacf344796db56f2456aec349bd42c823caa8ff3382d25091f677f24f95afc",
+      "reviewHash": "6c4fcabdc118cadd701cfb358dcebb647de172e86a5513d3611bab4ad6f079d3",
+      "dependencies": [
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
+      ],
+      "bytes": 1834,
+      "lines": 40,
+      "proseChars": 441,
+      "headings": 5,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 3,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
       "file": "docs/wechat/identity-and-login.md",
-      "contentHash": "fc54e7f6213b811991161760abe793f989a14e97571a53197e08d80902abf449",
-      "reviewHash": "e034297aefd5a4f9921bd57b8768a1a113865254ca788d8b986baa8b69b3c1cf",
+      "contentHash": "6a61ce1511ec181f5830a457f7c7365f06abf9a225b7ee98ad08ddaf335bf2df",
+      "reviewHash": "5b96fefe9efadcbb0571800648f328c72c44f4a85699acbac69042e193b1ab1e",
       "dependencies": [
         "public/wechat/website-login-approval.svg"
       ],
-      "bytes": 3811,
+      "bytes": 3967,
       "lines": 45,
-      "proseChars": 1039,
+      "proseChars": 1091,
       "headings": 4,
       "codeLines": 0,
       "visualCount": 1,
@@ -16137,9 +16185,33 @@
       "findings": []
     },
     {
+      "file": "docs/wechat/in-app-payment.md",
+      "contentHash": "86caf5292d1c7656b14b28d6fa66154cf30b5c3e6b5513138f47d2cb6b242cc9",
+      "reviewHash": "c624bac3d0d468f844336cf91cc24acbdaef658d0ca670f57cbce89c35af67cc",
+      "dependencies": [
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
+      ],
+      "bytes": 2080,
+      "lines": 44,
+      "proseChars": 540,
+      "headings": 5,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 4,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
       "file": "docs/wechat/index.md",
       "contentHash": "55b0c21fead93d2f298a9b2ad8ab319ce1ab22bada8d478f44e219dd29c5ce12",
-      "reviewHash": "a1ca7d1a47b8f4b8c9d2b0c99182d53c4839bc560c366ab3049a6afcef2f6a27",
+      "reviewHash": "018161f7c4df8f7a562302ff04a3367b03cfb38284755a69af4d52f3dacfc789",
       "dependencies": [
         ".vitepress/theme/components/wechat/mapData.mjs",
         ".vitepress/theme/components/wechat/WechatMap.vue"
@@ -16161,18 +16233,42 @@
       ]
     },
     {
+      "file": "docs/wechat/menu-web-service.md",
+      "contentHash": "510f636871ddf734265e2a776b2687f22565129222eb770d3d4c82f21d6daec1",
+      "reviewHash": "681a62c81a61368b92e77168b89a8db7b5d7210acbd42d35999ee56edeee483e",
+      "dependencies": [
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
+      ],
+      "bytes": 2068,
+      "lines": 41,
+      "proseChars": 615,
+      "headings": 5,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 2,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
       "file": "docs/wechat/mini-program-development.md",
-      "contentHash": "e6406f7bdf432291deef9b745cec42f91381e983dc3f84808059d2fbc6e67428",
-      "reviewHash": "c76626c960723c42a2849893113b21aaeadc67e7161bfcf6c43b23065d77ff8a",
+      "contentHash": "8b99d8c1bd05c947b64beb41e08696d1afafb94cf3fe4839d26ebefa11583162",
+      "reviewHash": "b6b6eb9255bf9c20a11c2189559d84f4939ab41af6d7755492c1a85eb47f1dd8",
       "dependencies": [],
-      "bytes": 10632,
-      "lines": 148,
-      "proseChars": 3270,
-      "headings": 12,
-      "codeLines": 23,
+      "bytes": 8407,
+      "lines": 130,
+      "proseChars": 2436,
+      "headings": 7,
+      "codeLines": 18,
       "visualCount": 0,
       "htmlComponents": false,
-      "localReferences": 1,
+      "localReferences": 2,
       "findings": [
         {
           "kind": "visual-review",
@@ -16183,82 +16279,111 @@
     },
     {
       "file": "docs/wechat/official-account-development.md",
-      "contentHash": "3f3e478d41d10f42aef854609509052dedf0bc5257d189a3d9cf0e28460bbc3b",
-      "reviewHash": "7d9e084d265fe47a56debfc850374ecd8348efe40348588dab3dc9a36c1b0f05",
+      "contentHash": "04874cf97b22322ad4782bda324f20bc708c8f41345c0a3800722631f1dec63c",
+      "reviewHash": "8a7a800feb02ece42baaad215d489b492d64823364889623ce3e4ef36c1ba113",
       "dependencies": [
         "public/wechat/account-events.svg"
       ],
-      "bytes": 8972,
-      "lines": 101,
-      "proseChars": 3085,
-      "headings": 9,
+      "bytes": 5769,
+      "lines": 82,
+      "proseChars": 1693,
+      "headings": 6,
       "codeLines": 3,
-      "visualCount": 1,
-      "htmlComponents": false,
-      "localReferences": 2,
-      "findings": []
-    },
-    {
-      "file": "docs/wechat/open-platform-and-identity.md",
-      "contentHash": "b15e98161c42597e450afa7f34b459420b5ba0283c7447c325636cee3e1506e2",
-      "reviewHash": "c8e245d91b558c3da549231c8c07a8b07fa85b31cc8ecd9314756172ef8bf401",
-      "dependencies": [
-        "public/wechat/identity-and-login.svg"
-      ],
-      "bytes": 8041,
-      "lines": 100,
-      "proseChars": 2616,
-      "headings": 8,
-      "codeLines": 3,
-      "visualCount": 1,
-      "htmlComponents": false,
-      "localReferences": 2,
-      "findings": []
-    },
-    {
-      "file": "docs/wechat/video-channel-and-shop.md",
-      "contentHash": "239791e001acdd39d9e4a0f69b0d66328ea9ca0f22af12432f123ce615720a13",
-      "reviewHash": "4d361386aa16d507a86a0db5a21fa94ec5c6a08bb2186ef16c1d0af648ed381e",
-      "dependencies": [
-        "public/wechat/shop-order.svg"
-      ],
-      "bytes": 4497,
-      "lines": 43,
-      "proseChars": 1376,
-      "headings": 5,
-      "codeLines": 0,
-      "visualCount": 1,
-      "htmlComponents": false,
-      "localReferences": 2,
-      "findings": []
-    },
-    {
-      "file": "docs/wechat/website-login-and-payment.md",
-      "contentHash": "d2388f7e2fe9847c26a4a6ac5bc527a28e03cc9bd3a74f3911150a4e5f5d6d5b",
-      "reviewHash": "42ae622bd4f124753b155cc1335b94064da795e741e9659e1a3b39b1a12294ee",
-      "dependencies": [
-        "public/wechat/identity-and-login.svg"
-      ],
-      "bytes": 6879,
-      "lines": 91,
-      "proseChars": 2298,
-      "headings": 8,
-      "codeLines": 11,
       "visualCount": 1,
       "htmlComponents": false,
       "localReferences": 4,
       "findings": []
     },
     {
-      "file": "docs/wechat/website-scan-login.md",
-      "contentHash": "fe50a00f1fa93a080e065ab28036b903a0eabca1b3787c15802dae5927ce5728",
-      "reviewHash": "bd6c2359ddacc16f38595e5f5618feb17d16d14ed9795e9d2d75cf7ec43ed7e7",
+      "file": "docs/wechat/open-platform-and-identity.md",
+      "contentHash": "66e7c8ed7241589dd360179de8489a802c4e824cd10d1b3c54d6ba0a63152372",
+      "reviewHash": "a92cf91268443e23d3d81cd60e7ce44a755fb18a23721158589031f68211c5c4",
       "dependencies": [
-        ".vitepress/theme/components/wechat/WechatLoginFlow.vue"
+        "public/wechat/identity-and-login.svg"
       ],
-      "bytes": 3795,
+      "bytes": 4710,
+      "lines": 72,
+      "proseChars": 1397,
+      "headings": 3,
+      "codeLines": 0,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 3,
+      "findings": []
+    },
+    {
+      "file": "docs/wechat/shop-sales.md",
+      "contentHash": "52a4b25fb73f8d55e7105f5ec7d0664cfcdbcca4756076aa8bfbe3504df0dc50",
+      "reviewHash": "522d3662d3f9c31f94f2f3344286b7e4928f96ac1dd605c92214bb3b1503fe79",
+      "dependencies": [
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
+      ],
+      "bytes": 1983,
+      "lines": 43,
+      "proseChars": 485,
+      "headings": 5,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 3,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "docs/wechat/video-channel-and-shop.md",
+      "contentHash": "3761884b048da67a2cf10ca88f3354584dee3344bc1426ac91221479a1f4a00a",
+      "reviewHash": "ae70fe33ea6bde00bd4034ccd9bb05ec60e276643a745bcc16057791109477a6",
+      "dependencies": [
+        "public/wechat/shop-order.svg"
+      ],
+      "bytes": 4092,
+      "lines": 53,
+      "proseChars": 1161,
+      "headings": 5,
+      "codeLines": 0,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 3,
+      "findings": []
+    },
+    {
+      "file": "docs/wechat/website-login-and-payment.md",
+      "contentHash": "ca32fb4a06fdad87b2e8fda637eb61b80e243e7eac605eed95d74d925c49d683",
+      "reviewHash": "27b76519a175c6af72c83c41e3c49736d2deda92a8c252d2009fc38c1c05eb52",
+      "dependencies": [],
+      "bytes": 4259,
+      "lines": 80,
+      "proseChars": 1285,
+      "headings": 6,
+      "codeLines": 11,
+      "visualCount": 0,
+      "htmlComponents": false,
+      "localReferences": 3,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        }
+      ]
+    },
+    {
+      "file": "docs/wechat/website-scan-login.md",
+      "contentHash": "ab0baeebd8e8bbcaef054b4e833b7ec68dae4e9bbae81d7e8a4232d486f63386",
+      "reviewHash": "339d036a6cb648da49743b239d091f22343f347e6a1e0a7a1200d9368e7fe318",
+      "dependencies": [
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
+      ],
+      "bytes": 3972,
       "lines": 73,
-      "proseChars": 1050,
+      "proseChars": 1105,
       "headings": 5,
       "codeLines": 11,
       "visualCount": 0,
@@ -16268,18 +16393,19 @@
     },
     {
       "file": "docs/wechat/wechat-pay.md",
-      "contentHash": "50d588a2700de5bafe8b4a8284cec9b535a87e5d59e6c4a52b274b8473de09c1",
-      "reviewHash": "307343e1c13a8c8dd326a1a7abef71d85cd105096208fe153edc60d2c8b1771f",
+      "contentHash": "32f240ea7651c50aa201681ba9554f198ec08813f98a013b2f9e545afe09789f",
+      "reviewHash": "ebe533c7740bfd036e745df77f7fc7e7c3dc81f08685fd7145c7b90d785cb418",
       "dependencies": [
-        "public/wechat/payment-order-flow.svg"
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
       ],
-      "bytes": 6167,
-      "lines": 53,
-      "proseChars": 2043,
+      "bytes": 7391,
+      "lines": 76,
+      "proseChars": 2469,
       "headings": 6,
       "codeLines": 0,
-      "visualCount": 1,
-      "htmlComponents": false,
+      "visualCount": 0,
+      "htmlComponents": true,
       "localReferences": 2,
       "findings": []
     },
@@ -16344,17 +16470,17 @@
     },
     {
       "file": "profile/capabilities.md",
-      "contentHash": "34b8f0c755244b3bbf2ec8db307e522de48feb03a41c879631d7e73deae02986",
-      "reviewHash": "72a8611a5a20634970ee4c461b7e21d10296bee272055e71e53b8fb1614f7d16",
+      "contentHash": "34a63bcf19b12b5ba9c787d641d80d880409d40978609aa7fc802b58dfe056b3",
+      "reviewHash": "31b180361a9f7d3324a5de029b44a19b1333f838aa0c193def0721e45f4054a5",
       "dependencies": [],
-      "bytes": 5593,
+      "bytes": 5536,
       "lines": 73,
-      "proseChars": 1873,
+      "proseChars": 1862,
       "headings": 8,
       "codeLines": 0,
       "visualCount": 0,
       "htmlComponents": false,
-      "localReferences": 19,
+      "localReferences": 18,
       "findings": [
         {
           "kind": "visual-review",
@@ -16386,8 +16512,8 @@
     },
     {
       "file": "projects/amphion-cloud.md",
-      "contentHash": "62849cf971f6a2e354b0390f9652f6ef2e8be4c82508b020ab518eeb991457e7",
-      "reviewHash": "4154ed1983755a2d641ac9431ec15949e5213ac330d989b0313398499136b552",
+      "contentHash": "760d9565d1eaac3d97d87252f73e727a49f91ef4f864a34a07b839e80113be56",
+      "reviewHash": "0f16b85255fdde01007100235280b61784ffe7ad36ed9a2ceb891d0bc335f699",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -16403,6 +16529,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -16425,6 +16554,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -16432,6 +16563,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -16450,9 +16583,10 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ],
-      "bytes": 359,
+      "bytes": 360,
       "lines": 15,
       "proseChars": 0,
       "headings": 0,
@@ -16471,7 +16605,7 @@
     {
       "file": "projects/audio-forensics.md",
       "contentHash": "fa70eec053bc28388b3121e9726fac4eedf2a2e714e02814e5e34882284824dd",
-      "reviewHash": "3c9098dbee4903cdb14261701f88907e3a6b8e4d71852120d5d59efdacfa2c00",
+      "reviewHash": "a1b755fe2adb3be6b3de24fde50c779099c3504755e6ae2870160b81c6dcc76f",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -16555,7 +16689,7 @@
     {
       "file": "projects/commerce.md",
       "contentHash": "d8b7ac95fddc50ca9ba499045cae7ea3d7b75cb3d17f01c4c09e5dbc3791b812",
-      "reviewHash": "954028320189268834dbda1b2d7b028ebcc431fe091485a229b491de3f67ccd9",
+      "reviewHash": "ed9d3561a948007763f1214ac7ba683a9411f2c25f7ca89e58fe395cbd245c29",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -16571,6 +16705,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -16593,6 +16730,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -16600,6 +16739,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -16618,7 +16759,8 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 340,
       "lines": 15,
@@ -16639,7 +16781,7 @@
     {
       "file": "projects/delivery-platform.md",
       "contentHash": "3a38f567db4ea0662344c342acf2614c202e85c33e862dcb7dc0685b629330d2",
-      "reviewHash": "7c244704da49504e8b661bf11d95964467ed24cba3d6efd4d765838a71e20192",
+      "reviewHash": "9dcaced697513167152cda15a5e1ef69a8056ad91846285859aee23b30839ef2",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -16655,6 +16797,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -16677,6 +16822,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -16684,6 +16831,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -16702,7 +16851,8 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 369,
       "lines": 15,
@@ -16723,28 +16873,7 @@
     {
       "file": "projects/eval-platform.md",
       "contentHash": "511a801bf61e1f0427a078f3769970425411ec4201bb2002e627c0546128486e",
-      "reviewHash": "7225005fb5ff5b70cdc21b9fbbd486e2574ee6abbc9a7b53a730052d3bf8db54",
-      "dependencies": [],
-      "bytes": 351,
-      "lines": 15,
-      "proseChars": 0,
-      "headings": 0,
-      "codeLines": 0,
-      "visualCount": 0,
-      "htmlComponents": true,
-      "localReferences": 0,
-      "findings": [
-        {
-          "kind": "short-text-review",
-          "line": 1,
-          "detail": "需区分目录、迁移、速查与内容不足"
-        }
-      ]
-    },
-    {
-      "file": "projects/feishu-workflow.md",
-      "contentHash": "279bd23875ece328d60434c2a68d9aad23837dc03fc6700b644ef84c771470fa",
-      "reviewHash": "b474e8c437cfa6ecb46f08c6085b99c442ac92044c951301c8435aed2aa5c761",
+      "reviewHash": "4831d203df9393f94d71fd1ca25dd185cc9a0d1afa659666b3dae647013f9989",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -16760,6 +16889,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -16782,6 +16914,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -16789,6 +16923,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -16807,7 +16943,100 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
+      ],
+      "bytes": 351,
+      "lines": 15,
+      "proseChars": 0,
+      "headings": 0,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 0,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "projects/feishu-workflow.md",
+      "contentHash": "279bd23875ece328d60434c2a68d9aad23837dc03fc6700b644ef84c771470fa",
+      "reviewHash": "ff761361dd5aee58993abb6031aa8be593d7826a01fe6936e9293bce3c476067",
+      "dependencies": [
+        ".vitepress/theme/components/portfolio/caseStudies.ts",
+        ".vitepress/theme/components/portfolio/infrastructureCases.ts",
+        ".vitepress/theme/components/portfolio/media.ts",
+        ".vitepress/theme/components/portfolio/projects.ts",
+        "public/projects/diagrams/audio-forensics.svg",
+        "public/projects/diagrams/cloud-control.svg",
+        "public/projects/diagrams/cloud-deployment.svg",
+        "public/projects/diagrams/cloud-domains.svg",
+        "public/projects/diagrams/cloud-recovery.svg",
+        "public/projects/diagrams/cloud-signing.svg",
+        "public/projects/diagrams/cloud-task.svg",
+        "public/projects/diagrams/commerce.svg",
+        "public/projects/diagrams/delivery-platform-preview.svg",
+        "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
+        "public/projects/diagrams/feishu-workflow-preview.svg",
+        "public/projects/diagrams/feishu-workflow.svg",
+        "public/projects/diagrams/gitlab-platform-preview.svg",
+        "public/projects/diagrams/gitlab-platform.svg",
+        "public/projects/diagrams/infrastructure-overview.svg",
+        "public/projects/diagrams/livecode-duplex.svg",
+        "public/projects/diagrams/marketing-cloud-private-flow.svg",
+        "public/projects/diagrams/marketing-cloud-private-preview.svg",
+        "public/projects/diagrams/marketing-cloud-private.svg",
+        "public/projects/diagrams/materials-website.svg",
+        "public/projects/diagrams/memo-ai.svg",
+        "public/projects/diagrams/private-asr.svg",
+        "public/projects/diagrams/sdk-session.svg",
+        "public/projects/diagrams/siwei-marketing-cloud-data-flow.svg",
+        "public/projects/diagrams/siwei-marketing-cloud-preview.svg",
+        "public/projects/diagrams/siwei-marketing-cloud.svg",
+        "public/projects/diagrams/speech-playground.svg",
+        "public/projects/diagrams/speech-sdk.svg",
+        "public/projects/diagrams/sub2api-operations.svg",
+        "public/projects/diagrams/sub2api-platform-preview.svg",
+        "public/projects/diagrams/sub2api-platform.svg",
+        "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
+        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/cloud-devices.webp",
+        "public/projects/screenshots/cloud-entitlements.webp",
+        "public/projects/screenshots/cloud-licenses.webp",
+        "public/projects/screenshots/commerce-app.webp",
+        "public/projects/screenshots/commerce.webp",
+        "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
+        "public/projects/screenshots/feishu-workflow.webp",
+        "public/projects/screenshots/gitlab-platform.webp",
+        "public/projects/screenshots/livecode-call.webp",
+        "public/projects/screenshots/livecode-login.webp",
+        "public/projects/screenshots/livecode.webp",
+        "public/projects/screenshots/marketing-cloud-private.webp",
+        "public/projects/screenshots/materials-website.webp",
+        "public/projects/screenshots/memo-ai.webp",
+        "public/projects/screenshots/memo-search.webp",
+        "public/projects/screenshots/memo-workspace.webp",
+        "public/projects/screenshots/private-asr.webp",
+        "public/projects/screenshots/sdk-tts.webp",
+        "public/projects/screenshots/siwei-marketing-cloud.webp",
+        "public/projects/screenshots/speech-playground.webp",
+        "public/projects/screenshots/speech-sdk.webp",
+        "public/projects/screenshots/sub2api-platform.webp",
+        "public/projects/screenshots/voice-console.webp",
+        "public/projects/screenshots/voice-experience.webp",
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 405,
       "lines": 15,
@@ -16828,7 +17057,7 @@
     {
       "file": "projects/gitlab-platform.md",
       "contentHash": "a9b243107876e1770cc7c3721a8711cd6caf1e384e982d7696040d4ccbd82769",
-      "reviewHash": "a2e2be7f34cbcf6045d7bbd43f7d1f80f9074496416f3a9f46dfd61bf8e6ecf5",
+      "reviewHash": "5a0685745e37bfc58ea277f774d18c00d4f8623ae4efdc0b4c15a16d04d23ce8",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -16844,6 +17073,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -16866,6 +17098,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -16873,6 +17107,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -16891,7 +17127,8 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 360,
       "lines": 15,
@@ -16912,7 +17149,7 @@
     {
       "file": "projects/index.md",
       "contentHash": "58ac208f5e47d61bf962d16b340097d929a37feb39c232ab38070291f4d544ed",
-      "reviewHash": "6a953ad6a1d37d4aee5c5ed9ae46d232385afc2c4357c8afa00a0b3c5782327a",
+      "reviewHash": "38bdd2585445895f71b50fa5583532f714dd79d39e558211dc92156698fe11ac",
       "dependencies": [
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
         ".vitepress/theme/components/portfolio/media.ts",
@@ -16940,7 +17177,7 @@
     {
       "file": "projects/livecode-duplex.md",
       "contentHash": "e88fa9e6bc6aceb8c982fd2310f0ca3ed695196ed1e6744f69b1ef4fb9b6ed32",
-      "reviewHash": "355faecf1a3beb0c9250e4b460b1296d104f1b5dff98b63b5833aa10f9ba3090",
+      "reviewHash": "b9993ca2a9638c77d6d7bbf3a338565790baeba37876f7363f2a8707d057b113",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -16956,6 +17193,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -16978,6 +17218,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -16985,6 +17227,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -17003,7 +17247,8 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 379,
       "lines": 15,
@@ -17024,7 +17269,7 @@
     {
       "file": "projects/marketing-cloud-private.md",
       "contentHash": "2b4da3fd4fb02fb677f2959abc4f4459c662faef86fc3ba26d5bbd277d849007",
-      "reviewHash": "34e987c6f18283929f0a5cb27feb62d3523083e9f5ad5cf4dbb08bb79ea97e7d",
+      "reviewHash": "6d5f267f46229e3c4ba6aa5782934223a33fe208fe5ea30a33302dec17aa9fec",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17040,6 +17285,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -17062,6 +17310,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -17069,6 +17319,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -17087,7 +17339,8 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 386,
       "lines": 15,
@@ -17108,7 +17361,7 @@
     {
       "file": "projects/materials-website.md",
       "contentHash": "4652aa727af12c408134dbd40890c10472823833764345aafdfe4330652da8d6",
-      "reviewHash": "a2f6395c92ef0dc3e8992257b64104195f55115e0c6d1d02314fa7a4ec075c63",
+      "reviewHash": "88d03a1d75db8da4b187ba563707c70c9a56c74b4ee97327251a5ce2a9069333",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17124,6 +17377,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -17146,6 +17402,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -17153,6 +17411,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -17171,7 +17431,8 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 351,
       "lines": 15,
@@ -17192,7 +17453,7 @@
     {
       "file": "projects/memo-ai.md",
       "contentHash": "aac3ec2113658deed4ea4f98cd4c37a2568492a80f0398ea42e598c3e4c28d69",
-      "reviewHash": "7d7b739f98c63e3845e96f646c679a3fec927f7e2dbe499143e17b183d83f660",
+      "reviewHash": "f658d89149508d2b2ad14662427cbe552bf9a70fcfe064fdecd6b73009c08158",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17208,6 +17469,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -17230,6 +17494,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -17237,6 +17503,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -17255,7 +17523,8 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 346,
       "lines": 15,
@@ -17276,7 +17545,7 @@
     {
       "file": "projects/private-asr.md",
       "contentHash": "64ce119eb1d6fca138426ef871c7e76132738e2ab8ad52618a91b9cd12d10d1a",
-      "reviewHash": "a232f88c8a59e701c5fec2e0fed4bebd4fac6a19bcfcf0eaa9086ed48b30ba0c",
+      "reviewHash": "f9ee93c6fe85e4a9cafede9f31d15bf4e0d58ae8ac56d961071d86ddf34899a5",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17292,6 +17561,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -17314,6 +17586,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -17321,6 +17595,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -17339,7 +17615,8 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 364,
       "lines": 15,
@@ -17360,7 +17637,7 @@
     {
       "file": "projects/siwei-marketing-cloud.md",
       "contentHash": "5bf4f3fc85d0c25a9b8302a395a1dda7d0eb1c90c277f5f88c72017b1238123f",
-      "reviewHash": "71b335c64e63b3bf20bb5b121dd5442523bf737c4f5c4656128f1a3f1722699a",
+      "reviewHash": "7b8f18b1fcf3e065447e2cb5b994425bdebf3fb1580b3d553afa7460879d9309",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17376,6 +17653,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -17398,6 +17678,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -17405,6 +17687,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -17423,7 +17707,8 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 350,
       "lines": 15,
@@ -17444,7 +17729,7 @@
     {
       "file": "projects/speech-playground.md",
       "contentHash": "4040bb84e313bb82e5b09356bf4e72821f45a568eb2e79074c3dad01414a3dfd",
-      "reviewHash": "e069629a1609b46b7695a5e88324f50ae5c94ad6820ee5df50dfdb0399f5c2f2",
+      "reviewHash": "f33a95b6aa049975090624b8c44b10d757aa6d3496d54af88732e1b5c5d3432c",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17460,6 +17745,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -17482,6 +17770,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -17489,6 +17779,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -17507,7 +17799,8 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 348,
       "lines": 15,
@@ -17528,7 +17821,7 @@
     {
       "file": "projects/speech-sdk.md",
       "contentHash": "db5489a79ad711ad403cff053fa6e2c036d896407d2aa08a78325ede286241fe",
-      "reviewHash": "f7762913a6efd3946d710b48bd9b5fa2d1ab1174329afabe93755b38ccebc65f",
+      "reviewHash": "5e00bc4c8ffd41f8b612669099da6623376663dcd253f055032585553fe918c4",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17612,7 +17905,7 @@
     {
       "file": "projects/sub2api-platform.md",
       "contentHash": "abfd6674c8c64d09385b0b483d06bad9e9df184330ef4abc99f3eba69702deb6",
-      "reviewHash": "ab53c2efeaee82d2ba68889ea728c4ece173cacb2ac2c11c6cf8f8b00288b580",
+      "reviewHash": "8613943441ba4a5cf259e1446ebe20722c0560f6a08a8ed19b3c8c885c6fb0cd",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17628,6 +17921,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -17650,6 +17946,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -17657,6 +17955,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -17675,7 +17975,8 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 359,
       "lines": 15,
@@ -17696,7 +17997,7 @@
     {
       "file": "projects/voice-platform.md",
       "contentHash": "4ea5cea2c63f458439b82b9de31730c8288f6a35f85565e679c094fedf7a4ef2",
-      "reviewHash": "d41f0c2b33ed5efc9d23e39f7984682509750f2ce0c1934f95c83ce0b578b6c0",
+      "reviewHash": "b5341580dd96809695ecd5806147f83e398d4df948f07f0730141ced38c6f782",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17712,6 +18013,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -17734,6 +18038,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -17741,6 +18047,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -17759,7 +18067,8 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 349,
       "lines": 15,
@@ -17780,7 +18089,7 @@
     {
       "file": "projects/vpn-console.md",
       "contentHash": "c1b1d6285784d6c2fda445737e33a3b5b1ae37491692645dcd99d096f9705d08",
-      "reviewHash": "911dcb5fc31537a56a890efca825ddb566b2838048432166afdab206eac03951",
+      "reviewHash": "c3f5285ccdb9117b62cb1c61ba0a174dba594ab000175da60098e8b040b1141d",
       "dependencies": [
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
         ".vitepress/theme/components/portfolio/media.ts",

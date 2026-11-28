@@ -20,7 +20,7 @@ function change() { done.value = false }
       <path d="M38 20V215H450" fill="none" stroke="var(--vp-c-text-3)" />
       <polyline :points="curve" fill="none" stroke="#287658" stroke-width="3" />
       <circle :cx="px(1)" :cy="py(2)" r="5" fill="#2b78aa" />
-      <text :x="px(1)" :y="py(2)-12" text-anchor="middle">起点 (1, 2)</text>
+      <text :x="px(1)+10" :y="py(2)-24">起点 (1, 2)</text>
       <circle :cx="px(2)" :cy="py(0)" r="4" fill="#c48118" />
       <text :x="px(2)" y="240" text-anchor="middle">最低点 w=2</text>
       <g v-if="done"><line :x1="px(1)" :y1="py(2)" :x2="px(next)" :y2="py(loss)" stroke="#bd4d55" stroke-width="2" stroke-dasharray="5 4" /><circle :cx="px(next)" :cy="py(loss)" r="6" fill="#bd4d55" /><text :x="px(next)" :y="py(loss)-12" text-anchor="middle">{{ format(loss) }}</text></g>

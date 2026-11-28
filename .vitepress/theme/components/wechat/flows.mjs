@@ -1,0 +1,80 @@
+// 路线页的时序数据。from / to 是 actors 的下标；事实口径与 docs/wechat/ 对应正文一致。
+export const flows = {
+  'web-login': {
+    actors: ['用户与浏览器', '网站服务端', '微信'],
+    steps: [
+      { from: 0, to: 1, text: '点击「微信登录」' },
+      { from: 1, to: 0, text: '生成并保存 state，跳转到微信授权页' },
+      { from: 0, to: 2, text: '打开授权页，用户在微信里确认' },
+      { from: 2, to: 0, text: '带 code 和 state 跳回回调地址' },
+      { from: 0, to: 1, text: '浏览器请求回调地址', check: '先校验 state，不通过就终止' },
+      { from: 1, to: 2, text: '用 code、AppID、AppSecret 换身份' },
+      { from: 2, to: 1, text: '返回 openid（满足条件时含 unionid）' },
+      { from: 1, to: 0, text: '建立网站会话，跳到不带 code 的页面', check: '先按身份查找或绑定会员' },
+    ],
+    caption: '用户在微信里拒绝时，浏览器不会跳回网站，原登录页要能让用户重新发起。',
+  },
+  content: {
+    actors: ['运营者', '平台后台', '读者与观众'],
+    steps: [
+      { from: 0, to: 1, text: '编辑图文或上传视频，选择发布范围' },
+      { from: 1, to: 0, text: '给出预览效果或审核结果', check: '有问题就修改后重新提交' },
+      { from: 0, to: 1, text: '确认发表' },
+      { from: 1, to: 2, text: '内容出现在公众号或视频号' },
+      { from: 2, to: 0, text: '换读者身份打开，核对实际看到的内容' },
+    ],
+    caption: '最后一步用另一个微信号检查，后台显示已发布和读者实际看到是两件事。',
+  },
+  booking: {
+    actors: ['小程序', '你的服务端', '微信接口'],
+    steps: [
+      { from: 0, to: 1, text: '调用 wx.login，把 code 发给服务端' },
+      { from: 1, to: 2, text: '用 code 调用 code2Session' },
+      { from: 2, to: 1, text: '返回 openid 和 session_key', check: 'session_key 留在服务端' },
+      { from: 1, to: 0, text: '返回自己的业务会话' },
+      { from: 0, to: 1, text: '提交要预约的时段' },
+      { from: 1, to: 0, text: '返回预约编号，或提示名额已满', check: '检查名额和写入记录在同一次操作里完成' },
+    ],
+    caption: '顾客重新进入时，小程序向服务端查询预约记录，不依赖页面上次的显示内容。',
+  },
+  h5: {
+    actors: ['微信里的网页', '门店服务端', '微信'],
+    steps: [
+      { from: 0, to: 1, text: '从公众号菜单打开「我的预约」' },
+      { from: 1, to: 0, text: '没有业务会话时，生成 state 并跳转授权地址' },
+      { from: 0, to: 2, text: '访问授权地址，按 scope 静默通过或请用户同意' },
+      { from: 2, to: 0, text: '带 code 和 state 跳回回调地址' },
+      { from: 0, to: 1, text: '浏览器请求回调地址', check: '先校验 state' },
+      { from: 1, to: 2, text: '用 code、AppID、AppSecret 换网页授权令牌' },
+      { from: 2, to: 1, text: '返回 openid' },
+      { from: 1, to: 0, text: '建立会话，跳到不带 code 的预约页', check: '按身份查找或绑定会员' },
+    ],
+    caption: '已经有业务会话的用户直接看到预约，不用每次重新授权。',
+  },
+  pay: {
+    actors: ['顾客的小程序', '商户服务端', '微信支付'],
+    steps: [
+      { from: 0, to: 1, text: '提交预约编号' },
+      { from: 1, to: 2, text: '服务端计价后下单', check: '一笔订单一个商户订单号' },
+      { from: 2, to: 1, text: '返回 prepay_id' },
+      { from: 1, to: 0, text: '返回用商户私钥签好的支付参数' },
+      { from: 0, to: 2, text: '调起收银台，顾客确认付款' },
+      { from: 2, to: 1, text: '发送支付成功通知' },
+      { from: 1, to: 2, text: '验签通过后 5 秒内应答', check: '履约放到异步处理' },
+      { from: 0, to: 1, text: '重新打开预约页，查询结果' },
+    ],
+    caption: '没有收到通知时，服务端用商户订单号主动查单，查到成功走同一套入账逻辑。',
+  },
+  shop: {
+    actors: ['顾客', '微信小店', '商家与仓库'],
+    steps: [
+      { from: 2, to: 1, text: '发布商品，按规格设库存并上架' },
+      { from: 0, to: 1, text: '从商品卡下单并付款' },
+      { from: 1, to: 2, text: '订单进入待发货', check: '仓库自动接单时，收到事件后重新查询订单' },
+      { from: 2, to: 1, text: '发货，填写运单或使用平台寄件工具' },
+      { from: 0, to: 1, text: '需要时从订单申请售后' },
+      { from: 1, to: 2, text: '商家处理售后和退款', check: '出库前再确认订单仍可发货' },
+    ],
+    caption: '商品、订单和售后记录都在小店。只在后台发货时，不需要仓库系统和接口。',
+  },
+};

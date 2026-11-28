@@ -12,7 +12,7 @@
 <path d="M544 206H508" stroke-dasharray="6 5"/><path d="M280 478V540Q280 548 288 548H1092Q1100 548 1100 540V224Q1100 216 1092 216H1072"/>
 <path d="M500 440H730"/><path d="M874 350V326Q874 318 882 318H998Q1006 318 1006 310V256"/>
 </g>
-<g stroke="#91a6b5" fill="#fff"><rect x="60" y="178" width="226" height="78" rx="6"/><rect x="320" y="178" width="188" height="78" rx="6"/><rect x="544" y="178" width="206" height="78" rx="6" fill="#eaf3fb"/>
+<g stroke="#91a6b5" fill="#fff"><rect x="60" y="178" width="244" height="78" rx="6"/><rect x="320" y="178" width="188" height="78" rx="6"/><rect x="544" y="178" width="206" height="78" rx="6" fill="#eaf3fb"/>
 <rect x="60" y="350" width="440" height="128" rx="6" fill="#e8f5ef"/><rect x="866" y="178" width="206" height="78" rx="6"/>
 <rect x="730" y="350" width="318" height="128" rx="6" fill="#eaf3fb"/></g>
 <g font-size="22" font-weight="600"><text x="84" y="211">业务应用</text><text x="342" y="211">客户端 GUI</text><text x="566" y="211">订阅 / 本地配置</text><text x="888" y="211">目标服务</text>

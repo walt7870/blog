@@ -957,7 +957,18 @@ export const sidebar: DefaultTheme.Sidebar = {
       collapsed: false,
       items: [
         { text: '全景图与办理指引', link: '/docs/wechat/' },
+      ]
+    },
+    {
+      text: '办理路线',
+      collapsed: false,
+      items: [
+        { text: '路线：发文章和视频', link: '/docs/wechat/content-publishing' },
+        { text: '路线：做一个预约小程序', link: '/docs/wechat/booking-mini-program' },
         { text: '路线：网站扫码登录', link: '/docs/wechat/website-scan-login' },
+        { text: '路线：公众号菜单进网页服务', link: '/docs/wechat/menu-web-service' },
+        { text: '路线：在自己的应用里收款', link: '/docs/wechat/in-app-payment' },
+        { text: '路线：直播或短视频卖实物', link: '/docs/wechat/shop-sales' },
       ]
     },
     {

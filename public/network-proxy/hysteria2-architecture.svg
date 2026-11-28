@@ -32,7 +32,7 @@
     <text x="320" y="403" font-size="15">影响后续连接</text>
     <rect x="590" y="192" width="240" height="84" rx="5" fill="#e9f5f0" stroke="#7caaa0"/>
     <text x="610" y="223" font-size="20" font-weight="700">Hysteria2</text>
-    <text x="610" y="249" font-size="16">QUIC / UDP 443</text>
+    <text x="610" y="249" font-size="16">QUIC / UDP（示例 8443）</text>
     <rect x="590" y="347" width="240" height="84" rx="5" fill="#fff" stroke="#a4b3be"/>
     <text x="610" y="378" font-size="20" font-weight="700">Trojan + TLS</text>
     <text x="610" y="404" font-size="16">TCP 443，兜底仅验证 TCP</text>

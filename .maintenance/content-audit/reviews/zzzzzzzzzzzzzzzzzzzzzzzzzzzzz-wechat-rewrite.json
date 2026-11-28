@@ -1,0 +1,742 @@
+{
+  "pages": [
+    {
+      "file": "docs/wechat/adjacent-capabilities.md",
+      "status": "verified",
+      "reviewedHash": "718b312e3d24bb6d416c69aae25a95f55079c45d4adf9b1c388f494372e4ec03",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ]
+    },
+    {
+      "file": "docs/wechat/architecture-and-delivery.md",
+      "status": "verified",
+      "reviewedHash": "f316f490486d6f863eedbc353667f3ebc291d4995c8234f76f72a6c63a85d3f8",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ]
+    },
+    {
+      "file": "docs/wechat/booking-mini-program.md",
+      "status": "verified",
+      "reviewedHash": "01708df28534fa2147b3a3def588ac5f1d3dad9a1fb7f2222fddf3d4687435fa",
+      "pageType": "办理路线",
+      "findings": [],
+      "decision": "按开通、接入时序、验证和排错组织一条办理目标，细节链接到专题正文。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
+      ]
+    },
+    {
+      "file": "docs/wechat/channels-and-content.md",
+      "status": "verified",
+      "reviewedHash": "f3fba36447751a385abefa2a12592784b723d0ec1049fa0ddcf4bf50d5fa7be8",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ]
+    },
+    {
+      "file": "docs/wechat/cloud-development.md",
+      "status": "verified",
+      "reviewedHash": "d0b3019194a2aac6b1ca2fb45c20ba287a15252b74fc65c4c02d90331786150e",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ]
+    },
+    {
+      "file": "docs/wechat/content-publishing.md",
+      "status": "verified",
+      "reviewedHash": "6c4fcabdc118cadd701cfb358dcebb647de172e86a5513d3611bab4ad6f079d3",
+      "pageType": "办理路线",
+      "findings": [],
+      "decision": "按开通、接入时序、验证和排错组织一条办理目标，细节链接到专题正文。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
+      ]
+    },
+    {
+      "file": "docs/wechat/identity-and-login.md",
+      "status": "verified",
+      "reviewedHash": "5b96fefe9efadcbb0571800648f328c72c44f4a85699acbac69042e193b1ab1e",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ]
+    },
+    {
+      "file": "docs/wechat/in-app-payment.md",
+      "status": "verified",
+      "reviewedHash": "c624bac3d0d468f844336cf91cc24acbdaef658d0ca670f57cbce89c35af67cc",
+      "pageType": "办理路线",
+      "findings": [],
+      "decision": "按开通、接入时序、验证和排错组织一条办理目标，细节链接到专题正文。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
+      ]
+    },
+    {
+      "file": "docs/wechat/index.md",
+      "status": "verified",
+      "reviewedHash": "018161f7c4df8f7a562302ff04a3367b03cfb38284755a69af4d52f3dacfc789",
+      "pageType": "专题导读",
+      "findings": [],
+      "decision": "全景图与办理指引；节点和 6 条办理目标按本次复核结果修正，均链接到路线页。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。",
+        "办理目标切换、深链和路线页跳转已在浏览器验证。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/wechat/mapData.mjs",
+        ".vitepress/theme/components/wechat/WechatMap.vue"
+      ]
+    },
+    {
+      "file": "docs/wechat/menu-web-service.md",
+      "status": "verified",
+      "reviewedHash": "681a62c81a61368b92e77168b89a8db7b5d7210acbd42d35999ee56edeee483e",
+      "pageType": "办理路线",
+      "findings": [],
+      "decision": "按开通、接入时序、验证和排错组织一条办理目标，细节链接到专题正文。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
+      ]
+    },
+    {
+      "file": "docs/wechat/mini-program-development.md",
+      "status": "verified",
+      "reviewedHash": "b6b6eb9255bf9c20a11c2189559d84f4939ab41af6d7755492c1a85eb47f1dd8",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ]
+    },
+    {
+      "file": "docs/wechat/official-account-development.md",
+      "status": "verified",
+      "reviewedHash": "8a7a800feb02ece42baaad215d489b492d64823364889623ce3e4ef36c1ba113",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ]
+    },
+    {
+      "file": "docs/wechat/open-platform-and-identity.md",
+      "status": "verified",
+      "reviewedHash": "a92cf91268443e23d3d81cd60e7ce44a755fb18a23721158589031f68211c5c4",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ]
+    },
+    {
+      "file": "docs/wechat/shop-sales.md",
+      "status": "verified",
+      "reviewedHash": "522d3662d3f9c31f94f2f3344286b7e4928f96ac1dd605c92214bb3b1503fe79",
+      "pageType": "办理路线",
+      "findings": [],
+      "decision": "按开通、接入时序、验证和排错组织一条办理目标，细节链接到专题正文。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
+      ]
+    },
+    {
+      "file": "docs/wechat/video-channel-and-shop.md",
+      "status": "verified",
+      "reviewedHash": "ae70fe33ea6bde00bd4034ccd9bb05ec60e276643a745bcc16057791109477a6",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ]
+    },
+    {
+      "file": "docs/wechat/website-login-and-payment.md",
+      "status": "verified",
+      "reviewedHash": "27b76519a175c6af72c83c41e3c49736d2deda92a8c252d2009fc38c1c05eb52",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ]
+    },
+    {
+      "file": "docs/wechat/website-scan-login.md",
+      "status": "verified",
+      "reviewedHash": "339d036a6cb648da49743b239d091f22343f347e6a1e0a7a1200d9368e7fe318",
+      "pageType": "办理路线",
+      "findings": [],
+      "decision": "按开通、接入时序、验证和排错组织一条办理目标，细节链接到专题正文。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
+      ]
+    },
+    {
+      "file": "docs/wechat/wechat-pay.md",
+      "status": "verified",
+      "reviewedHash": "ebe533c7740bfd036e745df77f7fc7e7c3dc81f08685fd7145c7b90d785cb418",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
+      ]
+    },
+    {
+      "file": "docs/ai/foundations/07-gradient-and-learning-rate.md",
+      "status": "verified",
+      "reviewedHash": "1d3826eb7f4ed565f204dcd94e6fc551811d36b48a8d606e448c084c0b9e5ea5",
+      "pageType": "教程",
+      "findings": [],
+      "decision": "移动单步实验的起点标签，避免与曲线重叠。",
+      "validation": [
+        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/foundations/SingleStepLab.vue"
+      ]
+    },
+    {
+      "file": "docs/ai/llm-inference/06-gpu-roofline.md",
+      "status": "verified",
+      "reviewedHash": "d57ea62f12952ba14fde224f091526ce464a189f10e2e8a580e38a7d870ad1de",
+      "pageType": "机制",
+      "findings": [],
+      "decision": "访存受限结论补上低并发、稠密权重和理想估算的条件。",
+      "validation": [
+        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。"
+      ]
+    },
+    {
+      "file": "docs/network-proxy/index.md",
+      "status": "verified",
+      "reviewedHash": "fcb483bff5527a0c4bc59ee1d99d233774b40eb469c58452353d4c99089cd6b0",
+      "pageType": "专题导读",
+      "findings": [],
+      "decision": "加宽架构图中文字越框的节点。",
+      "validation": [
+        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。"
+      ]
+    },
+    {
+      "file": "docs/network-proxy/hysteria2-practice.md",
+      "status": "verified",
+      "reviewedHash": "0081ce9ebd4053e4bcf7d876108f525cb5f3779cd6b7aebcbf232c25608251cd",
+      "pageType": "经验",
+      "findings": [],
+      "decision": "排错段与图示端口改为与测试示例一致，注明混淆现象的适用场景。版本信息沿用页面标注日期，客户端兼容性未复核。",
+      "validation": [
+        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。"
+      ]
+    },
+    {
+      "file": "profile/capabilities.md",
+      "status": "verified",
+      "reviewedHash": "31b180361a9f7d3324a5de029b44a19b1333f838aa0c193def0721e45f4054a5",
+      "pageType": "概览",
+      "findings": [],
+      "decision": "删除指向同一合并案例的重复链接。",
+      "validation": [
+        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。"
+      ]
+    },
+    {
+      "file": "projects/amphion-cloud.md",
+      "status": "verified",
+      "reviewedHash": "02020f15c482b70b1ba765d6282a480af42ff6867b107444604d769e8f755c29",
+      "pageType": "项目案例",
+      "findings": [],
+      "decision": "浏览器标题与页面标题统一。",
+      "validation": [
+        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。",
+        "作品集仓库 build、verify:diagrams、verify-portfolio（192 项）与 scan:public 通过。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/portfolio/caseStudies.ts",
+        ".vitepress/theme/components/portfolio/infrastructureCases.ts",
+        ".vitepress/theme/components/portfolio/media.ts",
+        ".vitepress/theme/components/portfolio/projects.ts",
+        "public/projects/diagrams/audio-forensics.svg",
+        "public/projects/diagrams/cloud-control.svg",
+        "public/projects/diagrams/cloud-deployment.svg",
+        "public/projects/diagrams/cloud-domains.svg",
+        "public/projects/diagrams/cloud-recovery.svg",
+        "public/projects/diagrams/cloud-signing.svg",
+        "public/projects/diagrams/cloud-task.svg",
+        "public/projects/diagrams/commerce.svg",
+        "public/projects/diagrams/delivery-platform-preview.svg",
+        "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
+        "public/projects/diagrams/feishu-workflow-preview.svg",
+        "public/projects/diagrams/feishu-workflow.svg",
+        "public/projects/diagrams/gitlab-platform-preview.svg",
+        "public/projects/diagrams/gitlab-platform.svg",
+        "public/projects/diagrams/infrastructure-overview.svg",
+        "public/projects/diagrams/livecode-duplex.svg",
+        "public/projects/diagrams/marketing-cloud-private-flow.svg",
+        "public/projects/diagrams/marketing-cloud-private-preview.svg",
+        "public/projects/diagrams/marketing-cloud-private.svg",
+        "public/projects/diagrams/materials-website.svg",
+        "public/projects/diagrams/memo-ai.svg",
+        "public/projects/diagrams/private-asr.svg",
+        "public/projects/diagrams/sdk-session.svg",
+        "public/projects/diagrams/siwei-marketing-cloud-data-flow.svg",
+        "public/projects/diagrams/siwei-marketing-cloud-preview.svg",
+        "public/projects/diagrams/siwei-marketing-cloud.svg",
+        "public/projects/diagrams/speech-playground.svg",
+        "public/projects/diagrams/speech-sdk.svg",
+        "public/projects/diagrams/sub2api-operations.svg",
+        "public/projects/diagrams/sub2api-platform-preview.svg",
+        "public/projects/diagrams/sub2api-platform.svg",
+        "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
+        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/cloud-devices.webp",
+        "public/projects/screenshots/cloud-entitlements.webp",
+        "public/projects/screenshots/cloud-licenses.webp",
+        "public/projects/screenshots/commerce-app.webp",
+        "public/projects/screenshots/commerce.webp",
+        "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
+        "public/projects/screenshots/feishu-workflow.webp",
+        "public/projects/screenshots/gitlab-platform.webp",
+        "public/projects/screenshots/livecode-call.webp",
+        "public/projects/screenshots/livecode-login.webp",
+        "public/projects/screenshots/livecode.webp",
+        "public/projects/screenshots/marketing-cloud-private.webp",
+        "public/projects/screenshots/materials-website.webp",
+        "public/projects/screenshots/memo-ai.webp",
+        "public/projects/screenshots/memo-search.webp",
+        "public/projects/screenshots/memo-workspace.webp",
+        "public/projects/screenshots/private-asr.webp",
+        "public/projects/screenshots/sdk-tts.webp",
+        "public/projects/screenshots/siwei-marketing-cloud.webp",
+        "public/projects/screenshots/speech-playground.webp",
+        "public/projects/screenshots/speech-sdk.webp",
+        "public/projects/screenshots/sub2api-platform.webp",
+        "public/projects/screenshots/voice-console.webp",
+        "public/projects/screenshots/voice-experience.webp",
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
+      ]
+    },
+    {
+      "file": "projects/memo-ai.md",
+      "status": "verified",
+      "reviewedHash": "6c291744a7e83928699d4fa4ea8148705b0ebd96b019ff4a72951273c81c5e54",
+      "pageType": "项目案例",
+      "findings": [],
+      "decision": "架构图采集节点改为与正文一致的混音描述。",
+      "validation": [
+        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。",
+        "作品集仓库 build、verify:diagrams、verify-portfolio（192 项）与 scan:public 通过。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/portfolio/caseStudies.ts",
+        ".vitepress/theme/components/portfolio/infrastructureCases.ts",
+        ".vitepress/theme/components/portfolio/media.ts",
+        ".vitepress/theme/components/portfolio/projects.ts",
+        "public/projects/diagrams/audio-forensics.svg",
+        "public/projects/diagrams/cloud-control.svg",
+        "public/projects/diagrams/cloud-deployment.svg",
+        "public/projects/diagrams/cloud-domains.svg",
+        "public/projects/diagrams/cloud-recovery.svg",
+        "public/projects/diagrams/cloud-signing.svg",
+        "public/projects/diagrams/cloud-task.svg",
+        "public/projects/diagrams/commerce.svg",
+        "public/projects/diagrams/delivery-platform-preview.svg",
+        "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
+        "public/projects/diagrams/feishu-workflow-preview.svg",
+        "public/projects/diagrams/feishu-workflow.svg",
+        "public/projects/diagrams/gitlab-platform-preview.svg",
+        "public/projects/diagrams/gitlab-platform.svg",
+        "public/projects/diagrams/infrastructure-overview.svg",
+        "public/projects/diagrams/livecode-duplex.svg",
+        "public/projects/diagrams/marketing-cloud-private-flow.svg",
+        "public/projects/diagrams/marketing-cloud-private-preview.svg",
+        "public/projects/diagrams/marketing-cloud-private.svg",
+        "public/projects/diagrams/materials-website.svg",
+        "public/projects/diagrams/memo-ai.svg",
+        "public/projects/diagrams/private-asr.svg",
+        "public/projects/diagrams/sdk-session.svg",
+        "public/projects/diagrams/siwei-marketing-cloud-data-flow.svg",
+        "public/projects/diagrams/siwei-marketing-cloud-preview.svg",
+        "public/projects/diagrams/siwei-marketing-cloud.svg",
+        "public/projects/diagrams/speech-playground.svg",
+        "public/projects/diagrams/speech-sdk.svg",
+        "public/projects/diagrams/sub2api-operations.svg",
+        "public/projects/diagrams/sub2api-platform-preview.svg",
+        "public/projects/diagrams/sub2api-platform.svg",
+        "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
+        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/cloud-devices.webp",
+        "public/projects/screenshots/cloud-entitlements.webp",
+        "public/projects/screenshots/cloud-licenses.webp",
+        "public/projects/screenshots/commerce-app.webp",
+        "public/projects/screenshots/commerce.webp",
+        "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
+        "public/projects/screenshots/feishu-workflow.webp",
+        "public/projects/screenshots/gitlab-platform.webp",
+        "public/projects/screenshots/livecode-call.webp",
+        "public/projects/screenshots/livecode-login.webp",
+        "public/projects/screenshots/livecode.webp",
+        "public/projects/screenshots/marketing-cloud-private.webp",
+        "public/projects/screenshots/materials-website.webp",
+        "public/projects/screenshots/memo-ai.webp",
+        "public/projects/screenshots/memo-search.webp",
+        "public/projects/screenshots/memo-workspace.webp",
+        "public/projects/screenshots/private-asr.webp",
+        "public/projects/screenshots/sdk-tts.webp",
+        "public/projects/screenshots/siwei-marketing-cloud.webp",
+        "public/projects/screenshots/speech-playground.webp",
+        "public/projects/screenshots/speech-sdk.webp",
+        "public/projects/screenshots/sub2api-platform.webp",
+        "public/projects/screenshots/voice-console.webp",
+        "public/projects/screenshots/voice-experience.webp",
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
+      ]
+    },
+    {
+      "file": "projects/commerce.md",
+      "status": "verified",
+      "reviewedHash": "cf7b3570f1a5064317d5d4bd8eabafdfcf35f53612698e5759f3ba85704f2e6d",
+      "pageType": "项目案例",
+      "findings": [],
+      "decision": "架构图补已接入生产的单店链路，截图图注按画面内容修改。",
+      "validation": [
+        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。",
+        "作品集仓库 build、verify:diagrams、verify-portfolio（192 项）与 scan:public 通过。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/portfolio/caseStudies.ts",
+        ".vitepress/theme/components/portfolio/infrastructureCases.ts",
+        ".vitepress/theme/components/portfolio/media.ts",
+        ".vitepress/theme/components/portfolio/projects.ts",
+        "public/projects/diagrams/audio-forensics.svg",
+        "public/projects/diagrams/cloud-control.svg",
+        "public/projects/diagrams/cloud-deployment.svg",
+        "public/projects/diagrams/cloud-domains.svg",
+        "public/projects/diagrams/cloud-recovery.svg",
+        "public/projects/diagrams/cloud-signing.svg",
+        "public/projects/diagrams/cloud-task.svg",
+        "public/projects/diagrams/commerce.svg",
+        "public/projects/diagrams/delivery-platform-preview.svg",
+        "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
+        "public/projects/diagrams/feishu-workflow-preview.svg",
+        "public/projects/diagrams/feishu-workflow.svg",
+        "public/projects/diagrams/gitlab-platform-preview.svg",
+        "public/projects/diagrams/gitlab-platform.svg",
+        "public/projects/diagrams/infrastructure-overview.svg",
+        "public/projects/diagrams/livecode-duplex.svg",
+        "public/projects/diagrams/marketing-cloud-private-flow.svg",
+        "public/projects/diagrams/marketing-cloud-private-preview.svg",
+        "public/projects/diagrams/marketing-cloud-private.svg",
+        "public/projects/diagrams/materials-website.svg",
+        "public/projects/diagrams/memo-ai.svg",
+        "public/projects/diagrams/private-asr.svg",
+        "public/projects/diagrams/sdk-session.svg",
+        "public/projects/diagrams/siwei-marketing-cloud-data-flow.svg",
+        "public/projects/diagrams/siwei-marketing-cloud-preview.svg",
+        "public/projects/diagrams/siwei-marketing-cloud.svg",
+        "public/projects/diagrams/speech-playground.svg",
+        "public/projects/diagrams/speech-sdk.svg",
+        "public/projects/diagrams/sub2api-operations.svg",
+        "public/projects/diagrams/sub2api-platform-preview.svg",
+        "public/projects/diagrams/sub2api-platform.svg",
+        "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
+        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/cloud-devices.webp",
+        "public/projects/screenshots/cloud-entitlements.webp",
+        "public/projects/screenshots/cloud-licenses.webp",
+        "public/projects/screenshots/commerce-app.webp",
+        "public/projects/screenshots/commerce.webp",
+        "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
+        "public/projects/screenshots/feishu-workflow.webp",
+        "public/projects/screenshots/gitlab-platform.webp",
+        "public/projects/screenshots/livecode-call.webp",
+        "public/projects/screenshots/livecode-login.webp",
+        "public/projects/screenshots/livecode.webp",
+        "public/projects/screenshots/marketing-cloud-private.webp",
+        "public/projects/screenshots/materials-website.webp",
+        "public/projects/screenshots/memo-ai.webp",
+        "public/projects/screenshots/memo-search.webp",
+        "public/projects/screenshots/memo-workspace.webp",
+        "public/projects/screenshots/private-asr.webp",
+        "public/projects/screenshots/sdk-tts.webp",
+        "public/projects/screenshots/siwei-marketing-cloud.webp",
+        "public/projects/screenshots/speech-playground.webp",
+        "public/projects/screenshots/speech-sdk.webp",
+        "public/projects/screenshots/sub2api-platform.webp",
+        "public/projects/screenshots/voice-console.webp",
+        "public/projects/screenshots/voice-experience.webp",
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
+      ]
+    },
+    {
+      "file": "projects/speech-playground.md",
+      "status": "verified",
+      "reviewedHash": "397176f7d993703d384a783b801a51114442d7cbd8d8d791367d750a398b63f9",
+      "pageType": "项目案例",
+      "findings": [],
+      "decision": "现有截图与正文规则不同，图注标明为早期版本界面；重截需要原应用。",
+      "validation": [
+        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。",
+        "作品集仓库 build、verify:diagrams、verify-portfolio（192 项）与 scan:public 通过。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/portfolio/caseStudies.ts",
+        ".vitepress/theme/components/portfolio/infrastructureCases.ts",
+        ".vitepress/theme/components/portfolio/media.ts",
+        ".vitepress/theme/components/portfolio/projects.ts",
+        "public/projects/diagrams/audio-forensics.svg",
+        "public/projects/diagrams/cloud-control.svg",
+        "public/projects/diagrams/cloud-deployment.svg",
+        "public/projects/diagrams/cloud-domains.svg",
+        "public/projects/diagrams/cloud-recovery.svg",
+        "public/projects/diagrams/cloud-signing.svg",
+        "public/projects/diagrams/cloud-task.svg",
+        "public/projects/diagrams/commerce.svg",
+        "public/projects/diagrams/delivery-platform-preview.svg",
+        "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
+        "public/projects/diagrams/feishu-workflow-preview.svg",
+        "public/projects/diagrams/feishu-workflow.svg",
+        "public/projects/diagrams/gitlab-platform-preview.svg",
+        "public/projects/diagrams/gitlab-platform.svg",
+        "public/projects/diagrams/infrastructure-overview.svg",
+        "public/projects/diagrams/livecode-duplex.svg",
+        "public/projects/diagrams/marketing-cloud-private-flow.svg",
+        "public/projects/diagrams/marketing-cloud-private-preview.svg",
+        "public/projects/diagrams/marketing-cloud-private.svg",
+        "public/projects/diagrams/materials-website.svg",
+        "public/projects/diagrams/memo-ai.svg",
+        "public/projects/diagrams/private-asr.svg",
+        "public/projects/diagrams/sdk-session.svg",
+        "public/projects/diagrams/siwei-marketing-cloud-data-flow.svg",
+        "public/projects/diagrams/siwei-marketing-cloud-preview.svg",
+        "public/projects/diagrams/siwei-marketing-cloud.svg",
+        "public/projects/diagrams/speech-playground.svg",
+        "public/projects/diagrams/speech-sdk.svg",
+        "public/projects/diagrams/sub2api-operations.svg",
+        "public/projects/diagrams/sub2api-platform-preview.svg",
+        "public/projects/diagrams/sub2api-platform.svg",
+        "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
+        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/cloud-devices.webp",
+        "public/projects/screenshots/cloud-entitlements.webp",
+        "public/projects/screenshots/cloud-licenses.webp",
+        "public/projects/screenshots/commerce-app.webp",
+        "public/projects/screenshots/commerce.webp",
+        "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
+        "public/projects/screenshots/feishu-workflow.webp",
+        "public/projects/screenshots/gitlab-platform.webp",
+        "public/projects/screenshots/livecode-call.webp",
+        "public/projects/screenshots/livecode-login.webp",
+        "public/projects/screenshots/livecode.webp",
+        "public/projects/screenshots/marketing-cloud-private.webp",
+        "public/projects/screenshots/materials-website.webp",
+        "public/projects/screenshots/memo-ai.webp",
+        "public/projects/screenshots/memo-search.webp",
+        "public/projects/screenshots/memo-workspace.webp",
+        "public/projects/screenshots/private-asr.webp",
+        "public/projects/screenshots/sdk-tts.webp",
+        "public/projects/screenshots/siwei-marketing-cloud.webp",
+        "public/projects/screenshots/speech-playground.webp",
+        "public/projects/screenshots/speech-sdk.webp",
+        "public/projects/screenshots/sub2api-platform.webp",
+        "public/projects/screenshots/voice-console.webp",
+        "public/projects/screenshots/voice-experience.webp",
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
+      ]
+    },
+    {
+      "file": "projects/livecode-duplex.md",
+      "status": "verified",
+      "reviewedHash": "50d1746f68b6a36d3921e6b3a19191cca09deeae644bd12552e912b6d5f67ab7",
+      "pageType": "项目案例",
+      "findings": [],
+      "decision": "登录截图图注标明为飞书登录接入前版本；重截需要原应用。",
+      "validation": [
+        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。",
+        "作品集仓库 build、verify:diagrams、verify-portfolio（192 项）与 scan:public 通过。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/portfolio/caseStudies.ts",
+        ".vitepress/theme/components/portfolio/infrastructureCases.ts",
+        ".vitepress/theme/components/portfolio/media.ts",
+        ".vitepress/theme/components/portfolio/projects.ts",
+        "public/projects/diagrams/audio-forensics.svg",
+        "public/projects/diagrams/cloud-control.svg",
+        "public/projects/diagrams/cloud-deployment.svg",
+        "public/projects/diagrams/cloud-domains.svg",
+        "public/projects/diagrams/cloud-recovery.svg",
+        "public/projects/diagrams/cloud-signing.svg",
+        "public/projects/diagrams/cloud-task.svg",
+        "public/projects/diagrams/commerce.svg",
+        "public/projects/diagrams/delivery-platform-preview.svg",
+        "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
+        "public/projects/diagrams/feishu-workflow-preview.svg",
+        "public/projects/diagrams/feishu-workflow.svg",
+        "public/projects/diagrams/gitlab-platform-preview.svg",
+        "public/projects/diagrams/gitlab-platform.svg",
+        "public/projects/diagrams/infrastructure-overview.svg",
+        "public/projects/diagrams/livecode-duplex.svg",
+        "public/projects/diagrams/marketing-cloud-private-flow.svg",
+        "public/projects/diagrams/marketing-cloud-private-preview.svg",
+        "public/projects/diagrams/marketing-cloud-private.svg",
+        "public/projects/diagrams/materials-website.svg",
+        "public/projects/diagrams/memo-ai.svg",
+        "public/projects/diagrams/private-asr.svg",
+        "public/projects/diagrams/sdk-session.svg",
+        "public/projects/diagrams/siwei-marketing-cloud-data-flow.svg",
+        "public/projects/diagrams/siwei-marketing-cloud-preview.svg",
+        "public/projects/diagrams/siwei-marketing-cloud.svg",
+        "public/projects/diagrams/speech-playground.svg",
+        "public/projects/diagrams/speech-sdk.svg",
+        "public/projects/diagrams/sub2api-operations.svg",
+        "public/projects/diagrams/sub2api-platform-preview.svg",
+        "public/projects/diagrams/sub2api-platform.svg",
+        "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
+        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/cloud-devices.webp",
+        "public/projects/screenshots/cloud-entitlements.webp",
+        "public/projects/screenshots/cloud-licenses.webp",
+        "public/projects/screenshots/commerce-app.webp",
+        "public/projects/screenshots/commerce.webp",
+        "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
+        "public/projects/screenshots/feishu-workflow.webp",
+        "public/projects/screenshots/gitlab-platform.webp",
+        "public/projects/screenshots/livecode-call.webp",
+        "public/projects/screenshots/livecode-login.webp",
+        "public/projects/screenshots/livecode.webp",
+        "public/projects/screenshots/marketing-cloud-private.webp",
+        "public/projects/screenshots/materials-website.webp",
+        "public/projects/screenshots/memo-ai.webp",
+        "public/projects/screenshots/memo-search.webp",
+        "public/projects/screenshots/memo-workspace.webp",
+        "public/projects/screenshots/private-asr.webp",
+        "public/projects/screenshots/sdk-tts.webp",
+        "public/projects/screenshots/siwei-marketing-cloud.webp",
+        "public/projects/screenshots/speech-playground.webp",
+        "public/projects/screenshots/speech-sdk.webp",
+        "public/projects/screenshots/sub2api-platform.webp",
+        "public/projects/screenshots/voice-console.webp",
+        "public/projects/screenshots/voice-experience.webp",
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
+      ]
+    },
+    {
+      "file": "AGENTS.md",
+      "status": "verified",
+      "reviewedHash": "07211b550368225ea2998ecb636698aff113993b6666c9e9e92eda97b95cce83",
+      "pageType": "仓库协作规则",
+      "findings": [],
+      "decision": "调整下拉入口上限、发布目录选择和改网址时的跳转页做法。",
+      "validation": [
+        "通读相关章节，核对与 topics.ts、dep.sh 的实际行为一致。"
+      ]
+    }
+  ]
+}

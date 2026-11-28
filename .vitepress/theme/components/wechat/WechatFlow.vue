@@ -1,32 +1,26 @@
 <script setup>
-// 网站扫码登录时序。宽屏为三条泳道，窄屏改为带「发起方 → 接收方」标签的纵向步骤。
-const actors = ['用户与浏览器', '网站服务端', '微信']
-const steps = [
-  { from: 0, to: 1, text: '点击「微信登录」' },
-  { from: 1, to: 0, text: '生成并保存 state，跳转到微信授权页' },
-  { from: 0, to: 2, text: '打开授权页，用户在微信里确认' },
-  { from: 2, to: 0, text: '带 code 和 state 跳回回调地址' },
-  { from: 0, to: 1, text: '浏览器请求回调地址', check: '先校验 state，不通过就终止' },
-  { from: 1, to: 2, text: '用 code、AppID、AppSecret 换身份' },
-  { from: 2, to: 1, text: '返回 openid（满足条件时含 unionid）' },
-  { from: 1, to: 0, text: '建立网站会话，跳到不带 code 的页面', check: '先按身份查找或绑定会员' },
-]
+// 三方时序图。宽屏为三条泳道，窄屏改为带「发起方 → 接收方」标签的纵向步骤。数据在 flows.mjs。
+import { computed } from 'vue'
+import { flows } from './flows.mjs'
+
+const props = defineProps({ name: { type: String, required: true } })
+const flow = computed(() => flows[props.name])
 </script>
 
 <template>
   <figure class="flow">
-    <div class="flow-head" aria-hidden="true"><span v-for="a in actors" :key="a">{{ a }}</span></div>
+    <div class="flow-head" aria-hidden="true"><span v-for="a in flow.actors" :key="a">{{ a }}</span></div>
     <ol>
-      <li v-for="(s, i) in steps" :key="i" :class="[s.to > s.from ? 'right' : 'left', 'span-' + Math.min(s.from, s.to) + Math.max(s.from, s.to)]">
+      <li v-for="(s, i) in flow.steps" :key="i" :class="[s.to > s.from ? 'right' : 'left', 'span-' + Math.min(s.from, s.to) + Math.max(s.from, s.to)]">
         <div class="msg">
-          <p class="who">{{ actors[s.from] }} → {{ actors[s.to] }}</p>
+          <p class="who">{{ flow.actors[s.from] }} → {{ flow.actors[s.to] }}</p>
           <p class="text"><b>{{ i + 1 }}</b>{{ s.text }}</p>
           <p v-if="s.check" class="check">{{ s.check }}</p>
           <i aria-hidden="true" />
         </div>
       </li>
     </ol>
-    <figcaption>用户在微信里拒绝时，浏览器不会跳回网站，原登录页要能让用户重新发起。</figcaption>
+    <figcaption>{{ flow.caption }}</figcaption>
   </figure>
 </template>
 

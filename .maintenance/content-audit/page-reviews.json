@@ -6,15 +6,12 @@
       "file": "AGENTS.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "6ed80825cc338903ab6f2b9c3d616f84a9ca5b9115ecdd6d3fb49bf8c7fcc9fe",
-      "pageType": "维护说明",
+      "reviewedHash": "07211b550368225ea2998ecb636698aff113993b6666c9e9e92eda97b95cce83",
+      "pageType": "仓库协作规则",
       "findings": [],
-      "decision": "补充推理内容统一在 llm-inference 系列维护的约定；新增外部文章整合流程的入口，指向 .maintenance/article-integration.md。",
+      "decision": "调整下拉入口上限、发布目录选择和改网址时的跳转页做法。",
       "validation": [
-        "逐条复读新增约定，引用的维护文件存在且内容与本次两次整合实践一致；构建通过。",
-        "2026-10-28 协作方式补充训练与框架两个系列的维护位置，改动处复读，链接路径存在。",
-        "2026-10-28 增加“大模型架构”系列入口链接，链接目标存在，docs:build 通过。",
-        "2026-10-28 语音内容重排：声学专题改为“声学与语音”五部分 01—17（文件名不变），去重、补衔接，按 2026-10 一手来源更新模型与版本事实（.maintenance/speech/research/facts-*.md），独立审查代理核对后修正 17 处；npm run docs:build 通过（704 页），check-pages 对系列 18 页与入口 4 页 1440/390 浅深色无溢出、坏图与运行错误（仅本地 favicon 404）。"
+        "通读相关章节，核对与 topics.ts、dep.sh 的实际行为一致。"
       ],
       "dependencyFiles": []
     },
@@ -1196,17 +1193,19 @@
       "file": "docs/ai/foundations/04-linear-prediction.md",
       "batch": "B020",
       "status": "verified",
-      "reviewedHash": "fcf56d8f96b6c4b62760eeb893be7b5030ae825e46eb1fbf1edb5c1e209b4bb4",
+      "reviewedHash": "8bc07a69ec96c4c91743be206d650c5fbf49b260aabf9d47f4998cb08a176e4b",
       "pageType": "机制与交互",
       "findings": [],
-      "decision": "符号表交代 x、w、b、ŷ、y，斜率、偏置、超参数、权重单位与线性模型表达限制完整；交互图例颜色与正文一致；保留原文。",
+      "decision": "对照 78a91af 之后的改动：正文仅增加一句 2 千克样本追踪说明，PredictionLab 增加对应读数。全文复读，算例、参数含义和相邻篇链接无问题。补记由组件加载的图片为依赖。",
       "validation": [
-        "按 AGENTS.md 新手向系列条款通读：术语首次出现有具体对象解释，公式符号在附近交代。w=1,b=1 在 2 千克预测 3、w=1,b=3 在 1 千克预测 4 复算一致；PredictionLab 图例（琥珀点、蓝线、红色虚线）与组件实现一致。",
-        "页内全部站内链接与锚点在浏览器中逐个打开，HTTP 200 且目标 id 存在。",
-        "本地 vitepress preview（端口 4181，修改后重新构建并重启预览）：script/check-pages.mjs 在 1440/390、浅色/深色四模式检查，无整页横向溢出、无失效图片、无页面脚本错误（仅已知 /favicon.png 404）；另按视口逐屏截取 1440 浅色与 390 深色全文并目视检查。",
-        "worktree 内 npm ci 后 npx vitepress build 通过（本机 Node v26.9.0，非项目指定的 Node 24；未跑 pagefind）。"
+        "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
+        "PredictionLab 在 1440/390 取 (w,b)=(0,0)、(1,1)、(2,1)、(3,3)，读数与残差、损失一致；查看两个宽度的实验、残差图和参数仪表图截图。中文搜索索引查询能命中本页。"
       ],
-      "dependencyFiles": []
+      "dependencyFiles": [
+        "public/ai/foundations/prediction-residuals.svg",
+        "public/ai/foundations/prediction-residuals-mobile.svg",
+        "public/ai/foundations/parameter-instrument.svg"
+      ]
     },
     {
       "file": "docs/ai/foundations/05-vectors-and-tensors.md",
@@ -1228,39 +1227,33 @@
       "file": "docs/ai/foundations/06-loss-and-objective.md",
       "batch": "B020",
       "status": "verified",
-      "reviewedHash": "8e144e101cbdbf5a9901f1c4ea3b0b1ca67082f48296bdbc135f36b90e7f9c25",
+      "reviewedHash": "f258e964df298409e86897a499610e94c21161bb6914dd87addb86e99464ded9",
       "pageType": "机制与交互",
       "findings": [],
-      "decision": "残差、损失、平方与 0.5 的理由、Σ 与 1/N、平均半平方损失与 MSE 的两倍关系、异常点影响和业务效果边界完整；保留原文。",
+      "decision": "对照改动：新增平方面积说明和 SquareLossLab。全文复读，残差、半平方损失 7/3、MSE 14/3 复算一致。",
       "validation": [
-        "按 AGENTS.md 新手向系列条款通读：术语首次出现有具体对象解释，公式符号在附近交代。w=1,b=1 平均半平方损失 7/3、MSE 14/3 复算；浏览器中拖动 PredictionLab 至 w=1,b=1 读数 2.3333，w=2,b=1 为 0，b=1.5 为 0.125，与正文描述一致。",
-        "页内全部站内链接与锚点在浏览器中逐个打开，HTTP 200 且目标 id 存在。",
-        "本地 vitepress preview（端口 4181，修改后重新构建并重启预览）：script/check-pages.mjs 在 1440/390、浅色/深色四模式检查，无整页横向溢出、无失效图片、无页面脚本错误（仅已知 /favicon.png 404）；另按视口逐屏截取 1440 浅色与 390 深色全文并目视检查。",
-        "worktree 内 npm ci 后 npx vitepress build 通过（本机 Node v26.9.0，非项目指定的 Node 24；未跑 pagefind）。"
+        "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
+        "SquareLossLab 在 1440/390 取残差 -2、0、4，面积与半值正确，查看两个宽度截图；抽看 1440 深色整页。中文搜索索引查询能命中本页。",
+        "页内 PredictionLab 与 04 篇同一组件，交互读数在 04 篇核对。"
       ],
-      "dependencyFiles": []
+      "dependencyFiles": [
+        "public/ai/foundations/parameter-instrument.svg"
+      ]
     },
     {
       "file": "docs/ai/foundations/07-gradient-and-learning-rate.md",
       "batch": "B020",
       "status": "verified",
-      "reviewedHash": "9820ade68ee5fc97867b99afd74b455850f93968a8b52f33031404ee0f0b3f22",
-      "pageType": "机制与交互",
-      "findings": [
-        {
-          "status": "resolved",
-          "detail": "LossLandscape.vue 等高线视图中坐标轴标签“b”压在纵轴刻度“4”上、“w”紧贴横轴刻度“4”，最低点只有文字没有标记点；三维曲面上的刻度数字很小且相互重叠。组件在 .vitepress/ 下，超出本批修改范围。"
-        }
-      ],
-      "decision": "导数、梯度、学习率、梯度下降、偏导数、等高线、损失曲面、链式法则（展开区）、优化器与反向传播逐步引入，数值全部复算一致；保留原文。交互组件的 2D 坐标轴标签与刻度重叠属共享组件问题，记为 open。",
+      "reviewedHash": "1d3826eb7f4ed565f204dcd94e6fc551811d36b48a8d606e448c084c0b9e5ea5",
+      "pageType": "教程",
+      "findings": [],
+      "decision": "移动单步实验的起点标签，避免与曲线重叠。",
       "validation": [
-        "按 AGENTS.md 新手向系列条款通读：术语首次出现有具体对象解释，公式符号在附近交代。手算 2.0402/1.9602/-3.98、学习率 0.1/1 得 0.72/18、两参数第一步 L=83/6、梯度 -34/3 与 -5、更新后 2.7443 均复算。浏览器中 LossLandscape 单步后 w=1.1333、b=0.5、L=2.7443；学习率 1 显示 w=11.3333、b=5 超出范围并停止；三维曲面可渲染。视频播放未验证：网页预览 MP4 为 Git 忽略文件，worktree 构建中 404，线上同路径返回 200。",
-        "页内全部站内链接与锚点在浏览器中逐个打开，HTTP 200 且目标 id 存在。",
-        "本地 vitepress preview（端口 4181，修改后重新构建并重启预览）：script/check-pages.mjs 在 1440/390、浅色/深色四模式检查，无整页横向溢出、无失效图片、无页面脚本错误（仅已知 /favicon.png 404）；另按视口逐屏截取 1440 浅色与 390 深色全文并目视检查。",
-        "worktree 内 npm ci 后 npx vitepress build 通过（本机 Node v26.9.0，非项目指定的 Node 24；未跑 pagefind）。",
-        "2026-10-26：LossLandscape 等高线视图 w、b 轴名移到刻度外并加最低点标记；三维视图去掉轴交点处重叠的起始刻度、放大刻度；1440 与 390 下二维、三维视图截图人工查看。"
+        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。"
       ],
-      "dependencyFiles": []
+      "dependencyFiles": [
+        ".vitepress/theme/components/foundations/SingleStepLab.vue"
+      ]
     },
     {
       "file": "docs/ai/foundations/08-first-training-loop.md",
@@ -2503,14 +2496,12 @@
       "file": "docs/ai/llm-inference/06-gpu-roofline.md",
       "batch": "B030",
       "status": "verified",
-      "reviewedHash": "0f375a227cd0520b2b8859c1773c82a913ede3fcbfae51f161dc222925a1f403",
+      "reviewedHash": "d57ea62f12952ba14fde224f091526ce464a189f10e2e8a580e38a7d870ad1de",
       "pageType": "机制",
       "findings": [],
-      "decision": "GPU 结构、算术强度、平衡点 295、Prefill/Decode 下界、批处理摊薄权重而不摊薄 KV。",
+      "decision": "访存受限结论补上低并发、稠密权重和理想估算的条件。",
       "validation": [
-        "全文阅读；数字逐项复算（KV 字节、显存账本、Roofline 下界、延迟公式、投机解码期望、传输时间），事实对照 .maintenance/llm-inference/research/facts.md、nano-vllm.md、aiinfraguide-digest.md 与 vLLM 0.32.0 / SGLang 0.5.22 发布说明；无历史上下文的模拟读者审查后修正 2 处错误与 20 余处表述（模拟审查不代替真实读者试读）。",
-        "npm run docs:build 通过；本地 preview 在 1440 / 390、浅深色检查 23 页：无整页横向溢出、无失效图片、无运行错误（仅根路径 favicon 404 为本地静态服务现象）。",
-        "23 张新 SVG 由 .maintenance/llm-inference/diagrams-{a,b,c}.mjs 生成，check-svg.mjs 实测节点文字不越框，PNG 逐张人工查看；复用的 inference-series 图示与交互组件在页面中实际渲染。"
+        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。"
       ],
       "dependencyFiles": []
     },
@@ -10204,22 +10195,33 @@
     {
       "file": "docs/latest-tech/harness2.md",
       "batch": "B080",
-      "status": "pending",
-      "reviewedHash": null,
-      "pageType": null,
+      "status": "verified",
+      "reviewedHash": "ee6843cfa39b430c16b891591c6810ca07bbb6c998037c56388e2f9609c5f585",
+      "pageType": "科普",
       "findings": [],
-      "decision": null,
-      "validation": []
+      "decision": "首次审查：全文复读；以 google-research/harness2 提交 6868817（2026-11-02）的 README 与 docs/EXPERIMENTS.md 核对两层递归、Propose–Probe–Compose、固定权重、同领域顺序读取、WorkBuddy-Bench 11.5、运行环境与网络/沙箱提示，一致。项目分数是作者报告，未复现；本地演示未运行，论文全文未读。",
+      "validation": [
+        "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
+        "HarnessScenario 四种勾选组合逐一核对；循环图桌面/手机图源按宽度切换，查看 1440、390 的浅深色图；DeepInfer 链接实际可达；中文搜索索引能命中本页。"
+      ],
+      "dependencyFiles": [
+        "public/latest-tech/harness2-loop.svg",
+        "public/latest-tech/harness2-loop-mobile.svg"
+      ]
     },
     {
       "file": "docs/latest-tech/index.md",
       "batch": "B080",
-      "status": "pending",
-      "reviewedHash": null,
-      "pageType": null,
+      "status": "verified",
+      "reviewedHash": "575e75bec29ea138693d22088f30bab036271c7ad160e54cc4d044309f3bede1",
+      "pageType": "栏目导读",
       "findings": [],
-      "decision": null,
-      "validation": []
+      "decision": "首次审查：短栏目导读，职责清楚，两篇文章的核对日期均在目标页中可见，无需配图。DeepInfer 链接经旧址 deepinfer.md 跳转到现页面，可达；改为直链属可选优化。",
+      "validation": [
+        "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
+        "浏览器点击 DeepInfer 链接实际到达 docs/ai/deepseek/10-deepinfer.html；抽看 1440 深色截图；中文搜索索引能命中本页。"
+      ],
+      "dependencyFiles": []
     },
     {
       "file": "docs/linux/command/archive-compress.md",
@@ -10790,13 +10792,12 @@
       "file": "docs/network-proxy/hysteria2-practice.md",
       "batch": "B084",
       "status": "verified",
-      "reviewedHash": "cb629a49f4e96dc5e319bea780d619ad6db1ed74be5390bc2dbea22742da9a26",
-      "pageType": "QUIC双通道与账号订阅发布实践",
+      "reviewedHash": "0081ce9ebd4053e4bcf7d876108f525cb5f3779cd6b7aebcbf232c25608251cd",
+      "pageType": "经验",
       "findings": [],
-      "decision": "全文核对后区分共享拥塞与独立流、按方向带宽协商、tx0及合法单位；去除默认关PMTUD、伪装后端关验证和未确认中断字段。补保留地址完整路由表、HY2最小服务端与Trojan兜底完整Mihomo模板；自定义脚本改为实现合同，泄漏恢复不再以无日志证明安全。重画架构及发布恢复两图。",
+      "decision": "排错段与图示端口改为与测试示例一致，注明混淆现象的适用场景。版本信息沿用页面标注日期，客户端兼容性未复核。",
       "validation": [
-        "官方Hysteria完整服务端配置、Mihomo HY2及fallback与通用字段全文核对；5段Bash/YAML语法通过。两图1120独立原尺寸截图通过；桌面1280及实际手机390浅深色全页、两图原尺寸关闭、手机3段横滚40/28.5/34、返回诊断分页通过。整站构建13.98秒通过，未安装真实内核或宣称网络吞吐已验收。",
-        "最终共享UI复验：本页在1280桌面/390像素iframe、浅色/深色四模式分别访问，全文截图、图片加载及整页宽度通过；见evidence/final与final-ui-summary.json。"
+        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。"
       ]
     },
     {
@@ -10816,13 +10817,12 @@
       "file": "docs/network-proxy/index.md",
       "batch": "B084",
       "status": "verified",
-      "reviewedHash": "5d2f1db71852046b9acd13640b64b9e909e8e2bcc0c38ead0882788a5ef0fd49",
-      "pageType": "网络代理主题地图",
+      "reviewedHash": "fcb483bff5527a0c4bc59ee1d99d233774b40eb469c58452353d4c99089cd6b0",
+      "pageType": "专题导读",
       "findings": [],
-      "decision": "全文核对十三页职责后补协议组合入口、内部制品库与外部API双路径案例；重画架构，GUI仅管理配置，DIRECT绕过远端，证书与业务凭据分层判断。",
+      "decision": "加宽架构图中文字越框的节点。",
       "validation": [
-        "整站最终构建13.94秒通过。1120宽SVG独立原尺寸字体及边界截图通过；桌面1280与手机390浅深色全页检查，图片原尺寸加载关闭、分页进入基础页均通过。未进行真实代理联调。",
-        "最终共享UI复验：本页在1280桌面/390像素iframe、浅色/深色四模式分别访问，全文截图、图片加载及整页宽度通过；见evidence/final与final-ui-summary.json。"
+        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。"
       ]
     },
     {
@@ -10893,12 +10893,16 @@
     {
       "file": "docs/network-proxy/vpn-v2.md",
       "batch": "B085",
-      "status": "pending",
-      "reviewedHash": null,
-      "pageType": null,
+      "status": "verified",
+      "reviewedHash": "01af39c9e8240d4a33fc51d0a595343fa1c6deea6701d94fd05b175f8c3d9f9b",
+      "pageType": "迁移说明页",
       "findings": [],
-      "decision": null,
-      "validation": []
+      "decision": "首次审查：旧页面保留为简短说明并链接到合并后的 Hysteria2 页，search: false。目标页自身的问题另行报告，本记录不覆盖目标页。",
+      "validation": [
+        "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
+        "浏览器点击链接到达 hysteria2-practice.html；站内搜索索引查询未返回本页。"
+      ],
+      "dependencyFiles": []
     },
     {
       "file": "docs/reading/2022-07-31/高效能人士的7个习惯.md",
@@ -11361,74 +11365,130 @@
       "file": "docs/wechat/adjacent-capabilities.md",
       "batch": "B095",
       "status": "verified",
-      "reviewedHash": "2c0d3387493ce64e684e884b7643f59684afd32fc77143bce9335385c7d1516f",
+      "reviewedHash": "718b312e3d24bb6d416c69aae25a95f55079c45d4adf9b1c388f494372e4ec03",
       "pageType": "开发指南",
       "findings": [],
-      "decision": "网址调整，正文与 2026-11-24 验收版本逐字一致，内容结论沿用当次审查，本次未重新核对事实。",
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
       "validation": [
-        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
       ]
     },
     {
       "file": "docs/wechat/architecture-and-delivery.md",
       "batch": "B095",
       "status": "verified",
-      "reviewedHash": "64699c2983fd8f76bd1277fa89f2b9465a5b404891e66c94759c373331a550a4",
+      "reviewedHash": "f316f490486d6f863eedbc353667f3ebc291d4995c8234f76f72a6c63a85d3f8",
       "pageType": "开发指南",
       "findings": [],
-      "decision": "网址调整，正文与 2026-11-24 验收版本逐字一致，内容结论沿用当次审查，本次未重新核对事实。",
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
       "validation": [
-        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ]
+    },
+    {
+      "file": "docs/wechat/booking-mini-program.md",
+      "batch": "B095",
+      "status": "verified",
+      "reviewedHash": "01708df28534fa2147b3a3def588ac5f1d3dad9a1fb7f2222fddf3d4687435fa",
+      "pageType": "办理路线",
+      "findings": [],
+      "decision": "按开通、接入时序、验证和排错组织一条办理目标，细节链接到专题正文。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
       ]
     },
     {
       "file": "docs/wechat/channels-and-content.md",
       "batch": "B095",
       "status": "verified",
-      "reviewedHash": "fb603a3d82c1775060d39f28d6fffcd914ec23951774f81d2d23643ca6d37cde",
+      "reviewedHash": "f3fba36447751a385abefa2a12592784b723d0ec1049fa0ddcf4bf50d5fa7be8",
       "pageType": "开发指南",
       "findings": [],
-      "decision": "网址调整，正文与 2026-11-24 验收版本逐字一致，内容结论沿用当次审查，本次未重新核对事实。",
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
       "validation": [
-        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
       ]
     },
     {
       "file": "docs/wechat/cloud-development.md",
       "batch": "B095",
       "status": "verified",
-      "reviewedHash": "bc897c8386a9fd3727e27c79b0c31844cca7cbf030eb560a18fb5e2b1795cb2b",
+      "reviewedHash": "d0b3019194a2aac6b1ca2fb45c20ba287a15252b74fc65c4c02d90331786150e",
       "pageType": "开发指南",
       "findings": [],
-      "decision": "网址调整，正文与 2026-11-24 验收版本逐字一致，内容结论沿用当次审查，本次未重新核对事实。",
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
       "validation": [
-        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ]
+    },
+    {
+      "file": "docs/wechat/content-publishing.md",
+      "batch": "B095",
+      "status": "verified",
+      "reviewedHash": "6c4fcabdc118cadd701cfb358dcebb647de172e86a5513d3611bab4ad6f079d3",
+      "pageType": "办理路线",
+      "findings": [],
+      "decision": "按开通、接入时序、验证和排错组织一条办理目标，细节链接到专题正文。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
       ]
     },
     {
       "file": "docs/wechat/identity-and-login.md",
       "batch": "B095",
       "status": "verified",
-      "reviewedHash": "e034297aefd5a4f9921bd57b8768a1a113865254ca788d8b986baa8b69b3c1cf",
+      "reviewedHash": "5b96fefe9efadcbb0571800648f328c72c44f4a85699acbac69042e193b1ab1e",
       "pageType": "开发指南",
       "findings": [],
-      "decision": "缩短正文，先给网站扫码登录的办理结论与三步图，材料和排错按需展开。",
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
       "validation": [
-        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。",
-        "通读正文并查看手机截图。"
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ]
+    },
+    {
+      "file": "docs/wechat/in-app-payment.md",
+      "batch": "B095",
+      "status": "verified",
+      "reviewedHash": "c624bac3d0d468f844336cf91cc24acbdaef658d0ca670f57cbce89c35af67cc",
+      "pageType": "办理路线",
+      "findings": [],
+      "decision": "按开通、接入时序、验证和排错组织一条办理目标，细节链接到专题正文。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
       ]
     },
     {
       "file": "docs/wechat/index.md",
       "batch": "B095",
       "status": "verified",
-      "reviewedHash": "a1ca7d1a47b8f4b8c9d2b0c99182d53c4839bc560c366ab3049a6afcef2f6a27",
+      "reviewedHash": "018161f7c4df8f7a562302ff04a3367b03cfb38284755a69af4d52f3dacfc789",
       "pageType": "专题导读",
       "findings": [],
-      "decision": "总览改为全景图与办理指引，节点和路线事实取自专题正文，本次未重新核对微信官方资料。",
+      "decision": "全景图与办理指引；节点和 6 条办理目标按本次复核结果修正，均链接到路线页。",
       "validation": [
-        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。",
-        "全景图办理目标切换、深链和站内链接已在浏览器验证。"
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。",
+        "办理目标切换、深链和路线页跳转已在浏览器验证。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/wechat/mapData.mjs",
@@ -11436,91 +11496,136 @@
       ]
     },
     {
+      "file": "docs/wechat/menu-web-service.md",
+      "batch": "B095",
+      "status": "verified",
+      "reviewedHash": "681a62c81a61368b92e77168b89a8db7b5d7210acbd42d35999ee56edeee483e",
+      "pageType": "办理路线",
+      "findings": [],
+      "decision": "按开通、接入时序、验证和排错组织一条办理目标，细节链接到专题正文。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
+      ]
+    },
+    {
       "file": "docs/wechat/mini-program-development.md",
       "batch": "B095",
       "status": "verified",
-      "reviewedHash": "c76626c960723c42a2849893113b21aaeadc67e7161bfcf6c43b23065d77ff8a",
+      "reviewedHash": "b6b6eb9255bf9c20a11c2189559d84f4939ab41af6d7755492c1a85eb47f1dd8",
       "pageType": "开发指南",
       "findings": [],
-      "decision": "网址调整，正文与 2026-11-24 验收版本逐字一致，内容结论沿用当次审查，本次未重新核对事实。",
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
       "validation": [
-        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
       ]
     },
     {
       "file": "docs/wechat/official-account-development.md",
       "batch": "B095",
       "status": "verified",
-      "reviewedHash": "7d9e084d265fe47a56debfc850374ecd8348efe40348588dab3dc9a36c1b0f05",
+      "reviewedHash": "8a7a800feb02ece42baaad215d489b492d64823364889623ce3e4ef36c1ba113",
       "pageType": "开发指南",
       "findings": [],
-      "decision": "网址调整，正文与 2026-11-24 验收版本逐字一致，内容结论沿用当次审查，本次未重新核对事实。",
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
       "validation": [
-        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
       ]
     },
     {
       "file": "docs/wechat/open-platform-and-identity.md",
-      "batch": "B095",
+      "batch": "B096",
       "status": "verified",
-      "reviewedHash": "c8e245d91b558c3da549231c8c07a8b07fa85b31cc8ecd9314756172ef8bf401",
+      "reviewedHash": "a92cf91268443e23d3d81cd60e7ce44a755fb18a23721158589031f68211c5c4",
       "pageType": "开发指南",
       "findings": [],
-      "decision": "网址调整，正文与 2026-11-24 验收版本逐字一致，内容结论沿用当次审查，本次未重新核对事实。",
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
       "validation": [
-        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ]
+    },
+    {
+      "file": "docs/wechat/shop-sales.md",
+      "batch": "B096",
+      "status": "verified",
+      "reviewedHash": "522d3662d3f9c31f94f2f3344286b7e4928f96ac1dd605c92214bb3b1503fe79",
+      "pageType": "办理路线",
+      "findings": [],
+      "decision": "按开通、接入时序、验证和排错组织一条办理目标，细节链接到专题正文。",
+      "validation": [
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
       ]
     },
     {
       "file": "docs/wechat/video-channel-and-shop.md",
-      "batch": "B095",
+      "batch": "B096",
       "status": "verified",
-      "reviewedHash": "4d361386aa16d507a86a0db5a21fa94ec5c6a08bb2186ef16c1d0af648ed381e",
+      "reviewedHash": "ae70fe33ea6bde00bd4034ccd9bb05ec60e276643a745bcc16057791109477a6",
       "pageType": "开发指南",
       "findings": [],
-      "decision": "网址调整，正文与 2026-11-24 验收版本逐字一致，内容结论沿用当次审查，本次未重新核对事实。",
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
       "validation": [
-        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
       ]
     },
     {
       "file": "docs/wechat/website-login-and-payment.md",
-      "batch": "B095",
+      "batch": "B096",
       "status": "verified",
-      "reviewedHash": "42ae622bd4f124753b155cc1335b94064da795e741e9659e1a3b39b1a12294ee",
+      "reviewedHash": "27b76519a175c6af72c83c41e3c49736d2deda92a8c252d2009fc38c1c05eb52",
       "pageType": "开发指南",
       "findings": [],
-      "decision": "网址调整，正文与 2026-11-24 验收版本逐字一致，内容结论沿用当次审查，本次未重新核对事实。",
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
       "validation": [
-        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
       ]
     },
     {
       "file": "docs/wechat/website-scan-login.md",
-      "batch": "B095",
+      "batch": "B096",
       "status": "verified",
-      "reviewedHash": "bd6c2359ddacc16f38595e5f5618feb17d16d14ed9795e9d2d75cf7ec43ed7e7",
+      "reviewedHash": "339d036a6cb648da49743b239d091f22343f347e6a1e0a7a1200d9368e7fe318",
       "pageType": "办理路线",
       "findings": [],
-      "decision": "按开通、接入、验证组织网站扫码登录；时序图与折叠区接口地址沿用专题正文口径。",
+      "decision": "按开通、接入时序、验证和排错组织一条办理目标，细节链接到专题正文。",
       "validation": [
-        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。",
-        "通读正文并查看桌面截图。未使用真实网站应用账号联调。"
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
       ],
       "dependencyFiles": [
-        ".vitepress/theme/components/wechat/WechatLoginFlow.vue"
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
       ]
     },
     {
       "file": "docs/wechat/wechat-pay.md",
       "batch": "B096",
       "status": "verified",
-      "reviewedHash": "307343e1c13a8c8dd326a1a7abef71d85cd105096208fe153edc60d2c8b1771f",
+      "reviewedHash": "ebe533c7740bfd036e745df77f7fc7e7c3dc81f08685fd7145c7b90d785cb418",
       "pageType": "开发指南",
       "findings": [],
-      "decision": "网址调整，正文与 2026-11-24 验收版本逐字一致，内容结论沿用当次审查，本次未重新核对事实。",
+      "decision": "结论前置、主线可见、材料与参数折叠，并按官方页面复核结果修正事实。",
       "validation": [
-        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+        "2026-11-27 本地构建预览：18 个微信页面在 1440、900、641、390、320 宽与浅深色下无横向溢出、时序图裁切、页面错误或失败请求，站内锚点链接全部命中。",
+        "事实复核范围与未能用官方页面确认的条目见 .maintenance/wechat-ecosystem/README.md。未使用真实微信账号联调或发起支付。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/wechat/flows.mjs",
+        ".vitepress/theme/components/wechat/WechatFlow.vue"
       ]
     },
     {
@@ -11572,12 +11677,14 @@
     {
       "file": "profile/capabilities.md",
       "batch": "B001",
-      "status": "pending",
-      "reviewedHash": null,
-      "pageType": null,
+      "status": "verified",
+      "reviewedHash": "31b180361a9f7d3324a5de029b44a19b1333f838aa0c193def0721e45f4054a5",
+      "pageType": "概览",
       "findings": [],
-      "decision": null,
-      "validation": []
+      "decision": "删除指向同一合并案例的重复链接。",
+      "validation": [
+        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。"
+      ]
     },
     {
       "file": "profile/index.md",
@@ -11600,15 +11707,14 @@
       "file": "projects/amphion-cloud.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "1bb6aeb85ede65a8fc64b5f3383fbc57e17e638941b21154f6077736919118ad",
-      "pageType": "作品集",
+      "reviewedHash": "0f16b85255fdde01007100235280b61784ffe7ad36ed9a2ceb891d0bc335f699",
+      "pageType": "项目案例",
       "findings": [],
-      "decision": "依赖清理复核：本页正文未改动；案例数据文件与共享素材有变化，删除 previews 后更新 dependencyFiles（改为作品集数据文件与 public/projects 下全部截图和架构图），并重新跑页面检查。",
+      "decision": "浏览器标题与页面标题统一。",
       "validation": [
-        "源头修改：全部改动在作品集仓库完成后 npm run sync:blog 同步；同步前比对博客 portfolio/、projects/ 与源头同名文件，只有 projects/index.md 的 profile-path 不同，已先回写源头。作品集仓库 npm run build、npm run verify（verify:diagrams 32 张 0 违规；verify:pages 185 项、verify:media 24 组，均对博客构建产物运行）通过。",
-        "博客构建：npx vitepress build --outDir 到会话临时目录（未写 .vitepress/dist），静态服务挂在 /blog/ 下；作品集仓库 npm run scan:public 扫描该产物 65 个文件无命中。",
-        "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
-        "页面检查截图已查看首屏，无布局变化。"
+        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。",
+        "作品集仓库 build、verify:diagrams、verify-portfolio（192 项）与 scan:public 通过。",
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -11625,6 +11731,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -11647,6 +11756,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -11654,6 +11765,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -11672,14 +11785,15 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ]
     },
     {
       "file": "projects/audio-forensics.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "4c2dd9d73daa78993dbd5b6158f3df469299c9a7c6ae313743f247743f513685",
+      "reviewedHash": "a1b755fe2adb3be6b3de24fde50c779099c3504755e6ae2870160b81c6dcc76f",
       "pageType": "作品集",
       "findings": [
         {
@@ -11693,12 +11807,13 @@
           "note": "截图分辨率（保留为 open）：speech-sdk.webp 320x640、sdk-tts.webp 320x474 仍是模拟器低分辨率截图，2 倍屏上发虚。原 App 与模拟器不在本机，无法按设备分辨率重截；按截图规则不做放大冒充高分辨率，待有环境时在作品集仓库重截 source-assets/screenshots/speech-sdk.png、sdk-tts.png 后 npm run assets:compress。已记入作品集仓库 HANDOFF.md 与 MEDIA.md 待办。"
         }
       ],
-      "decision": "复核修正：保留兼容入口，标题与描述说明已并入；截图分辨率问题保留为 open。",
+      "decision": "遮盖截图中的行业功能行；包体与真机验收数字标为历史记录、对应版本未标明。截图分辨率问题保持 open，版本归属未查明。",
       "validation": [
         "源头修改：全部改动在作品集仓库完成后 npm run sync:blog 同步；同步前比对博客 portfolio/、projects/ 与源头同名文件，只有 projects/index.md 的 profile-path 不同，已先回写源头。作品集仓库 npm run build、npm run verify（verify:diagrams 32 张 0 违规；verify:pages 185 项、verify:media 24 组，均对博客构建产物运行）通过。",
         "博客构建：npx vitepress build --outDir 到会话临时目录（未写 .vitepress/dist），静态服务挂在 /blog/ 下；作品集仓库 npm run scan:public 扫描该产物 65 个文件无命中。",
         "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
-        "兼容入口渲染同一案例，<title> 为“语音 SDK 与模型服务（音频鉴伪已并入）”。"
+        "兼容入口渲染同一案例，<title> 为“语音 SDK 与模型服务（音频鉴伪已并入）”。",
+        "2026-11-28：通读渲染后的页面全文与三个架构图页签说明，查看放大后的遮盖结果和 1440 / 390 首屏；页面文字不含“警务”“派出所”，无横向溢出和页面错误；作品集 192 项检查与公开内容扫描通过。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -11769,15 +11884,14 @@
       "file": "projects/commerce.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "67c27d8295e5e52c37c6595ea2c1617a5f413e47eded5e1940af37e3c5de7755",
-      "pageType": "作品集",
+      "reviewedHash": "ed9d3561a948007763f1214ac7ba683a9411f2c25f7ca89e58fe395cbd245c29",
+      "pageType": "项目案例",
       "findings": [],
-      "decision": "依赖清理复核：本页正文未改动；案例数据文件与共享素材有变化，删除 previews 后更新 dependencyFiles（改为作品集数据文件与 public/projects 下全部截图和架构图），并重新跑页面检查。",
+      "decision": "架构图补已接入生产的单店链路，截图图注按画面内容修改。",
       "validation": [
-        "源头修改：全部改动在作品集仓库完成后 npm run sync:blog 同步；同步前比对博客 portfolio/、projects/ 与源头同名文件，只有 projects/index.md 的 profile-path 不同，已先回写源头。作品集仓库 npm run build、npm run verify（verify:diagrams 32 张 0 违规；verify:pages 185 项、verify:media 24 组，均对博客构建产物运行）通过。",
-        "博客构建：npx vitepress build --outDir 到会话临时目录（未写 .vitepress/dist），静态服务挂在 /blog/ 下；作品集仓库 npm run scan:public 扫描该产物 65 个文件无命中。",
-        "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
-        "页面检查截图已查看首屏，无布局变化。"
+        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。",
+        "作品集仓库 build、verify:diagrams、verify-portfolio（192 项）与 scan:public 通过。",
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -11794,6 +11908,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -11816,6 +11933,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -11823,6 +11942,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -11841,22 +11962,23 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ]
     },
     {
       "file": "projects/delivery-platform.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "9725fbc3528adf83ec131a3cce314a9647a4c90a0771674fdfe979c92b7003a0",
+      "reviewedHash": "9dcaced697513167152cda15a5e1ef69a8056ad91846285859aee23b30839ef2",
       "pageType": "作品集",
       "findings": [],
-      "decision": "依赖清理复核：本页正文未改动；案例数据文件与共享素材有变化，删除 previews 后更新 dependencyFiles（改为作品集数据文件与 public/projects 下全部截图和架构图），并重新跑页面检查。",
+      "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
       "validation": [
-        "源头修改：全部改动在作品集仓库完成后 npm run sync:blog 同步；同步前比对博客 portfolio/、projects/ 与源头同名文件，只有 projects/index.md 的 profile-path 不同，已先回写源头。作品集仓库 npm run build、npm run verify（verify:diagrams 32 张 0 违规；verify:pages 185 项、verify:media 24 组，均对博客构建产物运行）通过。",
-        "博客构建：npx vitepress build --outDir 到会话临时目录（未写 .vitepress/dist），静态服务挂在 /blog/ 下；作品集仓库 npm run scan:public 扫描该产物 65 个文件无命中。",
-        "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
-        "页面检查截图已查看首屏，无布局变化。"
+        "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
+        "逐个切换本页全部架构标签并查看 1440 截图；390 宽只核对加载与尺寸、未逐张目视。首张架构图放大、原始尺寸与 Escape 关闭可用，画面切换（如有）正常；本页所用截图或流程预览图按原图查看。整页截图为抽看。",
+        "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -11873,6 +11995,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -11895,6 +12020,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -11902,6 +12029,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -11920,48 +12049,23 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ]
     },
     {
       "file": "projects/eval-platform.md",
       "batch": "B001",
-      "status": "pending",
-      "reviewedHash": null,
-      "pageType": null,
-      "findings": [],
-      "decision": null,
-      "validation": []
-    },
-    {
-      "file": "projects/feishu-workflow.md",
-      "batch": "B001",
       "status": "verified",
-      "reviewedHash": "b46a42db03fcf2b6721bd5a5df5723c9f85fa45fa4af6dff27735a5a309c268b",
+      "reviewedHash": "4831d203df9393f94d71fd1ca25dd185cc9a0d1afa659666b3dae647013f9989",
       "pageType": "作品集",
-      "findings": [
-        {
-          "status": "resolved",
-          "detail": "页面 frontmatter 仍为旧版：title“飞书业务自动化”、description“消息、附件处理与项目授权记录”，与现 H1“飞书助手与 Flow 运维台”及“旧项目网页已下线”的事实不符（影响浏览器标题、搜索摘要与分享卡片）。需在作品集仓库 projects/feishu-workflow.md 改为与现案例一致的标题与描述。",
-          "resolution": "已解决：frontmatter 改为“飞书助手与 Flow 运维台”，描述为单一 Rust 服务承接飞书消息、授权审批卡片、GPU 机器与进程视图和云财务通知；构建产物 <title> 与 meta description 已核对。"
-        },
-        {
-          "status": "resolved",
-          "detail": "首屏画面标签（media.ts feishu-workflow）仍为“任务编排与确认执行”，是旧 Node 编排 + 用户确认流程的说法；现图是单一 Rust 服务的消息、审批与运维链路。需在作品集仓库 media.ts 改标签，例如“消息、审批与运维链路”。",
-          "resolution": "已解决：media.ts 标签改为“消息、审批与运维链路”，构建页面中旧标签已无残留。"
-        },
-        {
-          "status": "resolved",
-          "detail": "“138 项”口径不一致：项目速览写“138 项 财务通知测试”，机制卡写“采集、通知与重试逻辑由 138 项测试覆盖”，AI 协作开发又写“每个版本跑 86–138 项 Rust 测试”，后者表明 138 是整套 Rust 测试数。需按原仓库记录在 caseStudies.ts 统一为“138 项 Rust 测试（含采集、通知与重试）”或给出财务通知部分的实际数量，并同步 FACTS.md。",
-          "resolution": "已解决：原仓库记录（Flow 财务补强版本）中 138 为整套 Rust 测试（主服务库与采集器合计）。项目速览改为“138 项 Rust 测试”，机制卡写“财务补强版本发布时 138 项 Rust 测试全部通过，覆盖采集、通知与重试逻辑”，与 AI 协作开发的“86–138 项 Rust 测试”口径一致；FACTS.md 已同步。"
-        }
-      ],
-      "decision": "复核修正：frontmatter、首屏标签与 138 项口径统一为现有案例。",
+      "findings": [],
+      "decision": "首次审查：全文读 projects.ts 与 infrastructureCases.ts 中本案例。197+3=200 与 99+98=197、两类各 30/30 页内自洽；197 成功/3 失败、14 MB 到约 32 KB、1 QPS 30 秒和未验证范围与作品集 FACTS.md 一致。中英分语种覆盖数、同步屏障参数等实现细节 FACTS.md 未列，未回到压测平台仓库复核。",
       "validation": [
-        "源头修改：全部改动在作品集仓库完成后 npm run sync:blog 同步；同步前比对博客 portfolio/、projects/ 与源头同名文件，只有 projects/index.md 的 profile-path 不同，已先回写源头。作品集仓库 npm run build、npm run verify（verify:diagrams 32 张 0 违规；verify:pages 185 项、verify:media 24 组，均对博客构建产物运行）通过。",
-        "博客构建：npx vitepress build --outDir 到会话临时目录（未写 .vitepress/dist），静态服务挂在 /blog/ 下；作品集仓库 npm run scan:public 扫描该产物 65 个文件无命中。",
-        "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
-        "人工查看项目速览 1440 深色截图（“138 项 Rust 测试”）与首屏；构建产物 <title> 为“飞书助手与 Flow 运维台”。"
+        "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
+        "两张架构图与两张产品截图在 1440 查看；390 核对加载。放大与关闭、画面切换正常；抽看 1440 浅深色整页与 390 首屏；中文搜索索引能命中本页。宽架构图在页内字号很小，需放大阅读。",
+        "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -11978,6 +12082,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -12000,6 +12107,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -12007,6 +12116,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -12025,22 +12136,110 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
+      ]
+    },
+    {
+      "file": "projects/feishu-workflow.md",
+      "batch": "B001",
+      "status": "verified",
+      "reviewedHash": "ff761361dd5aee58993abb6031aa8be593d7826a01fe6936e9293bce3c476067",
+      "pageType": "作品集",
+      "findings": [],
+      "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
+      "validation": [
+        "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
+        "逐个切换本页全部架构标签并查看 1440 截图；390 宽只核对加载与尺寸、未逐张目视。首张架构图放大、原始尺寸与 Escape 关闭可用，画面切换（如有）正常；本页所用截图或流程预览图按原图查看。整页截图为抽看。",
+        "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/portfolio/caseStudies.ts",
+        ".vitepress/theme/components/portfolio/infrastructureCases.ts",
+        ".vitepress/theme/components/portfolio/media.ts",
+        ".vitepress/theme/components/portfolio/projects.ts",
+        "public/projects/diagrams/audio-forensics.svg",
+        "public/projects/diagrams/cloud-control.svg",
+        "public/projects/diagrams/cloud-deployment.svg",
+        "public/projects/diagrams/cloud-domains.svg",
+        "public/projects/diagrams/cloud-recovery.svg",
+        "public/projects/diagrams/cloud-signing.svg",
+        "public/projects/diagrams/cloud-task.svg",
+        "public/projects/diagrams/commerce.svg",
+        "public/projects/diagrams/delivery-platform-preview.svg",
+        "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
+        "public/projects/diagrams/feishu-workflow-preview.svg",
+        "public/projects/diagrams/feishu-workflow.svg",
+        "public/projects/diagrams/gitlab-platform-preview.svg",
+        "public/projects/diagrams/gitlab-platform.svg",
+        "public/projects/diagrams/infrastructure-overview.svg",
+        "public/projects/diagrams/livecode-duplex.svg",
+        "public/projects/diagrams/marketing-cloud-private-flow.svg",
+        "public/projects/diagrams/marketing-cloud-private-preview.svg",
+        "public/projects/diagrams/marketing-cloud-private.svg",
+        "public/projects/diagrams/materials-website.svg",
+        "public/projects/diagrams/memo-ai.svg",
+        "public/projects/diagrams/private-asr.svg",
+        "public/projects/diagrams/sdk-session.svg",
+        "public/projects/diagrams/siwei-marketing-cloud-data-flow.svg",
+        "public/projects/diagrams/siwei-marketing-cloud-preview.svg",
+        "public/projects/diagrams/siwei-marketing-cloud.svg",
+        "public/projects/diagrams/speech-playground.svg",
+        "public/projects/diagrams/speech-sdk.svg",
+        "public/projects/diagrams/sub2api-operations.svg",
+        "public/projects/diagrams/sub2api-platform-preview.svg",
+        "public/projects/diagrams/sub2api-platform.svg",
+        "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
+        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/cloud-devices.webp",
+        "public/projects/screenshots/cloud-entitlements.webp",
+        "public/projects/screenshots/cloud-licenses.webp",
+        "public/projects/screenshots/commerce-app.webp",
+        "public/projects/screenshots/commerce.webp",
+        "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
+        "public/projects/screenshots/feishu-workflow.webp",
+        "public/projects/screenshots/gitlab-platform.webp",
+        "public/projects/screenshots/livecode-call.webp",
+        "public/projects/screenshots/livecode-login.webp",
+        "public/projects/screenshots/livecode.webp",
+        "public/projects/screenshots/marketing-cloud-private.webp",
+        "public/projects/screenshots/materials-website.webp",
+        "public/projects/screenshots/memo-ai.webp",
+        "public/projects/screenshots/memo-search.webp",
+        "public/projects/screenshots/memo-workspace.webp",
+        "public/projects/screenshots/private-asr.webp",
+        "public/projects/screenshots/sdk-tts.webp",
+        "public/projects/screenshots/siwei-marketing-cloud.webp",
+        "public/projects/screenshots/speech-playground.webp",
+        "public/projects/screenshots/speech-sdk.webp",
+        "public/projects/screenshots/sub2api-platform.webp",
+        "public/projects/screenshots/voice-console.webp",
+        "public/projects/screenshots/voice-experience.webp",
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ]
     },
     {
       "file": "projects/gitlab-platform.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "184f16ad17daee1428eb8d4fedcb2a7387284daa53a781f2d621c4a01ba4f264",
+      "reviewedHash": "5a0685745e37bfc58ea277f774d18c00d4f8623ae4efdc0b4c15a16d04d23ce8",
       "pageType": "作品集",
       "findings": [],
-      "decision": "依赖清理复核：本页正文未改动；案例数据文件与共享素材有变化，删除 previews 后更新 dependencyFiles（改为作品集数据文件与 public/projects 下全部截图和架构图），并重新跑页面检查。",
+      "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。架构图呈现迁移期的镜像链路，停用日期由正文说明。",
       "validation": [
-        "源头修改：全部改动在作品集仓库完成后 npm run sync:blog 同步；同步前比对博客 portfolio/、projects/ 与源头同名文件，只有 projects/index.md 的 profile-path 不同，已先回写源头。作品集仓库 npm run build、npm run verify（verify:diagrams 32 张 0 违规；verify:pages 185 项、verify:media 24 组，均对博客构建产物运行）通过。",
-        "博客构建：npx vitepress build --outDir 到会话临时目录（未写 .vitepress/dist），静态服务挂在 /blog/ 下；作品集仓库 npm run scan:public 扫描该产物 65 个文件无命中。",
-        "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
-        "页面检查截图已查看首屏，无布局变化。"
+        "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
+        "逐个切换本页全部架构标签并查看 1440 截图；390 宽只核对加载与尺寸、未逐张目视。首张架构图放大、原始尺寸与 Escape 关闭可用，画面切换（如有）正常；本页所用截图或流程预览图按原图查看。整页截图为抽看。",
+        "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12057,6 +12256,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -12079,6 +12281,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -12086,6 +12290,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -12104,14 +12310,15 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ]
     },
     {
       "file": "projects/index.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "6a953ad6a1d37d4aee5c5ed9ae46d232385afc2c4357c8afa00a0b3c5782327a",
+      "reviewedHash": "38bdd2585445895f71b50fa5583532f714dd79d39e558211dc92156698fe11ac",
       "pageType": "作品集列表",
       "findings": [
         {
@@ -12133,7 +12340,8 @@
       "decision": "增加独立 VPN 案例，基础设施从四项增至五项；其余条目内容未改。检查列表与网格、分类、搜索空态和新案例跳转。既有低分辨率 SDK 图问题保留在原审查记录，不在本次修改。",
       "validation": [
         "17 个项目、5 项基础设施、分类与搜索空态回归通过；新案例 Hysteria2 搜索唯一匹配。",
-        "1440/390 浅深色无破图与横向溢出，新案例详情入口可达。"
+        "1440/390 浅深色无破图与横向溢出，新案例详情入口可达。",
+        "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/projects.ts",
@@ -12148,36 +12356,14 @@
       "file": "projects/livecode-duplex.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "7e0316265ec41bfb854ddcd5995cc17822ee5fe1bd4b934b89a9bda3b1383689",
-      "pageType": "作品集（深度案例）",
-      "findings": [
-        {
-          "status": "resolved",
-          "detail": "同页数字不一致：AI 协作开发写“8 路真实并发……输入延迟 p99 89 ms”，关键机制写“p99 88 毫秒”；FACTS.md 依据 PERF-REPORT 为 88 ms。需在作品集仓库 caseStudies.ts 统一，并同步博客 docs/ai/ai-coding-practice/04-evidence.md 中的“89 毫秒”（两边引用同一事实）。",
-          "resolution": "已解决：AI 协作开发改为 p99 88 ms，与关键机制、FACTS（PERF-REPORT）一致；博客 docs/ai/ai-coding-practice/04-evidence.md 的“89 毫秒”同步改为 88 毫秒。"
-        },
-        {
-          "status": "resolved",
-          "detail": "FACTS.md 记录“飞书登录在界面标注即将开放”，但页面把飞书登录写成现有入口：处理链路“邀请码、飞书或设备授权码”、核心业务“邀请码、飞书登录、电脑端设备授权码……分别对应不同用户”、技术栈“飞书 SSO”。需在 caseStudies.ts / projects.ts 改为“邀请码与设备授权码，飞书登录待开放”或补充已上线的记录。",
-          "resolution": "已解决：用户确认飞书登录已上线，页面写法保留；FACTS.md 改为已上线。"
-        },
-        {
-          "status": "resolved",
-          "detail": "案例 diagrams 为空，“系统架构与部署”只有部署卡片没有架构图；AGENTS.md 要求架构类内容配 SVG 表达实际组件关系。需在作品集仓库 render-diagrams.mjs 增加图（客户端→网关鉴权/排队/Opus→批处理推理引擎（听/想）与合成进程池→声码器；网关↔电脑插件任务路由；SQLite/对象存储归档），更新 caseStudies.ts diagrams 后 npm run diagrams、verify:diagrams。",
-          "resolution": "已解决：新增 livecode-duplex.svg（纵向）：手机网页与电脑插件 → 网关（鉴权、排队、音频转码，邀请码 / 飞书 / 设备授权码）→ 推理服务（批处理多会话引擎、语音合成批处理、流式声码器），网关连管理监控与账号库 SQLite，引擎在开启录音时归档到对象存储。只画 FACTS 有依据的组件，Android App 与合成进程池未进图。verify:diagrams 32 张 0 违规。"
-        },
-        {
-          "status": "resolved",
-          "detail": "“评估后没有采用 · 保存双声道混音录音”的理由写“当前不录音，暂不处理”，与同页“录音按会话归档”“首批 108 段录音归档”“满载一天约 207 GB”矛盾，读者会以为服务不录音。需改为“当前不单独保存混音”之类的准确说法。",
-          "resolution": "已解决：按用户确认的口径（默认不录音，开启后按会话归档）改为“当前不单独保存双声道混音”；部署卡片、归档机制同步写“默认关闭，开启后按会话归档”，满载 207 GB 写为开启录音时的情况。"
-        }
-      ],
-      "decision": "复核修正：统一 88 ms，按用户确认保留飞书登录写法，录音改为“默认关闭、开启后按会话归档、不单独保存双声道混音”，新增纵向架构图。",
+      "reviewedHash": "b9993ca2a9638c77d6d7bbf3a338565790baeba37876f7363f2a8707d057b113",
+      "pageType": "项目案例",
+      "findings": [],
+      "decision": "登录截图图注标明为飞书登录接入前版本；重截需要原应用。",
       "validation": [
-        "源头修改：全部改动在作品集仓库完成后 npm run sync:blog 同步；同步前比对博客 portfolio/、projects/ 与源头同名文件，只有 projects/index.md 的 profile-path 不同，已先回写源头。作品集仓库 npm run build、npm run verify（verify:diagrams 32 张 0 违规；verify:pages 185 项、verify:media 24 组，均对博客构建产物运行）通过。",
-        "博客构建：npx vitepress build --outDir 到会话临时目录（未写 .vitepress/dist），静态服务挂在 /blog/ 下；作品集仓库 npm run scan:public 扫描该产物 65 个文件无命中。",
-        "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
-        "人工查看新架构图 390 浅色与 1440 深色截图（390 宽显示约 338x531，文字可读）、上线与运维章节 390 截图（“当前不单独保存双声道混音”）；AI 协作开发与关键机制均为 88 ms。"
+        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。",
+        "作品集仓库 build、verify:diagrams、verify-portfolio（192 项）与 scan:public 通过。",
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12194,6 +12380,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -12216,6 +12405,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -12223,6 +12414,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -12241,38 +12434,23 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ]
     },
     {
       "file": "projects/marketing-cloud-private.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "dda03767bf00985d033a3efd258204290b91cc62b53afc9c6d032865f2467c83",
-      "pageType": "作品集（深度案例）",
-      "findings": [
-        {
-          "status": "resolved",
-          "detail": "FACTS.md 记载本案例按另一台电脑上的代码、README、POM、部署清单整理，源码不在本机、未重新核对，且没有可公开的验收记录。页面却有多处写成已发生的结果：场景“验收覆盖授权、重复报名、库存边界、支付回调和失败重试”、机制“重复回调不会触发第二次业务处理”、成果“形成固定的交付检查顺序”。项目速览的三项指标（3 个部署单元、3 条健康检查路径、4 类验收对象）也都是结构计数，不是验证结果。需在作品集仓库 caseStudies.ts 把这些句子改为设计与验收清单的写法，或补充实际验收记录。",
-          "resolution": "已解决：场景、机制、成果与交付记录改为验收清单与设计写法（“验收清单列出……”“设计上……需在目标环境回归确认”“交付清单按……排定检查顺序”）；三项速览指标注明来自部署清单与验收清单。"
-        },
-        {
-          "status": "resolved",
-          "detail": "marketing-cloud-private.svg 中“汇总查询”连线（数据面板→MySQL/Redis）与“配置注入”虚线（Nacos→管理后台 API）在集群右边界附近交叉，两个标签挨得近；配置注入只连到管理后台 API，而正文写小程序 API 配置也挂载 /config。需在 render-diagrams.mjs 调整连线（补小程序 API 配置注入、错开标签位置）后重新生成。",
-          "resolution": "已解决：补上 Nacos/ConfigMap → 小程序 API 的“配置挂载 /config”，管理后台 API 标为“ConfigMap 注入”，“汇总查询”改为 xlabel 移到连线上方，三个标签互不相邻；verify:diagrams 无碰撞。"
-        },
-        {
-          "status": "resolved",
-          "detail": "首屏指标“6 步 交付流程”对应交付章节 6 步，但紧接的处理链路显示 8 个阶段，读者容易对不上。可在 caseStudies.ts 把指标改成“8 段 交付链路”，或让两处步数一致。",
-          "resolution": "已解决：首屏指标改为“8 段 交付链路”，与紧接的 8 段处理链路一致。"
-        }
-      ],
-      "decision": "复核修正：未经验收记录支撑的结果句改为设计与验收清单写法，首屏指标与 8 段链路一致，架构图补配置注入并错开标签。",
+      "reviewedHash": "6d5f267f46229e3c4ba6aa5782934223a33fe208fe5ea30a33302dec17aa9fec",
+      "pageType": "作品集",
+      "findings": [],
+      "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
       "validation": [
-        "源头修改：全部改动在作品集仓库完成后 npm run sync:blog 同步；同步前比对博客 portfolio/、projects/ 与源头同名文件，只有 projects/index.md 的 profile-path 不同，已先回写源头。作品集仓库 npm run build、npm run verify（verify:diagrams 32 张 0 违规；verify:pages 185 项、verify:media 24 组，均对博客构建产物运行）通过。",
-        "博客构建：npx vitepress build --outDir 到会话临时目录（未写 .vitepress/dist），静态服务挂在 /blog/ 下；作品集仓库 npm run scan:public 扫描该产物 65 个文件无命中。",
-        "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
-        "人工查看首屏指标 390 截图（8 段 交付链路）与架构图 1440 浅色、390 深色截图（配置挂载、ConfigMap 注入、汇总查询三个标签分开）。"
+        "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
+        "逐个切换本页全部架构标签并查看 1440 截图；390 宽只核对加载与尺寸、未逐张目视。首张架构图放大、原始尺寸与 Escape 关闭可用，画面切换（如有）正常；本页所用截图或流程预览图按原图查看。整页截图为抽看。",
+        "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12289,6 +12467,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -12311,6 +12492,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -12318,6 +12501,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -12336,28 +12521,23 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ]
     },
     {
       "file": "projects/materials-website.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "26f53719dbf46eab243ebe33ad2043d6056a5d56bef6e232a6650dcefa2b5c38",
+      "reviewedHash": "88d03a1d75db8da4b187ba563707c70c9a56c74b4ee97327251a5ce2a9069333",
       "pageType": "作品集",
-      "findings": [
-        {
-          "status": "resolved",
-          "detail": "核心业务第二段“按协作记录，正式站于 2026-09-21 切换到新版”带资料来源旁白（AGENTS.md：正文不写资料来源）。需在作品集仓库 caseStudies.ts 改为“正式站于 2026-09-21 切换到新版”。",
-          "resolution": "已解决：删去“按协作记录，”，句子为“正式站于 2026-09-21 切换到新版”。"
-        }
-      ],
-      "decision": "复核修正：删除来源旁白。",
+      "findings": [],
+      "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
       "validation": [
-        "源头修改：全部改动在作品集仓库完成后 npm run sync:blog 同步；同步前比对博客 portfolio/、projects/ 与源头同名文件，只有 projects/index.md 的 profile-path 不同，已先回写源头。作品集仓库 npm run build、npm run verify（verify:diagrams 32 张 0 违规；verify:pages 185 项、verify:media 24 组，均对博客构建产物运行）通过。",
-        "博客构建：npx vitepress build --outDir 到会话临时目录（未写 .vitepress/dist），静态服务挂在 /blog/ 下；作品集仓库 npm run scan:public 扫描该产物 65 个文件无命中。",
-        "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
-        "复读核心业务第二段，来源旁白已删除。"
+        "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
+        "逐个切换本页全部架构标签并查看 1440 截图；390 宽只核对加载与尺寸、未逐张目视。首张架构图放大、原始尺寸与 Escape 关闭可用，画面切换（如有）正常；本页所用截图或流程预览图按原图查看。整页截图为抽看。",
+        "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12374,6 +12554,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -12396,6 +12579,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -12403,6 +12588,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -12421,28 +12608,22 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ]
     },
     {
       "file": "projects/memo-ai.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "103e4e9bca53347a9590306bf2094addf27a9596ec88a0d3d79252533ac2ff3d",
-      "pageType": "作品集",
-      "findings": [
-        {
-          "status": "resolved",
-          "detail": "“会议入口 · 线上会议”卡片内“实现”写“浏览器标签页、客户端与回环设备三种入口”，同卡“边界”却写“只支持浏览器标签页”；关键机制也写“也支持客户端与回环设备入口”。需在作品集仓库 caseStudies.ts 按原仓库记录改写边界，例如“会中接入目前只在浏览器标签页入口验证”，或删去三种入口的说法。",
-          "resolution": "已解决：用户确认三种入口都支持。“边界”改为“采集测试使用合成信号与协议夹具，尚未在真实线上会议产品中验证混音识别质量”，只用 FACTS 中的事实，删除“只支持浏览器标签页”和无记录的原生端限制。"
-        }
-      ],
-      "decision": "复核修正：按用户确认的三种线上会议入口改写“边界”。",
+      "reviewedHash": "f658d89149508d2b2ad14662427cbe552bf9a70fcfe064fdecd6b73009c08158",
+      "pageType": "项目案例",
+      "findings": [],
+      "decision": "架构图采集节点改为与正文一致的混音描述。",
       "validation": [
-        "源头修改：全部改动在作品集仓库完成后 npm run sync:blog 同步；同步前比对博客 portfolio/、projects/ 与源头同名文件，只有 projects/index.md 的 profile-path 不同，已先回写源头。作品集仓库 npm run build、npm run verify（verify:diagrams 32 张 0 违规；verify:pages 185 项、verify:media 24 组，均对博客构建产物运行）通过。",
-        "博客构建：npx vitepress build --outDir 到会话临时目录（未写 .vitepress/dist），静态服务挂在 /blog/ 下；作品集仓库 npm run scan:public 扫描该产物 65 个文件无命中。",
-        "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
-        "人工查看“会议入口”1440 截图：线上会议“边界”为采集测试与真实线上会议产品未验证的说明，与“实现”的三种入口不再矛盾。"
+        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。",
+        "作品集仓库 build、verify:diagrams、verify-portfolio（192 项）与 scan:public 通过。",
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12459,6 +12640,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -12481,6 +12665,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -12488,6 +12674,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -12506,22 +12694,23 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ]
     },
     {
       "file": "projects/private-asr.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "27ac5ae978e634dcd44ed8f92a6dc321ed710c0918febede5478ea90a67316dc",
+      "reviewedHash": "f9ee93c6fe85e4a9cafede9f31d15bf4e0d58ae8ac56d961071d86ddf34899a5",
       "pageType": "作品集",
       "findings": [],
-      "decision": "依赖清理复核：本页正文未改动；案例数据文件与共享素材有变化，删除 previews 后更新 dependencyFiles（改为作品集数据文件与 public/projects 下全部截图和架构图），并重新跑页面检查。",
+      "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
       "validation": [
-        "源头修改：全部改动在作品集仓库完成后 npm run sync:blog 同步；同步前比对博客 portfolio/、projects/ 与源头同名文件，只有 projects/index.md 的 profile-path 不同，已先回写源头。作品集仓库 npm run build、npm run verify（verify:diagrams 32 张 0 违规；verify:pages 185 项、verify:media 24 组，均对博客构建产物运行）通过。",
-        "博客构建：npx vitepress build --outDir 到会话临时目录（未写 .vitepress/dist），静态服务挂在 /blog/ 下；作品集仓库 npm run scan:public 扫描该产物 65 个文件无命中。",
-        "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
-        "页面检查截图已查看首屏，无布局变化。"
+        "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
+        "逐个切换本页全部架构标签并查看 1440 截图；390 宽只核对加载与尺寸、未逐张目视。首张架构图放大、原始尺寸与 Escape 关闭可用，画面切换（如有）正常；本页所用截图或流程预览图按原图查看。整页截图为抽看。",
+        "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12538,6 +12727,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -12560,6 +12752,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -12567,6 +12761,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -12585,38 +12781,23 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ]
     },
     {
       "file": "projects/siwei-marketing-cloud.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "3bf1853afb441dd4b5d4028a824fb238dfdadc22f074f26497dfac310bf63676",
-      "pageType": "作品集（深度案例）",
-      "findings": [
-        {
-          "status": "resolved",
-          "detail": "业务入口口径不一致：项目速览写“5 类：微信小程序、企微工作台、PC 管理后台、销冠应用和 H5”，核心业务列的是“……销冠应用和外部合作系统”，复杂度卡“多入口”只列 4 个（微信 / 企微 / PC / 销冠）。需在 caseStudies.ts 统一入口清单。",
-          "resolution": "已解决：统一为 5 类（微信小程序、企微工作台、PC 管理后台、销冠应用和 H5），外部合作系统改写为打通对象；核心业务、项目速览、复杂度卡、处理链路、架构图与预览图使用同一清单。"
-        },
-        {
-          "status": "resolved",
-          "detail": "FACTS.md 记载“负责范围按后端负责人定位撰写，具体到哪些服务由用户本人主导尚待确认”，且本案例源码未在本机重新核对。页面“负责范围”和多条机制写成个人主导的完成事实，需请用户确认后定稿。页面还公开了原单位内部表名与字段（im_visitor、payPositionType）及若干内部服务代号，需一并确认是否保留。",
-          "resolution": "已解决：用户确认本人主导完成，页面保持主导写法，FACTS.md 改为已确认。内部表名、字段名与服务代号改为通用描述（用户信息适配层、平台底座、支付中心、第三方接入服务、数据采集 / 统计适配、用户标签、生命周期），并加入作品集仓库公开内容扫描词条。"
-        },
-        {
-          "status": "resolved",
-          "detail": "siwei-marketing-cloud.svg（约 4:1）与 -data-flow.svg（约 5.3:1）过宽，390 手机上内嵌显示时文字不可读，只能放大后平移查看。建议在 render-diagrams.mjs 改为纵向或分两行布局。",
-          "resolution": "已解决：两张图改为纵向（564x1133pt、486x1208pt），390 宽下按全宽显示（约 338 CSS 像素宽），节点文字可读；桌面高度上限改为 min(820px, 88vh)。"
-        }
-      ],
-      "decision": "复核修正：按用户确认保持主导写法，删除内部表名、字段与服务代号，统一 5 类入口，两张图改为纵向。",
+      "reviewedHash": "7b8f18b1fcf3e065447e2cb5b994425bdebf3fb1580b3d553afa7460879d9309",
+      "pageType": "作品集",
+      "findings": [],
+      "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
       "validation": [
-        "源头修改：全部改动在作品集仓库完成后 npm run sync:blog 同步；同步前比对博客 portfolio/、projects/ 与源头同名文件，只有 projects/index.md 的 profile-path 不同，已先回写源头。作品集仓库 npm run build、npm run verify（verify:diagrams 32 张 0 违规；verify:pages 185 项、verify:media 24 组，均对博客构建产物运行）通过。",
-        "博客构建：npx vitepress build --outDir 到会话临时目录（未写 .vitepress/dist），静态服务挂在 /blog/ 下；作品集仓库 npm run scan:public 扫描该产物 65 个文件无命中。",
-        "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
-        "人工查看两张纵向架构图 390 截图（约 338 像素宽，文字可读）；页面与构建产物中已无原单位内部表名、字段名和服务代号。"
+        "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
+        "逐个切换本页全部架构标签并查看 1440 截图；390 宽只核对加载与尺寸、未逐张目视。首张架构图放大、原始尺寸与 Escape 关闭可用，画面切换（如有）正常；本页所用截图或流程预览图按原图查看。整页截图为抽看。",
+        "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12633,6 +12814,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -12655,6 +12839,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -12662,6 +12848,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -12680,22 +12868,22 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ]
     },
     {
       "file": "projects/speech-playground.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "a3f0e50ed72adbf26c5e5ac2f9db209a7278df061c09ce4fb7620c155e0eb836",
-      "pageType": "作品集",
+      "reviewedHash": "f33a95b6aa049975090624b8c44b10d757aa6d3496d54af88732e1b5c5d3432c",
+      "pageType": "项目案例",
       "findings": [],
-      "decision": "依赖清理复核：本页正文未改动；案例数据文件与共享素材有变化，删除 previews 后更新 dependencyFiles（改为作品集数据文件与 public/projects 下全部截图和架构图），并重新跑页面检查。",
+      "decision": "现有截图与正文规则不同，图注标明为早期版本界面；重截需要原应用。",
       "validation": [
-        "源头修改：全部改动在作品集仓库完成后 npm run sync:blog 同步；同步前比对博客 portfolio/、projects/ 与源头同名文件，只有 projects/index.md 的 profile-path 不同，已先回写源头。作品集仓库 npm run build、npm run verify（verify:diagrams 32 张 0 违规；verify:pages 185 项、verify:media 24 组，均对博客构建产物运行）通过。",
-        "博客构建：npx vitepress build --outDir 到会话临时目录（未写 .vitepress/dist），静态服务挂在 /blog/ 下；作品集仓库 npm run scan:public 扫描该产物 65 个文件无命中。",
-        "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
-        "页面检查截图已查看首屏，无布局变化。"
+        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。",
+        "作品集仓库 build、verify:diagrams、verify-portfolio（192 项）与 scan:public 通过。",
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12712,6 +12900,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -12734,6 +12925,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -12741,6 +12934,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -12759,14 +12954,15 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ]
     },
     {
       "file": "projects/speech-sdk.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "ff1638dcb5a619876d11cb4e443784fbae02c3a7e95acd7f91490dae28fd55ba",
+      "reviewedHash": "5e00bc4c8ffd41f8b612669099da6623376663dcd253f055032585553fe918c4",
       "pageType": "作品集",
       "findings": [
         {
@@ -12785,12 +12981,13 @@
           "resolution": "已解决：title 改为“语音 SDK 与模型服务”，描述覆盖原生离线语音 SDK、音频鉴伪模型服务与多平台交付，与 H1 一致。"
         }
       ],
-      "decision": "复核修正：frontmatter 与 H1 一致，架构图改为纵向；截图分辨率问题保留为 open。",
+      "decision": "遮盖截图中的行业功能行；包体与真机验收数字标为历史记录、对应版本未标明。截图分辨率问题保持 open，版本归属未查明。",
       "validation": [
         "源头修改：全部改动在作品集仓库完成后 npm run sync:blog 同步；同步前比对博客 portfolio/、projects/ 与源头同名文件，只有 projects/index.md 的 profile-path 不同，已先回写源头。作品集仓库 npm run build、npm run verify（verify:diagrams 32 张 0 违规；verify:pages 185 项、verify:media 24 组，均对博客构建产物运行）通过。",
         "博客构建：npx vitepress build --outDir 到会话临时目录（未写 .vitepress/dist），静态服务挂在 /blog/ 下；作品集仓库 npm run scan:public 扫描该产物 65 个文件无命中。",
         "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
-        "人工查看纵向架构图 390 深色（约 338x612）与 1440 浅色截图；<title> 与 description 与 H1 一致。"
+        "人工查看纵向架构图 390 深色（约 338x612）与 1440 浅色截图；<title> 与 description 与 H1 一致。",
+        "2026-11-28：通读渲染后的页面全文与三个架构图页签说明，查看放大后的遮盖结果和 1440 / 390 首屏；页面文字不含“警务”“派出所”，无横向溢出和页面错误；作品集 192 项检查与公开内容扫描通过。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12861,15 +13058,15 @@
       "file": "projects/sub2api-platform.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "5d302230108988e05a9116cc3ad163d100612fc86aa908e0df1686e23a85d7ad",
+      "reviewedHash": "8613943441ba4a5cf259e1446ebe20722c0560f6a08a8ed19b3c8c885c6fb0cd",
       "pageType": "作品集",
       "findings": [],
-      "decision": "依赖清理复核：本页正文未改动；案例数据文件与共享素材有变化，删除 previews 后更新 dependencyFiles（改为作品集数据文件与 public/projects 下全部截图和架构图），并重新跑页面检查。",
+      "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
       "validation": [
-        "源头修改：全部改动在作品集仓库完成后 npm run sync:blog 同步；同步前比对博客 portfolio/、projects/ 与源头同名文件，只有 projects/index.md 的 profile-path 不同，已先回写源头。作品集仓库 npm run build、npm run verify（verify:diagrams 32 张 0 违规；verify:pages 185 项、verify:media 24 组，均对博客构建产物运行）通过。",
-        "博客构建：npx vitepress build --outDir 到会话临时目录（未写 .vitepress/dist），静态服务挂在 /blog/ 下；作品集仓库 npm run scan:public 扫描该产物 65 个文件无命中。",
-        "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
-        "页面检查截图已查看首屏，无布局变化。"
+        "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
+        "逐个切换本页全部架构标签并查看 1440 截图；390 宽只核对加载与尺寸、未逐张目视。首张架构图放大、原始尺寸与 Escape 关闭可用，画面切换（如有）正常；本页所用截图或流程预览图按原图查看。整页截图为抽看。",
+        "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12886,6 +13083,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -12908,6 +13108,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -12915,6 +13117,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -12933,22 +13137,23 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ]
     },
     {
       "file": "projects/voice-platform.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "a55dc9caf89d48e727c10aaa46df95fc984797a5641546f637e332c20b9c7f86",
+      "reviewedHash": "b5341580dd96809695ecd5806147f83e398d4df948f07f0730141ced38c6f782",
       "pageType": "作品集",
       "findings": [],
-      "decision": "依赖清理复核：本页正文未改动；案例数据文件与共享素材有变化，删除 previews 后更新 dependencyFiles（改为作品集数据文件与 public/projects 下全部截图和架构图），并重新跑页面检查。",
+      "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
       "validation": [
-        "源头修改：全部改动在作品集仓库完成后 npm run sync:blog 同步；同步前比对博客 portfolio/、projects/ 与源头同名文件，只有 projects/index.md 的 profile-path 不同，已先回写源头。作品集仓库 npm run build、npm run verify（verify:diagrams 32 张 0 违规；verify:pages 185 项、verify:media 24 组，均对博客构建产物运行）通过。",
-        "博客构建：npx vitepress build --outDir 到会话临时目录（未写 .vitepress/dist），静态服务挂在 /blog/ 下；作品集仓库 npm run scan:public 扫描该产物 65 个文件无命中。",
-        "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
-        "页面检查截图已查看首屏，无布局变化。"
+        "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
+        "逐个切换本页全部架构标签并查看 1440 截图；390 宽只核对加载与尺寸、未逐张目视。首张架构图放大、原始尺寸与 Escape 关闭可用，画面切换（如有）正常；本页所用截图或流程预览图按原图查看。整页截图为抽看。",
+        "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12965,6 +13170,9 @@
         "public/projects/diagrams/commerce.svg",
         "public/projects/diagrams/delivery-platform-preview.svg",
         "public/projects/diagrams/delivery-platform.svg",
+        "public/projects/diagrams/eval-platform-preview.svg",
+        "public/projects/diagrams/eval-platform-regions.svg",
+        "public/projects/diagrams/eval-platform.svg",
         "public/projects/diagrams/feishu-workflow-preview.svg",
         "public/projects/diagrams/feishu-workflow.svg",
         "public/projects/diagrams/gitlab-platform-preview.svg",
@@ -12987,6 +13195,8 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
+        "public/projects/diagrams/vpn-console-install.svg",
+        "public/projects/diagrams/vpn-console.svg",
         "public/projects/screenshots/amphion-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
@@ -12994,6 +13204,8 @@
         "public/projects/screenshots/commerce-app.webp",
         "public/projects/screenshots/commerce.webp",
         "public/projects/screenshots/delivery-platform.webp",
+        "public/projects/screenshots/eval-platform.webp",
+        "public/projects/screenshots/eval-runs.webp",
         "public/projects/screenshots/feishu-workflow.webp",
         "public/projects/screenshots/gitlab-platform.webp",
         "public/projects/screenshots/livecode-call.webp",
@@ -13012,7 +13224,8 @@
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-platform.webp",
+        "public/projects/screenshots/vpn-console.webp"
       ]
     },
     {
@@ -13024,7 +13237,8 @@
       "validation": [
         "作品集构建通过；37 张图示 657 个标签零违规；192 项页面及 26 项媒体回归通过。",
         "新增案例与列表在博客 1440/390、浅深色下无溢出、破图或运行错误；搜索与跳转、两图切换、放大及 Escape 关闭通过。",
-        "截图来自实际应用测试环境，无真实员工、密码或订阅令牌；PNG 到 WebP 回读像素一致。"
+        "截图来自实际应用测试环境，无真实员工、密码或订阅令牌；PNG 到 WebP 回读像素一致。",
+        "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/projects.ts",
@@ -13034,7 +13248,7 @@
         "public/projects/diagrams/vpn-console.svg",
         "public/projects/diagrams/vpn-console-install.svg"
       ],
-      "reviewedHash": "911dcb5fc31537a56a890efca825ddb566b2838048432166afdab206eac03951",
+      "reviewedHash": "c3f5285ccdb9117b62cb1c61ba0a174dba594ab000175da60098e8b040b1141d",
       "batch": "B003"
     },
     {

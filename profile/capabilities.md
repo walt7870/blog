@@ -22,7 +22,7 @@ docHeader: false
 
 模型服务也覆盖服务器私有镜像和 Windows 离线环境。不同平台的运行时、硬件和授权条件各自核验，构建成功只是接入验证的起点。
 
-相关实践：[语音 SDK 与模型服务](/projects/speech-sdk) · [音频鉴伪工程交付](/projects/audio-forensics)
+相关实践：[语音 SDK 与模型服务](/projects/speech-sdk)
 
 ## 评测与质量工程
 
