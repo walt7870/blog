@@ -361,3 +361,8 @@ body.image-lightbox-open {
     padding: 10px;
   }
 }
+
+/* 微信生态全景图页：放宽正文列给全景图。 */
+.wechat-map-page .VPDoc .container,
+.wechat-map-page .VPDoc .content,
+.wechat-map-page .VPDoc .content-container { max-width: 1040px !important; }

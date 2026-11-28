@@ -1,0 +1,130 @@
+// 全景图的节点与办理路线。事实口径与 docs/wechat/ 各篇正文一致，改正文时同步这里。
+const base = '/docs/wechat/';
+
+// area 对应 WechatMap.vue 里的网格区域名。
+export const layers = [
+  { id: 'entry', label: '用户从哪里进来' },
+  { id: 'admin', label: '在哪里开通和管理' },
+  { id: 'core', label: '数据和钱在哪里' },
+];
+
+export const nodes = [
+  { id: 'video', layer: 'entry', tone: 'orange', name: '视频号', hint: '短视频、直播',
+    does: '发布视频、直播，在获准的场景展示商品。', need: '发内容、认证、开直播、带货的条件各不相同，以账号里的功能入口为准。',
+    link: [base + 'video-channel-and-shop', '06 视频号与微信小店'] },
+  { id: 'oa', layer: 'entry', tone: 'green', name: '公众号', hint: '图文、菜单、消息',
+    does: '发图文；菜单可打开网页、跳小程序，或向你的服务器推送事件。', need: '菜单和接口权限取决于账号类型、主体与认证状态。',
+    link: [base + 'official-account-development', '05 公众号'] },
+  { id: 'mini', layer: 'entry', tone: 'blue', name: '小程序', hint: '预约、下单等服务',
+    does: '在微信里提供可反复使用的服务，扫小程序码即可进入。', need: '服务类目与资质、备案、隐私保护指引、版本审核。',
+    link: [base + 'mini-program-development', '04 小程序'] },
+  { id: 'web', layer: 'entry', tone: 'violet', name: '网站与网页', hint: '电脑网站、微信内 H5',
+    does: '电脑网站可接微信扫码登录；微信内网页用公众号网页授权识别用户。', need: '这是两种不同的登录：前者申请网站应用，后者要求已认证服务号等账号。',
+    link: [base + 'website-login-and-payment', '07 网站与微信内 H5'] },
+  { id: 'app', layer: 'entry', tone: 'teal', name: '原生 App', hint: 'iOS、Android',
+    does: '自己的移动应用接微信登录、调起微信支付。', need: '在开放平台申报移动应用；包名、签名和审核单独维护。',
+    link: [base + 'adjacent-capabilities', '11 相邻能力'] },
+
+  { id: 'assistant', layer: 'admin', tone: 'orange', name: '视频号助手', hint: '作品与直播管理',
+    does: '管理视频号作品和直播，分配运营人员角色。', need: '管理员先创建并完善视频号账号。',
+    link: [base + 'video-channel-and-shop', '06 视频号与微信小店'] },
+  { id: 'mp', layer: 'admin', tone: 'green', name: '微信公众平台', hint: '管公众号和小程序',
+    does: '注册和管理公众号、小程序：类目、成员、版本、域名、菜单。', need: '选择账号类型和主体；注册时的选择决定之后能申请的能力。',
+    link: [base + 'identity-and-login', '01 主体与开通'], site: ['https://mp.weixin.qq.com/', 'mp.weixin.qq.com'] },
+  { id: 'open', layer: 'admin', tone: 'violet', name: '微信开放平台', hint: '管网站应用和移动应用',
+    does: '申报网站应用、移动应用，并绑定多个应用以关联同一用户。', need: '应用审核和微信登录权限是两项结果，都要核对。',
+    link: [base + 'open-platform-and-identity', '03 开放平台与身份'], site: ['https://open.weixin.qq.com/', 'open.weixin.qq.com'] },
+
+  { id: 'shop', layer: 'core', tone: 'orange', name: '微信小店', hint: '平台管商品和订单', badge: '可不写代码',
+    does: '商品、库存、订单、售后都由小店后台保存和处理。仓库需要自动接单时才接商家接口。', need: '主体入驻、类目资质、按类目缴纳保证金等。',
+    link: [base + 'video-channel-and-shop', '06 视频号与微信小店'], site: ['https://store.weixin.qq.com/', 'store.weixin.qq.com'] },
+  { id: 'identity', layer: 'core', tone: 'violet', name: '用户身份', hint: '每个应用一个 openid',
+    does: '同一用户在不同应用里通常有不同的 openid。应用绑定到同一开放平台账号、且接口返回 UnionID 时，才能据此关联。', need: '拿不到 UnionID 时，让用户验证原账号后再绑定。',
+    link: [base + 'open-platform-and-identity', '03 开放平台与身份'] },
+  { id: 'server', layer: 'core', tone: 'blue', name: '你的服务端', hint: '会员、预约、订单', badge: '要写代码',
+    does: '保存自己的业务数据，保管密钥，换取用户身份，接收微信通知。', need: '可选云开发、云托管或自建服务器。',
+    link: [base + 'cloud-development', '09 云开发与自建服务端'] },
+  { id: 'pay', layer: 'core', tone: 'pink', name: '微信支付', hint: '商户平台收款退款',
+    does: '在自己的应用里收款、退款、结算和对账。小店内成交走小店订单流程。', need: '商户入驻签约，开通对应支付产品，绑定应用 AppID。',
+    link: [base + 'wechat-pay', '08 微信支付'], site: ['https://pay.weixin.qq.com/', 'pay.weixin.qq.com'] },
+];
+
+export const tasks = [
+  { id: 'content', label: '发文章和视频', code: '不用写代码',
+    answer: '直接用公众号和视频号的后台发布，不需要开发。',
+    done: '换读者或观众身份打开，能看到发布的内容。',
+    steps: [
+      { node: 'mp', title: '注册公众号', how: '在公众平台选择账号类型和主体。' },
+      { node: 'oa', title: '写图文、预览、发表', how: '发表记录和读者看到的文章一致。' },
+      { node: 'assistant', title: '创建视频号，上传作品', how: '准备有使用权的视频、标题和封面，选择发布范围。' },
+      { node: 'video', title: '用观众身份检查', how: '确认实际能看到的内容；直播另查开播资格。' },
+    ],
+    stuck: [['找不到认证或直播入口', '这些条件和发普通内容不同，以账号后台实际开放的功能为准。']],
+    read: [['official-account-development', '05 公众号'], ['video-channel-and-shop', '06 视频号与微信小店']] },
+
+  { id: 'mini', label: '做一个预约小程序', code: '要写代码',
+    answer: '小程序负责页面，名额和预约记录必须由你的服务端保存。',
+    done: '两个账号抢最后一个名额，只有一个成功，成功者重新进入还能查到。',
+    steps: [
+      { node: 'mp', title: '注册小程序，办类目与备案', how: '拿到 AppID；按类目准备资质，填写隐私保护指引。' },
+      { node: 'mini', title: '做出能预览的预约页', how: '用开发者工具创建项目，编译后扫码在真机上选时段。' },
+      { node: 'server', title: '让服务端保存预约', how: 'wx.login 的 code 交给服务端换身份；服务端检查名额；配置合法域名。' },
+      { node: 'mini', title: '体验版、提审、发布', how: '用正常和异常数据各走一遍，发布后在正式环境再验。' },
+    ],
+    stuck: [['开发者工具里正常，真机请求失败', '检查合法域名、HTTPS 证书链和真机网络。'], ['重新进入后预约不见了', '页面内的选择不会保存，确认记录写进了服务端。']],
+    read: [['mini-program-development', '04 小程序'], ['cloud-development', '09 云开发预约实验']] },
+
+  { id: 'web-login', label: '网站接微信扫码登录', code: '要写代码',
+    answer: '已有备案小程序也要在开放平台单独申请网站应用，并取得微信登录权限。',
+    done: '电脑发起登录，手机微信确认，回到网站后处于登录状态。',
+    route: ['website-scan-login', '看完整路线：材料、登录时序和排错'],
+    steps: [
+      { node: 'web', title: '先把官网备齐', how: '电脑可访问，展示功能、用户协议、主体、版权、备案和联系方式。' },
+      { node: 'open', title: '提交网站应用', how: '在「管理中心 → 网站应用」填写类目、应用资料和登录场景。' },
+      { node: 'open', title: '核对两项结果，配置回调域名', how: '应用审核通过、微信登录权限获批；取得网站应用自己的 AppID 和 AppSecret。' },
+      { node: 'server', title: '服务端接入登录', how: '校验 state，用 code 换身份，建立网站自己的会话。' },
+      { node: 'identity', title: '需要看到原预约时，关联会员', how: '用同一开放平台的 UnionID，或让用户验证原账号。' },
+    ],
+    stuck: [['扫码页提示无法访问', '查登录权限、是否用了网站应用的 AppID、授权域名和 snsapi_login。'], ['登录成功但看不到原预约', '网站和小程序的身份还没关联到同一会员。']],
+    read: [['identity-and-login', '01 主体与开通'], ['open-platform-and-identity', '03 开放平台与身份'], ['website-login-and-payment', '07 网站登录']] },
+
+  { id: 'h5', label: '公众号菜单进网页服务', code: '要写代码',
+    answer: '菜单可以直接打开网页；网页需要认出用户时，再做公众号网页授权。',
+    done: '从真实菜单进入网页，能看到当前微信用户自己的预约。',
+    steps: [
+      { node: 'mp', title: '确认账号权限', how: '网页授权支持已认证服务号，以及已认证的政府、事业单位、媒体类型公众号。' },
+      { node: 'oa', title: '配置网页型菜单', how: '菜单指向「我的预约」网页，用已关注账号在手机上点击验证。' },
+      { node: 'mp', title: '填写网页授权域名', how: '调用 JS-SDK 时另需核对 JS 接口安全域名。' },
+      { node: 'server', title: '服务端完成授权', how: '校验 state，用 code 换 openid，再清理地址栏参数。' },
+      { node: 'identity', title: '关联到业务会员', how: '按「公众号 AppID + openid」查找，必要时用 UnionID 或让用户绑定。' },
+    ],
+    stuck: [['JS-SDK 初始化失败', '签名用的地址要和当前页面一致：保留查询参数，去掉 # 之后的部分。']],
+    read: [['official-account-development', '05 公众号'], ['website-login-and-payment', '07 微信内 H5']] },
+
+  { id: 'pay', label: '在自己的应用里收款', code: '要写代码',
+    answer: '先开通商户号和对应支付产品；到账与否由你的服务端核实，不看前端返回。',
+    done: '100 元订单退 30 元，通知重复到达后，累计退款仍是 30 元。',
+    steps: [
+      { node: 'pay', title: '商户入驻签约', how: '提交主体证件、经营资料和结算账户。' },
+      { node: 'pay', title: '开通支付产品并绑定 AppID', how: '按顾客付款位置选：小程序、JSAPI、Native、H5、App 或付款码。' },
+      { node: 'server', title: '服务端计价并下单', how: '每笔订单使用自己的商户订单号，前端只负责调起支付。' },
+      { node: 'server', title: '核实支付结果', how: '通知先验签再解密，核对订单和金额；没收到通知就主动查单。' },
+      { node: 'pay', title: '退款与对账', how: '受理不等于到账，确认成功后记账，再用账单核对。' },
+    ],
+    stuck: [['无法调起支付', '查支付产品权限、AppID 与商户号绑定、支付目录或域名。'], ['用户付了款，订单仍待支付', '按商户订单号查单，查到成功走同一套入账逻辑。']],
+    read: [['wechat-pay', '08 微信支付'], ['architecture-and-delivery', '10 回调与交付']] },
+
+  { id: 'shop', label: '直播或短视频卖实物', code: '可不写代码',
+    answer: '商品、订单和售后用微信小店后台就能处理；仓库要自动接单时再开发。',
+    done: '顾客从商品卡下单，商家在小店后台发货，顾客能在订单里申请售后。',
+    steps: [
+      { node: 'shop', title: '小店入驻，申请类目', how: '提交主体与店铺资料，按类目准备品牌授权、行业资质和保证金。' },
+      { node: 'shop', title: '发布商品并上架', how: '按规格分别设库存，写清配送和退换货。' },
+      { node: 'assistant', title: '确认带货关系', how: '自营确认账号与店铺关联；帮别家带货核对选品授权和佣金。' },
+      { node: 'video', title: '开播添加商品', how: '开播前确认直播间实际能添加这件商品。' },
+      { node: 'shop', title: '在小店后台发货和处理售后', how: '日常经营到这里就够了。' },
+      { node: 'server', title: '可选：仓库自动接单', how: '先用只读接口核对一笔已知订单，再开放发货写入。' },
+    ],
+    stuck: [['直播间添加不了商品', '查带货资格、商品审核状态，以及账号与店铺的关系。']],
+    read: [['video-channel-and-shop', '06 视频号与微信小店']] },
+];

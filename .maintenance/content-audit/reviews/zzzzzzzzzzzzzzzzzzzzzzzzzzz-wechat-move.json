@@ -1,0 +1,300 @@
+{
+  "pages": [
+    {
+      "file": "docs/wechat/adjacent-capabilities.md",
+      "status": "verified",
+      "reviewedHash": "2c0d3387493ce64e684e884b7643f59684afd32fc77143bce9335385c7d1516f",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "网址调整，正文与 2026-11-24 验收版本逐字一致，内容结论沿用当次审查，本次未重新核对事实。",
+      "validation": [
+        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/adjacent-capabilities.md",
+      "status": "verified",
+      "reviewedHash": "29ee15c6627eeb465a99b0bfa699e283e631584a96a46d6f7481f5de2226df05",
+      "pageType": "迁移页",
+      "findings": [],
+      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "validation": [
+        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
+      ]
+    },
+    {
+      "file": "docs/wechat/architecture-and-delivery.md",
+      "status": "verified",
+      "reviewedHash": "64699c2983fd8f76bd1277fa89f2b9465a5b404891e66c94759c373331a550a4",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "网址调整，正文与 2026-11-24 验收版本逐字一致，内容结论沿用当次审查，本次未重新核对事实。",
+      "validation": [
+        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/architecture-and-delivery.md",
+      "status": "verified",
+      "reviewedHash": "e325ec4a8dc409aefbda47503afd360dbc5fbda3eb913c5213cb09991d1d97b1",
+      "pageType": "迁移页",
+      "findings": [],
+      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "validation": [
+        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
+      ]
+    },
+    {
+      "file": "docs/wechat/channels-and-content.md",
+      "status": "verified",
+      "reviewedHash": "fb603a3d82c1775060d39f28d6fffcd914ec23951774f81d2d23643ca6d37cde",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "网址调整，正文与 2026-11-24 验收版本逐字一致，内容结论沿用当次审查，本次未重新核对事实。",
+      "validation": [
+        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/channels-and-content.md",
+      "status": "verified",
+      "reviewedHash": "8d9254cb0038b6a428abcb6ffe7c29b54c3a84746383150003605f244a5b2252",
+      "pageType": "迁移页",
+      "findings": [],
+      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "validation": [
+        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
+      ]
+    },
+    {
+      "file": "docs/wechat/cloud-development.md",
+      "status": "verified",
+      "reviewedHash": "bc897c8386a9fd3727e27c79b0c31844cca7cbf030eb560a18fb5e2b1795cb2b",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "网址调整，正文与 2026-11-24 验收版本逐字一致，内容结论沿用当次审查，本次未重新核对事实。",
+      "validation": [
+        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/cloud-development.md",
+      "status": "verified",
+      "reviewedHash": "408f4e028b7de48830fc5255168c9bbbbd62bf322523bea4faf858376031f2bd",
+      "pageType": "迁移页",
+      "findings": [],
+      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "validation": [
+        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
+      ]
+    },
+    {
+      "file": "docs/wechat/identity-and-login.md",
+      "status": "verified",
+      "reviewedHash": "e034297aefd5a4f9921bd57b8768a1a113865254ca788d8b986baa8b69b3c1cf",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "缩短正文，先给网站扫码登录的办理结论与三步图，材料和排错按需展开。",
+      "validation": [
+        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。",
+        "通读正文并查看手机截图。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/identity-and-login.md",
+      "status": "verified",
+      "reviewedHash": "c43f6e5c5cd1a00229ffaec4d4f67230f196fcada766c9d6784a0255d59e075a",
+      "pageType": "迁移页",
+      "findings": [],
+      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "validation": [
+        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
+      ]
+    },
+    {
+      "file": "docs/wechat/index.md",
+      "status": "verified",
+      "reviewedHash": "a1ca7d1a47b8f4b8c9d2b0c99182d53c4839bc560c366ab3049a6afcef2f6a27",
+      "pageType": "专题导读",
+      "findings": [],
+      "decision": "总览改为全景图与办理指引，节点和路线事实取自专题正文，本次未重新核对微信官方资料。",
+      "validation": [
+        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。",
+        "全景图办理目标切换、深链和站内链接已在浏览器验证。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/wechat/mapData.mjs",
+        ".vitepress/theme/components/wechat/WechatMap.vue"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/index.md",
+      "status": "verified",
+      "reviewedHash": "9ed7370bb5d3e84405d2cd701b51c46ec9252c914256e857d421865f82c24251",
+      "pageType": "迁移页",
+      "findings": [],
+      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "validation": [
+        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
+      ]
+    },
+    {
+      "file": "docs/wechat/mini-program-development.md",
+      "status": "verified",
+      "reviewedHash": "c76626c960723c42a2849893113b21aaeadc67e7161bfcf6c43b23065d77ff8a",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "网址调整，正文与 2026-11-24 验收版本逐字一致，内容结论沿用当次审查，本次未重新核对事实。",
+      "validation": [
+        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/mini-program-development.md",
+      "status": "verified",
+      "reviewedHash": "2f150830329e0d56e92fc9f47f03925e005d2370b87f1dbbe4860e93231b26a3",
+      "pageType": "迁移页",
+      "findings": [],
+      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "validation": [
+        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
+      ]
+    },
+    {
+      "file": "docs/wechat/official-account-development.md",
+      "status": "verified",
+      "reviewedHash": "7d9e084d265fe47a56debfc850374ecd8348efe40348588dab3dc9a36c1b0f05",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "网址调整，正文与 2026-11-24 验收版本逐字一致，内容结论沿用当次审查，本次未重新核对事实。",
+      "validation": [
+        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/official-account-development.md",
+      "status": "verified",
+      "reviewedHash": "00c1b5f78d74c1ad2a4700f95ad98f3818c0e7ae41331a6b75bbf5e3cb0a6433",
+      "pageType": "迁移页",
+      "findings": [],
+      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "validation": [
+        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
+      ]
+    },
+    {
+      "file": "docs/wechat/open-platform-and-identity.md",
+      "status": "verified",
+      "reviewedHash": "c8e245d91b558c3da549231c8c07a8b07fa85b31cc8ecd9314756172ef8bf401",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "网址调整，正文与 2026-11-24 验收版本逐字一致，内容结论沿用当次审查，本次未重新核对事实。",
+      "validation": [
+        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/open-platform-and-identity.md",
+      "status": "verified",
+      "reviewedHash": "d4c94383a329919ca24dea9c5491663d07be236533efb8ada580f9b2deb1fdab",
+      "pageType": "迁移页",
+      "findings": [],
+      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "validation": [
+        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
+      ]
+    },
+    {
+      "file": "docs/wechat/video-channel-and-shop.md",
+      "status": "verified",
+      "reviewedHash": "4d361386aa16d507a86a0db5a21fa94ec5c6a08bb2186ef16c1d0af648ed381e",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "网址调整，正文与 2026-11-24 验收版本逐字一致，内容结论沿用当次审查，本次未重新核对事实。",
+      "validation": [
+        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/video-channel-and-shop.md",
+      "status": "verified",
+      "reviewedHash": "acb177d932e361c743e22defcde9c5eae567d87dec0320856ea67643efa3f94e",
+      "pageType": "迁移页",
+      "findings": [],
+      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "validation": [
+        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
+      ]
+    },
+    {
+      "file": "docs/wechat/website-login-and-payment.md",
+      "status": "verified",
+      "reviewedHash": "42ae622bd4f124753b155cc1335b94064da795e741e9659e1a3b39b1a12294ee",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "网址调整，正文与 2026-11-24 验收版本逐字一致，内容结论沿用当次审查，本次未重新核对事实。",
+      "validation": [
+        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/website-login-and-payment.md",
+      "status": "verified",
+      "reviewedHash": "cb6ba88ddf7e3e041d075cbaa4e91a52f931da3518867bd03289c76226fa917d",
+      "pageType": "迁移页",
+      "findings": [],
+      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "validation": [
+        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
+      ]
+    },
+    {
+      "file": "docs/wechat/website-scan-login.md",
+      "status": "verified",
+      "reviewedHash": "bd6c2359ddacc16f38595e5f5618feb17d16d14ed9795e9d2d75cf7ec43ed7e7",
+      "pageType": "办理路线",
+      "findings": [],
+      "decision": "按开通、接入、验证组织网站扫码登录；时序图与折叠区接口地址沿用专题正文口径。",
+      "validation": [
+        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。",
+        "通读正文并查看桌面截图。未使用真实网站应用账号联调。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/wechat/WechatLoginFlow.vue"
+      ]
+    },
+    {
+      "file": "docs/wechat/wechat-pay.md",
+      "status": "verified",
+      "reviewedHash": "307343e1c13a8c8dd326a1a7abef71d85cd105096208fe153edc60d2c8b1771f",
+      "pageType": "开发指南",
+      "findings": [],
+      "decision": "网址调整，正文与 2026-11-24 验收版本逐字一致，内容结论沿用当次审查，本次未重新核对事实。",
+      "validation": [
+        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/wechat-pay.md",
+      "status": "verified",
+      "reviewedHash": "0e3220d6eff5741d26f208a97b163c9820b116f009e2eef5c7962e3c3177c296",
+      "pageType": "迁移页",
+      "findings": [],
+      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "validation": [
+        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
+      ]
+    },
+    {
+      "file": "docs/devlanguage/index.md",
+      "status": "verified",
+      "reviewedHash": "66a4d788bb28925c32af0806fb4928c26cf31a9c23af148319ea2cae5298cba1",
+      "pageType": "专题导读",
+      "findings": [],
+      "decision": "微信生态单列专题后，从开发语言表格移除该行。",
+      "validation": [
+        "2026-11-27 本地构建预览以 script/check-pages.mjs 检查 1440、390 宽与浅深色，无横向溢出、失效图片、页面错误或失败请求。"
+      ]
+    }
+  ]
+}

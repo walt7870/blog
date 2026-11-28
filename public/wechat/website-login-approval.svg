@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="322" viewBox="0 0 760 322" role="img" aria-labelledby="t d">
+<title id="t">从网站申请到扫码登录</title><desc id="d">从上往下依次完成申请、核对审批结果和实际扫码。</desc>
+<defs><marker id="end" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#729588"/></marker></defs>
+<rect width="760" height="322" fill="#fafcfb"/><g fill="#1b4438" font-family="system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<text x="24" y="40" text-anchor="start" font-size="27" font-weight="650">从网站申请到扫码登录</text>
+<path d="M59 114v48" fill="none" stroke="#729588" stroke-width="2"  marker-end="url(#end)"/>
+<circle cx="59" cy="92" r="22" fill="#e4f1eb" stroke="#729588"/>
+<text x="59" y="101" text-anchor="middle" font-size="26" font-weight="650">1</text>
+<text x="106" y="101" text-anchor="start" font-size="30" font-weight="650">提交网站应用</text>
+<text x="317" y="101" text-anchor="start" font-size="27" font-weight="450">在开放平台填报官网与登录场景</text>
+<path d="M59 206v48" fill="none" stroke="#729588" stroke-width="2"  marker-end="url(#end)"/>
+<circle cx="59" cy="184" r="22" fill="#e4f1eb" stroke="#729588"/>
+<text x="59" y="193" text-anchor="middle" font-size="26" font-weight="650">2</text>
+<text x="106" y="193" text-anchor="start" font-size="30" font-weight="650">核对两项结果</text>
+<text x="317" y="193" text-anchor="start" font-size="27" font-weight="450">应用审核通过，微信登录权限获批</text>
+<circle cx="59" cy="276" r="22" fill="#e4f1eb" stroke="#729588"/>
+<text x="59" y="285" text-anchor="middle" font-size="26" font-weight="650">3</text>
+<text x="106" y="285" text-anchor="start" font-size="30" font-weight="650">验证网站登录</text>
+<text x="317" y="285" text-anchor="start" font-size="27" font-weight="450">配置回调域名，扫码后回到网站</text>
+</g></svg>

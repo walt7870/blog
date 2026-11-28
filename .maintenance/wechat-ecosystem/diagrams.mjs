@@ -53,6 +53,21 @@ routes('capability-selection','从业务需求找到开发入口','同一需求�
   ['在自建应用中收款','微信支付商户平台','按实际运行环境开通支付产品']
 ],'仅需发文或在小店后台处理订单时，可以直接使用平台提供的功能。');
 
+const approval = [];
+for (const [index, action, result] of [
+  [1, '提交网站应用', '在开放平台填报官网与登录场景'],
+  [2, '核对两项结果', '应用审核通过，微信登录权限获批'],
+  [3, '验证网站登录', '配置回调域名，扫码后回到网站']
+]) {
+  const y = 92 + (index - 1) * 92;
+  if (index < 3) approval.push(arrow(`M59 ${y+22}v48`));
+  approval.push(`<circle cx="59" cy="${y}" r="22" fill="${fill}" stroke="${outline}"/>`,
+    label(59, y+9, String(index), 26, 'middle', true),
+    label(106, y+9, action, 30, 'start', true),
+    label(317, y+9, result, 27));
+}
+save('website-login-approval','从网站申请到扫码登录','从上往下依次完成申请、核对审批结果和实际扫码。',322,approval);
+
 const identity=[];
 for(const [i,title,first,second,third,last] of [
   [0,'网站应用','网站请求微信登录','用户确认后返回 code','网站验证 state 后换取身份','网站 AppID + openid'],

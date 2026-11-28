@@ -950,6 +950,53 @@ export const sidebar: DefaultTheme.Sidebar = {
 
 
 
+  // 微信生态开发
+  '/docs/wechat/': [
+    {
+      text: '微信生态开发',
+      collapsed: false,
+      items: [
+        { text: '全景图与办理指引', link: '/docs/wechat/' },
+        { text: '路线：网站扫码登录', link: '/docs/wechat/website-scan-login' },
+      ]
+    },
+    {
+      text: '开通与身份',
+      collapsed: true,
+      items: [
+        { text: '01. 主体、账号与能力开通', link: '/docs/wechat/identity-and-login' },
+        { text: '02. 微信生态入口与业务分工', link: '/docs/wechat/channels-and-content' },
+        { text: '03. 开放平台与跨应用身份', link: '/docs/wechat/open-platform-and-identity' },
+      ]
+    },
+    {
+      text: '各入口开发',
+      collapsed: true,
+      items: [
+        { text: '04. 小程序：开发、审核与发布', link: '/docs/wechat/mini-program-development' },
+        { text: '05. 公众号：消息、网页与触达', link: '/docs/wechat/official-account-development' },
+        { text: '06. 视频号与微信小店：内容、直播与交易', link: '/docs/wechat/video-channel-and-shop' },
+        { text: '07. 网站与微信内 H5：授权、登录与网页能力', link: '/docs/wechat/website-login-and-payment' },
+      ]
+    },
+    {
+      text: '交易与后端',
+      collapsed: true,
+      items: [
+        { text: '08. 微信支付：支付、退款与对账', link: '/docs/wechat/wechat-pay' },
+        { text: '09. 微信云开发、云托管与自建服务端', link: '/docs/wechat/cloud-development' },
+      ]
+    },
+    {
+      text: '上线与扩展',
+      collapsed: true,
+      items: [
+        { text: '10. 微信生态项目：安全、回调、合规与交付', link: '/docs/wechat/architecture-and-delivery' },
+        { text: '11. 小游戏、移动应用与企业微信的边界', link: '/docs/wechat/adjacent-capabilities' },
+      ]
+    },
+  ],
+
   // 开发语言（所有 devlanguage 子目录共享同一棵侧边栏树）
   '/docs/devlanguage/': [
     {
@@ -1303,24 +1350,6 @@ export const sidebar: DefaultTheme.Sidebar = {
             { text: '测试策略', link: '/docs/devlanguage/front/testing/' },
             { text: '性能优化', link: '/docs/devlanguage/front/performance/' },
             { text: '前端部署', link: '/docs/devlanguage/front/deployment/' },
-          ]
-        },
-        {
-          text: '微信生态开发',
-          collapsed: true,
-          items: [
-            { text: '总览', link: '/docs/devlanguage/wechat/' },
-            { text: '01. 主体、账号与能力开通', link: '/docs/devlanguage/wechat/identity-and-login' },
-            { text: '02. 微信生态入口与业务分工', link: '/docs/devlanguage/wechat/channels-and-content' },
-            { text: '03. 开放平台与跨应用身份', link: '/docs/devlanguage/wechat/open-platform-and-identity' },
-            { text: '04. 小程序：开发、审核与发布', link: '/docs/devlanguage/wechat/mini-program-development' },
-            { text: '05. 公众号：消息、网页与触达', link: '/docs/devlanguage/wechat/official-account-development' },
-            { text: '06. 视频号与微信小店：内容、直播与交易', link: '/docs/devlanguage/wechat/video-channel-and-shop' },
-            { text: '07. 网站与微信内 H5：授权、登录与网页能力', link: '/docs/devlanguage/wechat/website-login-and-payment' },
-            { text: '08. 微信支付：支付、退款与对账', link: '/docs/devlanguage/wechat/wechat-pay' },
-            { text: '09. 微信云开发、云托管与自建服务端', link: '/docs/devlanguage/wechat/cloud-development' },
-            { text: '10. 微信生态项目：安全、回调、合规与交付', link: '/docs/devlanguage/wechat/architecture-and-delivery' },
-            { text: '11. 小游戏、移动应用与企业微信的边界', link: '/docs/devlanguage/wechat/adjacent-capabilities' },
           ]
         },
       ]

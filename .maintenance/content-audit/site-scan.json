@@ -1,14 +1,15 @@
 {
   "schemaVersion": 2,
   "summary": {
-    "pages": 795,
-    "bytes": 5949642,
-    "batches": 94,
-    "scanned": 795,
-    "reviewed": 768,
+    "pages": 808,
+    "bytes": 5955269,
+    "batches": 96,
+    "scanned": 808,
+    "reviewed": 780,
     "pending": 5,
     "changesRequired": 0,
     "stale": [
+      "AGENTS.md",
       "docs/ai/foundations/04-linear-prediction.md",
       "docs/ai/foundations/06-loss-and-objective.md",
       "docs/ai/foundations/07-gradient-and-learning-rate.md",
@@ -38,7 +39,7 @@
     "themeReviewed": false,
     "releaseReady": false
   },
-  "sharedHash": "99b87aff02b7f7a826a6d99fe58a751949ac2bfb93dfd0e94cb42917688ab96c",
+  "sharedHash": "191b089870d902bea4c45ddf678ad40c4983615ac11ec06c5e3da2b049ad2d25",
   "sharedInputs": [
     [
       ".vitepress/config.mts",
@@ -54,7 +55,7 @@
     ],
     [
       ".vitepress/sidebar.ts",
-      "4d7121e4b6a5a74794aa4d2152d7a49b12e81c5b30a04ae8c1a558745baabef2"
+      "e3592818d704a7381673d71d1e7b1d359a961c386c3390da2869b4152eb4235f"
     ],
     [
       ".vitepress/theme/components/AccumulationLab.vue",
@@ -241,8 +242,20 @@
       "ce0cbc9c49b4cb495ad3df331d855679d4f80e25017dad42bc58dd2105e053ab"
     ],
     [
+      ".vitepress/theme/components/wechat/mapData.mjs",
+      "b8ab31a2ddfd6858108defb949d6accbeacae0dcd0ea0cb9c21ab61152171721"
+    ],
+    [
+      ".vitepress/theme/components/wechat/WechatLoginFlow.vue",
+      "a293d2920bf81a9ab76972431a926f7da0c12a27c33d75db21787b5018ae2a94"
+    ],
+    [
+      ".vitepress/theme/components/wechat/WechatMap.vue",
+      "fbaa9546e4f90f0058c68ba6f9e86283d36b2d468d3bb3e65d6b467b96172230"
+    ],
+    [
       ".vitepress/theme/index.ts",
-      "325927410af4a70c6bc790f24a4c3e2a36a0e573ee27421831c01da0376cddf9"
+      "0c3e6b999dd01fbdfe95e25e4f513135353279c4e962f77c2411a4718085e342"
     ],
     [
       ".vitepress/theme/reading.css",
@@ -250,11 +263,11 @@
     ],
     [
       ".vitepress/theme/style.css",
-      "bcfe73f6813b03ac482d2658b04e918d45d6a5875bdd87b8e9f1da59b0b4f48b"
+      "ad75b3aa0f2d9dc8264d8c81488ffe14a526df1cc6189017c0800c5e77c8a913"
     ],
     [
       ".vitepress/topics.ts",
-      "ef3b27d02a4dc2d496c837522ebba5bb0f53927aa00b97165569212fabab8c4b"
+      "2d655c035f970a30eeccfb739d8532e0ddf0efd0b06f534f0021aad6acc9fd45"
     ]
   ],
   "batches": [
@@ -275,7 +288,7 @@
         "projects/eval-platform.md",
         "projects/feishu-workflow.md"
       ],
-      "bytes": 42525
+      "bytes": 43072
     },
     {
       "id": "B002",
@@ -1136,7 +1149,7 @@
       "pages": [
         "docs/devlanguage/index.md"
       ],
-      "bytes": 2872
+      "bytes": 2701
     },
     {
       "id": "B057",
@@ -1487,7 +1500,7 @@
         "docs/devlanguage/wechat/website-login-and-payment.md",
         "docs/devlanguage/wechat/wechat-pay.md"
       ],
-      "bytes": 81336
+      "bytes": 5502
     },
     {
       "id": "B078",
@@ -1710,17 +1723,44 @@
         "docs/tools/vim/special.md"
       ],
       "bytes": 38942
+    },
+    {
+      "id": "B095",
+      "topic": "docs/wechat",
+      "pages": [
+        "docs/wechat/adjacent-capabilities.md",
+        "docs/wechat/architecture-and-delivery.md",
+        "docs/wechat/channels-and-content.md",
+        "docs/wechat/cloud-development.md",
+        "docs/wechat/identity-and-login.md",
+        "docs/wechat/index.md",
+        "docs/wechat/mini-program-development.md",
+        "docs/wechat/official-account-development.md",
+        "docs/wechat/open-platform-and-identity.md",
+        "docs/wechat/video-channel-and-shop.md",
+        "docs/wechat/website-login-and-payment.md",
+        "docs/wechat/website-scan-login.md"
+      ],
+      "bytes": 74918
+    },
+    {
+      "id": "B096",
+      "topic": "docs/wechat",
+      "pages": [
+        "docs/wechat/wechat-pay.md"
+      ],
+      "bytes": 6167
     }
   ],
   "pages": [
     {
       "file": "AGENTS.md",
-      "contentHash": "ea380953acdab0cb494032e7f5a60d1377ccf717b718a216c1a0617d0dd3334f",
-      "reviewHash": "6ed80825cc338903ab6f2b9c3d616f84a9ca5b9115ecdd6d3fb49bf8c7fcc9fe",
+      "contentHash": "6da6dea1e3125bbf321a2ad49e34fb0c9ad60c3252e4c482da3420fba2202ad4",
+      "reviewHash": "07211b550368225ea2998ecb636698aff113993b6666c9e9e92eda97b95cce83",
       "dependencies": [],
-      "bytes": 24953,
-      "lines": 127,
-      "proseChars": 9733,
+      "bytes": 25500,
+      "lines": 128,
+      "proseChars": 9931,
       "headings": 9,
       "codeLines": 0,
       "visualCount": 0,
@@ -1734,17 +1774,17 @@
         },
         {
           "kind": "editorial-review",
-          "line": 53,
-          "detail": "需核对知识库口吻"
-        },
-        {
-          "kind": "editorial-review",
-          "line": 54,
-          "detail": "需核对知识库口吻"
-        },
-        {
-          "kind": "editorial-review",
           "line": 55,
+          "detail": "需核对知识库口吻"
+        },
+        {
+          "kind": "editorial-review",
+          "line": 56,
+          "detail": "需核对知识库口吻"
+        },
+        {
+          "kind": "editorial-review",
+          "line": 57,
           "detail": "需核对知识库口吻"
         }
       ]
@@ -11705,19 +11745,19 @@
     },
     {
       "file": "docs/devlanguage/index.md",
-      "contentHash": "4ab97c12aa09bd015b854e56af146c4eab62d663b6c2c36156536abbc0cc4337",
-      "reviewHash": "bdee994b62a9123df6b06950f6c49fc69da7f919456ce9e1f445f97c3d937724",
+      "contentHash": "5fec41819347ae886e35918f4b26c272e13cd7b4d31fdd47221e9a1618b9bbd6",
+      "reviewHash": "66a4d788bb28925c32af0806fb4928c26cf31a9c23af148319ea2cae5298cba1",
       "dependencies": [
         "public/devlanguage/runtime-selection-map.svg"
       ],
-      "bytes": 2872,
-      "lines": 36,
-      "proseChars": 906,
+      "bytes": 2701,
+      "lines": 35,
+      "proseChars": 857,
       "headings": 4,
       "codeLines": 0,
       "visualCount": 1,
       "htmlComponents": false,
-      "localReferences": 9,
+      "localReferences": 8,
       "findings": []
     },
     {
@@ -13842,73 +13882,92 @@
     },
     {
       "file": "docs/devlanguage/wechat/adjacent-capabilities.md",
-      "contentHash": "c0804b96e9266ed0bf18f41386956bb17be4866bf47f2bd956f0b1b438f2fac9",
-      "reviewHash": "2c0d3387493ce64e684e884b7643f59684afd32fc77143bce9335385c7d1516f",
+      "contentHash": "8c6a3ef94a9fea4c3ecda64fdbf540be0a4216151d0a39b3d6b6b07738d58a19",
+      "reviewHash": "29ee15c6627eeb465a99b0bfa699e283e631584a96a46d6f7481f5de2226df05",
       "dependencies": [],
-      "bytes": 6770,
-      "lines": 64,
-      "proseChars": 2196,
-      "headings": 7,
+      "bytes": 480,
+      "lines": 17,
+      "proseChars": 29,
+      "headings": 1,
       "codeLines": 0,
       "visualCount": 0,
       "htmlComponents": false,
-      "localReferences": 0,
+      "localReferences": 1,
       "findings": [
         {
           "kind": "visual-review",
           "line": 1,
           "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
         }
       ]
     },
     {
       "file": "docs/devlanguage/wechat/architecture-and-delivery.md",
-      "contentHash": "a510335a89cef82f39570381d9d28fcb1434f01a04ffa57d781c00bc2638392a",
-      "reviewHash": "64699c2983fd8f76bd1277fa89f2b9465a5b404891e66c94759c373331a550a4",
-      "dependencies": [
-        "public/wechat/project-delivery-lifecycle.svg"
-      ],
-      "bytes": 7673,
-      "lines": 122,
-      "proseChars": 2103,
-      "headings": 9,
-      "codeLines": 22,
-      "visualCount": 1,
-      "htmlComponents": false,
-      "localReferences": 2,
-      "findings": []
-    },
-    {
-      "file": "docs/devlanguage/wechat/channels-and-content.md",
-      "contentHash": "34563b22cb032ffec4da20336b4c11170a71a5df34b8f36f990436d7f9fa01a6",
-      "reviewHash": "fb603a3d82c1775060d39f28d6fffcd914ec23951774f81d2d23643ca6d37cde",
+      "contentHash": "d8ff88632fd1eaa9371ff2b0d1e5570deea100bccf3731319188b4b4668c5c70",
+      "reviewHash": "e325ec4a8dc409aefbda47503afd360dbc5fbda3eb913c5213cb09991d1d97b1",
       "dependencies": [],
-      "bytes": 2971,
-      "lines": 33,
-      "proseChars": 895,
-      "headings": 4,
+      "bytes": 504,
+      "lines": 17,
+      "proseChars": 31,
+      "headings": 1,
       "codeLines": 0,
       "visualCount": 0,
       "htmlComponents": false,
-      "localReferences": 0,
+      "localReferences": 1,
       "findings": [
         {
           "kind": "visual-review",
           "line": 1,
           "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/channels-and-content.md",
+      "contentHash": "6f7953c4b0a9a6ed156fe3cfcd6f7814de1c2fd423baa32e1dbd6a619b0fb415",
+      "reviewHash": "8d9254cb0038b6a428abcb6ffe7c29b54c3a84746383150003605f244a5b2252",
+      "dependencies": [],
+      "bytes": 447,
+      "lines": 17,
+      "proseChars": 24,
+      "headings": 1,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": false,
+      "localReferences": 1,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
         }
       ]
     },
     {
       "file": "docs/devlanguage/wechat/cloud-development.md",
-      "contentHash": "bc89a34ea4672db21762d3baf9fc2afc41c5a8695ce9da36db0aaf3e1181a9ef",
-      "reviewHash": "bc897c8386a9fd3727e27c79b0c31844cca7cbf030eb560a18fb5e2b1795cb2b",
+      "contentHash": "c507eabaf135e65fcb64002862918d3e1c215cf8fb3de53c0c13eadc0e2e12ec",
+      "reviewHash": "408f4e028b7de48830fc5255168c9bbbbd62bf322523bea4faf858376031f2bd",
       "dependencies": [],
-      "bytes": 9495,
-      "lines": 125,
-      "proseChars": 2622,
-      "headings": 9,
-      "codeLines": 23,
+      "bytes": 462,
+      "lines": 17,
+      "proseChars": 28,
+      "headings": 1,
+      "codeLines": 0,
       "visualCount": 0,
       "htmlComponents": false,
       "localReferences": 1,
@@ -13917,58 +13976,24 @@
           "kind": "visual-review",
           "line": 1,
           "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
         }
       ]
     },
     {
       "file": "docs/devlanguage/wechat/identity-and-login.md",
-      "contentHash": "3e44b9ade070d3de690c53b3709b08403da966f6579d92e08ee8e06d1ab531e4",
-      "reviewHash": "197652ce8e26cf3e673d8b21ae6464ba7fa29ca878d07f78b552059723fbee53",
+      "contentHash": "c47a2bdb4a1379b55d9e47dd2f2ca3db16a21ce598e042fc1772d058edcc9ac7",
+      "reviewHash": "c43f6e5c5cd1a00229ffaec4d4f67230f196fcada766c9d6784a0255d59e075a",
       "dependencies": [],
-      "bytes": 4960,
-      "lines": 40,
-      "proseChars": 1489,
-      "headings": 4,
+      "bytes": 435,
+      "lines": 17,
+      "proseChars": 23,
+      "headings": 1,
       "codeLines": 0,
-      "visualCount": 0,
-      "htmlComponents": false,
-      "localReferences": 0,
-      "findings": [
-        {
-          "kind": "visual-review",
-          "line": 1,
-          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
-        }
-      ]
-    },
-    {
-      "file": "docs/devlanguage/wechat/index.md",
-      "contentHash": "67bf886bd733a5ff5580519c5f5a00cbf2d7a4d5527bf088a3886ba81e6c67ee",
-      "reviewHash": "61961f23aab9ab777d129837c958bafca5ba25dfc17fe7d69f4ac8783f417463",
-      "dependencies": [
-        "public/wechat/capability-selection.svg",
-        "public/wechat/ecosystem-map.svg"
-      ],
-      "bytes": 4279,
-      "lines": 45,
-      "proseChars": 1275,
-      "headings": 4,
-      "codeLines": 0,
-      "visualCount": 2,
-      "htmlComponents": false,
-      "localReferences": 15,
-      "findings": []
-    },
-    {
-      "file": "docs/devlanguage/wechat/mini-program-development.md",
-      "contentHash": "e6406f7bdf432291deef9b745cec42f91381e983dc3f84808059d2fbc6e67428",
-      "reviewHash": "c76626c960723c42a2849893113b21aaeadc67e7161bfcf6c43b23065d77ff8a",
-      "dependencies": [],
-      "bytes": 10632,
-      "lines": 148,
-      "proseChars": 3270,
-      "headings": 12,
-      "codeLines": 23,
       "visualCount": 0,
       "htmlComponents": false,
       "localReferences": 1,
@@ -13977,93 +14002,195 @@
           "kind": "visual-review",
           "line": 1,
           "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/index.md",
+      "contentHash": "062012a5807e44306af30fd79ec803cb79c862cb33ecd5341e966bbe44f90880",
+      "reviewHash": "9ed7370bb5d3e84405d2cd701b51c46ec9252c914256e857d421865f82c24251",
+      "dependencies": [],
+      "bytes": 351,
+      "lines": 17,
+      "proseChars": 17,
+      "headings": 1,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": false,
+      "localReferences": 1,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "docs/devlanguage/wechat/mini-program-development.md",
+      "contentHash": "91c90c1542cab6e0ffc18c084687b7d9d3470ecd82e282fce485cc4d272c86d0",
+      "reviewHash": "2f150830329e0d56e92fc9f47f03925e005d2370b87f1dbbe4860e93231b26a3",
+      "dependencies": [],
+      "bytes": 465,
+      "lines": 17,
+      "proseChars": 25,
+      "headings": 1,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": false,
+      "localReferences": 1,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
         }
       ]
     },
     {
       "file": "docs/devlanguage/wechat/official-account-development.md",
-      "contentHash": "3f3e478d41d10f42aef854609509052dedf0bc5257d189a3d9cf0e28460bbc3b",
-      "reviewHash": "7d9e084d265fe47a56debfc850374ecd8348efe40348588dab3dc9a36c1b0f05",
-      "dependencies": [
-        "public/wechat/account-events.svg"
-      ],
-      "bytes": 8972,
-      "lines": 101,
-      "proseChars": 3085,
-      "headings": 9,
-      "codeLines": 3,
-      "visualCount": 1,
+      "contentHash": "51e3716766dcb6bb1e04d98f1016c1214eade47ae0222ed06d44bf21b6d406da",
+      "reviewHash": "00c1b5f78d74c1ad2a4700f95ad98f3818c0e7ae41331a6b75bbf5e3cb0a6433",
+      "dependencies": [],
+      "bytes": 477,
+      "lines": 17,
+      "proseChars": 25,
+      "headings": 1,
+      "codeLines": 0,
+      "visualCount": 0,
       "htmlComponents": false,
-      "localReferences": 2,
-      "findings": []
+      "localReferences": 1,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
     },
     {
       "file": "docs/devlanguage/wechat/open-platform-and-identity.md",
-      "contentHash": "b15e98161c42597e450afa7f34b459420b5ba0283c7447c325636cee3e1506e2",
-      "reviewHash": "c8e245d91b558c3da549231c8c07a8b07fa85b31cc8ecd9314756172ef8bf401",
-      "dependencies": [
-        "public/wechat/identity-and-login.svg"
-      ],
-      "bytes": 8041,
-      "lines": 100,
-      "proseChars": 2616,
-      "headings": 8,
-      "codeLines": 3,
-      "visualCount": 1,
+      "contentHash": "81fd7f7340afbcd1f4a2445b70184e501c1996feb425c3c2fd1d7c6b27f38f6d",
+      "reviewHash": "d4c94383a329919ca24dea9c5491663d07be236533efb8ada580f9b2deb1fdab",
+      "dependencies": [],
+      "bytes": 459,
+      "lines": 17,
+      "proseChars": 23,
+      "headings": 1,
+      "codeLines": 0,
+      "visualCount": 0,
       "htmlComponents": false,
-      "localReferences": 2,
-      "findings": []
+      "localReferences": 1,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
     },
     {
       "file": "docs/devlanguage/wechat/video-channel-and-shop.md",
-      "contentHash": "239791e001acdd39d9e4a0f69b0d66328ea9ca0f22af12432f123ce615720a13",
-      "reviewHash": "4d361386aa16d507a86a0db5a21fa94ec5c6a08bb2186ef16c1d0af648ed381e",
-      "dependencies": [
-        "public/wechat/shop-order.svg"
-      ],
-      "bytes": 4497,
-      "lines": 43,
-      "proseChars": 1376,
-      "headings": 5,
+      "contentHash": "2a51078225a97a08a6662c13ff86d969f6ebbc2fd7f31449b30c3ea195f45ee0",
+      "reviewHash": "acb177d932e361c743e22defcde9c5eae567d87dec0320856ea67643efa3f94e",
+      "dependencies": [],
+      "bytes": 489,
+      "lines": 17,
+      "proseChars": 30,
+      "headings": 1,
       "codeLines": 0,
-      "visualCount": 1,
+      "visualCount": 0,
       "htmlComponents": false,
-      "localReferences": 2,
-      "findings": []
+      "localReferences": 1,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
     },
     {
       "file": "docs/devlanguage/wechat/website-login-and-payment.md",
-      "contentHash": "d2388f7e2fe9847c26a4a6ac5bc527a28e03cc9bd3a74f3911150a4e5f5d6d5b",
-      "reviewHash": "42ae622bd4f124753b155cc1335b94064da795e741e9659e1a3b39b1a12294ee",
-      "dependencies": [
-        "public/wechat/identity-and-login.svg"
-      ],
-      "bytes": 6879,
-      "lines": 91,
-      "proseChars": 2298,
-      "headings": 8,
-      "codeLines": 11,
-      "visualCount": 1,
+      "contentHash": "42eed35f65f14df91e757b36bd8b8da25ab936d94910fe74bf3ae2a4ee5ec05b",
+      "reviewHash": "cb6ba88ddf7e3e041d075cbaa4e91a52f931da3518867bd03289c76226fa917d",
+      "dependencies": [],
+      "bytes": 504,
+      "lines": 17,
+      "proseChars": 33,
+      "headings": 1,
+      "codeLines": 0,
+      "visualCount": 0,
       "htmlComponents": false,
-      "localReferences": 4,
-      "findings": []
+      "localReferences": 1,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
     },
     {
       "file": "docs/devlanguage/wechat/wechat-pay.md",
-      "contentHash": "50d588a2700de5bafe8b4a8284cec9b535a87e5d59e6c4a52b274b8473de09c1",
-      "reviewHash": "307343e1c13a8c8dd326a1a7abef71d85cd105096208fe153edc60d2c8b1771f",
-      "dependencies": [
-        "public/wechat/payment-order-flow.svg"
-      ],
-      "bytes": 6167,
-      "lines": 53,
-      "proseChars": 2043,
-      "headings": 6,
+      "contentHash": "172229d24a1308f7099c16285ea39379f409d9af69df6ef504fffec34aef4563",
+      "reviewHash": "0e3220d6eff5741d26f208a97b163c9820b116f009e2eef5c7962e3c3177c296",
+      "dependencies": [],
+      "bytes": 429,
+      "lines": 17,
+      "proseChars": 26,
+      "headings": 1,
       "codeLines": 0,
-      "visualCount": 1,
+      "visualCount": 0,
       "htmlComponents": false,
-      "localReferences": 2,
-      "findings": []
+      "localReferences": 1,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
     },
     {
       "file": "docs/embedded/c-programming.md",
@@ -15911,6 +16038,250 @@
           "detail": "需确认是否为未完成正文或正常示例"
         }
       ]
+    },
+    {
+      "file": "docs/wechat/adjacent-capabilities.md",
+      "contentHash": "c0804b96e9266ed0bf18f41386956bb17be4866bf47f2bd956f0b1b438f2fac9",
+      "reviewHash": "2c0d3387493ce64e684e884b7643f59684afd32fc77143bce9335385c7d1516f",
+      "dependencies": [],
+      "bytes": 6770,
+      "lines": 64,
+      "proseChars": 2196,
+      "headings": 7,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": false,
+      "localReferences": 0,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        }
+      ]
+    },
+    {
+      "file": "docs/wechat/architecture-and-delivery.md",
+      "contentHash": "a510335a89cef82f39570381d9d28fcb1434f01a04ffa57d781c00bc2638392a",
+      "reviewHash": "64699c2983fd8f76bd1277fa89f2b9465a5b404891e66c94759c373331a550a4",
+      "dependencies": [
+        "public/wechat/project-delivery-lifecycle.svg"
+      ],
+      "bytes": 7673,
+      "lines": 122,
+      "proseChars": 2103,
+      "headings": 9,
+      "codeLines": 22,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 2,
+      "findings": []
+    },
+    {
+      "file": "docs/wechat/channels-and-content.md",
+      "contentHash": "34563b22cb032ffec4da20336b4c11170a71a5df34b8f36f990436d7f9fa01a6",
+      "reviewHash": "fb603a3d82c1775060d39f28d6fffcd914ec23951774f81d2d23643ca6d37cde",
+      "dependencies": [],
+      "bytes": 2971,
+      "lines": 33,
+      "proseChars": 895,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": false,
+      "localReferences": 0,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        }
+      ]
+    },
+    {
+      "file": "docs/wechat/cloud-development.md",
+      "contentHash": "bc89a34ea4672db21762d3baf9fc2afc41c5a8695ce9da36db0aaf3e1181a9ef",
+      "reviewHash": "bc897c8386a9fd3727e27c79b0c31844cca7cbf030eb560a18fb5e2b1795cb2b",
+      "dependencies": [],
+      "bytes": 9495,
+      "lines": 125,
+      "proseChars": 2622,
+      "headings": 9,
+      "codeLines": 23,
+      "visualCount": 0,
+      "htmlComponents": false,
+      "localReferences": 1,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        }
+      ]
+    },
+    {
+      "file": "docs/wechat/identity-and-login.md",
+      "contentHash": "fc54e7f6213b811991161760abe793f989a14e97571a53197e08d80902abf449",
+      "reviewHash": "e034297aefd5a4f9921bd57b8768a1a113865254ca788d8b986baa8b69b3c1cf",
+      "dependencies": [
+        "public/wechat/website-login-approval.svg"
+      ],
+      "bytes": 3811,
+      "lines": 45,
+      "proseChars": 1039,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 5,
+      "findings": []
+    },
+    {
+      "file": "docs/wechat/index.md",
+      "contentHash": "55b0c21fead93d2f298a9b2ad8ab319ce1ab22bada8d478f44e219dd29c5ce12",
+      "reviewHash": "a1ca7d1a47b8f4b8c9d2b0c99182d53c4839bc560c366ab3049a6afcef2f6a27",
+      "dependencies": [
+        ".vitepress/theme/components/wechat/mapData.mjs",
+        ".vitepress/theme/components/wechat/WechatMap.vue"
+      ],
+      "bytes": 1382,
+      "lines": 24,
+      "proseChars": 301,
+      "headings": 2,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 11,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "docs/wechat/mini-program-development.md",
+      "contentHash": "e6406f7bdf432291deef9b745cec42f91381e983dc3f84808059d2fbc6e67428",
+      "reviewHash": "c76626c960723c42a2849893113b21aaeadc67e7161bfcf6c43b23065d77ff8a",
+      "dependencies": [],
+      "bytes": 10632,
+      "lines": 148,
+      "proseChars": 3270,
+      "headings": 12,
+      "codeLines": 23,
+      "visualCount": 0,
+      "htmlComponents": false,
+      "localReferences": 1,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        }
+      ]
+    },
+    {
+      "file": "docs/wechat/official-account-development.md",
+      "contentHash": "3f3e478d41d10f42aef854609509052dedf0bc5257d189a3d9cf0e28460bbc3b",
+      "reviewHash": "7d9e084d265fe47a56debfc850374ecd8348efe40348588dab3dc9a36c1b0f05",
+      "dependencies": [
+        "public/wechat/account-events.svg"
+      ],
+      "bytes": 8972,
+      "lines": 101,
+      "proseChars": 3085,
+      "headings": 9,
+      "codeLines": 3,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 2,
+      "findings": []
+    },
+    {
+      "file": "docs/wechat/open-platform-and-identity.md",
+      "contentHash": "b15e98161c42597e450afa7f34b459420b5ba0283c7447c325636cee3e1506e2",
+      "reviewHash": "c8e245d91b558c3da549231c8c07a8b07fa85b31cc8ecd9314756172ef8bf401",
+      "dependencies": [
+        "public/wechat/identity-and-login.svg"
+      ],
+      "bytes": 8041,
+      "lines": 100,
+      "proseChars": 2616,
+      "headings": 8,
+      "codeLines": 3,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 2,
+      "findings": []
+    },
+    {
+      "file": "docs/wechat/video-channel-and-shop.md",
+      "contentHash": "239791e001acdd39d9e4a0f69b0d66328ea9ca0f22af12432f123ce615720a13",
+      "reviewHash": "4d361386aa16d507a86a0db5a21fa94ec5c6a08bb2186ef16c1d0af648ed381e",
+      "dependencies": [
+        "public/wechat/shop-order.svg"
+      ],
+      "bytes": 4497,
+      "lines": 43,
+      "proseChars": 1376,
+      "headings": 5,
+      "codeLines": 0,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 2,
+      "findings": []
+    },
+    {
+      "file": "docs/wechat/website-login-and-payment.md",
+      "contentHash": "d2388f7e2fe9847c26a4a6ac5bc527a28e03cc9bd3a74f3911150a4e5f5d6d5b",
+      "reviewHash": "42ae622bd4f124753b155cc1335b94064da795e741e9659e1a3b39b1a12294ee",
+      "dependencies": [
+        "public/wechat/identity-and-login.svg"
+      ],
+      "bytes": 6879,
+      "lines": 91,
+      "proseChars": 2298,
+      "headings": 8,
+      "codeLines": 11,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 4,
+      "findings": []
+    },
+    {
+      "file": "docs/wechat/website-scan-login.md",
+      "contentHash": "fe50a00f1fa93a080e065ab28036b903a0eabca1b3787c15802dae5927ce5728",
+      "reviewHash": "bd6c2359ddacc16f38595e5f5618feb17d16d14ed9795e9d2d75cf7ec43ed7e7",
+      "dependencies": [
+        ".vitepress/theme/components/wechat/WechatLoginFlow.vue"
+      ],
+      "bytes": 3795,
+      "lines": 73,
+      "proseChars": 1050,
+      "headings": 5,
+      "codeLines": 11,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 3,
+      "findings": []
+    },
+    {
+      "file": "docs/wechat/wechat-pay.md",
+      "contentHash": "50d588a2700de5bafe8b4a8284cec9b535a87e5d59e6c4a52b274b8473de09c1",
+      "reviewHash": "307343e1c13a8c8dd326a1a7abef71d85cd105096208fe153edc60d2c8b1771f",
+      "dependencies": [
+        "public/wechat/payment-order-flow.svg"
+      ],
+      "bytes": 6167,
+      "lines": 53,
+      "proseChars": 2043,
+      "headings": 6,
+      "codeLines": 0,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 2,
+      "findings": []
     },
     {
       "file": "index.md",
