@@ -30,6 +30,7 @@ const routes = [
 const more = [
   { text: '阅读笔记', note: '书籍与长文的结构化摘录', link: withBase('/docs/reading/') },
   { text: '每日资讯', note: '技术与产业动态，独立站点', link: 'https://niuwancheng.cn/knology-news/', external: true },
+  { text: '雅思词汇 · 词光', note: '插画配例句背单词，开源项目自建部署', link: 'https://www.niuwancheng.cn/word-atlas/', external: true },
   { text: '个人概览', note: '研发经历与技术方向', link: withBase('/profile/') },
   { text: '项目实践', note: '真实项目的架构与交付', link: withBase('/projects/') },
 ]
@@ -248,7 +249,7 @@ function openSearch() {
 .route-arrow { position: absolute; top: 22px; right: 20px; color: var(--vp-c-text-3); transition: color .2s ease, transform .2s ease; }
 .routes a:hover .route-arrow { color: var(--vp-c-brand-1); transform: translate(2px, -2px); }
 
-.more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 80px; padding-top: 28px; border-top: 1px solid var(--vp-c-divider); }
+.more { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 80px; padding-top: 28px; border-top: 1px solid var(--vp-c-divider); }
 .more a { display: grid; gap: 4px; }
 .more strong { display: inline-flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 600; }
 .more a:hover strong { color: var(--vp-c-brand-1); }

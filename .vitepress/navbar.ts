@@ -11,6 +11,7 @@ export const nav: DefaultTheme.NavItem[] = [
     items: [
       { text: '阅读笔记', link: '/docs/reading/' },
       { text: '每日资讯', link: 'https://niuwancheng.cn/knology-news/' },
+      { text: '雅思词汇 · 词光', link: 'https://www.niuwancheng.cn/word-atlas/' },
     ],
   },
   {
