@@ -250,7 +250,7 @@ function openSearch() {
 .routes a:hover .route-arrow { color: var(--vp-c-brand-1); transform: translate(2px, -2px); }
 
 .more { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 80px; padding-top: 28px; border-top: 1px solid var(--vp-c-divider); }
-.more a { display: grid; gap: 4px; }
+.more a { display: grid; gap: 4px; align-content: start; }
 .more strong { display: inline-flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 600; }
 .more a:hover strong { color: var(--vp-c-brand-1); }
 .more span { color: var(--vp-c-text-3); font-size: 13px; }

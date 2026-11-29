@@ -6,7 +6,7 @@
 
 正式内容在 `docs/ai/llm-inference/`：导读加 22 篇正文，分五部分（一次推理怎样发生、瓶颈原理、引擎核心技术、压缩与加速、规模化与工程）。侧边栏分组“大模型推理优化”位于 AI 侧边栏，替换了原“模型推理系列”分组；AI 总览卡片、`llm/inference.md`、`foundations/index.md`、`precision/index.md`、`precision/06-choosing-precision.md`、`speech-engineering/performance-and-capacity.md` 的入口都指向新系列。
 
-原 `docs/ai/inference-series/` 的 13 篇和导读已整合进新系列，原地址保留为 `search: false` 的跳转页，列出对应的新文章；14—16 三个精度迁移页不变。原系列的交互组件（`InferenceLab`、`InferenceIntuition`、`InferenceFigure`、`SpeechRuntimeLab`）和 `public/ai/inference-series/` 下的 SVG、`measure_stream.py` 继续被新系列引用，不能删除。`InferenceStory`、`InferenceJourney` 只被原导读使用，现在没有页面引用。
+原 `docs/ai/inference-series/` 的 13 篇和导读已整合进新系列，原地址保留为 `search: false` 的跳转页，列出对应的新文章；14—16 三个精度迁移页不变。原系列的交互组件（`InferenceLab`、`InferenceIntuition`、`InferenceFigure`、`SpeechRuntimeLab`）、新系列引用的 `public/ai/inference-series/` SVG 和 `measure_stream.py` 不能删除。只被原导读使用的 `InferenceStory`、`InferenceJourney` 与该目录下无引用的 SVG 已于 2026-11-29 删除；两个图示生成脚本仍会写出其中部分文件，运行后不要提交无引用的产物。
 
 ## 内容来源
 
