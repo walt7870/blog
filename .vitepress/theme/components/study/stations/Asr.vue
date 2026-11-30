@@ -19,7 +19,7 @@ const probs = computed(() => softmax([2.2, 1.4 + boost.value]))
 
 <template>
   <figure class="lab">
-    <p style="margin-top: 0">声音被切成很多帧，模型给每一帧选一个符号（<b>{{ BLANK }}</b> 表示空白）。点格子改一改。</p>
+    <p style="margin-top: 0">每一列是一帧，每一行是一个可选符号，<b>{{ BLANK }}</b> 表示空白。</p>
     <div class="lab-bar" role="group" aria-label="示例"><button v-for="(v, key) in PRESETS" :key="key" type="button" :aria-pressed="name === key" @click="load(key)">{{ key }}</button></div>
     <div class="grid">
       <template v-for="(row, r) in ROWS" :key="row"><span>{{ row }}</span><button v-for="(v, t) in path" :key="t" type="button" :class="{ on: v === r, blank: r === 0 }" :aria-label="`第 ${t + 1} 帧选 ${row}`" :aria-pressed="v === r" @click="set(t, r)"></button></template>

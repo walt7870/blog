@@ -1,3 +1,30 @@
+<script setup>
+import PdRoute from '../../../.vitepress/theme/components/study/stations/PdRoute.vue'
+import QuickCheck from '../../../.vitepress/theme/components/study/QuickCheck.vue'
+const pdRouteQuiz = [
+ {
+  "ask": "提示词变长，需要搬运的 KV 缓存会？",
+  "options": [
+   "变大",
+   "不变"
+  ],
+  "answer": 0,
+  "hint": "看图下方的 MB 数。",
+  "why": "缓存大小随 token 数线性增长。"
+ },
+ {
+  "ask": "只按缓存命中来选机器，有什么风险？",
+  "options": [
+   "热门请求挤到同一台",
+   "缓存会变小"
+  ],
+  "answer": 0,
+  "hint": "假如所有请求开头都一样。",
+  "why": "负载会失衡，所以要同时看排队情况。"
+ }
+]
+</script>
+
 # 17. P/D 分离：读题和答题放在不同的机器上
 
 第 11 篇用分块预填充缓解了一个矛盾：长输入的 Prefill 会打断正在进行的 Decode。分块是在同一台机器上让两者交错进行，干扰变小了，但没有消失。这一篇讲一种更彻底的做法：**P/D 分离**（Prefill/Decode disaggregation），让 Prefill 和 Decode 运行在不同的 GPU 上，中间把 KV Cache 传过去。读完你应该能说清它为什么能提高 Goodput，KV 传输要花多少时间，以及什么规模、什么负载下值得这样做。
@@ -64,6 +91,16 @@ P/D 分离多出来的核心成本，是把 KV Cache 从 Prefill 实例传到 De
 - **专门的传输库。** 用支持 GPU 直接通过网卡收发数据（不经过 CPU 内存）的库，比如 NVIDIA 的 NIXL、Mooncake 的传输引擎。
 
 传过去的也不只是 KV 字节。Decode 实例需要知道这个请求的位置、块的布局、模型配置，两边的 KV 格式和分页大小要兼容。
+
+这笔账可以自己调：改提示词长度和链路带宽，看搬运时间什么时候变得显眼。下半部分是分离部署后紧接着要面对的问题，请求该发给哪台机器。
+
+<PdRoute />
+
+搬运时间随提示词变长、带宽变低而增加，需要和读题时间放在一起看。路由部分的取舍是：照顾缓存命中能少读题，但开头相同的请求容易挤到同一台机器，实际策略要同时看负载。
+
+::: details 看完图，自测一下
+<QuickCheck :questions="pdRouteQuiz" />
+:::
 
 ## 失败了怎么办
 

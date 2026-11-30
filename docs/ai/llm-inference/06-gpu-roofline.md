@@ -1,6 +1,30 @@
 <script setup>
 import InferenceLab from '../../../.vitepress/theme/components/InferenceLab.vue'
 import InferenceFigure from '../../../.vitepress/theme/components/InferenceFigure.vue'
+import Cluster from '../../../.vitepress/theme/components/study/stations/Cluster.vue'
+import QuickCheck from '../../../.vitepress/theme/components/study/QuickCheck.vue'
+const clusterQuiz = [
+ {
+  "ask": "批大小为 1 时，换一张算力翻倍、带宽不变的卡，这个模型里速度会？",
+  "options": [
+   "翻倍",
+   "基本不变"
+  ],
+  "answer": 1,
+  "hint": "此时圆点在斜线还是平顶上？",
+  "why": "受带宽限制，提高算力帮不上。"
+ },
+ {
+  "ask": "增大批大小有什么代价？",
+  "options": [
+   "缓存占用和单次耗时可能增加",
+   "没有代价"
+  ],
+  "answer": 0,
+  "hint": "每条序列都要有自己的缓存。",
+  "why": "吞吐提高的同时，显存压力和时延会上升。"
+ }
+]
 </script>
 
 # 06. GPU 与 Roofline：Decode 为什么打不满算力
@@ -95,6 +119,16 @@ GPU 自己也有一个对应的比值：峰值算力除以带宽。H100 上：
 | 64 | 4.8 ms | 1.0 ms | 4.8 ms | 约 13,300 token/s |
 
 在忽略其他开销、权重只读取一次且达到峰值带宽的理想模型里，步长不变而吞吐提高了 64 倍。这展示了批处理复用权重的机会，也是第 9 篇连续批处理的理论基础；实际收益须考虑 KV、排队和内核效率。按这个简化算法，批大小约为 300 时才接近平衡点。
+
+拖动批大小，看工作点怎样沿屋顶线移动。为了让两段线都看得清，这张图换用一张假设的卡（200 TFLOP/s、2 TB/s），和上文的 H100 数字不同。
+
+<Cluster />
+
+工作点在斜线上时，加大批量能直接提高可达算力；到了平顶，再加批量也不会更快。切换 FP16 和 INT8 可以看到：每个权重占的字节减半，同样的搬运量能支撑两倍的运算。
+
+::: details 看完图，自测一下
+<QuickCheck :questions="clusterQuiz" />
+:::
 
 ## 批处理省不掉的那部分：KV
 

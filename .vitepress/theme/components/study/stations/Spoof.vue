@@ -22,7 +22,6 @@ const pct = v => `${(v * 100).toFixed(1)}%`
 
 <template>
   <figure class="lab">
-    <p style="margin-top: 0">鉴伪模型给每段录音打一个“像不像真人”的分数。<b>门限画在哪里，决定犯哪种错。</b></p>
     <div class="lab-bar" role="group" aria-label="测试数据"><button type="button" :aria-pressed="!hard" @click="hard = false">见过的伪造方法</button><button type="button" :aria-pressed="hard" @click="hard = true">没见过的新方法</button></div>
     <svg class="wide" viewBox="0 0 700 190" role="img" :aria-label="`伪造被放行 ${pct(rates.far)}，真人被拒绝 ${pct(rates.frr)}`">
       <path :d="area(spoof, threshold, 5)" fill="var(--sc-pink)" fill-opacity=".5" /><path :d="area(genuine, -4, threshold)" fill="var(--sc-orange)" fill-opacity=".5" />
@@ -34,7 +33,7 @@ const pct = v => `${(v * 100).toFixed(1)}%`
     </svg>
     <p role="status">伪造被放行 <b style="color: var(--sc-pink)">{{ pct(rates.far) }}</b>　真人被拒绝 <b style="color: var(--sc-orange)">{{ pct(rates.frr) }}</b></p>
     <label><span>判定门限 <output>{{ threshold.toFixed(2) }}</output></span><input v-model.number="threshold" type="range" min="-2" max="3" step="0.05" /></label>
-    <p>两种错误此消彼长。让两者相等时的错误率叫等错误率（EER），当前这组数据是 <b>{{ pct(eer) }}</b>。换成没见过的伪造方法后，两堆分数重叠得更多：门限怎么调，两种错误都回不到原来的水平。</p>
+    <p>让两种错误相等时的错误率叫等错误率（EER），当前这组数据是 <b>{{ pct(eer) }}</b>。</p>
     <p class="lab-note">两条曲线是假设的正态分布，错误率按曲线面积实时计算，不代表任何模型的实际水平。</p>
   </figure>
 </template>

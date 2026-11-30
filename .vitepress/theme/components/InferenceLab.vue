@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { ArrowRight, RotateCcw } from '@lucide/vue'
-import { kvBytes, matchPrefix, schedule, greedyVerification } from './inferenceMath.mjs'
+import { kvBytes, matchPrefix, greedyVerification } from './inferenceMath.mjs'
 
-defineProps<{ mode: 'generation' | 'lifecycle' | 'memory' | 'prefix' | 'batch' | 'speculative' | 'speech' | 'roofline' }>()
+defineProps<{ mode: 'generation' | 'lifecycle' | 'memory' | 'prefix' | 'speculative' | 'speech' | 'roofline' }>()
 const generationStep = ref(0)
 const generationCandidates = [
   [{ text: '先', probability: 60 }, { text: '请', probability: 30 }, { text: '可以', probability: 10 }],
@@ -57,14 +57,6 @@ const prefixCases = [
   ['完全相同', 'A B C D E F G H I J K L'],
 ]
 
-const lengths = [2, 6, 3, 2, 4]
-const slots = ref(2)
-const batchStep = ref(0)
-const plans = computed(() => [
-  { name: '整批结束后补入', ...schedule(lengths, slots.value, false) },
-  { name: '每轮补入新请求', ...schedule(lengths, slots.value, true) },
-])
-const timelineTicks = computed(() => Math.max(...plans.value.map(p => p.ticks)))
 
 const specStage = ref(0)
 const draftCase = ref(2)
@@ -129,15 +121,6 @@ const boundMs = computed(() => Math.max(bandwidthMs.value, computeMs.value))
       <div class="token-line"><span class="row-label">新请求</span><span v-for="(token, i) in requestedTokens" :key="i" class="token" :class="{ green: i < prefix.reusable, amber: i >= prefix.reusable && i < prefix.exact, 'page-end': (i + 1) % pageSize === 0 }">{{ token }}</span><span v-if="!requestedTokens.length">空请求</span></div>
       <p class="result" aria-live="polite">相同前缀 {{ prefix.exact }} token → 完整页可复用 {{ prefix.reusable }} → 至少重算 {{ requestedTokens.length - prefix.reusable }}</p>
       <p class="lab-note">绿色是可复用页，黄色是相同但未凑成完整页的位置。首次不同时，后面即使再次相同也不能直接续用。此处假设模型、LoRA、位置及其他状态标识全部兼容；两个引擎的实际粒度还受模型与后端限制。</p>
-    </template>
-
-    <template v-else-if="mode === 'batch'">
-      <div class="lab-heading"><strong>观察批处理的空位</strong><span>全部请求在第 0 轮到达；每步成本相同</span></div>
-      <label class="inline-field">活跃序列上限<select v-model.number="slots" @change="batchStep = 0"><option :value="2">2 条</option><option :value="3">3 条</option></select></label>
-      <label class="full-label">观察到第 {{ batchStep }} 轮<input v-model.number="batchStep" type="range" :min="0" :max="timelineTicks" /></label>
-      <div v-for="plan in plans" :key="plan.name" class="timeline-plan"><strong>{{ plan.name }}</strong><div class="timeline-scroll" tabindex="0" :aria-label="plan.name + '时间线'"><div class="timeline" :style="{ gridTemplateColumns: `62px repeat(${timelineTicks}, minmax(27px, 1fr))` }"><span>轮次</span><span v-for="n in timelineTicks" :key="n">{{ n }}</span><template v-for="(row, i) in plan.rows" :key="i"><span>{{ String.fromCharCode(65 + i) }} · {{ lengths[i] }}</span><span v-for="t in timelineTicks" :key="t" class="tick" :class="{ blue: row.includes(t - 1) && t <= batchStep, ghost: row.includes(t - 1) && t > batchStep }">{{ row.includes(t - 1) && t <= batchStep ? String.fromCharCode(65 + i) : '' }}</span></template></div></div><p class="lab-note">完成需 {{ plan.ticks }} 轮 · 序列槽位利用率 {{ Math.round(plan.work / (plan.ticks * slots) * 100) }}%</p></div>
-      <p class="result">灰色虚线为尚未推进的工作。两种方法都完成 17 个输出 token；总轮数差别来自空位能否及时补入。</p>
-      <p class="lab-note">这不是 GPU 利用率或性能预测：没有计算 prefill、KV 限制、不同 batch 的耗时及抢占。真实连续批处理在迭代边界重组执行集合。</p>
     </template>
 
     <template v-else-if="mode === 'speculative'">
@@ -209,13 +192,6 @@ const boundMs = computed(() => Math.max(bandwidthMs.value, computeMs.value))
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 10px; height: 10px; border: 1px solid #64748b; }
 .full-label { margin: 16px 0; }
-.inference-lab .inline-field { grid-template-columns: auto minmax(120px, 220px); justify-content: start; align-items: center; margin: 16px 0; }
-.timeline-plan { margin: 20px 0; }
-.timeline-scroll { overflow-x: auto; margin-top: 10px; }
-.timeline { display: grid; min-width: 460px; gap: 3px; font-size: 12px; text-align: center; font-variant-numeric: tabular-nums; }
-.timeline > span { min-height: 26px; display: grid; place-items: center; }
-.tick { border: 1px solid var(--vp-c-divider); border-radius: 2px; }
-.ghost { border-style: dashed; background: var(--vp-c-bg); }
 .speech-waterfall { margin-top: 24px; display: grid; gap: 8px; }
 .speech-waterfall > div { display: grid; grid-template-columns: 112px minmax(0, 1fr) 70px; align-items: center; gap: 8px; font-size: 12px; }
 .waterfall-track { height: 18px; background: var(--vp-c-bg); }

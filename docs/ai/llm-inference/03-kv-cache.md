@@ -1,6 +1,30 @@
 <script setup>
 import InferenceIntuition from '../../../.vitepress/theme/components/InferenceIntuition.vue'
 import InferenceFigure from '../../../.vitepress/theme/components/InferenceFigure.vue'
+import KvCache from '../../../.vitepress/theme/components/study/stations/KvCache.vue'
+import QuickCheck from '../../../.vitepress/theme/components/study/QuickCheck.vue'
+const kvCacheQuiz = [
+ {
+  "ask": "有了 KV 缓存，生成新 token 时还需要用到旧 token 的信息吗？",
+  "options": [
+   "需要，要读取缓存",
+   "不需要"
+  ],
+  "answer": 0,
+  "hint": "绿色格子表示什么？",
+  "why": "省掉的是重复计算，注意力仍要读全部历史。"
+ },
+ {
+  "ask": "并发条数翻倍、内容互不相同，缓存占用大约？",
+  "options": [
+   "不变",
+   "翻倍"
+  ],
+  "answer": 1,
+  "hint": "拖动“同时多少条”。",
+  "why": "每条序列各有一份。有公共前缀时可以共享那一部分。"
+ }
+]
 </script>
 
 # 03. KV Cache：用显存换计算
@@ -44,9 +68,15 @@ Attention(Q, K, V) = softmax(Q·Kᵀ / √d + 因果遮罩) · V
 
 **KV Cache 的核心思想就是：把已经算过的 K 和 V 存起来，下一步直接拿来用，不再重算。** 这是典型的“用空间换时间”：多占一些显存，换掉大量重复计算。
 
-下面对照有无缓存时，每一步要新建立多少份 K/V：
+下面把两种做法并排播放。亮色方块是这一步需要重新计算的位置，对照看两边亮起的数量。图下方还能按上下文长度和并发数估算缓存占用。
 
-<InferenceIntuition mode="notes" />
+<KvCache />
+
+左边亮起的面积是一个不断长大的三角形，右边每步只多一格，这就是“平方增长”和“线性增长”的区别。缓存换来的代价在占用估算里：它随长度和并发数成倍增加，第 4 篇会把这笔显存账算细。
+
+::: details 看完图，自测一下
+<QuickCheck :questions="kvCacheQuiz" />
+:::
 
 ## 为什么只存 K 和 V，不存 Q
 

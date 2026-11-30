@@ -1,3 +1,21 @@
+<script setup>
+import Modern from '../../../.vitepress/theme/components/study/stations/Modern.vue'
+import QuickCheck from '../../../.vitepress/theme/components/study/QuickCheck.vue'
+const modernQuiz = [
+ {
+  "ask": "图片边长翻一倍、切块大小不变，图像块数量变成几倍？",
+  "options": [
+   "2 倍",
+   "4 倍",
+   "8 倍"
+  ],
+  "answer": 1,
+  "hint": "把滑杆从 224 拖到 448。",
+  "why": "长和宽各翻一倍。"
+ }
+]
+</script>
+
 # 14. 多模态大模型的结构：图像和语音怎样变成 token
 
 前面三篇的改动都发生在层的内部：MoE 改 FFN，高效注意力和线性层改注意力。到目前为止，模型的输入也只有文字：分词器把句子切成 token，词嵌入查表得到向量，再穿过几十层注意力和 FFN。现在小林在资料助手里上传了一张报销单截图，问“这张能报多少？”；下班路上又对着手机问“年假怎么申请？”。语言模型本身并没有长出眼睛和耳朵，它仍然只处理一串向量。这一篇回答三个问题：一张图怎样变成一串和词向量同样形状的向量，一共多少个；这些向量从模型的哪里进去，“外挂编码器”和“原生多模态”在结构上到底差在哪；语音怎样进来、又怎样作为声音出去。读完以后，你应该能对着一个多模态模型的 `config.json` 算出一张图占多少 token，并判断它的视觉部分接在什么位置。
@@ -22,6 +40,16 @@
 这 1024 个向量接着穿过一个 Transformer 编码器，结构和[第 05 篇](./05-attention.md)、[第 07 篇](./07-ffn.md)讲的注意力加 FFN 一样，区别是**没有因果掩码**：每个 patch 可以看图里所有其他 patch，因为图像没有“先后”。Qwen2.5-VL-7B 的视觉编码器有 32 层，约 6.8 亿参数（它的 safetensors 总参数 8,292,166,656，减去语言模型部分 7,615,616,512，得 676,550,144）。
 
 patch 的边长直接决定 token 数。Qwen3-VL 把 patch 从 14 改成 16，同一张 448×448 的图只切出 28×28 = 784 个 patch；patch 越大，每个 token 覆盖的像素越多，文字越小越容易糊在一个 patch 里。
+
+图片尺寸一变，patch 数怎么变？拖动边长看一下。
+
+<Modern part="patch" />
+
+边长翻倍，patch 数变成四倍。读清票据上的小字需要高分辨率，代价是 token 按面积增长，所以下一节要做合并与压缩。
+
+::: details 看完图，自测一下
+<QuickCheck :questions="modernQuiz" />
+:::
 
 ## 合并与压缩：1024 个 patch 不必都送进语言模型
 

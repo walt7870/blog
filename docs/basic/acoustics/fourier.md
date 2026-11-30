@@ -91,7 +91,7 @@ X[k] = Σ(n=0…N−1)  x[n] · ( cos(2πkn/N) − i·sin(2πkn/N) )
 
 <QuickCheck :questions="questions" />
 
-傅里叶变换回答的是“里面有哪些频率”：旋转的圆说明复杂波形能由简单波叠加，缠绕找出每个频率的分量，滑动窗口让结果带上时间。下一站：[降噪与语音检测（VAD）](/docs/ai/study-map/front)。也可以回到[学习地图](/docs/ai/study-map/)标记进度。
+傅里叶变换回答的是“里面有哪些频率”：旋转的圆说明复杂波形能由简单波叠加，缠绕找出每个频率的分量，滑动窗口让结果带上时间。下一步可以回到[声音与信号基础](./sound-fundamentals)继续看常见数字处理，或到[降噪与前处理](./noise-reduction)看频谱怎样用于降噪。
 
 <style scoped>
 .vp-doc .history { margin: 20px 0; padding: 0; list-style: none; }

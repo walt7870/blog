@@ -4,6 +4,33 @@ author: Walt
 date: 2026-05-17
 ---
 
+<script setup>
+import Tts from '../../../.vitepress/theme/components/study/stations/Tts.vue'
+import QuickCheck from '../../../.vitepress/theme/components/study/QuickCheck.vue'
+const ttsQuiz = [
+ {
+  "ask": "级数增加后，需要传输或预测的数据量？",
+  "options": [
+   "增加",
+   "不变"
+  ],
+  "answer": 0,
+  "hint": "看右侧的 bit 数。",
+  "why": "每多一级多一个编号。"
+ },
+ {
+  "ask": "后面各级在量化什么？",
+  "options": [
+   "原始目标",
+   "前面各级还没表达的差值"
+  ],
+  "answer": 1,
+  "hint": "看折线从哪里出发。",
+  "why": "这就是“残差”。"
+ }
+]
+</script>
+
 # 11. 语音合成
 
 语音合成 TTS 把文本转换成可播放的语音。它的难点不只是“发出声音”，而是读准文本、控制韵律、保持自然音色，并在真实设备上稳定播放。
@@ -116,6 +143,18 @@ TTS 可以拆成“怎么读”和“怎么发声”两层。
 - **零样本克隆的能力本身就是风险**。微软 VibeVoice 发布后不久就因滥用问题从仓库撤下了 TTS 代码。产品要用的克隆功能，要有授权流程和防冒用措施，见下文。
 
 端侧部署时，sherpa-onnx 目前提供 VITS/Piper、Matcha、Kokoro、ZipVoice 等模型；大模型路线的 TTS 多数仍在服务器上运行。商用 API 迭代很快，OpenAI 的 gpt-4o-mini-tts 已经宣布在 2027 年 1 月下线，接入前要核对当前的模型名和下线时间。
+
+### 语音怎样变成编号
+
+语言模型路线要先把声音变成一串编号，常用的办法是残差量化。把一小段声音想成图上的一个点：第一级选出最接近的编号，后面每一级只补剩下的差距。逐级增加，看误差和要记的编号怎样变化。
+
+<Tts />
+
+级数越多，还原得越细，每帧要预测或传输的编号也越多。合成时模型预测的就是这些编号，再由解码器还原成波形，所以级数会同时影响音质、码率和生成速度。
+
+::: details 看完图，自测一下
+<QuickCheck :questions="ttsQuiz" />
+:::
 
 ## 流式合成
 

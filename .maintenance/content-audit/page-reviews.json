@@ -6,12 +6,12 @@
       "file": "AGENTS.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "07211b550368225ea2998ecb636698aff113993b6666c9e9e92eda97b95cce83",
+      "reviewedHash": "53721a8212946988426ec9da7665c5e1f7d56c3d0ff16d396f1104181c52bd64",
       "pageType": "仓库协作规则",
       "findings": [],
-      "decision": "调整下拉入口上限、发布目录选择和改网址时的跳转页做法。",
+      "decision": "新增规则：新材料按基础清单并入模块文章。",
       "validation": [
-        "通读相关章节，核对与 topics.ts、dep.sh 的实际行为一致。"
+        "2026-11-29 阅读新增条目并核对清单路径。"
       ],
       "dependencyFiles": []
     },
@@ -1776,12 +1776,14 @@
       "file": "docs/ai/learning-path.md",
       "batch": "B025",
       "status": "verified",
-      "reviewedHash": "315b8e9b2451037c1215adcbd45def9549903fde67a0030048ffcd7782915ef7",
+      "reviewedHash": "8c0188c3a427ea2bb9bad74b8bfb155769629c44e75d6a217e5d175e26fa3929",
       "pageType": "学习路线",
       "findings": [],
-      "decision": "新增指向大模型与语音学习地图的一句链接，其余正文未改。",
+      "decision": "删除已撤下专区的入口链接。",
       "validation": [
-        "仅复核新增链接：构建与链接检查通过，该页在 1440、390 宽与浅深色下通过 check-pages。正文其余结论沿用此前记录。"
+        "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+        "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+        "改动未经独立复审或真实读者试读。"
       ],
       "dependencyFiles": [
         "public/ai/ai-learning-roadmap.svg"
@@ -1875,18 +1877,19 @@
       "file": "docs/ai/llm-architecture/03-overview.md",
       "batch": "B026",
       "status": "verified",
-      "reviewedHash": "5f07fbb113b2035eb9902977152ce1c63925ba83f0666f562d67018d5ce2a329",
+      "reviewedHash": "38a47607f10b431261f971cddac84783aa08df0dbd13eeba39ee352eaa1f1bab",
       "pageType": "原理讲解",
       "findings": [],
-      "decision": "大模型架构系列（2026-10-28 新建），按 .maintenance/llm-architecture/brief.md 的章节职责撰写。",
+      "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
       "validation": [
-        "全文阅读；各篇按 Hugging Face 官方 config.json、模型卡、技术报告和 Transformers 5.21.0 源码核对（含 2026 年 6 月以后发布的 Qwen3.5—3.8、DeepSeek-V4、Gemma 4、GLM-5 等），记录见 .maintenance/llm-architecture/research/facts-*.md；三位无写作上下文的审查代理用脚本逐篇重算参数量、FLOPs、KV 字节数、注意力/SwiGLU/RMSNorm/RoPE/softmax 手算值、MoE 总参数与激活参数、图像 token 数，并抽查约 45 份 config，修正二十余处（层号口径、GQA 版本范围、14336 推导表述、Jamba 对照模型、Gemma 4 发布批次、多模态投影层结构等）；模拟审查不代替真实读者试读。",
-        "实践篇在 Apple M4、torch 2.14.1、transformers 5.21.0 上用 Qwen2.5-0.5B-Instruct 实际运行，输出保存在 .maintenance/llm-architecture/layer-practice/result.json；第 18 篇 arch_calc.py 对 8 份真实 config 实际运行，与 HF 参数统计逐位一致。",
-        "npm run docs:build 通过；check-pages 对系列 21 页与 AI 总览、核心概念、学习路线 1440/390 浅深色无整页横向溢出、失效图片与运行错误（仅本地根路径 favicon 404）；64 张 SVG 由 .maintenance/llm-architecture/diagrams-*.mjs 生成，check-svg 全部 ok，PNG 人工查看。",
-        "2026-10-28 补第 00 篇 Transformer 后更新链接与衔接文字，docs:build 与 check-pages 通过。",
-        "2026-10-28 系列重排：按“从 Transformer 到大模型 / 逐层拆解 / 架构演进 / 主流模型拆解 / 读懂与对比”五部分重新编号为 01—20，修正各篇开头结尾的衔接，删去第 02 篇与第 01、20 篇重复的“现代配方”一节，精简第 15、17、18 篇与机制篇重复的段落；docs:build 通过，check-pages 对系列 22 页与入口页 1440/390 浅深色无溢出、坏图与运行错误（仅本地 favicon 404）。"
+        "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+        "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+        "改动未经独立复审或真实读者试读。"
       ],
-      "dependencyFiles": []
+      "dependencyFiles": [
+        ".vitepress/theme/components/study/stations/Backbone.vue",
+        ".vitepress/theme/components/study/QuickCheck.vue"
+      ]
     },
     {
       "file": "docs/ai/llm-architecture/04-multi-head.md",
@@ -1921,17 +1924,19 @@
       "file": "docs/ai/llm-architecture/05-attention.md",
       "batch": "B026",
       "status": "verified",
-      "reviewedHash": "ff6adc565463ebe3844afcfa5475a728447bc185f596dedbae6a2d472f2b501f",
+      "reviewedHash": "4c9d380df3a0c213dcd2bc76995c30e3d63fe384dc9848e86fa3016bc889abf4",
       "pageType": "原理讲解",
       "findings": [],
-      "decision": "大模型架构系列（2026-10-28 新建），按 .maintenance/llm-architecture/brief.md 的章节职责撰写。",
+      "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
       "validation": [
-        "全文阅读；各篇按 Hugging Face 官方 config.json、模型卡、技术报告和 Transformers 5.21.0 源码核对（含 2026 年 6 月以后发布的 Qwen3.5—3.8、DeepSeek-V4、Gemma 4、GLM-5 等），记录见 .maintenance/llm-architecture/research/facts-*.md；三位无写作上下文的审查代理用脚本逐篇重算参数量、FLOPs、KV 字节数、注意力/SwiGLU/RMSNorm/RoPE/softmax 手算值、MoE 总参数与激活参数、图像 token 数，并抽查约 45 份 config，修正二十余处（层号口径、GQA 版本范围、14336 推导表述、Jamba 对照模型、Gemma 4 发布批次、多模态投影层结构等）；模拟审查不代替真实读者试读。",
-        "实践篇在 Apple M4、torch 2.14.1、transformers 5.21.0 上用 Qwen2.5-0.5B-Instruct 实际运行，输出保存在 .maintenance/llm-architecture/layer-practice/result.json；第 18 篇 arch_calc.py 对 8 份真实 config 实际运行，与 HF 参数统计逐位一致。",
-        "npm run docs:build 通过；check-pages 对系列 21 页与 AI 总览、核心概念、学习路线 1440/390 浅深色无整页横向溢出、失效图片与运行错误（仅本地根路径 favicon 404）；64 张 SVG 由 .maintenance/llm-architecture/diagrams-*.mjs 生成，check-svg 全部 ok，PNG 人工查看。",
-        "2026-10-28 系列重排：按“从 Transformer 到大模型 / 逐层拆解 / 架构演进 / 主流模型拆解 / 读懂与对比”五部分重新编号为 01—20，修正各篇开头结尾的衔接，删去第 02 篇与第 01、20 篇重复的“现代配方”一节，精简第 15、17、18 篇与机制篇重复的段落；docs:build 通过，check-pages 对系列 22 页与入口页 1440/390 浅深色无溢出、坏图与运行错误（仅本地 favicon 404）。"
+        "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+        "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+        "改动未经独立复审或真实读者试读。"
       ],
-      "dependencyFiles": []
+      "dependencyFiles": [
+        ".vitepress/theme/components/study/stations/Attention.vue",
+        ".vitepress/theme/components/study/QuickCheck.vue"
+      ]
     },
     {
       "file": "docs/ai/llm-architecture/05-ffn.md",
@@ -2108,18 +2113,19 @@
       "file": "docs/ai/llm-architecture/11-moe.md",
       "batch": "B027",
       "status": "verified",
-      "reviewedHash": "838ebc7dc516e3e5663360802f1a0e235ceca2c2ad15abaf81f6cc328b4e915d",
+      "reviewedHash": "a07857e186178573bdbc766461b5c16bf211137e3e58204ae09a94777e7ccbb9",
       "pageType": "navigation-or-existing",
       "findings": [],
-      "decision": "已核对本次修改与迁移/交叉链接；不扩大原页事实审查范围。最终页面布局与适用的交互、迁移入口复验通过。",
+      "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
       "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+        "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+        "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+        "改动未经独立复审或真实读者试读。"
       ],
-      "dependencyFiles": [],
+      "dependencyFiles": [
+        ".vitepress/theme/components/study/stations/Modern.vue",
+        ".vitepress/theme/components/study/QuickCheck.vue"
+      ],
       "contentReviewedHash": "838ebc7dc516e3e5663360802f1a0e235ceca2c2ad15abaf81f6cc328b4e915d"
     },
     {
@@ -2184,17 +2190,19 @@
       "file": "docs/ai/llm-architecture/14-multimodal.md",
       "batch": "B028",
       "status": "verified",
-      "reviewedHash": "7d4d8942acbe5210fd41abe791e305f10ae99fc60f2c6004f2625affe8ab0f4e",
+      "reviewedHash": "5c719c1c9982e09c4ca664f20077e2a0fadcb8d3bce7795497f17ad9d08d5982",
       "pageType": "原理讲解",
       "findings": [],
-      "decision": "大模型架构系列（2026-10-28 新建），按 .maintenance/llm-architecture/brief.md 的章节职责撰写。",
+      "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
       "validation": [
-        "全文阅读；各篇按 Hugging Face 官方 config.json、模型卡、技术报告和 Transformers 5.21.0 源码核对（含 2026 年 6 月以后发布的 Qwen3.5—3.8、DeepSeek-V4、Gemma 4、GLM-5 等），记录见 .maintenance/llm-architecture/research/facts-*.md；三位无写作上下文的审查代理用脚本逐篇重算参数量、FLOPs、KV 字节数、注意力/SwiGLU/RMSNorm/RoPE/softmax 手算值、MoE 总参数与激活参数、图像 token 数，并抽查约 45 份 config，修正二十余处（层号口径、GQA 版本范围、14336 推导表述、Jamba 对照模型、Gemma 4 发布批次、多模态投影层结构等）；模拟审查不代替真实读者试读。",
-        "实践篇在 Apple M4、torch 2.14.1、transformers 5.21.0 上用 Qwen2.5-0.5B-Instruct 实际运行，输出保存在 .maintenance/llm-architecture/layer-practice/result.json；第 18 篇 arch_calc.py 对 8 份真实 config 实际运行，与 HF 参数统计逐位一致。",
-        "npm run docs:build 通过；check-pages 对系列 21 页与 AI 总览、核心概念、学习路线 1440/390 浅深色无整页横向溢出、失效图片与运行错误（仅本地根路径 favicon 404）；64 张 SVG 由 .maintenance/llm-architecture/diagrams-*.mjs 生成，check-svg 全部 ok，PNG 人工查看。",
-        "2026-10-28 系列重排：按“从 Transformer 到大模型 / 逐层拆解 / 架构演进 / 主流模型拆解 / 读懂与对比”五部分重新编号为 01—20，修正各篇开头结尾的衔接，删去第 02 篇与第 01、20 篇重复的“现代配方”一节，精简第 15、17、18 篇与机制篇重复的段落；docs:build 通过，check-pages 对系列 22 页与入口页 1440/390 浅深色无溢出、坏图与运行错误（仅本地 favicon 404）。"
+        "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+        "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+        "改动未经独立复审或真实读者试读。"
       ],
-      "dependencyFiles": []
+      "dependencyFiles": [
+        ".vitepress/theme/components/study/stations/Modern.vue",
+        ".vitepress/theme/components/study/QuickCheck.vue"
+      ]
     },
     {
       "file": "docs/ai/llm-architecture/14-qwen.md",
@@ -2431,32 +2439,41 @@
       "file": "docs/ai/llm-inference/02-prefill-decode.md",
       "batch": "B030",
       "status": "verified",
-      "reviewedHash": "e175e670df7afc06172efaa63791b3a20d6a115db913cf46b77f932cf23219f8",
+      "reviewedHash": "0b06cab04674fee1c18ad6415964f96940f6852b6fdeb637e657832086c695d3",
       "pageType": "机制入门",
       "findings": [],
-      "decision": "token 与自回归接龙，Prefill/Decode 两阶段对比与两段等待，复用生成实验。",
+      "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
       "validation": [
-        "全文阅读；数字逐项复算（KV 字节、显存账本、Roofline 下界、延迟公式、投机解码期望、传输时间），事实对照 .maintenance/llm-inference/research/facts.md、nano-vllm.md、aiinfraguide-digest.md 与 vLLM 0.32.0 / SGLang 0.5.22 发布说明；无历史上下文的模拟读者审查后修正 2 处错误与 20 余处表述（模拟审查不代替真实读者试读）。",
-        "npm run docs:build 通过；本地 preview 在 1440 / 390、浅深色检查 23 页：无整页横向溢出、无失效图片、无运行错误（仅根路径 favicon 404 为本地静态服务现象）。",
-        "23 张新 SVG 由 .maintenance/llm-inference/diagrams-{a,b,c}.mjs 生成，check-svg.mjs 实测节点文字不越框，PNG 逐张人工查看；复用的 inference-series 图示与交互组件在页面中实际渲染。"
+        "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+        "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+        "改动未经独立复审或真实读者试读。"
       ],
-      "dependencyFiles": []
+      "dependencyFiles": [
+        ".vitepress/theme/components/InferenceLab.vue",
+        ".vitepress/theme/components/InferenceFigure.vue",
+        ".vitepress/theme/components/study/stations/Basic.vue",
+        ".vitepress/theme/components/study/QuickCheck.vue"
+      ]
     },
     {
       "file": "docs/ai/llm-inference/03-kv-cache.md",
       "batch": "B030",
       "status": "verified",
-      "reviewedHash": "d7c2d59da7ddf2ebc8001ad80659407cd9e24c4c22d8dae9090aef255584dde6",
+      "reviewedHash": "0dae9edd1f597b5ef1d4707703490a6ab2c9160984e7fe386ce12fa8d52d9bbe",
       "pageType": "机制入门",
       "findings": [],
-      "decision": "注意力 Q/K/V、不缓存的重算量（119,900 vs 699）、只存 K/V 的原因、KV 生命周期与未省掉的部分。 2026-10-26 整合“AI基础-76：KV缓存”一文：补复杂度口径（线性的是重算位置数，注意力读取仍随长度平方增长）、KV 属于请求而非会话、训练为何不用 KV Cache、缓解 KV 压力的五类做法与章节索引。",
+      "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
       "validation": [
-        "全文阅读；数字逐项复算（KV 字节、显存账本、Roofline 下界、延迟公式、投机解码期望、传输时间），事实对照 .maintenance/llm-inference/research/facts.md、nano-vllm.md、aiinfraguide-digest.md 与 vLLM 0.32.0 / SGLang 0.5.22 发布说明；无历史上下文的模拟读者审查后修正 2 处错误与 20 余处表述（模拟审查不代替真实读者试读）。",
-        "npm run docs:build 通过；本地 preview 在 1440 / 390、浅深色检查 23 页：无整页横向溢出、无失效图片、无运行错误（仅根路径 favicon 404 为本地静态服务现象）。",
-        "23 张新 SVG 由 .maintenance/llm-inference/diagrams-{a,b,c}.mjs 生成，check-svg.mjs 实测节点文字不越框，PNG 逐张人工查看；复用的 inference-series 图示与交互组件在页面中实际渲染。",
-        "补充段落全文复读；npm run docs:build 通过，本地 preview 1440/390 浅深色无溢出、坏图与报错；新增表格在 390 宽度局部滚动，整页无横向溢出。"
+        "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+        "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+        "改动未经独立复审或真实读者试读。"
       ],
-      "dependencyFiles": []
+      "dependencyFiles": [
+        ".vitepress/theme/components/InferenceIntuition.vue",
+        ".vitepress/theme/components/InferenceFigure.vue",
+        ".vitepress/theme/components/study/stations/KvCache.vue",
+        ".vitepress/theme/components/study/QuickCheck.vue"
+      ]
     },
     {
       "file": "docs/ai/llm-inference/04-memory-budget.md",
@@ -2492,14 +2509,21 @@
       "file": "docs/ai/llm-inference/06-gpu-roofline.md",
       "batch": "B030",
       "status": "verified",
-      "reviewedHash": "d57ea62f12952ba14fde224f091526ce464a189f10e2e8a580e38a7d870ad1de",
+      "reviewedHash": "ce08225d5f861cb7e75bae2e11178fc13e8eca144eda7786a2a3910bfe67ad9b",
       "pageType": "机制",
       "findings": [],
-      "decision": "访存受限结论补上低并发、稠密权重和理想估算的条件。",
+      "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
       "validation": [
-        "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。"
+        "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+        "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+        "改动未经独立复审或真实读者试读。"
       ],
-      "dependencyFiles": []
+      "dependencyFiles": [
+        ".vitepress/theme/components/InferenceLab.vue",
+        ".vitepress/theme/components/InferenceFigure.vue",
+        ".vitepress/theme/components/study/stations/Cluster.vue",
+        ".vitepress/theme/components/study/QuickCheck.vue"
+      ]
     },
     {
       "file": "docs/ai/llm-inference/07-request-path.md",
@@ -2534,18 +2558,23 @@
     },
     {
       "file": "docs/ai/llm-inference/09-continuous-batching.md",
-      "batch": "B030",
+      "batch": "B031",
       "status": "verified",
-      "reviewedHash": "3eb6c728438f653cce7f1cd1e0dd6d13e743bf87dc27008acb466eba297d3de8",
+      "reviewedHash": "db21c450757a259a062917fffeaa85e9ea713f163f2ca35833583f408f29c00b",
       "pageType": "机制",
       "findings": [],
-      "decision": "静态与连续批处理、三项调度约束、Prefill 优先与混合调度、重算抢占、回压与公平。",
+      "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
       "validation": [
-        "全文阅读；数字逐项复算（KV 字节、显存账本、Roofline 下界、延迟公式、投机解码期望、传输时间），事实对照 .maintenance/llm-inference/research/facts.md、nano-vllm.md、aiinfraguide-digest.md 与 vLLM 0.32.0 / SGLang 0.5.22 发布说明；无历史上下文的模拟读者审查后修正 2 处错误与 20 余处表述（模拟审查不代替真实读者试读）。",
-        "npm run docs:build 通过；本地 preview 在 1440 / 390、浅深色检查 23 页：无整页横向溢出、无失效图片、无运行错误（仅根路径 favicon 404 为本地静态服务现象）。",
-        "23 张新 SVG 由 .maintenance/llm-inference/diagrams-{a,b,c}.mjs 生成，check-svg.mjs 实测节点文字不越框，PNG 逐张人工查看；复用的 inference-series 图示与交互组件在页面中实际渲染。"
+        "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+        "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+        "改动未经独立复审或真实读者试读。"
       ],
-      "dependencyFiles": []
+      "dependencyFiles": [
+        ".vitepress/theme/components/InferenceLab.vue",
+        ".vitepress/theme/components/study/stations/Sched.vue",
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/Engine.vue"
+      ]
     },
     {
       "file": "docs/ai/llm-inference/10-prefix-cache.md",
@@ -2641,35 +2670,41 @@
       "file": "docs/ai/llm-inference/16-distributed.md",
       "batch": "B031",
       "status": "verified",
-      "reviewedHash": "95296c01bd2dda9c789f42ac2c7161641ac796d2012eeaa6fa98ac68875f5c2f",
+      "reviewedHash": "bccd37c25db95aadeec19583a3903797da4aec2aa9720b4433e5b9a0f176dcc8",
       "pageType": "机制",
       "findings": [],
-      "decision": "70B 显存账、TP 列/行切分与 all-reduce、PP、DP、EP、CP 与选型顺序。",
+      "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
       "validation": [
-        "全文阅读；数字逐项复算（KV 字节、显存账本、Roofline 下界、延迟公式、投机解码期望、传输时间），事实对照 .maintenance/llm-inference/research/facts.md、nano-vllm.md、aiinfraguide-digest.md 与 vLLM 0.32.0 / SGLang 0.5.22 发布说明；无历史上下文的模拟读者审查后修正 2 处错误与 20 余处表述（模拟审查不代替真实读者试读）。",
-        "npm run docs:build 通过；本地 preview 在 1440 / 390、浅深色检查 23 页：无整页横向溢出、无失效图片、无运行错误（仅根路径 favicon 404 为本地静态服务现象）。",
-        "23 张新 SVG 由 .maintenance/llm-inference/diagrams-{a,b,c}.mjs 生成，check-svg.mjs 实测节点文字不越框，PNG 逐张人工查看；复用的 inference-series 图示与交互组件在页面中实际渲染。"
+        "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+        "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+        "改动未经独立复审或真实读者试读。"
       ],
-      "dependencyFiles": []
+      "dependencyFiles": [
+        ".vitepress/theme/components/study/stations/Parallel.vue",
+        ".vitepress/theme/components/study/QuickCheck.vue"
+      ]
     },
     {
       "file": "docs/ai/llm-inference/17-pd-disaggregation.md",
       "batch": "B031",
       "status": "verified",
-      "reviewedHash": "2ad4af73b1500f5d87514e4a27954ef31eac26501ffad61d2bff4204d8fecf9a",
+      "reviewedHash": "18ca388559b032335ede13c1cfa33efecca35e5d6cba04d7ca1dcdab6a73bdfc",
       "pageType": "机制",
       "findings": [],
-      "decision": "两阶段资源差异、P/D 架构、DistServe/Splitwise/Mooncake、KV 传输计算、失败处理与适用条件。",
+      "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
       "validation": [
-        "全文阅读；数字逐项复算（KV 字节、显存账本、Roofline 下界、延迟公式、投机解码期望、传输时间），事实对照 .maintenance/llm-inference/research/facts.md、nano-vllm.md、aiinfraguide-digest.md 与 vLLM 0.32.0 / SGLang 0.5.22 发布说明；无历史上下文的模拟读者审查后修正 2 处错误与 20 余处表述（模拟审查不代替真实读者试读）。",
-        "npm run docs:build 通过；本地 preview 在 1440 / 390、浅深色检查 23 页：无整页横向溢出、无失效图片、无运行错误（仅根路径 favicon 404 为本地静态服务现象）。",
-        "23 张新 SVG 由 .maintenance/llm-inference/diagrams-{a,b,c}.mjs 生成，check-svg.mjs 实测节点文字不越框，PNG 逐张人工查看；复用的 inference-series 图示与交互组件在页面中实际渲染。"
+        "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+        "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+        "改动未经独立复审或真实读者试读。"
       ],
-      "dependencyFiles": []
+      "dependencyFiles": [
+        ".vitepress/theme/components/study/stations/PdRoute.vue",
+        ".vitepress/theme/components/study/QuickCheck.vue"
+      ]
     },
     {
       "file": "docs/ai/llm-inference/18-vllm-sglang.md",
-      "batch": "B031",
+      "batch": "B032",
       "status": "verified",
       "reviewedHash": "cf630247ef7dece8170ad5bf307ae94893403141f24f0a756ac6729ab8d3874c",
       "pageType": "速查或迁移",
@@ -2783,7 +2818,7 @@
     },
     {
       "file": "docs/ai/llm/concepts.md",
-      "batch": "B032",
+      "batch": "B033",
       "status": "verified",
       "reviewedHash": "65d25ec7a8a2b31ea6fb68fa1050c808609b04c54312586eba76ec324bc8bafc",
       "pageType": "大模型概念关系",
@@ -2799,7 +2834,7 @@
     },
     {
       "file": "docs/ai/llm/index.md",
-      "batch": "B032",
+      "batch": "B033",
       "status": "verified",
       "reviewedHash": "f0f5378d9a23c798a46d01ffa005240005ad9b80b72b247f9bef928d458f47a8",
       "pageType": "大模型阅读导读",
@@ -2926,7 +2961,7 @@
     },
     {
       "file": "docs/ai/model-training/03-memory.md",
-      "batch": "B033",
+      "batch": "B034",
       "status": "verified",
       "reviewedHash": "816c9bdf96625b7157da5c0d38b8d45bcbb8954dcf1ef01802077499ac58382b",
       "pageType": "机制",
@@ -3016,7 +3051,7 @@
     },
     {
       "file": "docs/ai/model-training/09-sft.md",
-      "batch": "B034",
+      "batch": "B035",
       "status": "verified",
       "reviewedHash": "99ae7fd7dc8865ea39880c9c5698dd302569cc905d14b0c3fab587591648e478",
       "pageType": "机制",
@@ -3106,7 +3141,7 @@
     },
     {
       "file": "docs/ai/model-training/15-asr-finetune.md",
-      "batch": "B035",
+      "batch": "B036",
       "status": "verified",
       "reviewedHash": "e63e5dd5f2abddf2d21b1d18aab6ee822579c9fef2d4c4e36385dd0cf0df4506",
       "pageType": "机制",
@@ -3197,7 +3232,7 @@
     },
     {
       "file": "docs/ai/model-training/21-evaluation.md",
-      "batch": "B036",
+      "batch": "B037",
       "status": "verified",
       "reviewedHash": "385d46db191a7e6f3606b80420ab0ab0b8a167b1e40016f1b3187d432d794b62",
       "pageType": "机制",
@@ -3341,7 +3376,7 @@
     },
     {
       "file": "docs/ai/precision/01-number-storage.md",
-      "batch": "B037",
+      "batch": "B038",
       "status": "verified",
       "reviewedHash": "593b3fa7faebd4d53c4459887a862dd7623a9ba744803d0b5c3cd1448ce2846c",
       "pageType": "机制入门",
@@ -3357,7 +3392,7 @@
     },
     {
       "file": "docs/ai/precision/02-floating-formats.md",
-      "batch": "B037",
+      "batch": "B038",
       "status": "verified",
       "reviewedHash": "a115e56370c6667fd7130d2f1fd9ba83ba40d29d079bd435e61cee4ebfd7ef53",
       "pageType": "机制",
@@ -3373,7 +3408,7 @@
     },
     {
       "file": "docs/ai/precision/03-rounding-errors.md",
-      "batch": "B037",
+      "batch": "B038",
       "status": "verified",
       "reviewedHash": "7bdae5aec8a5b1677346280af83eb8c0aec2c75954e40723785a7959be24097d",
       "pageType": "机制与交互实验",
@@ -3583,7 +3618,7 @@
     },
     {
       "file": "docs/ai/skill/recommendations.md",
-      "batch": "B038",
+      "batch": "B039",
       "status": "verified",
       "reviewedHash": "d1e58aaefc152d673f344a2aeb76fde08b2448a5373ca37bf89794b18b12b73e",
       "pageType": "技能选型与审查",
@@ -3596,7 +3631,7 @@
     },
     {
       "file": "docs/ai/speech-engineering/architecture-and-workflow.md",
-      "batch": "B038",
+      "batch": "B039",
       "status": "verified",
       "reviewedHash": "4fbb4678ba0e36a0fdebc320b3a79c3ed485e82bc5609a6ac049d5b6a06cf30a",
       "pageType": "音频链路与任务生命周期",
@@ -3609,7 +3644,7 @@
     },
     {
       "file": "docs/ai/speech-engineering/delivery-and-handoff.md",
-      "batch": "B038",
+      "batch": "B039",
       "status": "verified",
       "reviewedHash": "a1be540a4e76e6e826a4c801ce848ab7bc59f1eaae17789b682f8eb3c0d60e74",
       "pageType": "离线依赖与工件DAG",
@@ -3743,329 +3778,198 @@
     },
     {
       "file": "docs/ai/study-map/asr.md",
-      "batch": "B039",
+      "batch": "B040",
       "status": "verified",
-      "reviewedHash": "4c32d4f46c05c21a8d445292c07a04c8638e34c74cd87f51ff01f229c13a7b77",
-      "pageType": "科普互动",
+      "reviewedHash": "b2328fb1fe969c715a50b7a392c7f89ddb5909a7236003a8ded25b9251e8ae7a",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+      "decision": "专区内容并入模块文章，原网址保留自动跳转。",
       "validation": [
-        "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
-        "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
-        "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
-        "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+        "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
       ],
-      "dependencyFiles": [
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/Asr.vue"
-      ]
+      "dependencyFiles": []
     },
     {
       "file": "docs/ai/study-map/attention.md",
-      "batch": "B039",
+      "batch": "B040",
       "status": "verified",
-      "reviewedHash": "195e77dfdfb9f0e1aeeb624d62b3a106034c169a62b35c3478dd3ea8c20a521d",
-      "pageType": "科普互动",
+      "reviewedHash": "de53e29ffd44e2f9ffb5446a6cae79c33cdae8000ec9d2ec298211fbe2ec1399",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+      "decision": "专区内容并入模块文章，原网址保留自动跳转。",
       "validation": [
-        "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
-        "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
-        "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
-        "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+        "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
       ],
-      "dependencyFiles": [
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/Attention.vue"
-      ]
+      "dependencyFiles": []
     },
     {
       "file": "docs/ai/study-map/backbone.md",
-      "batch": "B039",
+      "batch": "B040",
       "status": "verified",
-      "reviewedHash": "68c5bf52a4cce22c15451ccb94aaa00ee6000908b50a4034f315d9414966bc4b",
-      "pageType": "科普互动",
+      "reviewedHash": "dfce63dc6f635e35e21328a2431d9c209fd1b670ddeb11dade235ce57981d20f",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+      "decision": "专区内容并入模块文章，原网址保留自动跳转。",
       "validation": [
-        "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
-        "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
-        "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
-        "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+        "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
       ],
-      "dependencyFiles": [
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/Backbone.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ]
+      "dependencyFiles": []
     },
     {
       "file": "docs/ai/study-map/basic.md",
       "batch": "B040",
       "status": "verified",
-      "reviewedHash": "c07b2322ea70ccc4140665a5fcc745bd08f983d7b56c8ab235a425688eb15fd8",
-      "pageType": "科普互动",
+      "reviewedHash": "047d1f46e598cd204675f8c7ee6e8025097058865e00c4e6fcda0919ee197c04",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+      "decision": "专区内容并入模块文章，原网址保留自动跳转。",
       "validation": [
-        "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
-        "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
-        "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
-        "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+        "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
       ],
-      "dependencyFiles": [
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/Basic.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ]
+      "dependencyFiles": []
     },
     {
       "file": "docs/ai/study-map/cluster.md",
       "batch": "B040",
       "status": "verified",
-      "reviewedHash": "5266aa2ad7e6f2de81c061f9289d6e86642b76db70e4fac8a48ae9fbe6039c6f",
-      "pageType": "科普互动",
+      "reviewedHash": "94253442f98cc9cd050170de8b81f8e621333471afbd9cada59a4080c63426ae",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+      "decision": "专区内容并入模块文章，原网址保留自动跳转。",
       "validation": [
-        "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
-        "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
-        "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
-        "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+        "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
       ],
-      "dependencyFiles": [
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/Cluster.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ]
+      "dependencyFiles": []
     },
     {
       "file": "docs/ai/study-map/engine.md",
       "batch": "B040",
       "status": "verified",
-      "reviewedHash": "e3a7b6e14a09d3f6ae44e92d340711f705553de2cc87d55d9df8bf9385d442a1",
-      "pageType": "科普互动",
+      "reviewedHash": "1b1986e133bcc55694fa85987aa6a565e0932fa7fa31d7185875735546283228",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+      "decision": "专区内容并入模块文章，原网址保留自动跳转。",
       "validation": [
-        "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
-        "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
-        "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
-        "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+        "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
       ],
-      "dependencyFiles": [
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/Engine.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ]
+      "dependencyFiles": []
     },
     {
       "file": "docs/ai/study-map/front.md",
       "batch": "B040",
       "status": "verified",
-      "reviewedHash": "a4c8dd4838b22fbbc76b7399e1655b2a54edfdb4804702426849ad37d96f5b48",
-      "pageType": "科普互动",
+      "reviewedHash": "9778ff7ef810e52635278c93c0f728098b7bec31fa1c6c5ae4c09181b5cdcecd",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+      "decision": "专区内容并入模块文章，原网址保留自动跳转。",
       "validation": [
-        "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
-        "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
-        "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
-        "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+        "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
       ],
-      "dependencyFiles": [
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/Front.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ]
+      "dependencyFiles": []
     },
     {
       "file": "docs/ai/study-map/index.md",
       "batch": "B040",
       "status": "verified",
-      "reviewedHash": "3443ecd671f56cec48569f5fe1d166c1ba0504ca8aca58e8d7f8bcf2c81c82ff",
-      "pageType": "专题导读",
+      "reviewedHash": "6a5ce2270da4e4dc5c4598b8810205e8dc50a5fafae241c13c862516dbf77bfd",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "三条路线 15 站；学习进度存浏览器本地。页面与数据不含阅读清单标题。",
+      "decision": "专区内容并入模块文章，原网址保留自动跳转。",
       "validation": [
-        "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
-        "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
-        "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
-        "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。",
-        "进度勾选刷新后保留、键盘可选站；浏览器拒绝存储时有提示（按代码确认，未实测拒绝场景）。"
+        "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
       ],
-      "dependencyFiles": [
-        ".vitepress/theme/components/study/StudyMap.vue",
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/studyMapData.mjs"
-      ]
+      "dependencyFiles": []
     },
     {
       "file": "docs/ai/study-map/kv.md",
       "batch": "B040",
       "status": "verified",
-      "reviewedHash": "f7220113bb0552877a27ada9da7c2555ebf7e9e9866f296ab96eb3dfd24b9ad2",
-      "pageType": "科普互动",
+      "reviewedHash": "d95d6b7e1ee397395478f12480824d5e1c6d9503640473a2b2e92c5d313e7c7c",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+      "decision": "专区内容并入模块文章，原网址保留自动跳转。",
       "validation": [
-        "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
-        "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
-        "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
-        "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+        "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
       ],
-      "dependencyFiles": [
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/KvCache.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ]
+      "dependencyFiles": []
     },
     {
       "file": "docs/ai/study-map/modern.md",
       "batch": "B040",
       "status": "verified",
-      "reviewedHash": "c5897a9a0fe7b43854fd374d3907a41ebfc8e9472736b2dbce433e19cf344aa9",
-      "pageType": "科普互动",
+      "reviewedHash": "d8bb725366e206e36ded53da687965f7bd09c04468d15ba98f847887e020b2a6",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+      "decision": "专区内容并入模块文章，原网址保留自动跳转。",
       "validation": [
-        "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
-        "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
-        "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
-        "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+        "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
       ],
-      "dependencyFiles": [
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/Modern.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ]
+      "dependencyFiles": []
     },
     {
       "file": "docs/ai/study-map/parallel.md",
       "batch": "B040",
       "status": "verified",
-      "reviewedHash": "17d3fac178529b1ca23c0bd21f48d48c3d1ddcc15525fd1ed4db1bd7216a271f",
-      "pageType": "科普互动",
+      "reviewedHash": "7cd8ba57291f0894577e9143371e2a9c4565e90e894e930ec30593aefd27e8b0",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+      "decision": "专区内容并入模块文章，原网址保留自动跳转。",
       "validation": [
-        "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
-        "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
-        "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
-        "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+        "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
       ],
-      "dependencyFiles": [
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/stations/Parallel.vue"
-      ]
+      "dependencyFiles": []
     },
     {
       "file": "docs/ai/study-map/pd.md",
       "batch": "B040",
       "status": "verified",
-      "reviewedHash": "4e7ec461a802addc0c749ee8c8503d4461e45449d25ef8702d79545939bedfaf",
-      "pageType": "科普互动",
+      "reviewedHash": "210f5814a188d517801feaea280225f60e333e7a25db64fe0e35d09120c771a3",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+      "decision": "专区内容并入模块文章，原网址保留自动跳转。",
       "validation": [
-        "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
-        "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
-        "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
-        "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+        "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
       ],
-      "dependencyFiles": [
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/PdRoute.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ]
+      "dependencyFiles": []
     },
     {
       "file": "docs/ai/study-map/sched.md",
-      "batch": "B040",
+      "batch": "B041",
       "status": "verified",
-      "reviewedHash": "6c846e148c96f52bf1072682537a2d91ae2342fa6ad59a7cfb1ce1806d07b07e",
-      "pageType": "科普互动",
+      "reviewedHash": "1b1986e133bcc55694fa85987aa6a565e0932fa7fa31d7185875735546283228",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+      "decision": "专区内容并入模块文章，原网址保留自动跳转。",
       "validation": [
-        "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
-        "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
-        "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
-        "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+        "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
       ],
-      "dependencyFiles": [
-        ".vitepress/theme/components/inferenceMath.mjs",
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/stations/Sched.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ]
+      "dependencyFiles": []
     },
     {
       "file": "docs/ai/study-map/talk.md",
-      "batch": "B040",
+      "batch": "B041",
       "status": "verified",
-      "reviewedHash": "ae1590f4fb45837e43238fae103007aa44140f0b353cf4f9008456d8c3c656ab",
-      "pageType": "科普互动",
+      "reviewedHash": "43be28c5b601f814fb2016fe44e0525382814bf8103a79978e23aece70bd0061",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+      "decision": "专区内容并入模块文章，原网址保留自动跳转。",
       "validation": [
-        "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
-        "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
-        "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
-        "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+        "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
       ],
-      "dependencyFiles": [
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/Spoof.vue",
-        ".vitepress/theme/components/study/stations/Talk.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ]
+      "dependencyFiles": []
     },
     {
       "file": "docs/ai/study-map/tts.md",
-      "batch": "B040",
+      "batch": "B041",
       "status": "verified",
-      "reviewedHash": "fd058d6109b0d57107a6cca8dd4e78100cd33600e5627899ba61fd65a422b700",
-      "pageType": "科普互动",
+      "reviewedHash": "e34d6d2c679bd61fda96252847d94a656ea8419fe8b29c9382920d749a9de955",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+      "decision": "专区内容并入模块文章，原网址保留自动跳转。",
       "validation": [
-        "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
-        "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
-        "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
-        "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+        "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
       ],
-      "dependencyFiles": [
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/Tts.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ]
+      "dependencyFiles": []
     },
     {
       "file": "docs/ai/vibe-coding/context-engineering.md",
@@ -4422,25 +4326,21 @@
       "file": "docs/basic/acoustics/fourier.md",
       "batch": "B043",
       "status": "verified",
-      "reviewedHash": "555d4acbdef50a46274fffa403a08b4f5d0496e63f56b626dd26ef41e95922ab",
+      "reviewedHash": "38a9b3afad0ecaa57aa85a3744ed7a35262cc13b0d4805782080122ae7f58672",
       "pageType": "科普互动",
       "findings": [],
-      "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+      "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
       "validation": [
-        "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
-        "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
-        "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
-        "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+        "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+        "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+        "改动未经独立复审或真实读者试读。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/study/FourierCircles.vue",
+        ".vitepress/theme/components/study/FourierWinding.vue",
         ".vitepress/theme/components/study/FourierMixer.vue",
         ".vitepress/theme/components/study/FourierSpectrogram.vue",
-        ".vitepress/theme/components/study/FourierWinding.vue",
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/fourierModel.mjs",
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/useTicker.mjs"
+        ".vitepress/theme/components/study/QuickCheck.vue"
       ]
     },
     {
@@ -4592,56 +4492,69 @@
       "file": "docs/basic/acoustics/sound-fundamentals.md",
       "batch": "B044",
       "status": "verified",
-      "reviewedHash": "244001c61cd3cbc6c9074fa394b8954be9294c8b213552c7e698ddfdc126abec",
+      "reviewedHash": "69113852699f450d76bc21eab447eefb0d2e238a733a22f2c96891fcdf33947c",
       "pageType": "采样与波形基础",
       "findings": [],
-      "decision": "修正整数满幅、浮点超1与true peak区别；区分重采样和文件头、采样帧和算法帧；调整波形图文字分区。",
+      "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
       "validation": [
-        "20ms/16k/s16单声道640字节、双声道1280字节计算通过；全文、四模式、分页、图示原尺寸通过。",
-        "最终共享UI复验：本页在1280桌面/390像素iframe、浅色/深色四模式分别访问，全文截图、图片加载及整页宽度通过；见evidence/final与final-ui-summary.json。",
-        "2026-10-28 语音内容重排：声学专题改为“声学与语音”五部分 01—17（文件名不变），去重、补衔接，按 2026-10 一手来源更新模型与版本事实（.maintenance/speech/research/facts-*.md），独立审查代理核对后修正 17 处；npm run docs:build 通过（704 页），check-pages 对系列 18 页与入口 4 页 1440/390 浅深色无溢出、坏图与运行错误（仅本地 favicon 404）。"
-      ]
+        "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+        "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+        "改动未经独立复审或真实读者试读。"
+      ],
+      "dependencyFiles": []
     },
     {
       "file": "docs/basic/acoustics/speaker.md",
       "batch": "B044",
       "status": "verified",
-      "reviewedHash": "a7f087cab0d20eda6e9ee5da0a9d34d3e6b6b24e1385ff630105bf454776fc9b",
+      "reviewedHash": "22e69beedebb50f03448cc37ae6138fb06715abb97e54dcc0fe3163de57ad400",
       "pageType": "原理讲解",
       "findings": [],
-      "decision": "声学与语音系列 2026-10-28 新增篇目，补齐识别模型结构与主流模型、说话人技术两块缺口；事实按 .maintenance/speech/research/facts-asr-speaker.md 一手来源核对。",
+      "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
       "validation": [
-        "2026-10-28 语音内容重排：声学专题改为“声学与语音”五部分 01—17（文件名不变），去重、补衔接，按 2026-10 一手来源更新模型与版本事实（.maintenance/speech/research/facts-*.md），独立审查代理核对后修正 17 处；npm run docs:build 通过（704 页），check-pages 对系列 18 页与入口 4 页 1440/390 浅深色无溢出、坏图与运行错误（仅本地 favicon 404）。",
-        "新图由 .maintenance/speech/diagrams-speech.mjs 生成，check-svg ok，PNG 人工查看。"
+        "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+        "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+        "改动未经独立复审或真实读者试读。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/study/stations/Spoof.vue",
+        ".vitepress/theme/components/study/QuickCheck.vue"
       ]
     },
     {
       "file": "docs/basic/acoustics/speech-recognition.md",
       "batch": "B044",
       "status": "verified",
-      "reviewedHash": "a212b28e805c96f8d72f6074dca42aa3f45d1123a04e8794276435673906c705",
+      "reviewedHash": "82a829fe00e8dfac7a33e9c3bbb714aa65d53a55b96eb1c71cc282be38cd5e71",
       "pageType": "识别与解码边界",
       "findings": [],
-      "decision": "明确置信度和时间戳可选，说话人通常独立；Final不代表正确或授权；修正后处理箭头。 随子系列新增同步篇号与链接，正文内容未改写。",
+      "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
       "validation": [
-        "全文及支付幂等例子审查，四模式、分页、图示原尺寸与实际字体边界通过。",
-        "最终共享UI复验：本页在1280桌面/390像素iframe、浅色/深色四模式分别访问，全文截图、图片加载及整页宽度通过；见evidence/final与final-ui-summary.json。",
-        "2026-10-28 语音内容重排：声学专题改为“声学与语音”五部分 01—17（文件名不变），去重、补衔接，按 2026-10 一手来源更新模型与版本事实（.maintenance/speech/research/facts-*.md），独立审查代理核对后修正 17 处；npm run docs:build 通过（704 页），check-pages 对系列 18 页与入口 4 页 1440/390 浅深色无溢出、坏图与运行错误（仅本地 favicon 404）。",
-        "2026-10-30 声学与语音新增第五部分「端侧 NPU 加速」（15—19），原 15—17 顺延为 20—22（文件名不变），本页随之更新篇号、相邻篇链接或入口表。npm run docs:build 通过（709 页）；check-pages 对本页 1440/390 浅深色无溢出、坏图与运行错误；浏览器实操确认改动处的站内跳转落到正确页面。"
+        "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+        "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+        "改动未经独立复审或真实读者试读。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/study/stations/Asr.vue",
+        ".vitepress/theme/components/study/QuickCheck.vue"
       ]
     },
     {
       "file": "docs/basic/acoustics/speech-synthesis.md",
       "batch": "B044",
       "status": "verified",
-      "reviewedHash": "ee0bf6dd30a6e3d0c5a7ee69c3d50d3e432b6012179f865aeef70ecfc3ba48f5",
+      "reviewedHash": "d7e293f0d96552315029d708ebeff150da925231e81917acf5290f33702520d8",
       "pageType": "语音生成机制",
       "findings": [],
-      "decision": "修正银行/行走多音字例子，区分声学模型加声码器与codec路线，重绘播放适配和音色条件方向。",
+      "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
       "validation": [
-        "全文与新图核对，四模式、分页、双视口原尺寸及字体边界通过。",
-        "最终共享UI复验：本页在1280桌面/390像素iframe、浅色/深色四模式分别访问，全文截图、图片加载及整页宽度通过；见evidence/final与final-ui-summary.json。",
-        "2026-10-28 语音内容重排：声学专题改为“声学与语音”五部分 01—17（文件名不变），去重、补衔接，按 2026-10 一手来源更新模型与版本事实（.maintenance/speech/research/facts-*.md），独立审查代理核对后修正 17 处；npm run docs:build 通过（704 页），check-pages 对系列 18 页与入口 4 页 1440/390 浅深色无溢出、坏图与运行错误（仅本地 favicon 404）。"
+        "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+        "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+        "改动未经独立复审或真实读者试读。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/study/stations/Tts.vue",
+        ".vitepress/theme/components/study/QuickCheck.vue"
       ]
     },
     {
@@ -4662,14 +4575,18 @@
       "file": "docs/basic/acoustics/vad/index.md",
       "batch": "B045",
       "status": "verified",
-      "reviewedHash": "c76b0c1391c760bd9f6a2a0375555fd746cd693806ab824072f1de9e32020652",
+      "reviewedHash": "04b743909f42895946fc15686efa9f015e8a20b28b60f4d52dfea222c9e1009b",
       "pageType": "VAD状态机制",
       "findings": [],
-      "decision": "区分前处理与降噪、通用分段器与SileroIterator，重绘结束候选恢复及EOF说明。",
+      "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
       "validation": [
-        "全文、四状态和回退方向核对，四模式、分页、双视口原尺寸通过。",
-        "最终共享UI复验：本页在1280桌面/390像素iframe、浅色/深色四模式分别访问，全文截图、图片加载及整页宽度通过；见evidence/final与final-ui-summary.json。",
-        "2026-10-28 语音内容重排：声学专题改为“声学与语音”五部分 01—17（文件名不变），去重、补衔接，按 2026-10 一手来源更新模型与版本事实（.maintenance/speech/research/facts-*.md），独立审查代理核对后修正 17 处；npm run docs:build 通过（704 页），check-pages 对系列 18 页与入口 4 页 1440/390 浅深色无溢出、坏图与运行错误（仅本地 favicon 404）。"
+        "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+        "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+        "改动未经独立复审或真实读者试读。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/study/stations/Front.vue",
+        ".vitepress/theme/components/study/QuickCheck.vue"
       ]
     },
     {
@@ -4690,15 +4607,18 @@
       "file": "docs/basic/acoustics/voice-interaction.md",
       "batch": "B045",
       "status": "verified",
-      "reviewedHash": "19e8d08b5c646581473fdd276481f1e5633a358e4727e50443e951f71ec840e5",
+      "reviewedHash": "0630113e3e5a21546163c9241121b6735108cc0bce06676fc413f4a45bebb8c0",
       "pageType": "语音交互状态与取消",
       "findings": [],
-      "decision": "补generation取消旧TTS及迟到音频丢弃，区分停播和业务回滚，修正端侧长文本限制断言。 随子系列新增同步篇号与链接，正文内容未改写。",
+      "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
       "validation": [
-        "全文、状态关系及支付幂等场景审查，四模式、分页、双视口图示原尺寸通过。",
-        "最终共享UI复验：本页在1280桌面/390像素iframe、浅色/深色四模式分别访问，全文截图、图片加载及整页宽度通过；见evidence/final与final-ui-summary.json。",
-        "2026-10-28 语音内容重排：声学专题改为“声学与语音”五部分 01—17（文件名不变），去重、补衔接，按 2026-10 一手来源更新模型与版本事实（.maintenance/speech/research/facts-*.md），独立审查代理核对后修正 17 处；npm run docs:build 通过（704 页），check-pages 对系列 18 页与入口 4 页 1440/390 浅深色无溢出、坏图与运行错误（仅本地 favicon 404）。",
-        "2026-10-30 声学与语音新增第五部分「端侧 NPU 加速」（15—19），原 15—17 顺延为 20—22（文件名不变），本页随之更新篇号、相邻篇链接或入口表。npm run docs:build 通过（709 页）；check-pages 对本页 1440/390 浅深色无溢出、坏图与运行错误；浏览器实操确认改动处的站内跳转落到正确页面。"
+        "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+        "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+        "改动未经独立复审或真实读者试读。"
+      ],
+      "dependencyFiles": [
+        ".vitepress/theme/components/study/stations/Talk.vue",
+        ".vitepress/theme/components/study/QuickCheck.vue"
       ]
     },
     {

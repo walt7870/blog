@@ -1,0 +1,509 @@
+{
+ "pages": [
+  {
+   "file": "AGENTS.md",
+   "status": "verified",
+   "reviewedHash": "53721a8212946988426ec9da7665c5e1f7d56c3d0ff16d396f1104181c52bd64",
+   "pageType": "仓库协作规则",
+   "findings": [],
+   "decision": "新增规则：新材料按基础清单并入模块文章。",
+   "validation": [
+    "2026-11-29 阅读新增条目并核对清单路径。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/ai/learning-path.md",
+   "status": "verified",
+   "reviewedHash": "8c0188c3a427ea2bb9bad74b8bfb155769629c44e75d6a217e5d175e26fa3929",
+   "pageType": "学习路线",
+   "findings": [],
+   "decision": "删除已撤下专区的入口链接。",
+   "validation": [
+    "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+    "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+    "改动未经独立复审或真实读者试读。"
+   ],
+   "dependencyFiles": [
+    "public/ai/ai-learning-roadmap.svg"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-architecture/03-overview.md",
+   "status": "verified",
+   "reviewedHash": "38a47607f10b431261f971cddac84783aa08df0dbd13eeba39ee352eaa1f1bab",
+   "pageType": "原理讲解",
+   "findings": [],
+   "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
+   "validation": [
+    "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+    "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+    "改动未经独立复审或真实读者试读。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/stations/Backbone.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-architecture/05-attention.md",
+   "status": "verified",
+   "reviewedHash": "4c9d380df3a0c213dcd2bc76995c30e3d63fe384dc9848e86fa3016bc889abf4",
+   "pageType": "原理讲解",
+   "findings": [],
+   "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
+   "validation": [
+    "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+    "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+    "改动未经独立复审或真实读者试读。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/stations/Attention.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-architecture/11-moe.md",
+   "status": "verified",
+   "reviewedHash": "a07857e186178573bdbc766461b5c16bf211137e3e58204ae09a94777e7ccbb9",
+   "pageType": "navigation-or-existing",
+   "findings": [],
+   "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
+   "validation": [
+    "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+    "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+    "改动未经独立复审或真实读者试读。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/stations/Modern.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-architecture/14-multimodal.md",
+   "status": "verified",
+   "reviewedHash": "5c719c1c9982e09c4ca664f20077e2a0fadcb8d3bce7795497f17ad9d08d5982",
+   "pageType": "原理讲解",
+   "findings": [],
+   "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
+   "validation": [
+    "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+    "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+    "改动未经独立复审或真实读者试读。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/stations/Modern.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-inference/02-prefill-decode.md",
+   "status": "verified",
+   "reviewedHash": "0b06cab04674fee1c18ad6415964f96940f6852b6fdeb637e657832086c695d3",
+   "pageType": "机制入门",
+   "findings": [],
+   "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
+   "validation": [
+    "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+    "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+    "改动未经独立复审或真实读者试读。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/InferenceLab.vue",
+    ".vitepress/theme/components/InferenceFigure.vue",
+    ".vitepress/theme/components/study/stations/Basic.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-inference/03-kv-cache.md",
+   "status": "verified",
+   "reviewedHash": "0dae9edd1f597b5ef1d4707703490a6ab2c9160984e7fe386ce12fa8d52d9bbe",
+   "pageType": "机制入门",
+   "findings": [],
+   "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
+   "validation": [
+    "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+    "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+    "改动未经独立复审或真实读者试读。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/InferenceIntuition.vue",
+    ".vitepress/theme/components/InferenceFigure.vue",
+    ".vitepress/theme/components/study/stations/KvCache.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-inference/06-gpu-roofline.md",
+   "status": "verified",
+   "reviewedHash": "ce08225d5f861cb7e75bae2e11178fc13e8eca144eda7786a2a3910bfe67ad9b",
+   "pageType": "机制",
+   "findings": [],
+   "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
+   "validation": [
+    "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+    "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+    "改动未经独立复审或真实读者试读。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/InferenceLab.vue",
+    ".vitepress/theme/components/InferenceFigure.vue",
+    ".vitepress/theme/components/study/stations/Cluster.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-inference/09-continuous-batching.md",
+   "status": "verified",
+   "reviewedHash": "db21c450757a259a062917fffeaa85e9ea713f163f2ca35833583f408f29c00b",
+   "pageType": "机制",
+   "findings": [],
+   "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
+   "validation": [
+    "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+    "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+    "改动未经独立复审或真实读者试读。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/InferenceLab.vue",
+    ".vitepress/theme/components/study/stations/Sched.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/stations/Engine.vue"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-inference/16-distributed.md",
+   "status": "verified",
+   "reviewedHash": "bccd37c25db95aadeec19583a3903797da4aec2aa9720b4433e5b9a0f176dcc8",
+   "pageType": "机制",
+   "findings": [],
+   "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
+   "validation": [
+    "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+    "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+    "改动未经独立复审或真实读者试读。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/stations/Parallel.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-inference/17-pd-disaggregation.md",
+   "status": "verified",
+   "reviewedHash": "18ca388559b032335ede13c1cfa33efecca35e5d6cba04d7ca1dcdab6a73bdfc",
+   "pageType": "机制",
+   "findings": [],
+   "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
+   "validation": [
+    "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+    "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+    "改动未经独立复审或真实读者试读。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/stations/PdRoute.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue"
+   ]
+  },
+  {
+   "file": "docs/ai/study-map/asr.md",
+   "status": "verified",
+   "reviewedHash": "b2328fb1fe969c715a50b7a392c7f89ddb5909a7236003a8ded25b9251e8ae7a",
+   "pageType": "跳转页",
+   "findings": [],
+   "decision": "专区内容并入模块文章，原网址保留自动跳转。",
+   "validation": [
+    "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/ai/study-map/attention.md",
+   "status": "verified",
+   "reviewedHash": "de53e29ffd44e2f9ffb5446a6cae79c33cdae8000ec9d2ec298211fbe2ec1399",
+   "pageType": "跳转页",
+   "findings": [],
+   "decision": "专区内容并入模块文章，原网址保留自动跳转。",
+   "validation": [
+    "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/ai/study-map/backbone.md",
+   "status": "verified",
+   "reviewedHash": "dfce63dc6f635e35e21328a2431d9c209fd1b670ddeb11dade235ce57981d20f",
+   "pageType": "跳转页",
+   "findings": [],
+   "decision": "专区内容并入模块文章，原网址保留自动跳转。",
+   "validation": [
+    "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/ai/study-map/basic.md",
+   "status": "verified",
+   "reviewedHash": "047d1f46e598cd204675f8c7ee6e8025097058865e00c4e6fcda0919ee197c04",
+   "pageType": "跳转页",
+   "findings": [],
+   "decision": "专区内容并入模块文章，原网址保留自动跳转。",
+   "validation": [
+    "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/ai/study-map/cluster.md",
+   "status": "verified",
+   "reviewedHash": "94253442f98cc9cd050170de8b81f8e621333471afbd9cada59a4080c63426ae",
+   "pageType": "跳转页",
+   "findings": [],
+   "decision": "专区内容并入模块文章，原网址保留自动跳转。",
+   "validation": [
+    "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/ai/study-map/engine.md",
+   "status": "verified",
+   "reviewedHash": "1b1986e133bcc55694fa85987aa6a565e0932fa7fa31d7185875735546283228",
+   "pageType": "跳转页",
+   "findings": [],
+   "decision": "专区内容并入模块文章，原网址保留自动跳转。",
+   "validation": [
+    "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/ai/study-map/front.md",
+   "status": "verified",
+   "reviewedHash": "9778ff7ef810e52635278c93c0f728098b7bec31fa1c6c5ae4c09181b5cdcecd",
+   "pageType": "跳转页",
+   "findings": [],
+   "decision": "专区内容并入模块文章，原网址保留自动跳转。",
+   "validation": [
+    "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/ai/study-map/index.md",
+   "status": "verified",
+   "reviewedHash": "6a5ce2270da4e4dc5c4598b8810205e8dc50a5fafae241c13c862516dbf77bfd",
+   "pageType": "跳转页",
+   "findings": [],
+   "decision": "专区内容并入模块文章，原网址保留自动跳转。",
+   "validation": [
+    "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/ai/study-map/kv.md",
+   "status": "verified",
+   "reviewedHash": "d95d6b7e1ee397395478f12480824d5e1c6d9503640473a2b2e92c5d313e7c7c",
+   "pageType": "跳转页",
+   "findings": [],
+   "decision": "专区内容并入模块文章，原网址保留自动跳转。",
+   "validation": [
+    "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/ai/study-map/modern.md",
+   "status": "verified",
+   "reviewedHash": "d8bb725366e206e36ded53da687965f7bd09c04468d15ba98f847887e020b2a6",
+   "pageType": "跳转页",
+   "findings": [],
+   "decision": "专区内容并入模块文章，原网址保留自动跳转。",
+   "validation": [
+    "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/ai/study-map/parallel.md",
+   "status": "verified",
+   "reviewedHash": "7cd8ba57291f0894577e9143371e2a9c4565e90e894e930ec30593aefd27e8b0",
+   "pageType": "跳转页",
+   "findings": [],
+   "decision": "专区内容并入模块文章，原网址保留自动跳转。",
+   "validation": [
+    "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/ai/study-map/pd.md",
+   "status": "verified",
+   "reviewedHash": "210f5814a188d517801feaea280225f60e333e7a25db64fe0e35d09120c771a3",
+   "pageType": "跳转页",
+   "findings": [],
+   "decision": "专区内容并入模块文章，原网址保留自动跳转。",
+   "validation": [
+    "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/ai/study-map/sched.md",
+   "status": "verified",
+   "reviewedHash": "1b1986e133bcc55694fa85987aa6a565e0932fa7fa31d7185875735546283228",
+   "pageType": "跳转页",
+   "findings": [],
+   "decision": "专区内容并入模块文章，原网址保留自动跳转。",
+   "validation": [
+    "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/ai/study-map/talk.md",
+   "status": "verified",
+   "reviewedHash": "43be28c5b601f814fb2016fe44e0525382814bf8103a79978e23aece70bd0061",
+   "pageType": "跳转页",
+   "findings": [],
+   "decision": "专区内容并入模块文章，原网址保留自动跳转。",
+   "validation": [
+    "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/ai/study-map/tts.md",
+   "status": "verified",
+   "reviewedHash": "e34d6d2c679bd61fda96252847d94a656ea8419fe8b29c9382920d749a9de955",
+   "pageType": "跳转页",
+   "findings": [],
+   "decision": "专区内容并入模块文章，原网址保留自动跳转。",
+   "validation": [
+    "2026-11-29 本地预览逐个打开 15 个旧网址，均跳到目标文章并显示正确标题。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/basic/acoustics/fourier.md",
+   "status": "verified",
+   "reviewedHash": "38a9b3afad0ecaa57aa85a3744ed7a35262cc13b0d4805782080122ae7f58672",
+   "pageType": "科普互动",
+   "findings": [],
+   "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
+   "validation": [
+    "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+    "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+    "改动未经独立复审或真实读者试读。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/FourierCircles.vue",
+    ".vitepress/theme/components/study/FourierWinding.vue",
+    ".vitepress/theme/components/study/FourierMixer.vue",
+    ".vitepress/theme/components/study/FourierSpectrogram.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue"
+   ]
+  },
+  {
+   "file": "docs/basic/acoustics/sound-fundamentals.md",
+   "status": "verified",
+   "reviewedHash": "69113852699f450d76bc21eab447eefb0d2e238a733a22f2c96891fcdf33947c",
+   "pageType": "采样与波形基础",
+   "findings": [],
+   "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
+   "validation": [
+    "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+    "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+    "改动未经独立复审或真实读者试读。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/basic/acoustics/speaker.md",
+   "status": "verified",
+   "reviewedHash": "22e69beedebb50f03448cc37ae6138fb06715abb97e54dcc0fe3163de57ad400",
+   "pageType": "原理讲解",
+   "findings": [],
+   "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
+   "validation": [
+    "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+    "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+    "改动未经独立复审或真实读者试读。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/stations/Spoof.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue"
+   ]
+  },
+  {
+   "file": "docs/basic/acoustics/speech-recognition.md",
+   "status": "verified",
+   "reviewedHash": "82a829fe00e8dfac7a33e9c3bbb714aa65d53a55b96eb1c71cc282be38cd5e71",
+   "pageType": "识别与解码边界",
+   "findings": [],
+   "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
+   "validation": [
+    "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+    "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+    "改动未经独立复审或真实读者试读。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/stations/Asr.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue"
+   ]
+  },
+  {
+   "file": "docs/basic/acoustics/speech-synthesis.md",
+   "status": "verified",
+   "reviewedHash": "d7e293f0d96552315029d708ebeff150da925231e81917acf5290f33702520d8",
+   "pageType": "语音生成机制",
+   "findings": [],
+   "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
+   "validation": [
+    "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+    "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+    "改动未经独立复审或真实读者试读。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/stations/Tts.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue"
+   ]
+  },
+  {
+   "file": "docs/basic/acoustics/vad/index.md",
+   "status": "verified",
+   "reviewedHash": "04b743909f42895946fc15686efa9f015e8a20b28b60f4d52dfea222c9e1009b",
+   "pageType": "VAD状态机制",
+   "findings": [],
+   "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
+   "validation": [
+    "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+    "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+    "改动未经独立复审或真实读者试读。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/stations/Front.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue"
+   ]
+  },
+  {
+   "file": "docs/basic/acoustics/voice-interaction.md",
+   "status": "verified",
+   "reviewedHash": "0630113e3e5a21546163c9241121b6735108cc0bce06676fc413f4a45bebb8c0",
+   "pageType": "语音交互状态与取消",
+   "findings": [],
+   "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
+   "validation": [
+    "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
+    "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
+    "改动未经独立复审或真实读者试读。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/stations/Talk.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue"
+   ]
+  }
+ ]
+}

@@ -20,7 +20,7 @@ function place(event) {
 
 <template>
   <figure ref="el" class="lab">
-    <p style="margin-top: 0">把一小段声音看成图上的一个点（白圈）。编码器只能从固定的几个选项里挑编号：<b>第一级挑个大概，后面每级补上剩下的差距</b>。</p>
+    <p style="margin-top: 0">白圈是要表示的目标，小圆圈是当前这一级可选的编号。</p>
     <div class="lab-bar"><button type="button" @click="playing = !playing">{{ playing ? '暂停' : '播放' }}</button><span>点图可以换目标位置</span></div>
     <div class="two">
       <svg viewBox="0 0 340 340" role="img" :aria-label="`用 ${stages} 级逼近目标，误差 ${steps.at(-1).error.toFixed(3)}`" style="cursor: crosshair" @click="place">

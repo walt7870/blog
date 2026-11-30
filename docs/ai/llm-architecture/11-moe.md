@@ -1,3 +1,20 @@
+<script setup>
+import Modern from '../../../.vitepress/theme/components/study/stations/Modern.vue'
+import QuickCheck from '../../../.vitepress/theme/components/study/QuickCheck.vue'
+const modernQuiz = [
+ {
+  "ask": "单张显卡部署、权重全部常驻显存时，8 个专家每次启用 2 个，显存里要放几个专家的权重？",
+  "options": [
+   "2 个",
+   "8 个"
+  ],
+  "answer": 1,
+  "hint": "下一个 token 可能找别的专家。",
+  "why": "任何专家都可能被选中，权重要随时可用。"
+ }
+]
+</script>
+
 # 11. 混合专家 MoE：总参数与激活参数
 
 前一部分拆解和实践都看到，现代 decoder-only 模型的每一层都是“注意力 + FFN”，Llama-3.1-8B 有七成参数在 FFN 里。想让模型知道得更多，最直接的办法是把 FFN 做大，可每个 token 都要经过完整的 FFN，参数翻倍，每个 token 的计算也跟着翻倍。资料助手如果换成一个 70B 的稠密模型，回答“年假怎么申请？”的每个字都要多花近 9 倍的计算。
@@ -50,6 +67,16 @@ sigmoid 门控（DeepSeek-V3、Kimi Linear）
 z 是路由器的原始分数，p 和 s 是两种换算后的分数。两种门控选出的专家一样，差别在分数的含义。softmax 把 4 个分数放在一起竞争，和为 1，一个专家分数高，其他专家就被压低；分数差 1，概率就差 e 倍，容易出现“一家独大”。sigmoid 让每个专家独立给出 0 到 1 之间的“合适程度”，专家数从 8 增加到 256 时，单个专家的分数也不会因为分母变大而被摊薄。归一化之后，两种方式都保证选中专家的权重之和固定（softmax 为 1，DeepSeek-V3 为 2.5），输出的数值尺度不随选中哪几个专家而大幅波动。
 
 top-k 里的 k 是 `config.json` 里的 `num_experts_per_tok`：Mixtral 是 2，DeepSeek-V3 和 Qwen3-235B-A22B 是 8，Qwen3.5-397B-A17B 是 10。k 越大，每个 token 的计算越多，组合也越灵活。
+
+上面手算的是一个 token。换一串 token 连续看：每次亮起哪几个专家，权重怎么分；再把 k 调大或调小。
+
+<Modern part="moe" />
+
+换一个 token，被选中的专家通常就换了。这解释了一个容易混淆的点：计算量按启用的专家算，而权重要按全部专家来准备。后面两节分别算这两笔账。
+
+::: details 看完图，自测一下
+<QuickCheck :questions="modernQuiz" />
+:::
 
 ## 总参数和激活参数怎样算
 

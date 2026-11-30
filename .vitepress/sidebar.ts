@@ -258,27 +258,6 @@ export const sidebar: DefaultTheme.Sidebar = {
           ],
         },
         {
-          text: '学习地图与动画',
-          collapsed: true,
-          items: [
-            { text: '大模型与语音学习地图', link: '/docs/ai/study-map/' },
-            { text: 'Transformer 怎样生成下一个字', link: '/docs/ai/study-map/backbone' },
-            { text: '注意力：每个词看向哪里', link: '/docs/ai/study-map/attention' },
-            { text: '混合专家与多模态', link: '/docs/ai/study-map/modern' },
-            { text: '读题与作答：Prefill 和 Decode', link: '/docs/ai/study-map/basic' },
-            { text: 'KV 缓存：算过的不再算', link: '/docs/ai/study-map/kv' },
-            { text: '调度：空位怎样不闲着', link: '/docs/ai/study-map/sched' },
-            { text: 'P/D 分离与请求路由', link: '/docs/ai/study-map/pd' },
-            { text: '推理引擎里发生了什么', link: '/docs/ai/study-map/engine' },
-            { text: '多卡并行怎么切', link: '/docs/ai/study-map/parallel' },
-            { text: '瓶颈在算力还是带宽', link: '/docs/ai/study-map/cluster' },
-            { text: '降噪与语音检测（VAD）', link: '/docs/ai/study-map/front' },
-            { text: '声音怎样变成文字', link: '/docs/ai/study-map/asr' },
-            { text: '语音合成与神经编解码', link: '/docs/ai/study-map/tts' },
-            { text: '实时对话与语音鉴伪', link: '/docs/ai/study-map/talk' },
-          ],
-        },
-        {
           text: '模型训练入门',
           collapsed: true,
           items: [

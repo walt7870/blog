@@ -1,5 +1,52 @@
 <script setup>
 import InferenceLab from '../../../.vitepress/theme/components/InferenceLab.vue'
+import Sched from '../../../.vitepress/theme/components/study/stations/Sched.vue'
+import QuickCheck from '../../../.vitepress/theme/components/study/QuickCheck.vue'
+const schedQuiz = [
+ {
+  "ask": "连续批处理节省时间主要靠什么？",
+  "options": [
+   "单个字算得更快",
+   "结束的请求立即让出位置"
+  ],
+  "answer": 1,
+  "hint": "比较两张图的空白。",
+  "why": "每轮重新组批。"
+ },
+ {
+  "ask": "每个请求的长度都一样时，两种方式差别大吗？",
+  "options": [
+   "很大",
+   "很小"
+  ],
+  "answer": 1,
+  "hint": "想象所有横条一样长。",
+  "why": "它们同时结束，整批等待也没有空位。"
+ }
+]
+import Engine from '../../../.vitepress/theme/components/study/stations/Engine.vue'
+const engineQuiz = [
+ {
+  "ask": "缓存为什么分成小块按需分配？",
+  "options": [
+   "减少预留和碎片浪费",
+   "让模型更准"
+  ],
+  "answer": 0,
+  "hint": "想想如果按最长长度预留会怎样。",
+  "why": "用多少拿多少，块不必连续。"
+ },
+ {
+  "ask": "缓存不够时，演示里被暂停的请求之后怎样？",
+  "options": [
+   "直接失败",
+   "回到队首，之后重新处理已有内容"
+  ],
+  "answer": 1,
+  "hint": "把块数调到最小看事件提示。",
+  "why": "这是重算式抢占；也有引擎采用换出到内存等做法。"
+ }
+]
 </script>
 
 # 09. 连续批处理与调度
@@ -28,11 +75,15 @@ import InferenceLab from '../../../.vitepress/theme/components/InferenceLab.vue'
 
 这样，短请求一结束，新请求下一步就能补进去，GPU 上的批始终保持满载。这个思路最早由 2022 年的 Orca 论文提出，叫“迭代级调度”（iteration-level scheduling），现在所有主流推理引擎都采用它。
 
-下面用两个工作位模拟：A 只需 2 步，B 需要 6 步。拖到最后，对比两条时间线：
+下面用同一组长短不一的请求同时跑两种排法。每一行是一个请求，色块表示它在那一轮被计算；盯住两张图里的空白。
 
-<InferenceLab mode="batch" />
+<Sched />
 
-两种方案完成的总工作量相同，连续批处理让新请求更早开始，灰色的空等格子少了很多。真实引擎的“工作位”不是固定的两个，批的大小每一步都可以变化，上限由显存和配置决定。
+两种排法完成的总工作量相同，差别全在空位能不能马上补上。请求长短差得越多，整批等待浪费得越多。图里每轮耗时相同，也没有计入显存限制；真实引擎的批大小每一步都可能变化。
+
+::: details 看完图，自测一下
+<QuickCheck :questions="schedQuiz" />
+:::
 
 ## 调度器每一步在想什么
 
@@ -100,6 +151,16 @@ while self.running and len(scheduled_seqs) < self.max_num_seqs:
 抢占偶尔发生是正常的，频繁发生说明配置和负载不匹配。引擎的监控指标里通常有抢占次数。常见的缓解办法是：降低同时运行的请求数上限，提高显存利用率，缩短允许的最大上下文，或者用 KV 量化（第 14 篇）让每个 token 占得更少。
 
 ![一个请求在调度器中的状态变化：等待、运行、被抢占后回到等待、完成或取消后释放](/ai/llm-inference/scheduler-states.svg)
+
+把抢占放进完整的调度循环里看：请求从排队进入运行，按需领取缓存块，做完归还。先用默认块数播放一遍，再把块数调到最小。
+
+<Engine />
+
+缓存够用时，调度只是不断补位；缓存不够时，后进来的请求被暂停、缓存被收回，之后要重新处理已有内容。所以显存紧张表现为部分请求变慢，不一定是报错。
+
+::: details 看完图，自测一下
+<QuickCheck :questions="engineQuiz" />
+:::
 
 ## 排队、优先级与回压
 

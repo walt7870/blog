@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "summary": {
     "pages": 829,
-    "bytes": 5983115,
+    "bytes": 5977439,
     "batches": 97,
     "scanned": 829,
     "reviewed": 829,
@@ -15,7 +15,7 @@
     "themeReviewed": true,
     "releaseReady": false
   },
-  "sharedHash": "9bc7869aae06c0c9951ff662fedd9c535f7ccd05e04c21b55e9dfd43b10698f8",
+  "sharedHash": "59e1d3302d16885488365063d0415eba74feb5866b8a3c36eb4435c97d394c51",
   "sharedInputs": [
     [
       ".vitepress/config.mts",
@@ -31,7 +31,7 @@
     ],
     [
       ".vitepress/sidebar.ts",
-      "c393688f37935df7db1ea662e98722f0e068698b0869d0ec67c6c28f6e5df690"
+      "2e1611220bc9bf67eb2e2d3531f0c549d98728c0c1cded8e8ee6791be93ed822"
     ],
     [
       ".vitepress/theme/components/AccumulationLab.vue",
@@ -111,11 +111,11 @@
     ],
     [
       ".vitepress/theme/components/InferenceIntuition.vue",
-      "3af0c886bbd31eb33925503217c4f850ca9f6c6ae1f2a0ab504b35caa0e28cea"
+      "c4434c7f7caf844f9814f01305c312874f1a6a637fa62fd660c7a968023a680b"
     ],
     [
       ".vitepress/theme/components/InferenceLab.vue",
-      "04a939bad9ad4118c26774a19ee9cf1d3f631af94b202858ef289fc3cc6ef13a"
+      "cb356e4906fd828adf9cd8875e0ed0bd18fb0c8669d37051d43b987e5211c2a1"
     ],
     [
       ".vitepress/theme/components/inferenceMath.mjs",
@@ -247,7 +247,7 @@
     ],
     [
       ".vitepress/theme/components/study/stations/Asr.vue",
-      "a317ca4784e96a77c7639b7b6a120e1ec0e1be4b4579613dcdfb25942bb72dda"
+      "d3372e5baff457f2f911ac44fc3e8228ffa8aa55ec5b3fed3ba25d07c920f2a6"
     ],
     [
       ".vitepress/theme/components/study/stations/Attention.vue",
@@ -279,7 +279,7 @@
     ],
     [
       ".vitepress/theme/components/study/stations/Modern.vue",
-      "64dd21130941d490bbabec508b1b803f82bbb68ea39661e8d6eb54aed4ce8451"
+      "22b9aa841718164745edf5baf8c9286e951f52287ffefc8be23939a3cd9a2a29"
     ],
     [
       ".vitepress/theme/components/study/stations/Parallel.vue",
@@ -295,7 +295,7 @@
     ],
     [
       ".vitepress/theme/components/study/stations/Spoof.vue",
-      "5681aa18c8eb5d67eb4285189cc19cb3a203467afa49fc8a869b0d69496e3641"
+      "429f896f081f02e5389dc1eb81f637ba99e95404c984bed745803a8524b5d8b3"
     ],
     [
       ".vitepress/theme/components/study/stations/Talk.vue",
@@ -303,15 +303,7 @@
     ],
     [
       ".vitepress/theme/components/study/stations/Tts.vue",
-      "df3aea4bfa574e9685e94c543e9870c3939f2fe832d0ae269a3922c3cd4798a1"
-    ],
-    [
-      ".vitepress/theme/components/study/StudyMap.vue",
-      "64f2b0342bb52e1084537c375f28b1dd69b655364432e6aa880af105eb6bb2f6"
-    ],
-    [
-      ".vitepress/theme/components/study/studyMapData.mjs",
-      "c48efff32d19260d4b28fa9ee91720610cdff61012c65ec7e606b07bc04a10b4"
+      "754bcc510203128f3e5af9d4409fc103a91ce5374d2ecff7a4e5101d33582f1b"
     ],
     [
       ".vitepress/theme/components/study/useTicker.mjs",
@@ -372,7 +364,7 @@
         "projects/eval-platform.md",
         "projects/feishu-workflow.md"
       ],
-      "bytes": 43016
+      "bytes": 43363
     },
     {
       "id": "B002",
@@ -751,7 +743,7 @@
         "docs/ai/llm-architecture/00-transformer.md",
         "docs/ai/llm-architecture/01-overview.md"
       ],
-      "bytes": 14188
+      "bytes": 14077
     },
     {
       "id": "B026",
@@ -769,7 +761,7 @@
         "docs/ai/llm-architecture/06-multi-head.md",
         "docs/ai/llm-architecture/06-residual-norm.md"
       ],
-      "bytes": 82976
+      "bytes": 85573
     },
     {
       "id": "B027",
@@ -786,7 +778,7 @@
         "docs/ai/llm-architecture/11-efficient-attention.md",
         "docs/ai/llm-architecture/11-moe.md"
       ],
-      "bytes": 93631
+      "bytes": 94614
     },
     {
       "id": "B028",
@@ -802,7 +794,7 @@
         "docs/ai/llm-architecture/15-llama.md",
         "docs/ai/llm-architecture/16-open-models.md"
       ],
-      "bytes": 77667
+      "bytes": 78460
     },
     {
       "id": "B029",
@@ -832,15 +824,15 @@
         "docs/ai/llm-inference/05-metrics.md",
         "docs/ai/llm-inference/06-gpu-roofline.md",
         "docs/ai/llm-inference/07-request-path.md",
-        "docs/ai/llm-inference/08-paged-attention.md",
-        "docs/ai/llm-inference/09-continuous-batching.md"
+        "docs/ai/llm-inference/08-paged-attention.md"
       ],
-      "bytes": 94605
+      "bytes": 89073
     },
     {
       "id": "B031",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/llm-inference/09-continuous-batching.md",
         "docs/ai/llm-inference/10-prefix-cache.md",
         "docs/ai/llm-inference/11-chunked-prefill.md",
         "docs/ai/llm-inference/12-attention-kernels.md",
@@ -848,30 +840,30 @@
         "docs/ai/llm-inference/14-quantization.md",
         "docs/ai/llm-inference/15-speculative-decoding.md",
         "docs/ai/llm-inference/16-distributed.md",
-        "docs/ai/llm-inference/17-pd-disaggregation.md",
-        "docs/ai/llm-inference/18-vllm-sglang.md"
+        "docs/ai/llm-inference/17-pd-disaggregation.md"
       ],
-      "bytes": 92470
+      "bytes": 95422
     },
     {
       "id": "B032",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/llm-inference/18-vllm-sglang.md",
         "docs/ai/llm-inference/19-speech-multimodal.md",
         "docs/ai/llm-inference/20-benchmark.md",
         "docs/ai/llm-inference/21-production.md",
         "docs/ai/llm-inference/22-edge.md",
         "docs/ai/llm-inference/index.md",
-        "docs/ai/llm-inference/vllm-quickstart.md",
-        "docs/ai/llm/concepts.md",
-        "docs/ai/llm/index.md"
+        "docs/ai/llm-inference/vllm-quickstart.md"
       ],
-      "bytes": 97124
+      "bytes": 92363
     },
     {
       "id": "B033",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/llm/concepts.md",
+        "docs/ai/llm/index.md",
         "docs/ai/llm/inference.md",
         "docs/ai/llm/rag-tools.md",
         "docs/ai/llm/sft.md",
@@ -879,54 +871,54 @@
         "docs/ai/mcp.md",
         "docs/ai/ml.md",
         "docs/ai/model-training/01-training-map.md",
-        "docs/ai/model-training/02-one-step.md",
-        "docs/ai/model-training/03-memory.md"
+        "docs/ai/model-training/02-one-step.md"
       ],
-      "bytes": 91353
+      "bytes": 93164
     },
     {
       "id": "B034",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/model-training/03-memory.md",
         "docs/ai/model-training/04-compute-scaling.md",
         "docs/ai/model-training/05-training-curves.md",
         "docs/ai/model-training/06-llm-data.md",
         "docs/ai/model-training/07-pretraining.md",
-        "docs/ai/model-training/08-distributed.md",
-        "docs/ai/model-training/09-sft.md"
+        "docs/ai/model-training/08-distributed.md"
       ],
-      "bytes": 93635
+      "bytes": 91161
     },
     {
       "id": "B035",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/model-training/09-sft.md",
         "docs/ai/model-training/10-lora-qlora.md",
         "docs/ai/model-training/11-preference.md",
         "docs/ai/model-training/12-rl-reasoning.md",
         "docs/ai/model-training/13-distill-merge.md",
-        "docs/ai/model-training/14-asr-training.md",
-        "docs/ai/model-training/15-asr-finetune.md"
+        "docs/ai/model-training/14-asr-training.md"
       ],
-      "bytes": 89089
+      "bytes": 90837
     },
     {
       "id": "B036",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/model-training/15-asr-finetune.md",
         "docs/ai/model-training/16-tts-training.md",
         "docs/ai/model-training/17-vision.md",
         "docs/ai/model-training/18-multimodal.md",
         "docs/ai/model-training/19-diffusion.md",
-        "docs/ai/model-training/20-embedding.md",
-        "docs/ai/model-training/21-evaluation.md"
+        "docs/ai/model-training/20-embedding.md"
       ],
-      "bytes": 92531
+      "bytes": 87180
     },
     {
       "id": "B037",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/model-training/21-evaluation.md",
         "docs/ai/model-training/22-engineering.md",
         "docs/ai/model-training/index.md",
         "docs/ai/model-training/lora-practice.md",
@@ -934,17 +926,17 @@
         "docs/ai/practice/index.md",
         "docs/ai/practice/long-running-agent.md",
         "docs/ai/practice/machine-learning-project.md",
-        "docs/ai/practice/vision-project.md",
-        "docs/ai/precision/01-number-storage.md",
-        "docs/ai/precision/02-floating-formats.md",
-        "docs/ai/precision/03-rounding-errors.md"
+        "docs/ai/practice/vision-project.md"
       ],
-      "bytes": 95579
+      "bytes": 99352
     },
     {
       "id": "B038",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/precision/01-number-storage.md",
+        "docs/ai/precision/02-floating-formats.md",
+        "docs/ai/precision/03-rounding-errors.md",
         "docs/ai/precision/04-mixed-precision.md",
         "docs/ai/precision/05-quantization.md",
         "docs/ai/precision/06-choosing-precision.md",
@@ -953,17 +945,17 @@
         "docs/ai/rsi/01-recursive-self-improvement.md",
         "docs/ai/rsi/index.md",
         "docs/ai/skill/claude-code-best-practices.md",
-        "docs/ai/skill/index.md",
-        "docs/ai/skill/recommendations.md",
-        "docs/ai/speech-engineering/architecture-and-workflow.md",
-        "docs/ai/speech-engineering/delivery-and-handoff.md"
+        "docs/ai/skill/index.md"
       ],
-      "bytes": 92271
+      "bytes": 89952
     },
     {
       "id": "B039",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/skill/recommendations.md",
+        "docs/ai/speech-engineering/architecture-and-workflow.md",
+        "docs/ai/speech-engineering/delivery-and-handoff.md",
         "docs/ai/speech-engineering/evidence-driven-validation.md",
         "docs/ai/speech-engineering/hotword-routing.md",
         "docs/ai/speech-engineering/incident-playbook.md",
@@ -972,17 +964,17 @@
         "docs/ai/speech-engineering/latency-and-finalization.md",
         "docs/ai/speech-engineering/performance-and-capacity.md",
         "docs/ai/speech-engineering/pipeline-boundaries.md",
-        "docs/ai/speech-engineering/release-and-collaboration.md",
-        "docs/ai/study-map/asr.md",
-        "docs/ai/study-map/attention.md",
-        "docs/ai/study-map/backbone.md"
+        "docs/ai/speech-engineering/release-and-collaboration.md"
       ],
-      "bytes": 58753
+      "bytes": 70428
     },
     {
       "id": "B040",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/study-map/asr.md",
+        "docs/ai/study-map/attention.md",
+        "docs/ai/study-map/backbone.md",
         "docs/ai/study-map/basic.md",
         "docs/ai/study-map/cluster.md",
         "docs/ai/study-map/engine.md",
@@ -991,17 +983,17 @@
         "docs/ai/study-map/kv.md",
         "docs/ai/study-map/modern.md",
         "docs/ai/study-map/parallel.md",
-        "docs/ai/study-map/pd.md",
-        "docs/ai/study-map/sched.md",
-        "docs/ai/study-map/talk.md",
-        "docs/ai/study-map/tts.md"
+        "docs/ai/study-map/pd.md"
       ],
-      "bytes": 23980
+      "bytes": 4685
     },
     {
       "id": "B041",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/study-map/sched.md",
+        "docs/ai/study-map/talk.md",
+        "docs/ai/study-map/tts.md",
         "docs/ai/vibe-coding/context-engineering.md",
         "docs/ai/vibe-coding/harness-engineering.md",
         "docs/ai/vibe-coding/index.md",
@@ -1012,7 +1004,7 @@
         "docs/ai/vibe-coding/tool-agent-engineering.md",
         "docs/ai/vibe-coding/vibe-coding.md"
       ],
-      "bytes": 64428
+      "bytes": 65587
     },
     {
       "id": "B042",
@@ -1047,7 +1039,7 @@
         "docs/basic/acoustics/npu-asr/measurement.md",
         "docs/basic/acoustics/npu-asr/operators.md"
       ],
-      "bytes": 88630
+      "bytes": 88663
     },
     {
       "id": "B044",
@@ -1064,7 +1056,7 @@
         "docs/basic/acoustics/speech-synthesis.md",
         "docs/basic/acoustics/structure.md"
       ],
-      "bytes": 90193
+      "bytes": 94147
     },
     {
       "id": "B045",
@@ -1075,7 +1067,7 @@
         "docs/basic/acoustics/voice-interaction.md",
         "docs/basic/acoustics/wake-word.md"
       ],
-      "bytes": 38948
+      "bytes": 41290
     },
     {
       "id": "B046",
@@ -1867,12 +1859,12 @@
   "pages": [
     {
       "file": "AGENTS.md",
-      "contentHash": "6da6dea1e3125bbf321a2ad49e34fb0c9ad60c3252e4c482da3420fba2202ad4",
-      "reviewHash": "07211b550368225ea2998ecb636698aff113993b6666c9e9e92eda97b95cce83",
+      "contentHash": "9030cca2705b68edcb2b59e9f70346cea9840eb7258d7f144bfd704e6d15803c",
+      "reviewHash": "53721a8212946988426ec9da7665c5e1f7d56c3d0ff16d396f1104181c52bd64",
       "dependencies": [],
-      "bytes": 25500,
-      "lines": 128,
-      "proseChars": 9931,
+      "bytes": 25847,
+      "lines": 130,
+      "proseChars": 10064,
       "headings": 9,
       "codeLines": 0,
       "visualCount": 0,
@@ -1886,17 +1878,17 @@
         },
         {
           "kind": "editorial-review",
-          "line": 55,
-          "detail": "需核对知识库口吻"
-        },
-        {
-          "kind": "editorial-review",
-          "line": 56,
-          "detail": "需核对知识库口吻"
-        },
-        {
-          "kind": "editorial-review",
           "line": 57,
+          "detail": "需核对知识库口吻"
+        },
+        {
+          "kind": "editorial-review",
+          "line": 58,
+          "detail": "需核对知识库口吻"
+        },
+        {
+          "kind": "editorial-review",
+          "line": 59,
           "detail": "需核对知识库口吻"
         }
       ]
@@ -4133,19 +4125,19 @@
     },
     {
       "file": "docs/ai/learning-path.md",
-      "contentHash": "9f198edc509f133ba568f09b73fec28bf4893e56c688a69ae2479a8c0c32546e",
-      "reviewHash": "315b8e9b2451037c1215adcbd45def9549903fde67a0030048ffcd7782915ef7",
+      "contentHash": "4bd4a8da9d53abce33dca828d605603cfd99114af647f824edd9d7390dbf5053",
+      "reviewHash": "8c0188c3a427ea2bb9bad74b8bfb155769629c44e75d6a217e5d175e26fa3929",
       "dependencies": [
         "public/ai/ai-learning-roadmap.svg"
       ],
-      "bytes": 8657,
-      "lines": 177,
-      "proseChars": 2490,
+      "bytes": 8546,
+      "lines": 175,
+      "proseChars": 2459,
       "headings": 12,
       "codeLines": 0,
       "visualCount": 1,
       "htmlComponents": false,
-      "localReferences": 43,
+      "localReferences": 42,
       "findings": []
     },
     {
@@ -4291,20 +4283,22 @@
     },
     {
       "file": "docs/ai/llm-architecture/03-overview.md",
-      "contentHash": "2f2c00f65741f8526573136ba0424e0c84a78e42b7ccb402f9fd97e5370e231c",
-      "reviewHash": "5f07fbb113b2035eb9902977152ce1c63925ba83f0666f562d67018d5ce2a329",
+      "contentHash": "f61338079b2e07095ab8a44cd0459885d4af0196ebc28ff2138af85337f12ab2",
+      "reviewHash": "38a47607f10b431261f971cddac84783aa08df0dbd13eeba39ee352eaa1f1bab",
       "dependencies": [
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/Backbone.vue",
         "public/ai/llm-architecture/overview-autoregressive.svg",
         "public/ai/llm-architecture/overview-dataflow.svg",
         "public/ai/llm-architecture/overview-param-share.svg"
       ],
-      "bytes": 12970,
-      "lines": 124,
-      "proseChars": 4831,
+      "bytes": 14319,
+      "lines": 163,
+      "proseChars": 5006,
       "headings": 8,
       "codeLines": 15,
       "visualCount": 3,
-      "htmlComponents": false,
+      "htmlComponents": true,
       "localReferences": 9,
       "findings": []
     },
@@ -4354,20 +4348,22 @@
     },
     {
       "file": "docs/ai/llm-architecture/05-attention.md",
-      "contentHash": "58faddb2d592ee61f7f4950750aaa29c5c730b98a0dbea8e7bb8600d872c3fa5",
-      "reviewHash": "ff6adc565463ebe3844afcfa5475a728447bc185f596dedbae6a2d472f2b501f",
+      "contentHash": "e4e2d21a91e61f530c0064de08579b33e387d2752d43c73912b5f49efa8d73f9",
+      "reviewHash": "4c9d380df3a0c213dcd2bc76995c30e3d63fe384dc9848e86fa3016bc889abf4",
       "dependencies": [
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/Attention.vue",
         "public/ai/llm-architecture/attention-mask-matrix.svg",
         "public/ai/llm-architecture/attention-qkv-example.svg",
         "public/ai/llm-architecture/attention-quadratic.svg"
       ],
-      "bytes": 15167,
-      "lines": 151,
-      "proseChars": 4946,
+      "bytes": 16415,
+      "lines": 189,
+      "proseChars": 5124,
       "headings": 9,
       "codeLines": 30,
       "visualCount": 3,
-      "htmlComponents": false,
+      "htmlComponents": true,
       "localReferences": 8,
       "findings": []
     },
@@ -4651,20 +4647,22 @@
     },
     {
       "file": "docs/ai/llm-architecture/11-moe.md",
-      "contentHash": "1b55a1072037f962cf50958fbed88d233040cd89f9313fe73b4e7812e76cdf30",
-      "reviewHash": "838ebc7dc516e3e5663360802f1a0e235ceca2c2ad15abaf81f6cc328b4e915d",
+      "contentHash": "e715a155770d197bfb5426d3fbc4ca4b5c75b1590046eef876adabd38f015ee5",
+      "reviewHash": "a07857e186178573bdbc766461b5c16bf211137e3e58204ae09a94777e7ccbb9",
       "dependencies": [
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/Modern.vue",
         "public/ai/llm-architecture/moe-capacity.svg",
         "public/ai/llm-architecture/moe-layer.svg",
         "public/ai/llm-architecture/moe-params.svg"
       ],
-      "bytes": 21026,
-      "lines": 195,
-      "proseChars": 7471,
+      "bytes": 22009,
+      "lines": 222,
+      "proseChars": 7621,
       "headings": 10,
       "codeLines": 50,
       "visualCount": 3,
-      "htmlComponents": false,
+      "htmlComponents": true,
       "localReferences": 9,
       "findings": []
     },
@@ -4760,21 +4758,23 @@
     },
     {
       "file": "docs/ai/llm-architecture/14-multimodal.md",
-      "contentHash": "52949fcbc4f555bc7c82a173de9f589af480227a9ce2d1be2c2b88c16704af15",
-      "reviewHash": "7d4d8942acbe5210fd41abe791e305f10ae99fc60f2c6004f2625affe8ab0f4e",
+      "contentHash": "252649f28007b42646e2128c1b034c2aebc4c1633d1b74b28f5c2604932241af",
+      "reviewHash": "5c719c1c9982e09c4ca664f20077e2a0fadcb8d3bce7795497f17ad9d08d5982",
       "dependencies": [
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/Modern.vue",
         "public/ai/llm-architecture/multimodal-fusion.svg",
         "public/ai/llm-architecture/multimodal-image-tokens.svg",
         "public/ai/llm-architecture/multimodal-mrope.svg",
         "public/ai/llm-architecture/multimodal-thinker-talker.svg"
       ],
-      "bytes": 20177,
-      "lines": 159,
-      "proseChars": 7770,
+      "bytes": 20970,
+      "lines": 187,
+      "proseChars": 7880,
       "headings": 11,
       "codeLines": 21,
       "visualCount": 4,
-      "htmlComponents": false,
+      "htmlComponents": true,
       "localReferences": 11,
       "findings": []
     },
@@ -5109,12 +5109,17 @@
     },
     {
       "file": "docs/ai/llm-inference/02-prefill-decode.md",
-      "contentHash": "d5d30ae9c13ee4f32ae944aa445888edc5e9a200f8488860aa282c8377d27ded",
-      "reviewHash": "e175e670df7afc06172efaa63791b3a20d6a115db913cf46b77f932cf23219f8",
-      "dependencies": [],
-      "bytes": 7035,
-      "lines": 90,
-      "proseChars": 2478,
+      "contentHash": "0b5859e8e4bd6d87b0d1043bb63111400c36c3eba16d32f0780b86d855b71b2f",
+      "reviewHash": "0b06cab04674fee1c18ad6415964f96940f6852b6fdeb637e657832086c695d3",
+      "dependencies": [
+        ".vitepress/theme/components/InferenceFigure.vue",
+        ".vitepress/theme/components/InferenceLab.vue",
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/Basic.vue"
+      ],
+      "bytes": 8350,
+      "lines": 124,
+      "proseChars": 2624,
       "headings": 6,
       "codeLines": 2,
       "visualCount": 0,
@@ -5124,15 +5129,19 @@
     },
     {
       "file": "docs/ai/llm-inference/03-kv-cache.md",
-      "contentHash": "d881cfd2f63ccb2b33b91d00e5f58cdf434500967b486475891876536e6171bd",
-      "reviewHash": "d7c2d59da7ddf2ebc8001ad80659407cd9e24c4c22d8dae9090aef255584dde6",
+      "contentHash": "0fa574620fe3867a82d8f29ea455ee296f11a9bb562ee4b9cf5eff56cfaad9c8",
+      "reviewHash": "0dae9edd1f597b5ef1d4707703490a6ab2c9160984e7fe386ce12fa8d52d9bbe",
       "dependencies": [
+        ".vitepress/theme/components/InferenceFigure.vue",
+        ".vitepress/theme/components/InferenceIntuition.vue",
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/KvCache.vue",
         "public/ai/llm-inference/kv-lifecycle.svg",
         "public/ai/llm-inference/kv-recompute.svg"
       ],
-      "bytes": 10078,
-      "lines": 108,
-      "proseChars": 3630,
+      "bytes": 11279,
+      "lines": 138,
+      "proseChars": 3781,
       "headings": 8,
       "codeLines": 1,
       "visualCount": 2,
@@ -5177,15 +5186,19 @@
     },
     {
       "file": "docs/ai/llm-inference/06-gpu-roofline.md",
-      "contentHash": "052312a882751eb15ae7cc35b119e430dfce6f5a09472eaadb821f5857675453",
-      "reviewHash": "d57ea62f12952ba14fde224f091526ce464a189f10e2e8a580e38a7d870ad1de",
+      "contentHash": "36c7779240c99705d1e244cbbfed1a3659aec897edc8254761a619221bc24041",
+      "reviewHash": "ce08225d5f861cb7e75bae2e11178fc13e8eca144eda7786a2a3910bfe67ad9b",
       "dependencies": [
+        ".vitepress/theme/components/InferenceFigure.vue",
+        ".vitepress/theme/components/InferenceLab.vue",
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/Cluster.vue",
         "public/ai/llm-inference/gpu-anatomy.svg",
         "public/ai/llm-inference/roofline.svg"
       ],
-      "bytes": 10256,
-      "lines": 141,
-      "proseChars": 3479,
+      "bytes": 11520,
+      "lines": 175,
+      "proseChars": 3663,
       "headings": 9,
       "codeLines": 11,
       "visualCount": 2,
@@ -5230,15 +5243,19 @@
     },
     {
       "file": "docs/ai/llm-inference/09-continuous-batching.md",
-      "contentHash": "167c320fd6e19166f34099600e5a9fa2a70b81c8aae9b9190c0e1a6e4c8c3199",
-      "reviewHash": "3eb6c728438f653cce7f1cd1e0dd6d13e743bf87dc27008acb466eba297d3de8",
+      "contentHash": "b54d190bb6e4b143a50e5e63e808ce0897a3149c6420f3937ad8e0f0c66a62c5",
+      "reviewHash": "db21c450757a259a062917fffeaa85e9ea713f163f2ca35833583f408f29c00b",
       "dependencies": [
+        ".vitepress/theme/components/InferenceLab.vue",
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/Engine.vue",
+        ".vitepress/theme/components/study/stations/Sched.vue",
         "public/ai/llm-inference/batching-timeline.svg",
         "public/ai/llm-inference/scheduler-states.svg"
       ],
-      "bytes": 9312,
-      "lines": 122,
-      "proseChars": 3131,
+      "bytes": 11279,
+      "lines": 183,
+      "proseChars": 3319,
       "headings": 8,
       "codeLines": 13,
       "visualCount": 2,
@@ -5354,36 +5371,40 @@
     },
     {
       "file": "docs/ai/llm-inference/16-distributed.md",
-      "contentHash": "023f6e4aaa33c5b404dc55497e1e7f8a685fba4ca97819857bf14a191443aca1",
-      "reviewHash": "95296c01bd2dda9c789f42ac2c7161641ac796d2012eeaa6fa98ac68875f5c2f",
+      "contentHash": "e4b850615d40579a628476ba7f93a8feac1b410d7da8ada8e0a1b85d853f3e1a",
+      "reviewHash": "bccd37c25db95aadeec19583a3903797da4aec2aa9720b4433e5b9a0f176dcc8",
       "dependencies": [
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/Parallel.vue",
         "public/ai/inference-series/scaling-choices.svg",
         "public/ai/llm-inference/tensor-parallel.svg"
       ],
-      "bytes": 10013,
-      "lines": 111,
-      "proseChars": 3735,
+      "bytes": 11244,
+      "lines": 148,
+      "proseChars": 3881,
       "headings": 9,
       "codeLines": 2,
       "visualCount": 2,
-      "htmlComponents": false,
+      "htmlComponents": true,
       "localReferences": 3,
       "findings": []
     },
     {
       "file": "docs/ai/llm-inference/17-pd-disaggregation.md",
-      "contentHash": "464b6e90453a805a693a7cb2186af0d9a16c041a612a626331c781b914415799",
-      "reviewHash": "2ad4af73b1500f5d87514e4a27954ef31eac26501ffad61d2bff4204d8fecf9a",
+      "contentHash": "48f428c69d95594e929f56529f011bbd7d3a42ef7958d7cea9ef7ab341bd7829",
+      "reviewHash": "18ca388559b032335ede13c1cfa33efecca35e5d6cba04d7ca1dcdab6a73bdfc",
       "dependencies": [
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/PdRoute.vue",
         "public/ai/inference-series/pd-deployment.svg"
       ],
-      "bytes": 8193,
-      "lines": 109,
-      "proseChars": 3267,
+      "bytes": 9442,
+      "lines": 146,
+      "proseChars": 3436,
       "headings": 8,
       "codeLines": 3,
       "visualCount": 1,
-      "htmlComponents": false,
+      "htmlComponents": true,
       "localReferences": 2,
       "findings": []
     },
@@ -6660,23 +6681,23 @@
     },
     {
       "file": "docs/ai/study-map/asr.md",
-      "contentHash": "1a5c64d32cddcb1121f4667a3af8a24e3eda50f52f3326874c54be88aef71c46",
-      "reviewHash": "4c32d4f46c05c21a8d445292c07a04c8638e34c74cd87f51ff01f229c13a7b77",
-      "dependencies": [
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/Asr.vue"
-      ],
-      "bytes": 2039,
-      "lines": 58,
-      "proseChars": 295,
-      "headings": 4,
+      "contentHash": "b1089e0cfbf91c8b9e6ca6cd451234fe9fa1ff476247f05a06fd0d08c86a787f",
+      "reviewHash": "b2328fb1fe969c715a50b7a392c7f89ddb5909a7236003a8ded25b9251e8ae7a",
+      "dependencies": [],
+      "bytes": 387,
+      "lines": 14,
+      "proseChars": 44,
+      "headings": 1,
       "codeLines": 0,
       "visualCount": 0,
-      "htmlComponents": true,
-      "localReferences": 6,
+      "htmlComponents": false,
+      "localReferences": 1,
       "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -6686,23 +6707,23 @@
     },
     {
       "file": "docs/ai/study-map/attention.md",
-      "contentHash": "d71d576eb0cc3d2d67474586ca3fa9a0b9ab87c47d7a296b9d0ae1096a4a4501",
-      "reviewHash": "195e77dfdfb9f0e1aeeb624d62b3a106034c169a62b35c3478dd3ea8c20a521d",
-      "dependencies": [
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/Attention.vue"
-      ],
-      "bytes": 2425,
-      "lines": 60,
-      "proseChars": 439,
-      "headings": 4,
+      "contentHash": "1176d9c6e84240d8d3673bd620c35c0d6d73d6fbbf68f57f1bf9c51355487f53",
+      "reviewHash": "de53e29ffd44e2f9ffb5446a6cae79c33cdae8000ec9d2ec298211fbe2ec1399",
+      "dependencies": [],
+      "bytes": 402,
+      "lines": 14,
+      "proseChars": 57,
+      "headings": 1,
       "codeLines": 0,
       "visualCount": 0,
-      "htmlComponents": true,
-      "localReferences": 7,
+      "htmlComponents": false,
+      "localReferences": 1,
       "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -6712,24 +6733,23 @@
     },
     {
       "file": "docs/ai/study-map/backbone.md",
-      "contentHash": "c696a001b2667deb75fedddf805e2980553953cfbadc5f66720d1c4d8ed929b9",
-      "reviewHash": "68c5bf52a4cce22c15451ccb94aaa00ee6000908b50a4034f315d9414966bc4b",
-      "dependencies": [
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/Backbone.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ],
-      "bytes": 2241,
-      "lines": 61,
-      "proseChars": 314,
-      "headings": 4,
+      "contentHash": "9372f6ffd05714c71d6ab85f82d23b10c66dd2050912a642a1a3ab273886758d",
+      "reviewHash": "dfce63dc6f635e35e21328a2431d9c209fd1b670ddeb11dade235ce57981d20f",
+      "dependencies": [],
+      "bytes": 396,
+      "lines": 14,
+      "proseChars": 55,
+      "headings": 1,
       "codeLines": 0,
       "visualCount": 0,
-      "htmlComponents": true,
-      "localReferences": 7,
+      "htmlComponents": false,
+      "localReferences": 1,
       "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -6739,24 +6759,23 @@
     },
     {
       "file": "docs/ai/study-map/basic.md",
-      "contentHash": "a81c693a4a432fbbf811d6e8d888e3470a55b4b6f0dfccadd4f8a398fdc65338",
-      "reviewHash": "c07b2322ea70ccc4140665a5fcc745bd08f983d7b56c8ab235a425688eb15fd8",
-      "dependencies": [
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/Basic.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ],
-      "bytes": 2173,
-      "lines": 58,
-      "proseChars": 316,
-      "headings": 4,
+      "contentHash": "1062b08e4d33148a148486dbf18cce3ba665f3a93969c16bc11746679863fb9e",
+      "reviewHash": "047d1f46e598cd204675f8c7ee6e8025097058865e00c4e6fcda0919ee197c04",
+      "dependencies": [],
+      "bytes": 399,
+      "lines": 14,
+      "proseChars": 60,
+      "headings": 1,
       "codeLines": 0,
       "visualCount": 0,
-      "htmlComponents": true,
-      "localReferences": 6,
+      "htmlComponents": false,
+      "localReferences": 1,
       "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -6766,24 +6785,23 @@
     },
     {
       "file": "docs/ai/study-map/cluster.md",
-      "contentHash": "a5a013926e1952e78e90bcf30eb0cd7b604f3a8ee48a29df016bc4e4c32a94ee",
-      "reviewHash": "5266aa2ad7e6f2de81c061f9289d6e86642b76db70e4fac8a48ae9fbe6039c6f",
-      "dependencies": [
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/Cluster.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ],
-      "bytes": 2538,
-      "lines": 59,
-      "proseChars": 451,
-      "headings": 4,
+      "contentHash": "301d8971354622c7457fceb1abf3726c33ab709c6758be27140c1cd3cf85ef0d",
+      "reviewHash": "94253442f98cc9cd050170de8b81f8e621333471afbd9cada59a4080c63426ae",
+      "dependencies": [],
+      "bytes": 409,
+      "lines": 14,
+      "proseChars": 68,
+      "headings": 1,
       "codeLines": 0,
       "visualCount": 0,
-      "htmlComponents": true,
-      "localReferences": 7,
+      "htmlComponents": false,
+      "localReferences": 1,
       "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -6793,24 +6811,23 @@
     },
     {
       "file": "docs/ai/study-map/engine.md",
-      "contentHash": "1754536419e70e8da378eed393639ed0b94b74902fbd7591666368d63da5da3d",
-      "reviewHash": "e3a7b6e14a09d3f6ae44e92d340711f705553de2cc87d55d9df8bf9385d442a1",
-      "dependencies": [
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/Engine.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ],
-      "bytes": 2037,
-      "lines": 57,
-      "proseChars": 281,
-      "headings": 4,
+      "contentHash": "8579f1f496ed870b1f5ed23899987dfb4123bd74671cf1e157598ae75bb6e24a",
+      "reviewHash": "1b1986e133bcc55694fa85987aa6a565e0932fa7fa31d7185875735546283228",
+      "dependencies": [],
+      "bytes": 397,
+      "lines": 14,
+      "proseChars": 46,
+      "headings": 1,
       "codeLines": 0,
       "visualCount": 0,
-      "htmlComponents": true,
-      "localReferences": 5,
+      "htmlComponents": false,
+      "localReferences": 1,
       "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -6820,24 +6837,23 @@
     },
     {
       "file": "docs/ai/study-map/front.md",
-      "contentHash": "c5d3d770bd0202e41ba938eea01fdfcbf33c2b5552712434da1a3af93158f224",
-      "reviewHash": "a4c8dd4838b22fbbc76b7399e1655b2a54edfdb4804702426849ad37d96f5b48",
-      "dependencies": [
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/Front.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ],
-      "bytes": 2224,
-      "lines": 56,
-      "proseChars": 331,
-      "headings": 4,
+      "contentHash": "1fed46f57d27cd29dbce23af610eb7fea141492d709506f5d0811fcdac15fd7a",
+      "reviewHash": "9778ff7ef810e52635278c93c0f728098b7bec31fa1c6c5ae4c09181b5cdcecd",
+      "dependencies": [],
+      "bytes": 363,
+      "lines": 14,
+      "proseChars": 48,
+      "headings": 1,
       "codeLines": 0,
       "visualCount": 0,
-      "htmlComponents": true,
-      "localReferences": 4,
+      "htmlComponents": false,
+      "localReferences": 1,
       "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -6847,22 +6863,23 @@
     },
     {
       "file": "docs/ai/study-map/index.md",
-      "contentHash": "86f191d889c7361e0c806a7c177ed7aa886b2942b04c4604e5ce9e74e8407be9",
-      "reviewHash": "3443ecd671f56cec48569f5fe1d166c1ba0504ca8aca58e8d7f8bcf2c81c82ff",
-      "dependencies": [
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/StudyMap.vue",
-        ".vitepress/theme/components/study/studyMapData.mjs"
-      ],
-      "bytes": 854,
-      "lines": 20,
-      "proseChars": 138,
+      "contentHash": "9b4ee370be8f5ca6d430d98a067cc6ec4fc23bd5eb84540d1469590c82083d73",
+      "reviewHash": "6a5ce2270da4e4dc5c4598b8810205e8dc50a5fafae241c13c862516dbf77bfd",
+      "dependencies": [],
+      "bytes": 347,
+      "lines": 14,
+      "proseChars": 44,
       "headings": 1,
       "codeLines": 0,
       "visualCount": 0,
-      "htmlComponents": true,
+      "htmlComponents": false,
       "localReferences": 1,
       "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -6872,24 +6889,23 @@
     },
     {
       "file": "docs/ai/study-map/kv.md",
-      "contentHash": "3f95bb8031d26a9ab3df781bcedf4ef024387b4398a79451e3b82bd7d729a9d8",
-      "reviewHash": "f7220113bb0552877a27ada9da7c2555ebf7e9e9866f296ab96eb3dfd24b9ad2",
-      "dependencies": [
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/KvCache.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ],
-      "bytes": 2166,
-      "lines": 58,
-      "proseChars": 344,
-      "headings": 4,
+      "contentHash": "ea31564a868bbb4467b4b755746181f4f0f56dcb20043e9fa5150e1ec22a18e7",
+      "reviewHash": "d95d6b7e1ee397395478f12480824d5e1c6d9503640473a2b2e92c5d313e7c7c",
+      "dependencies": [],
+      "bytes": 380,
+      "lines": 14,
+      "proseChars": 53,
+      "headings": 1,
       "codeLines": 0,
       "visualCount": 0,
-      "htmlComponents": true,
-      "localReferences": 6,
+      "htmlComponents": false,
+      "localReferences": 1,
       "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -6899,24 +6915,23 @@
     },
     {
       "file": "docs/ai/study-map/modern.md",
-      "contentHash": "bfffe798a700606e2e028c2cb1fdd5805ad93066f18a8b0a46edd4f2b9fa3ddc",
-      "reviewHash": "c5897a9a0fe7b43854fd374d3907a41ebfc8e9472736b2dbce433e19cf344aa9",
-      "dependencies": [
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/Modern.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ],
-      "bytes": 2079,
-      "lines": 58,
-      "proseChars": 323,
-      "headings": 4,
+      "contentHash": "c2c49e6ac43f3e94309cbeb78eb673333a9764140fcd99e919bf085cca079acf",
+      "reviewHash": "d8bb725366e206e36ded53da687965f7bd09c04468d15ba98f847887e020b2a6",
+      "dependencies": [],
+      "bytes": 390,
+      "lines": 14,
+      "proseChars": 55,
+      "headings": 1,
       "codeLines": 0,
       "visualCount": 0,
-      "htmlComponents": true,
-      "localReferences": 5,
+      "htmlComponents": false,
+      "localReferences": 1,
       "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -6926,22 +6941,23 @@
     },
     {
       "file": "docs/ai/study-map/parallel.md",
-      "contentHash": "a5217ed21e8c6152e154f45a7c68d54b375e2818c1786454e400ff050c1b47e4",
-      "reviewHash": "17d3fac178529b1ca23c0bd21f48d48c3d1ddcc15525fd1ed4db1bd7216a271f",
-      "dependencies": [
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/stations/Parallel.vue"
-      ],
-      "bytes": 1803,
-      "lines": 56,
-      "proseChars": 226,
-      "headings": 4,
+      "contentHash": "06a88fcffefd08de09880d8bed9f69dd50234f99de738b3fc67d962d93533fdf",
+      "reviewHash": "7cd8ba57291f0894577e9143371e2a9c4565e90e894e930ec30593aefd27e8b0",
+      "dependencies": [],
+      "bytes": 394,
+      "lines": 14,
+      "proseChars": 57,
+      "headings": 1,
       "codeLines": 0,
       "visualCount": 0,
-      "htmlComponents": true,
-      "localReferences": 4,
+      "htmlComponents": false,
+      "localReferences": 1,
       "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -6951,24 +6967,23 @@
     },
     {
       "file": "docs/ai/study-map/pd.md",
-      "contentHash": "86b712b62203505eddf6f427adc40a71bc4acf597b315bef079906dcc9c5aba7",
-      "reviewHash": "4e7ec461a802addc0c749ee8c8503d4461e45449d25ef8702d79545939bedfaf",
-      "dependencies": [
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/PdRoute.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ],
-      "bytes": 1912,
-      "lines": 55,
-      "proseChars": 282,
-      "headings": 4,
+      "contentHash": "e0eb9663ad03fe939e27b05359957ccecc1b5c4a2acc87a05384dd513e43f6cf",
+      "reviewHash": "210f5814a188d517801feaea280225f60e333e7a25db64fe0e35d09120c771a3",
+      "dependencies": [],
+      "bytes": 421,
+      "lines": 14,
+      "proseChars": 58,
+      "headings": 1,
       "codeLines": 0,
       "visualCount": 0,
-      "htmlComponents": true,
-      "localReferences": 3,
+      "htmlComponents": false,
+      "localReferences": 1,
       "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -6978,24 +6993,23 @@
     },
     {
       "file": "docs/ai/study-map/sched.md",
-      "contentHash": "43ad4d6fc847b3c8058a589cea1c8dc50e6bb907889f7874b6c11e780ba3fed6",
-      "reviewHash": "6c846e148c96f52bf1072682537a2d91ae2342fa6ad59a7cfb1ce1806d07b07e",
-      "dependencies": [
-        ".vitepress/theme/components/inferenceMath.mjs",
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/stations/Sched.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ],
-      "bytes": 2011,
-      "lines": 58,
-      "proseChars": 277,
-      "headings": 4,
+      "contentHash": "8579f1f496ed870b1f5ed23899987dfb4123bd74671cf1e157598ae75bb6e24a",
+      "reviewHash": "1b1986e133bcc55694fa85987aa6a565e0932fa7fa31d7185875735546283228",
+      "dependencies": [],
+      "bytes": 397,
+      "lines": 14,
+      "proseChars": 46,
+      "headings": 1,
       "codeLines": 0,
       "visualCount": 0,
-      "htmlComponents": true,
-      "localReferences": 6,
+      "htmlComponents": false,
+      "localReferences": 1,
       "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -7005,25 +7019,23 @@
     },
     {
       "file": "docs/ai/study-map/talk.md",
-      "contentHash": "edec8400ed59d1fc6bc7322d703840839d8b8a76075dabada8f174c57a3243e5",
-      "reviewHash": "ae1590f4fb45837e43238fae103007aa44140f0b353cf4f9008456d8c3c656ab",
-      "dependencies": [
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/Spoof.vue",
-        ".vitepress/theme/components/study/stations/Talk.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ],
-      "bytes": 2243,
-      "lines": 63,
-      "proseChars": 333,
-      "headings": 5,
+      "contentHash": "cc3f55a5340dc203d194c15043f0f1af050c36cc62d3ff7ef149730ff9732bdc",
+      "reviewHash": "43be28c5b601f814fb2016fe44e0525382814bf8103a79978e23aece70bd0061",
+      "dependencies": [],
+      "bytes": 385,
+      "lines": 14,
+      "proseChars": 44,
+      "headings": 1,
       "codeLines": 0,
       "visualCount": 0,
-      "htmlComponents": true,
-      "localReferences": 3,
+      "htmlComponents": false,
+      "localReferences": 1,
       "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -7033,24 +7045,23 @@
     },
     {
       "file": "docs/ai/study-map/tts.md",
-      "contentHash": "f5350cd96750b9c46425780694a35ea8507cd5791e46ea0b193e25a776b386d0",
-      "reviewHash": "fd058d6109b0d57107a6cca8dd4e78100cd33600e5627899ba61fd65a422b700",
-      "dependencies": [
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/stationModel.mjs",
-        ".vitepress/theme/components/study/stations/Tts.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
-      ],
-      "bytes": 1940,
-      "lines": 58,
-      "proseChars": 291,
-      "headings": 4,
+      "contentHash": "8a946190eb49f2a1a6ec2a4a4805cdd7144566c98cd92d9e6b84d9e9a42266df",
+      "reviewHash": "e34d6d2c679bd61fda96252847d94a656ea8419fe8b29c9382920d749a9de955",
+      "dependencies": [],
+      "bytes": 377,
+      "lines": 14,
+      "proseChars": 42,
+      "headings": 1,
       "codeLines": 0,
       "visualCount": 0,
-      "htmlComponents": true,
-      "localReferences": 4,
+      "htmlComponents": false,
+      "localReferences": 1,
       "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -7452,21 +7463,18 @@
     },
     {
       "file": "docs/basic/acoustics/fourier.md",
-      "contentHash": "e522bac1ed42a57ff0cf330a19bcf5acedf2d7afbd008af746a0a9d75b81f3be",
-      "reviewHash": "555d4acbdef50a46274fffa403a08b4f5d0496e63f56b626dd26ef41e95922ab",
+      "contentHash": "8a2f9aa8813c21b9e2c749300821634876e32198d77ec436531e3a65dfd561b1",
+      "reviewHash": "38a9b3afad0ecaa57aa85a3744ed7a35262cc13b0d4805782080122ae7f58672",
       "dependencies": [
         ".vitepress/theme/components/study/FourierCircles.vue",
         ".vitepress/theme/components/study/FourierMixer.vue",
-        ".vitepress/theme/components/study/fourierModel.mjs",
         ".vitepress/theme/components/study/FourierSpectrogram.vue",
         ".vitepress/theme/components/study/FourierWinding.vue",
-        ".vitepress/theme/components/study/lab.css",
-        ".vitepress/theme/components/study/QuickCheck.vue",
-        ".vitepress/theme/components/study/useTicker.mjs"
+        ".vitepress/theme/components/study/QuickCheck.vue"
       ],
-      "bytes": 6939,
+      "bytes": 6972,
       "lines": 103,
-      "proseChars": 1347,
+      "proseChars": 1358,
       "headings": 7,
       "codeLines": 1,
       "visualCount": 0,
@@ -7665,69 +7673,75 @@
     },
     {
       "file": "docs/basic/acoustics/sound-fundamentals.md",
-      "contentHash": "a43281c43a913f3dfaa57b62c643187dca15f50f8ce7746331e2f1e8f7167a2f",
-      "reviewHash": "244001c61cd3cbc6c9074fa394b8954be9294c8b213552c7e698ddfdc126abec",
+      "contentHash": "958d97ec5a08dd597aa5869cc88221960802846a35377c91b6d7942e3ddeb1f8",
+      "reviewHash": "69113852699f450d76bc21eab447eefb0d2e238a733a22f2c96891fcdf33947c",
       "dependencies": [
         "public/acoustics/wave-sampling.svg"
       ],
-      "bytes": 6808,
-      "lines": 123,
-      "proseChars": 2239,
+      "bytes": 6985,
+      "lines": 125,
+      "proseChars": 2292,
       "headings": 10,
       "codeLines": 0,
       "visualCount": 1,
       "htmlComponents": false,
-      "localReferences": 2,
+      "localReferences": 3,
       "findings": []
     },
     {
       "file": "docs/basic/acoustics/speaker.md",
-      "contentHash": "bcdda70d2aa31c57bc1a9d8333a3b2310362e4a83e30090bfea0e828a8fc3454",
-      "reviewHash": "a7f087cab0d20eda6e9ee5da0a9d34d3e6b6b24e1385ff630105bf454776fc9b",
+      "contentHash": "416b1a884cedabc3114399abcf7993c3f4b8179c2018bc216575491c15eeb975",
+      "reviewHash": "22e69beedebb50f03448cc37ae6138fb06715abb97e54dcc0fe3163de57ad400",
       "dependencies": [
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/Spoof.vue",
         "public/acoustics/speaker-tasks.svg"
       ],
-      "bytes": 9845,
-      "lines": 129,
-      "proseChars": 3494,
-      "headings": 12,
+      "bytes": 10990,
+      "lines": 158,
+      "proseChars": 3708,
+      "headings": 13,
       "codeLines": 1,
       "visualCount": 1,
-      "htmlComponents": false,
+      "htmlComponents": true,
       "localReferences": 5,
       "findings": []
     },
     {
       "file": "docs/basic/acoustics/speech-recognition.md",
-      "contentHash": "de8a9366f717ae34cd9220c4280f4b980e7ab7b6fc3d34c4be8f7f2da9c0b8c1",
-      "reviewHash": "a212b28e805c96f8d72f6074dca42aa3f45d1123a04e8794276435673906c705",
+      "contentHash": "56abbecea90a3ccd23e62a0bb4869c3ce4ad8984900cfc8af57ef4f2d1707499",
+      "reviewHash": "82a829fe00e8dfac7a33e9c3bbb714aa65d53a55b96eb1c71cc282be38cd5e71",
       "dependencies": [
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/Asr.vue",
         "public/acoustics/asr-decoding.svg"
       ],
-      "bytes": 7749,
-      "lines": 147,
-      "proseChars": 2397,
-      "headings": 13,
+      "bytes": 9141,
+      "lines": 187,
+      "proseChars": 2631,
+      "headings": 14,
       "codeLines": 0,
       "visualCount": 1,
-      "htmlComponents": false,
+      "htmlComponents": true,
       "localReferences": 7,
       "findings": []
     },
     {
       "file": "docs/basic/acoustics/speech-synthesis.md",
-      "contentHash": "2f54e07442252ee021d03f0a3da36e11dc8d9e5ba96492fd5eee5ffe12f1fee5",
-      "reviewHash": "ee0bf6dd30a6e3d0c5a7ee69c3d50d3e432b6012179f865aeef70ecfc3ba48f5",
+      "contentHash": "5b5e6db5beb0c718cfced06e615a85f0c8f2aaac19146adab3ed366c77a4d870",
+      "reviewHash": "d7e293f0d96552315029d708ebeff150da925231e81917acf5290f33702520d8",
       "dependencies": [
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/Tts.vue",
         "public/acoustics/tts-acoustic-vocoder.svg"
       ],
-      "bytes": 10627,
-      "lines": 187,
-      "proseChars": 3748,
-      "headings": 13,
+      "bytes": 11867,
+      "lines": 226,
+      "proseChars": 3939,
+      "headings": 14,
       "codeLines": 0,
       "visualCount": 1,
-      "htmlComponents": false,
+      "htmlComponents": true,
       "localReferences": 4,
       "findings": []
     },
@@ -7750,18 +7764,20 @@
     },
     {
       "file": "docs/basic/acoustics/vad/index.md",
-      "contentHash": "f99da3df4a4f14ec9cce288c7d87ed099372a1c8607ae2bd15008ac801118c0b",
-      "reviewHash": "c76b0c1391c760bd9f6a2a0375555fd746cd693806ab824072f1de9e32020652",
+      "contentHash": "01f8f9283a1d55bde4c64ae4e9283e139395256732c5a3d4e54a34a6efffe5cc",
+      "reviewHash": "04b743909f42895946fc15686efa9f015e8a20b28b60f4d52dfea222c9e1009b",
       "dependencies": [
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/Front.vue",
         "public/acoustics/vad-state-flow.svg"
       ],
-      "bytes": 10660,
-      "lines": 157,
-      "proseChars": 3477,
+      "bytes": 12105,
+      "lines": 194,
+      "proseChars": 3669,
       "headings": 13,
       "codeLines": 11,
       "visualCount": 1,
-      "htmlComponents": false,
+      "htmlComponents": true,
       "localReferences": 5,
       "findings": []
     },
@@ -7784,18 +7800,20 @@
     },
     {
       "file": "docs/basic/acoustics/voice-interaction.md",
-      "contentHash": "b9a98a1e5fae5f962c8fc69c9898b7666794f19a33391e7b5f57665c102edc41",
-      "reviewHash": "19e8d08b5c646581473fdd276481f1e5633a358e4727e50443e951f71ec840e5",
+      "contentHash": "98e141770672a0364c2210abf40cca260c5edd055196033b896db9f97bfd8b68",
+      "reviewHash": "0630113e3e5a21546163c9241121b6735108cc0bce06676fc413f4a45bebb8c0",
       "dependencies": [
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/Talk.vue",
         "public/acoustics/speech-pipeline.svg"
       ],
-      "bytes": 10037,
-      "lines": 174,
-      "proseChars": 3459,
+      "bytes": 10934,
+      "lines": 201,
+      "proseChars": 3584,
       "headings": 12,
       "codeLines": 0,
       "visualCount": 1,
-      "htmlComponents": false,
+      "htmlComponents": true,
       "localReferences": 3,
       "findings": []
     },

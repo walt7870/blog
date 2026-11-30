@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { ArrowRight, ClipboardList, Cpu, MessageSquare, Send } from '@lucide/vue'
 
-defineProps<{ mode: 'roles' | 'desk' | 'notes' }>()
+defineProps<{ mode: 'roles' | 'desk' }>()
 const role = ref(0)
 const roles = [
   { title: '应用', icon: MessageSquare, action: '准备问题与资料', analogy: '业务柜台', detail: '把“年假怎么申请？”和有权访问的制度片段交给模型服务；结果回来后决定如何展示、是否调用业务接口。' },
@@ -21,9 +21,6 @@ const kv = computed(() => presets[preset.value].tokens * presets[preset.value].s
 const total = computed(() => weights + kv.value + 4)
 const scale = computed(() => Math.max(total.value, 48))
 const parts = computed(() => [{ name: '共享权重', value: weights, tone: 'blue' }, { name: '请求 KV', value: kv.value, tone: 'green' }, { name: '其他预留', value: 4, tone: 'amber' }])
-const useNotes = ref(true)
-const tokens = ['年假', '怎么', '申请', '？', '先', '提交']
-const noteRows = [{ name: '读题', length: 4, fresh: 4 }, { name: '接着写', length: 5, fresh: 1 }, { name: '再写', length: 6, fresh: 1 }]
 </script>
 
 <template>
@@ -39,7 +36,7 @@ const noteRows = [{ name: '读题', length: 4, fresh: 4 }, { name: '接着写', 
       <p class="role-detail" aria-live="polite"><strong>{{ roles[role].analogy }}</strong><br />{{ roles[role].detail }}</p>
     </template>
 
-    <template v-else-if="mode === 'desk'">
+    <template v-else>
       <div class="choices" role="group" aria-label="改变资料助手的工作量"><button v-for="(item, i) in presets" :key="item.name" type="button" :aria-pressed="preset === i" @click="preset = i">{{ item.name }}</button></div>
       <p class="desk-caption">一张 48 GiB 的“工作台”</p>
       <div class="desk-bar" role="img" :aria-label="`权重${weights.toFixed(2)}GiB，KV${kv}GiB，其他4GiB`"><span v-for="part in parts" :key="part.name" :class="part.tone" :style="{ width: `${part.value / scale * 100}%` }"></span><i class="capacity" :style="{ left: `${48 / scale * 100}%` }"></i></div>
@@ -48,13 +45,6 @@ const noteRows = [{ name: '读题', length: 4, fresh: 4 }, { name: '接着写', 
       <p class="note">工作台类比对应显存容量。假设 8B BF16 权重，每 token KV 128 KiB，各请求不共享前缀；4 GiB 为手动预留。竖线是容量上限，超出部分仍显示在比例条内。实际峰值还要测量。</p>
     </template>
 
-    <template v-else>
-      <div class="choices" role="group" aria-label="是否保留计算便笺"><button type="button" :aria-pressed="!useNotes" @click="useNotes = false">每轮从头算 K/V</button><button type="button" :aria-pressed="useNotes" @click="useNotes = true">保留历史 K/V</button></div>
-      <div class="note-grid"><span></span><span v-for="(token, i) in tokens" :key="i">{{ token }}</span><template v-for="row in noteRows" :key="row.name"><strong>{{ row.name }}</strong><span v-for="(_, i) in tokens" :key="i" class="note-cell" :class="i >= row.length ? 'empty' : useNotes && i < row.length - row.fresh ? 'reused' : 'fresh'">{{ i >= row.length ? '—' : useNotes && i < row.length - row.fresh ? '复用' : '新算' }}</span></template></div>
-      <div class="legend"><span><i class="fresh"></i>本轮计算</span><span><i class="reused"></i>已有状态</span></div>
-      <p class="result" aria-live="polite">三轮共建立 {{ useNotes ? '4 + 1 + 1 = 6' : '4 + 5 + 6 = 15' }} 个位置的 K/V。{{ useNotes ? '历史便笺保留下来，只为新位置建立状态。' : '旧位置也反复计算，重复工作越来越多。' }}</p>
-      <p class="note">词块仅为教学 token。这里只数 K/V 位置的重复建立；每个新位置仍要查询历史，表格不代表整体 FLOP 或加速倍数。</p>
-    </template>
   </section>
 </template>
 
@@ -85,9 +75,5 @@ const noteRows = [{ name: '读题', length: 4, fresh: 4 }, { name: '接着写', 
 .amber { background: #fef3c7; color: #854d0e; }
 .intuition .result { min-height: 92px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--vp-c-divider); }
 .intuition .note { font-size: 12px; color: var(--vp-c-text-2); }
-.note-grid { display: grid; grid-template-columns: 48px repeat(6, minmax(0, 1fr)); gap: 4px; align-items: center; text-align: center; margin-top: 26px; font-size: 12px; }
-.note-grid > span, .note-grid > strong { min-height: 38px; display: grid; place-items: center; }
-.note-cell { border: 1px solid var(--vp-c-divider); border-radius: 3px; }
-.note-cell.empty { border-style: dashed; color: var(--vp-c-text-3); }
-@media (max-width: 560px) { .intuition { padding: 14px; } .role-flow { grid-template-columns: 1fr 1fr; gap: 8px; } .role-flow .flow-arrow { display: none; } .role-flow button { min-height: 130px; } .intuition .role-detail { min-height: 175px; } .note-grid { grid-template-columns: 40px repeat(6, minmax(0, 1fr)); gap: 3px; font-size: 11px; } }
+@media (max-width: 560px) { .intuition { padding: 14px; } .role-flow { grid-template-columns: 1fr 1fr; gap: 8px; } .role-flow .flow-arrow { display: none; } .role-flow button { min-height: 130px; } .intuition .role-detail { min-height: 175px; } }
 </style>

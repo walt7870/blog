@@ -1,6 +1,30 @@
 <script setup>
 import InferenceLab from '../../../.vitepress/theme/components/InferenceLab.vue'
 import InferenceFigure from '../../../.vitepress/theme/components/InferenceFigure.vue'
+import Basic from '../../../.vitepress/theme/components/study/stations/Basic.vue'
+import QuickCheck from '../../../.vitepress/theme/components/study/QuickCheck.vue'
+const basicQuiz = [
+ {
+  "ask": "把提示词加长一倍，主要影响哪个？",
+  "options": [
+   "首字等待",
+   "之后每个字的间隔"
+  ],
+  "answer": 0,
+  "hint": "拖动输入滑杆，看蓝色段。",
+  "why": "读题阶段要处理的内容变多了。在这个简化模型里间隔不变，真实系统里长历史也会让间隔增加。"
+ },
+ {
+  "ask": "Prefill 为什么能一次处理很多 token？",
+  "options": [
+   "这些 token 都已经知道了",
+   "它不用做计算"
+  ],
+  "answer": 0,
+  "hint": "想一想作答时下一个字知道了没有。",
+  "why": "输入已全部给定，可以并行；生成时下一个字要等上一个算完。"
+ }
+]
 </script>
 
 # 02. 自回归生成：Prefill 与 Decode
@@ -79,6 +103,16 @@ import InferenceFigure from '../../../.vitepress/theme/components/InferenceFigur
 
 1. 上传一整本手册再提问，主要拖慢的是第一个字，因为 Prefill 要处理的 token 变多了。
 2. 让模型写一篇长文，主要拖慢的是整体完成时间，因为 Decode 的步数变多了。
+
+把两段等待放到同一条时间线上。先只拖“输入”，再只拖“输出”，看各自拉长的是哪一段。
+
+<Basic />
+
+输入主要决定第一个字什么时候出现，输出长度主要决定整段回答什么时候结束。图里固定了读题速度和每个字的间隔，用来看清结构；真实系统还有排队，历史变长后每步也会变慢。
+
+::: details 看完图，自测一下
+<QuickCheck :questions="basicQuiz" />
+:::
 
 ## 模型会沿着自己的错误继续写
 
