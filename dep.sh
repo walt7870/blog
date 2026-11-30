@@ -75,6 +75,9 @@ rsync -a "${RELEASE_DIR}/dist/assets/" "${SITE_DIR}/dist/assets/"
 
 find "${SITE_DIR}/dist/assets" -type f -mtime +7 -delete
 find "${SITE_DIR}/dist/assets" -mindepth 1 -type d -empty -delete
-find "${BACKUP_ROOT}" -maxdepth 1 -type d -name '*_backup' -mtime +7 -exec rm -rf {} +
+# Each backup is a full site copy (about 200 MB): keep the newest 3 made by this script.
+find "${BACKUP_ROOT}" -maxdepth 1 -type d -name '[0-9]*_backup' -printf '%f\n' |
+  { grep -E '^[0-9]{14}_backup$' || true; } | sort -r | tail -n +4 |
+  while read -r old; do rm -rf -- "${BACKUP_ROOT:?}/${old}"; done
 rm -rf "${RELEASE_DIR}"
 REMOTE_DEPLOY
