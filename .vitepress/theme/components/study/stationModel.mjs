@@ -210,3 +210,15 @@ export const normalCdf = (x, mean, sd) => 0.5 * (1 + erf((x - mean) / (sd * Math
 export function spoofRates(threshold, genuine, spoof) {
   return { far: 1 - normalCdf(threshold, spoof.mean, spoof.sd), frr: normalCdf(threshold, genuine.mean, genuine.sd) }
 }
+
+/**
+ * 多轮对话里，新一轮开始时 Prefill 端要处理的 token 从哪里来。
+ * oldPrompt：上一轮提示词；reply：上一轮回答；question：本轮新问题。
+ */
+export function turnPlan({ oldPrompt, reply, question, bidirectional, evicted, expired }) {
+  const local = evicted ? 0 : oldPrompt
+  const history = oldPrompt + reply
+  // Decode 端保留的缓存超过保留时间后不能再拉取。
+  const pulled = bidirectional && !expired ? history - local : 0
+  return { local, pulled, computed: history + question - local - pulled }
+}

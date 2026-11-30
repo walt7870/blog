@@ -104,3 +104,12 @@ test('打断时延与鉴伪两类错误', () => {
   near(eer.far, 0.0668072, 1e-5)
   assert.ok(m.spoofRates(1.5, g, s).far < eer.far && m.spoofRates(1.5, g, s).frr > eer.frr)
 })
+
+test('多轮对话：三部分之和等于本轮提示词长度', () => {
+  const base = { oldPrompt: 4000, reply: 800, question: 100 }
+  const plan = o => m.turnPlan({ ...base, bidirectional: false, evicted: false, expired: false, ...o })
+  assert.deepEqual(plan({}), { local: 4000, pulled: 0, computed: 900 })
+  assert.deepEqual(plan({ bidirectional: true }), { local: 4000, pulled: 800, computed: 100 })
+  assert.deepEqual(plan({ bidirectional: true, evicted: true }), { local: 0, pulled: 4800, computed: 100 })
+  assert.deepEqual(plan({ bidirectional: true, evicted: true, expired: true }), { local: 0, pulled: 0, computed: 4900 })
+})

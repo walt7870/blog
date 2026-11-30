@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="spd-title spd-desc" id="spd-root">
+<title id="spd-title">P/D 分离加投机解码时，从 P 交给 D 的内容</title>
+<desc id="spd-desc">以 EAGLE 一类需要目标模型特征的草稿网络为例。不开投机时，Prefill 实例 P 交给 Decode 实例 D 的是目标模型的 KV 缓存和第一个 token。开投机后，还可能要交接草稿网络自己的缓存、第一批草稿 token 和草稿接着起草要用的隐藏状态。之后的起草和验证在 D 上进行。两边的投机方法和草稿模型配置要兼容。</desc>
+<defs><style>
+#spd-root text { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #172b3a; }
+#spd-root .h { font-size: 26px; font-weight: 700; }
+#spd-root .t { font-size: 19px; font-weight: 600; }
+#spd-root .s { font-size: 15px; fill: #475569; }
+#spd-root .blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+#spd-root .green { fill: #ecfdf5; stroke: #20a28c; stroke-width: 2; }
+#spd-root .base { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+#spd-root .extra { fill: #fffbeb; stroke: #e0a63a; stroke-width: 2; stroke-dasharray: 7 5; }
+#spd-root .edge { fill: none; stroke: #64748b; stroke-width: 2.5; marker-end: url(#spd-arrow); }
+</style><marker id="spd-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+<rect width="960" height="520" fill="#f8fafc"/>
+<text x="32" y="46" class="h">分离部署再开投机：P 交给 D 的内容变多了</text>
+<text x="32" y="78" class="s">以需要目标模型内部特征的草稿网络（如 EAGLE）为例；具体交接哪几项随方法和引擎而不同。</text>
+<rect x="32" y="108" width="220" height="312" rx="8" class="blue"/>
+<text x="52" y="144" class="t">Prefill 实例 P</text>
+<text x="52" y="180" class="s">读完整段输入</text>
+<text x="52" y="206" class="s">目标模型权重</text>
+<text x="52" y="232" class="s">草稿网络权重（多数情况）</text>
+<rect x="708" y="108" width="220" height="312" rx="8" class="green"/>
+<text x="728" y="144" class="t">Decode 实例 D</text>
+<text x="728" y="180" class="s">接过缓存和起点</text>
+<text x="728" y="206" class="s">每一轮：</text>
+<text x="728" y="232" class="s">起草 → 验证 → 接受</text>
+<text x="728" y="258" class="s">撤掉被拒位置的缓存</text>
+<rect x="300" y="108" width="360" height="66" rx="8" class="base"/><text x="320" y="136" class="t">① 目标模型 KV + 第一个 token</text><text x="320" y="160" class="s">不开投机也要交接</text>
+<rect x="300" y="190" width="360" height="66" rx="8" class="extra"/><text x="320" y="218" class="t">② 草稿网络自己的缓存</text><text x="320" y="242" class="s">有缓存的草稿网络才有这一项</text>
+<rect x="300" y="272" width="360" height="66" rx="8" class="extra"/><text x="320" y="300" class="t">③ 第一批草稿 token</text><text x="320" y="324" class="s">D 的第一次验证从它开始</text>
+<rect x="300" y="354" width="360" height="66" rx="8" class="extra"/><text x="320" y="382" class="t">④ 目标模型的隐藏状态</text><text x="320" y="406" class="s">草稿网络接着起草时的输入</text>
+<path d="M254 141H294" class="edge"/><path d="M254 223H294" class="edge"/><path d="M254 305H294" class="edge"/><path d="M254 387H294" class="edge"/>
+<path d="M662 141H702" class="edge"/><path d="M662 223H702" class="edge"/><path d="M662 305H702" class="edge"/><path d="M662 387H702" class="edge"/>
+<rect x="32" y="448" width="896" height="48" rx="8" class="base"/>
+<text x="52" y="478" class="s">实线框：原有交接。虚线框：开投机后可能新增。两端的投机方法、草稿模型配置和缓存布局要对得上。</text>
+</svg>

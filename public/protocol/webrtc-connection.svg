@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="496" viewBox="0 0 960 496" role="img" aria-labelledby="webrtc-conn-root-title webrtc-conn-root-desc" id="webrtc-conn-root">
+<title id="webrtc-conn-root-title">WebRTC 的信令、直连与中继路径</title>
+<desc id="webrtc-conn-root-desc">两个浏览器经业务信令服务器交换会话描述和候选；通话数据优先两端直连，直连失败时经 TURN 服务器中继；STUN 服务返回浏览器的公网地址映射。</desc>
+<defs><style>
+#webrtc-conn-root text { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #172b3a; }
+#webrtc-conn-root .h { font-size: 26px; font-weight: 700; }
+#webrtc-conn-root .t { font-size: 19px; font-weight: 600; }
+#webrtc-conn-root .s { font-size: 15px; fill: #475569; }
+#webrtc-conn-root .blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+#webrtc-conn-root .green { fill: #ecfdf5; stroke: #20a28c; stroke-width: 2; }
+#webrtc-conn-root .orange { fill: #fff7ed; stroke: #f59e0b; stroke-width: 2; }
+#webrtc-conn-root .gray { fill: #ffffff; stroke: #94a3b8; stroke-width: 2; }
+#webrtc-conn-root .a { fill: none; stroke: #3b82f6; stroke-width: 2.5; marker-end: url(#webrtc-conn-root-a); }
+#webrtc-conn-root .b { fill: none; stroke: #20a28c; stroke-width: 2.5; marker-end: url(#webrtc-conn-root-b); }
+#webrtc-conn-root .c { fill: none; stroke: #d97706; stroke-width: 2.5; marker-end: url(#webrtc-conn-root-c); }
+#webrtc-conn-root .d { fill: none; stroke: #64748b; stroke-width: 2; stroke-dasharray: 8 6; marker-end: url(#webrtc-conn-root-d); }
+#webrtc-conn-root .life { stroke: #cbd5e1; stroke-width: 2; }
+</style><marker id="webrtc-conn-root-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#3b82f6"/></marker><marker id="webrtc-conn-root-b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#20a28c"/></marker><marker id="webrtc-conn-root-c" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#d97706"/></marker><marker id="webrtc-conn-root-d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+<rect width="960" height="496" fill="#f8fafc"/>
+<text x="32" y="46" class="h" text-anchor="start">信令传话，媒体另找路</text>
+<rect x="360" y="80" width="240" height="76" rx="8" class="gray"/><text x="480.0" y="113.0" text-anchor="middle" class="t">信令服务器</text><text x="480.0" y="136.0" text-anchor="middle" class="s">业务自建，常用 WebSocket</text>
+<rect x="32" y="210" width="220" height="90" rx="8" class="blue"/><text x="142.0" y="250.0" text-anchor="middle" class="t">浏览器甲</text><text x="142.0" y="273.0" text-anchor="middle" class="s">在 NAT 后面</text>
+<rect x="708" y="210" width="220" height="90" rx="8" class="blue"/><text x="818.0" y="250.0" text-anchor="middle" class="t">浏览器乙</text><text x="818.0" y="273.0" text-anchor="middle" class="s">在 NAT 后面</text>
+<path d="M142 206V118H354" class="d"/>
+<path d="M606 118H818V206" class="d"/>
+<text x="248" y="108" class="s" text-anchor="middle">SDP 与候选</text>
+<text x="712" y="108" class="s" text-anchor="middle">SDP 与候选</text>
+<path d="M258 255H702" class="b" marker-start="url(#webrtc-conn-root-b)"/>
+<text x="480" y="241" class="s" text-anchor="middle">① 直连（ICE 检测通过时）：加密的音视频与数据</text>
+<rect x="360" y="350" width="240" height="86" rx="8" class="orange"/><text x="480.0" y="388.0" text-anchor="middle" class="t">TURN 服务器</text><text x="480.0" y="411.0" text-anchor="middle" class="s">转发全部通话数据</text>
+<path d="M238 306V393H354" class="c"/>
+<path d="M606 393H790V306" class="c"/>
+<text x="480" y="334" class="s" text-anchor="middle">② 直连走不通时经中继</text>
+<rect x="32" y="350" width="188" height="86" rx="8" class="green"/><text x="126.0" y="388.0" text-anchor="middle" class="t">STUN 服务</text><text x="126.0" y="411.0" text-anchor="middle" class="s">告诉浏览器它的公网映射</text>
+<path d="M76 346V306" class="d"/>
+<text x="32" y="472" class="s" text-anchor="start">虚线：连接建立阶段的小消息　实线：通话期间持续传输。STUN 常与 TURN 部署在一起；两端各自查询。</text>
+
+</svg>

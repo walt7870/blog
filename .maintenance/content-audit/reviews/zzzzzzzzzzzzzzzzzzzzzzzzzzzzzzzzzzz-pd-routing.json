@@ -1,0 +1,26 @@
+{
+ "pages": [
+  {
+   "file": "docs/ai/llm-inference/17-pd-disaggregation.md",
+   "status": "verified",
+   "reviewedHash": "a61b48eff2cf3788bf9545810a8ecc6cf44c470549b125e57e816b9bdba43b0a",
+   "pageType": "专题正文",
+   "findings": [],
+   "decision": "补充缓存回传、请求路由、注意力与前馈分离三部分；路由演示从传输演示中拆出。",
+   "validation": [
+    "2026-11-30 全文通读。vLLM 双向传输依据项目博客（2026-10-12）与分离部署指南（2026-09-29）；注意力与前馈分离依据 arXiv 2504.02263、2507.19427 正文与 2602.09721 摘要页。资料经抓取子代理读取回报，未逐字复核原页面，也未在 GPU 上实测。",
+    "博客对版本要求与加速倍数前后有不一致，正文只引用原始时延数值并提示按版本文档核对。",
+    "单元测试通过；本页 1440 浅色、390 深色操作按钮、勾选框和滑杆无异常；结构图与两处演示画面目视过。",
+    "未经独立复审或真实读者试读。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/lab.css",
+    ".vitepress/theme/components/study/stationModel.mjs",
+    ".vitepress/theme/components/study/stations/KvHandoff.vue",
+    ".vitepress/theme/components/study/stations/PdRoute.vue",
+    "public/ai/llm-inference/af-disaggregation.svg"
+   ]
+  }
+ ]
+}

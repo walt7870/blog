@@ -20,6 +20,8 @@
 | [跨境链路慢与不稳定的诊断](./cross-border-diagnosis.md) | 服务器正常但体验忽快忽慢时，如何用证据收敛到链路问题，并用固定探针验证 |
 | [Hysteria2 落地与订阅编排](./hysteria2-practice.md) | 双通道原理、测试部署、客户端导入、订阅下发与故障排查 |
 
+几台分散在不同网络里的设备要互相直连，是另一类问题，见[异地组网：WireGuard、打洞与中继](./mesh-networking.md)。
+
 ## 整体架构
 
 ![网络代理整体架构](/network-proxy/architecture-overview.svg)

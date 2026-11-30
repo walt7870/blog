@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
   "summary": {
-    "pages": 829,
-    "bytes": 5977439,
-    "batches": 97,
-    "scanned": 829,
-    "reviewed": 829,
+    "pages": 833,
+    "bytes": 6113257,
+    "batches": 98,
+    "scanned": 833,
+    "reviewed": 833,
     "pending": 0,
     "changesRequired": 0,
     "stale": [],
@@ -15,7 +15,7 @@
     "themeReviewed": true,
     "releaseReady": false
   },
-  "sharedHash": "59e1d3302d16885488365063d0415eba74feb5866b8a3c36eb4435c97d394c51",
+  "sharedHash": "277377200519ca5638f0c1d98549bcfcaa8d33dc4b0ad6c79883965a3a692b3f",
   "sharedInputs": [
     [
       ".vitepress/config.mts",
@@ -31,7 +31,7 @@
     ],
     [
       ".vitepress/sidebar.ts",
-      "2e1611220bc9bf67eb2e2d3531f0c549d98728c0c1cded8e8ee6791be93ed822"
+      "15127b163d799b627c63ab52245948b862c7bdb756ef03eaffae454e8d0a34d7"
     ],
     [
       ".vitepress/theme/components/AccumulationLab.vue",
@@ -234,16 +234,40 @@
       "12cc67655640a2ea9e15647c953861261a8725d0b7ca0544e231ff8fd761ece3"
     ],
     [
+      ".vitepress/theme/components/study/linearCacheModel.mjs",
+      "da860358d07f91d8dd424e56d391665d34f2ab76bb5a94ecca94a41ab358dbd7"
+    ],
+    [
+      ".vitepress/theme/components/study/linearCacheModel.test.mjs",
+      "26c5ccd1a77f880a84ea6f102660640d710b430b779a88a330050512129efea9"
+    ],
+    [
+      ".vitepress/theme/components/study/pagingModel.mjs",
+      "e99b56180b053bdce055a381cf4ab1c418a0b6fbbd42ff9180309c85fcf1ac23"
+    ],
+    [
+      ".vitepress/theme/components/study/pagingModel.test.mjs",
+      "2ef0deafb46ef2ba80e6371afbabc9a6174a15dd5e3d15784106a63bcbf66f4e"
+    ],
+    [
       ".vitepress/theme/components/study/QuickCheck.vue",
       "fe48ca7b6384a02e85375f001a7b170b2e841c642e30cb80ee01edda2f1cb7d4"
     ],
     [
+      ".vitepress/theme/components/study/speakerClusterModel.mjs",
+      "65b9cff7c02bb84557b889515221d1474328c1338847ed654009ff5bae3215e9"
+    ],
+    [
+      ".vitepress/theme/components/study/speakerClusterModel.test.mjs",
+      "0e9b5b112241a2633386d2c1b4e887ca146235bb871e040b55dba18385d11901"
+    ],
+    [
       ".vitepress/theme/components/study/stationModel.mjs",
-      "7c87d8ab771608921de48d243678336799048280455ed3b0874254a8b3a364d0"
+      "a3e53892216ae62e0f0a6c0a0fadcb6458266ce6821f1a97980b40153d420d55"
     ],
     [
       ".vitepress/theme/components/study/stationModel.test.mjs",
-      "9979175404819293a6ea5a37b4d03caf09ae0952603f9d171d708a5fd0301c24"
+      "fd6ee99f0bc09c883e10f50fb8af409461c9bea421940f174b9afb8327eb4d4c"
     ],
     [
       ".vitepress/theme/components/study/stations/Asr.vue",
@@ -278,8 +302,20 @@
       "00dafe98d97a6397888679a8bd8e9eb2b9f1a3e573c5db7d3df21798d7c7aa53"
     ],
     [
+      ".vitepress/theme/components/study/stations/KvHandoff.vue",
+      "f2d6c3f95a511527505edb5dc27647c63019d003d017d4600ae03d26ca14e75e"
+    ],
+    [
+      ".vitepress/theme/components/study/stations/LinearCache.vue",
+      "90736bb1c15da7adf5f3e046e2932a9b8b77cf2cdfb2399336847b51900c3bc4"
+    ],
+    [
       ".vitepress/theme/components/study/stations/Modern.vue",
       "22b9aa841718164745edf5baf8c9286e951f52287ffefc8be23939a3cd9a2a29"
+    ],
+    [
+      ".vitepress/theme/components/study/stations/PagedAlloc.vue",
+      "c1a7216d10b783cbb86f2f7c32435ae55bd5a3034a273df9eb5f4fc66f0edaf9"
     ],
     [
       ".vitepress/theme/components/study/stations/Parallel.vue",
@@ -287,11 +323,15 @@
     ],
     [
       ".vitepress/theme/components/study/stations/PdRoute.vue",
-      "5b91d18e3db7d60e32e6b5e2b9b6ea94f4958ff7d6ecf7f63d23384338ef4f78"
+      "93a34d09fd5ab5fcb823f735943bb231fd69f67ace6605f3aff6ceed1dfe4f0b"
     ],
     [
       ".vitepress/theme/components/study/stations/Sched.vue",
       "71b4db706ad5d279a3fffe3e92c8243cda5c9bfc4135dc5ccd16ec3ca7680213"
+    ],
+    [
+      ".vitepress/theme/components/study/stations/SpeakerCluster.vue",
+      "e0894f35959a5dc2fdebc3dd2f64b2475677f6ba662fedf20e19fb7b9ce60ba0"
     ],
     [
       ".vitepress/theme/components/study/stations/Spoof.vue",
@@ -421,40 +461,41 @@
         "docs/design/architecture/index.md",
         "docs/design/architecture/layered-architecture.md",
         "docs/design/architecture/microservices-architecture.md",
+        "docs/design/architecture/payment-flow.md",
         "docs/design/architecture/platform/android.md",
         "docs/design/architecture/platform/index.md",
         "docs/design/architecture/platform/ios.md",
         "docs/design/architecture/platform/linux-arm.md",
         "docs/design/architecture/platform/linux-x86.md",
         "docs/design/architecture/platform/windows.md",
-        "docs/design/architecture/serverless-architecture.md",
-        "docs/design/architecture/soa.md"
+        "docs/design/architecture/serverless-architecture.md"
       ],
-      "bytes": 75955
+      "bytes": 83607
     },
     {
       "id": "B006",
       "topic": "01-docs/design/architecture",
       "pages": [
+        "docs/design/architecture/soa.md",
         "docs/design/architecture/togaf/adm-method.md",
         "docs/design/architecture/togaf/application-architecture.md",
         "docs/design/architecture/togaf/architecture-content-repository.md",
         "docs/design/architecture/togaf/architecture-governance.md",
         "docs/design/architecture/togaf/baseline-target-gap.md",
         "docs/design/architecture/togaf/business-architecture.md",
-        "docs/design/architecture/togaf/core-questions.md",
-        "docs/design/architecture/togaf/data-architecture.md"
+        "docs/design/architecture/togaf/core-questions.md"
       ],
-      "bytes": 96828
+      "bytes": 91258
     },
     {
       "id": "B007",
       "topic": "01-docs/design/architecture",
       "pages": [
+        "docs/design/architecture/togaf/data-architecture.md",
         "docs/design/architecture/togaf/deep-practice.md",
         "docs/design/architecture/togaf/index.md"
       ],
-      "bytes": 37284
+      "bytes": 49836
     },
     {
       "id": "B008",
@@ -794,7 +835,7 @@
         "docs/ai/llm-architecture/15-llama.md",
         "docs/ai/llm-architecture/16-open-models.md"
       ],
-      "bytes": 78460
+      "bytes": 80893
     },
     {
       "id": "B029",
@@ -807,15 +848,15 @@
         "docs/ai/llm-architecture/18-reading-models.md",
         "docs/ai/llm-architecture/19-comparison.md",
         "docs/ai/llm-architecture/19-reading-models.md",
-        "docs/ai/llm-architecture/20-comparison.md",
-        "docs/ai/llm-architecture/index.md"
+        "docs/ai/llm-architecture/20-comparison.md"
       ],
-      "bytes": 97953
+      "bytes": 90978
     },
     {
       "id": "B030",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/llm-architecture/index.md",
         "docs/ai/llm-architecture/layer-practice.md",
         "docs/ai/llm-inference/01-inference-system.md",
         "docs/ai/llm-inference/02-prefill-decode.md",
@@ -823,179 +864,186 @@
         "docs/ai/llm-inference/04-memory-budget.md",
         "docs/ai/llm-inference/05-metrics.md",
         "docs/ai/llm-inference/06-gpu-roofline.md",
-        "docs/ai/llm-inference/07-request-path.md",
-        "docs/ai/llm-inference/08-paged-attention.md"
+        "docs/ai/llm-inference/07-request-path.md"
       ],
-      "bytes": 89073
+      "bytes": 91158
     },
     {
       "id": "B031",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/llm-inference/08-paged-attention.md",
         "docs/ai/llm-inference/09-continuous-batching.md",
         "docs/ai/llm-inference/10-prefix-cache.md",
         "docs/ai/llm-inference/11-chunked-prefill.md",
         "docs/ai/llm-inference/12-attention-kernels.md",
         "docs/ai/llm-inference/13-nano-vllm.md",
         "docs/ai/llm-inference/14-quantization.md",
-        "docs/ai/llm-inference/15-speculative-decoding.md",
-        "docs/ai/llm-inference/16-distributed.md",
-        "docs/ai/llm-inference/17-pd-disaggregation.md"
+        "docs/ai/llm-inference/15-speculative-decoding.md"
       ],
-      "bytes": 95422
+      "bytes": 91578
     },
     {
       "id": "B032",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/llm-inference/16-distributed.md",
+        "docs/ai/llm-inference/17-pd-disaggregation.md",
         "docs/ai/llm-inference/18-vllm-sglang.md",
         "docs/ai/llm-inference/19-speech-multimodal.md",
         "docs/ai/llm-inference/20-benchmark.md",
-        "docs/ai/llm-inference/21-production.md",
-        "docs/ai/llm-inference/22-edge.md",
-        "docs/ai/llm-inference/index.md",
-        "docs/ai/llm-inference/vllm-quickstart.md"
+        "docs/ai/llm-inference/21-production.md"
       ],
-      "bytes": 92363
+      "bytes": 94382
     },
     {
       "id": "B033",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/llm-inference/22-edge.md",
+        "docs/ai/llm-inference/index.md",
+        "docs/ai/llm-inference/vllm-quickstart.md",
         "docs/ai/llm/concepts.md",
         "docs/ai/llm/index.md",
         "docs/ai/llm/inference.md",
         "docs/ai/llm/rag-tools.md",
         "docs/ai/llm/sft.md",
-        "docs/ai/llm/training.md",
-        "docs/ai/mcp.md",
-        "docs/ai/ml.md",
-        "docs/ai/model-training/01-training-map.md",
-        "docs/ai/model-training/02-one-step.md"
+        "docs/ai/llm/training.md"
       ],
-      "bytes": 93164
+      "bytes": 99614
     },
     {
       "id": "B034",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/mcp.md",
+        "docs/ai/ml.md",
+        "docs/ai/model-training/01-training-map.md",
+        "docs/ai/model-training/02-one-step.md",
         "docs/ai/model-training/03-memory.md",
         "docs/ai/model-training/04-compute-scaling.md",
-        "docs/ai/model-training/05-training-curves.md",
-        "docs/ai/model-training/06-llm-data.md",
-        "docs/ai/model-training/07-pretraining.md",
-        "docs/ai/model-training/08-distributed.md"
+        "docs/ai/model-training/05-training-curves.md"
       ],
-      "bytes": 91161
+      "bytes": 88808
     },
     {
       "id": "B035",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/model-training/06-llm-data.md",
+        "docs/ai/model-training/07-pretraining.md",
+        "docs/ai/model-training/08-distributed.md",
         "docs/ai/model-training/09-sft.md",
-        "docs/ai/model-training/10-lora-qlora.md",
-        "docs/ai/model-training/11-preference.md",
-        "docs/ai/model-training/12-rl-reasoning.md",
-        "docs/ai/model-training/13-distill-merge.md",
-        "docs/ai/model-training/14-asr-training.md"
+        "docs/ai/model-training/10-lora-qlora.md"
       ],
-      "bytes": 90837
+      "bytes": 89004
     },
     {
       "id": "B036",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/model-training/11-preference.md",
+        "docs/ai/model-training/12-rl-reasoning.md",
+        "docs/ai/model-training/13-distill-merge.md",
+        "docs/ai/model-training/14-asr-training.md",
         "docs/ai/model-training/15-asr-finetune.md",
-        "docs/ai/model-training/16-tts-training.md",
-        "docs/ai/model-training/17-vision.md",
-        "docs/ai/model-training/18-multimodal.md",
-        "docs/ai/model-training/19-diffusion.md",
-        "docs/ai/model-training/20-embedding.md"
+        "docs/ai/model-training/16-tts-training.md"
       ],
-      "bytes": 87180
+      "bytes": 89398
     },
     {
       "id": "B037",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/model-training/17-vision.md",
+        "docs/ai/model-training/18-multimodal.md",
+        "docs/ai/model-training/19-diffusion.md",
+        "docs/ai/model-training/20-embedding.md",
         "docs/ai/model-training/21-evaluation.md",
-        "docs/ai/model-training/22-engineering.md",
+        "docs/ai/model-training/22-engineering.md"
+      ],
+      "bytes": 99803
+    },
+    {
+      "id": "B038",
+      "topic": "docs/ai",
+      "pages": [
         "docs/ai/model-training/index.md",
         "docs/ai/model-training/lora-practice.md",
         "docs/ai/practice/agent-project.md",
         "docs/ai/practice/index.md",
         "docs/ai/practice/long-running-agent.md",
         "docs/ai/practice/machine-learning-project.md",
-        "docs/ai/practice/vision-project.md"
-      ],
-      "bytes": 99352
-    },
-    {
-      "id": "B038",
-      "topic": "docs/ai",
-      "pages": [
+        "docs/ai/practice/vision-project.md",
         "docs/ai/precision/01-number-storage.md",
         "docs/ai/precision/02-floating-formats.md",
         "docs/ai/precision/03-rounding-errors.md",
         "docs/ai/precision/04-mixed-precision.md",
-        "docs/ai/precision/05-quantization.md",
+        "docs/ai/precision/05-quantization.md"
+      ],
+      "bytes": 85145
+    },
+    {
+      "id": "B039",
+      "topic": "docs/ai",
+      "pages": [
         "docs/ai/precision/06-choosing-precision.md",
         "docs/ai/precision/index.md",
         "docs/ai/precision/storage-atlas.md",
         "docs/ai/rsi/01-recursive-self-improvement.md",
         "docs/ai/rsi/index.md",
         "docs/ai/skill/claude-code-best-practices.md",
-        "docs/ai/skill/index.md"
-      ],
-      "bytes": 89952
-    },
-    {
-      "id": "B039",
-      "topic": "docs/ai",
-      "pages": [
+        "docs/ai/skill/index.md",
         "docs/ai/skill/recommendations.md",
         "docs/ai/speech-engineering/architecture-and-workflow.md",
         "docs/ai/speech-engineering/delivery-and-handoff.md",
         "docs/ai/speech-engineering/evidence-driven-validation.md",
-        "docs/ai/speech-engineering/hotword-routing.md",
+        "docs/ai/speech-engineering/hotword-routing.md"
+      ],
+      "bytes": 98621
+    },
+    {
+      "id": "B040",
+      "topic": "docs/ai",
+      "pages": [
         "docs/ai/speech-engineering/incident-playbook.md",
         "docs/ai/speech-engineering/index.md",
         "docs/ai/speech-engineering/inference-contracts-and-lifecycle.md",
         "docs/ai/speech-engineering/latency-and-finalization.md",
         "docs/ai/speech-engineering/performance-and-capacity.md",
         "docs/ai/speech-engineering/pipeline-boundaries.md",
-        "docs/ai/speech-engineering/release-and-collaboration.md"
-      ],
-      "bytes": 70428
-    },
-    {
-      "id": "B040",
-      "topic": "docs/ai",
-      "pages": [
+        "docs/ai/speech-engineering/release-and-collaboration.md",
         "docs/ai/study-map/asr.md",
         "docs/ai/study-map/attention.md",
         "docs/ai/study-map/backbone.md",
         "docs/ai/study-map/basic.md",
-        "docs/ai/study-map/cluster.md",
+        "docs/ai/study-map/cluster.md"
+      ],
+      "bytes": 36413
+    },
+    {
+      "id": "B041",
+      "topic": "docs/ai",
+      "pages": [
         "docs/ai/study-map/engine.md",
         "docs/ai/study-map/front.md",
         "docs/ai/study-map/index.md",
         "docs/ai/study-map/kv.md",
         "docs/ai/study-map/modern.md",
         "docs/ai/study-map/parallel.md",
-        "docs/ai/study-map/pd.md"
-      ],
-      "bytes": 4685
-    },
-    {
-      "id": "B041",
-      "topic": "docs/ai",
-      "pages": [
+        "docs/ai/study-map/pd.md",
         "docs/ai/study-map/sched.md",
         "docs/ai/study-map/talk.md",
         "docs/ai/study-map/tts.md",
         "docs/ai/vibe-coding/context-engineering.md",
-        "docs/ai/vibe-coding/harness-engineering.md",
+        "docs/ai/vibe-coding/harness-engineering.md"
+      ],
+      "bytes": 19608
+    },
+    {
+      "id": "B042",
+      "topic": "docs/ai",
+      "pages": [
         "docs/ai/vibe-coding/index.md",
         "docs/ai/vibe-coding/organizational-engineering.md",
         "docs/ai/vibe-coding/project-practice.md",
@@ -1004,10 +1052,10 @@
         "docs/ai/vibe-coding/tool-agent-engineering.md",
         "docs/ai/vibe-coding/vibe-coding.md"
       ],
-      "bytes": 65587
+      "bytes": 48671
     },
     {
-      "id": "B042",
+      "id": "B043",
       "topic": "docs/algorithm",
       "pages": [
         "docs/algorithm/backtracking.md",
@@ -1025,7 +1073,7 @@
       "bytes": 95287
     },
     {
-      "id": "B043",
+      "id": "B044",
       "topic": "docs/basic/acoustics",
       "pages": [
         "docs/basic/acoustics/asr-models.md",
@@ -1039,10 +1087,10 @@
         "docs/basic/acoustics/npu-asr/measurement.md",
         "docs/basic/acoustics/npu-asr/operators.md"
       ],
-      "bytes": 88663
+      "bytes": 96544
     },
     {
-      "id": "B044",
+      "id": "B045",
       "topic": "docs/basic/acoustics",
       "pages": [
         "docs/basic/acoustics/npu-asr/verdict.md",
@@ -1053,24 +1101,24 @@
         "docs/basic/acoustics/sound-fundamentals.md",
         "docs/basic/acoustics/speaker.md",
         "docs/basic/acoustics/speech-recognition.md",
-        "docs/basic/acoustics/speech-synthesis.md",
-        "docs/basic/acoustics/structure.md"
+        "docs/basic/acoustics/speech-synthesis.md"
       ],
-      "bytes": 94147
+      "bytes": 97732
     },
     {
-      "id": "B045",
+      "id": "B046",
       "topic": "docs/basic/acoustics",
       "pages": [
+        "docs/basic/acoustics/structure.md",
         "docs/basic/acoustics/vad/index.md",
         "docs/basic/acoustics/vad/silero-vad.md",
         "docs/basic/acoustics/voice-interaction.md",
         "docs/basic/acoustics/wake-word.md"
       ],
-      "bytes": 41290
+      "bytes": 56449
     },
     {
-      "id": "B046",
+      "id": "B047",
       "topic": "docs/basic/protocol",
       "pages": [
         "docs/basic/protocol/application-realtime.md",
@@ -1086,20 +1134,21 @@
         "docs/basic/protocol/http-vs-websocket.md",
         "docs/basic/protocol/index.md"
       ],
-      "bytes": 97690
+      "bytes": 97298
     },
     {
-      "id": "B047",
+      "id": "B048",
       "topic": "docs/basic/protocol",
       "pages": [
         "docs/basic/protocol/network-foundations.md",
         "docs/basic/protocol/transport-socket.md",
-        "docs/basic/protocol/troubleshooting.md"
+        "docs/basic/protocol/troubleshooting.md",
+        "docs/basic/protocol/webrtc.md"
       ],
-      "bytes": 28481
+      "bytes": 39590
     },
     {
-      "id": "B048",
+      "id": "B049",
       "topic": "docs/container",
       "pages": [
         "docs/container/basic/concepts.md",
@@ -1118,7 +1167,7 @@
       "bytes": 65086
     },
     {
-      "id": "B049",
+      "id": "B050",
       "topic": "docs/container",
       "pages": [
         "docs/container/kubernetes/advanced/ecosystem.md",
@@ -1137,7 +1186,7 @@
       "bytes": 91597
     },
     {
-      "id": "B050",
+      "id": "B051",
       "topic": "docs/container",
       "pages": [
         "docs/container/kubernetes/resources/configmap.md",
@@ -1156,7 +1205,7 @@
       "bytes": 59759
     },
     {
-      "id": "B051",
+      "id": "B052",
       "topic": "docs/container",
       "pages": [
         "docs/container/kubernetes/resources/pod.md",
@@ -1175,7 +1224,7 @@
       "bytes": 75747
     },
     {
-      "id": "B052",
+      "id": "B053",
       "topic": "docs/container",
       "pages": [
         "docs/container/kubernetes/video-series.md",
@@ -1186,7 +1235,7 @@
       "bytes": 25018
     },
     {
-      "id": "B053",
+      "id": "B054",
       "topic": "docs/database",
       "pages": [
         "docs/database/bigdata/apache-flink.md",
@@ -1202,7 +1251,7 @@
       "bytes": 99744
     },
     {
-      "id": "B054",
+      "id": "B055",
       "topic": "docs/database",
       "pages": [
         "docs/database/elasticsearch.md",
@@ -1215,7 +1264,7 @@
       "bytes": 83081
     },
     {
-      "id": "B055",
+      "id": "B056",
       "topic": "docs/database",
       "pages": [
         "docs/database/mysql/basic-syntax.md",
@@ -1229,7 +1278,7 @@
       "bytes": 89719
     },
     {
-      "id": "B056",
+      "id": "B057",
       "topic": "docs/database",
       "pages": [
         "docs/database/mysql/query-optimization.md",
@@ -1243,7 +1292,7 @@
       "bytes": 94414
     },
     {
-      "id": "B057",
+      "id": "B058",
       "topic": "docs/devlanguage",
       "pages": [
         "docs/devlanguage/index.md"
@@ -1251,7 +1300,7 @@
       "bytes": 2701
     },
     {
-      "id": "B058",
+      "id": "B059",
       "topic": "docs/devlanguage/flutter",
       "pages": [
         "docs/devlanguage/flutter/architecture.md",
@@ -1265,7 +1314,7 @@
       "bytes": 35227
     },
     {
-      "id": "B059",
+      "id": "B060",
       "topic": "docs/devlanguage/front",
       "pages": [
         "docs/devlanguage/front/deployment/index.md",
@@ -1284,7 +1333,7 @@
       "bytes": 46465
     },
     {
-      "id": "B060",
+      "id": "B061",
       "topic": "docs/devlanguage/front",
       "pages": [
         "docs/devlanguage/front/framework/angular.md",
@@ -1303,7 +1352,7 @@
       "bytes": 65552
     },
     {
-      "id": "B061",
+      "id": "B062",
       "topic": "docs/devlanguage/front",
       "pages": [
         "docs/devlanguage/front/frontend-foundations-series/01-modern-frontend-overview.md",
@@ -1322,7 +1371,7 @@
       "bytes": 49318
     },
     {
-      "id": "B062",
+      "id": "B063",
       "topic": "docs/devlanguage/front",
       "pages": [
         "docs/devlanguage/front/frontend-foundations-series/13-browser-event-system.md",
@@ -1341,7 +1390,7 @@
       "bytes": 57590
     },
     {
-      "id": "B063",
+      "id": "B064",
       "topic": "docs/devlanguage/front",
       "pages": [
         "docs/devlanguage/front/frontend-foundations-series/25-frontend-application-architecture.md",
@@ -1360,7 +1409,7 @@
       "bytes": 66015
     },
     {
-      "id": "B064",
+      "id": "B065",
       "topic": "docs/devlanguage/front",
       "pages": [
         "docs/devlanguage/front/package-managers/corepack.md",
@@ -1377,7 +1426,7 @@
       "bytes": 44995
     },
     {
-      "id": "B065",
+      "id": "B066",
       "topic": "docs/devlanguage/java",
       "pages": [
         "docs/devlanguage/java/basic/base-class.md",
@@ -1392,7 +1441,7 @@
       "bytes": 86693
     },
     {
-      "id": "B066",
+      "id": "B067",
       "topic": "docs/devlanguage/java",
       "pages": [
         "docs/devlanguage/java/framework/spring/annotations.md",
@@ -1405,7 +1454,7 @@
       "bytes": 97489
     },
     {
-      "id": "B067",
+      "id": "B068",
       "topic": "docs/devlanguage/java",
       "pages": [
         "docs/devlanguage/java/framework/spring/foundation/platform-boundaries.md",
@@ -1418,12 +1467,13 @@
       "bytes": 96643
     },
     {
-      "id": "B068",
+      "id": "B069",
       "topic": "docs/devlanguage/java",
       "pages": [
         "docs/devlanguage/java/framework/spring/springboot.md",
         "docs/devlanguage/java/framework/spring/video-series.md",
         "docs/devlanguage/java/index.md",
+        "docs/devlanguage/java/jvm/arthas.md",
         "docs/devlanguage/java/jvm/class-file-bytecode.md",
         "docs/devlanguage/java/jvm/class-loading.md",
         "docs/devlanguage/java/jvm/diagnostic-cases.md",
@@ -1431,15 +1481,15 @@
         "docs/devlanguage/java/jvm/gc/cms.md",
         "docs/devlanguage/java/jvm/gc/epsilon.md",
         "docs/devlanguage/java/jvm/gc/g1.md",
-        "docs/devlanguage/java/jvm/gc/index.md",
-        "docs/devlanguage/java/jvm/gc/parallel.md"
+        "docs/devlanguage/java/jvm/gc/index.md"
       ],
-      "bytes": 86011
+      "bytes": 96500
     },
     {
-      "id": "B069",
+      "id": "B070",
       "topic": "docs/devlanguage/java",
       "pages": [
+        "docs/devlanguage/java/jvm/gc/parallel.md",
         "docs/devlanguage/java/jvm/gc/parnew.md",
         "docs/devlanguage/java/jvm/gc/serial.md",
         "docs/devlanguage/java/jvm/gc/shenandoah.md",
@@ -1450,15 +1500,15 @@
         "docs/devlanguage/java/jvm/modern-jvm.md",
         "docs/devlanguage/java/jvm/object-lifecycle.md",
         "docs/devlanguage/java/jvm/runtime-area/direct-memory.md",
-        "docs/devlanguage/java/jvm/runtime-area/heap.md",
-        "docs/devlanguage/java/jvm/runtime-area/index.md"
+        "docs/devlanguage/java/jvm/runtime-area/heap.md"
       ],
-      "bytes": 59129
+      "bytes": 56236
     },
     {
-      "id": "B070",
+      "id": "B071",
       "topic": "docs/devlanguage/java",
       "pages": [
+        "docs/devlanguage/java/jvm/runtime-area/index.md",
         "docs/devlanguage/java/jvm/runtime-area/method-area.md",
         "docs/devlanguage/java/jvm/runtime-area/native-method-stack.md",
         "docs/devlanguage/java/jvm/runtime-area/program-counter.md",
@@ -1468,10 +1518,10 @@
         "docs/devlanguage/java/manager/index.md",
         "docs/devlanguage/java/manager/maven.md"
       ],
-      "bytes": 67607
+      "bytes": 72914
     },
     {
-      "id": "B071",
+      "id": "B072",
       "topic": "docs/devlanguage/python",
       "pages": [
         "docs/devlanguage/python/basics-series/00-python-basics-course-map.md",
@@ -1490,7 +1540,7 @@
       "bytes": 36472
     },
     {
-      "id": "B072",
+      "id": "B073",
       "topic": "docs/devlanguage/python",
       "pages": [
         "docs/devlanguage/python/basics-series/12-json-api-shape.md",
@@ -1509,7 +1559,7 @@
       "bytes": 32741
     },
     {
-      "id": "B073",
+      "id": "B074",
       "topic": "docs/devlanguage/python",
       "pages": [
         "docs/devlanguage/python/basics-series/24-delivery-package.md",
@@ -1528,7 +1578,7 @@
       "bytes": 58591
     },
     {
-      "id": "B074",
+      "id": "B075",
       "topic": "docs/devlanguage/python",
       "pages": [
         "docs/devlanguage/python/concurrency-series/08-sync-blocking-in-async-system.md",
@@ -1547,7 +1597,7 @@
       "bytes": 51376
     },
     {
-      "id": "B075",
+      "id": "B076",
       "topic": "docs/devlanguage/python",
       "pages": [
         "docs/devlanguage/python/index.md"
@@ -1555,7 +1605,7 @@
       "bytes": 3797
     },
     {
-      "id": "B076",
+      "id": "B077",
       "topic": "docs/devlanguage/rust",
       "pages": [
         "docs/devlanguage/rust/advantages.md",
@@ -1574,7 +1624,7 @@
       "bytes": 47582
     },
     {
-      "id": "B077",
+      "id": "B078",
       "topic": "docs/devlanguage/rust",
       "pages": [
         "docs/devlanguage/rust/type-system.md",
@@ -1583,7 +1633,7 @@
       "bytes": 8757
     },
     {
-      "id": "B078",
+      "id": "B079",
       "topic": "docs/devlanguage/wechat",
       "pages": [
         "docs/devlanguage/wechat/adjacent-capabilities.md",
@@ -1602,7 +1652,7 @@
       "bytes": 5502
     },
     {
-      "id": "B079",
+      "id": "B080",
       "topic": "docs/embedded",
       "pages": [
         "docs/embedded/c-programming.md",
@@ -1621,7 +1671,7 @@
       "bytes": 53792
     },
     {
-      "id": "B080",
+      "id": "B081",
       "topic": "docs/embedded",
       "pages": [
         "docs/embedded/multimedia/05-ffmpeg-gstreamer-practice.md",
@@ -1635,7 +1685,7 @@
       "bytes": 32798
     },
     {
-      "id": "B081",
+      "id": "B082",
       "topic": "docs/latest-tech",
       "pages": [
         "docs/latest-tech/deepinfer.md",
@@ -1645,7 +1695,7 @@
       "bytes": 9321
     },
     {
-      "id": "B082",
+      "id": "B083",
       "topic": "docs/linux",
       "pages": [
         "docs/linux/command/archive-compress.md",
@@ -1664,7 +1714,7 @@
       "bytes": 70764
     },
     {
-      "id": "B083",
+      "id": "B084",
       "topic": "docs/linux",
       "pages": [
         "docs/linux/command/permissions.md",
@@ -1683,7 +1733,7 @@
       "bytes": 88829
     },
     {
-      "id": "B084",
+      "id": "B085",
       "topic": "docs/linux",
       "pages": [
         "docs/linux/concurrency/05-pool-size-and-queueing.md",
@@ -1702,7 +1752,7 @@
       "bytes": 79857
     },
     {
-      "id": "B085",
+      "id": "B086",
       "topic": "docs/network-proxy",
       "pages": [
         "docs/network-proxy/certificate.md",
@@ -1713,24 +1763,25 @@
         "docs/network-proxy/hysteria2-practice.md",
         "docs/network-proxy/implementation.md",
         "docs/network-proxy/index.md",
+        "docs/network-proxy/mesh-networking.md",
         "docs/network-proxy/operations.md",
         "docs/network-proxy/protocol-stack.md",
-        "docs/network-proxy/server-docker.md",
-        "docs/network-proxy/server-systemd.md"
+        "docs/network-proxy/server-docker.md"
       ],
-      "bytes": 91854
-    },
-    {
-      "id": "B086",
-      "topic": "docs/network-proxy",
-      "pages": [
-        "docs/network-proxy/user-management.md",
-        "docs/network-proxy/vpn-v2.md"
-      ],
-      "bytes": 5905
+      "bytes": 98541
     },
     {
       "id": "B087",
+      "topic": "docs/network-proxy",
+      "pages": [
+        "docs/network-proxy/server-systemd.md",
+        "docs/network-proxy/user-management.md",
+        "docs/network-proxy/vpn-v2.md"
+      ],
+      "bytes": 11479
+    },
+    {
+      "id": "B088",
       "topic": "docs/reading",
       "pages": [
         "docs/reading/2022-07-31/高效能人士的7个习惯.md",
@@ -1740,7 +1791,7 @@
       "bytes": 12474
     },
     {
-      "id": "B088",
+      "id": "B089",
       "topic": "docs/superpowers",
       "pages": [
         "docs/superpowers/plans/2026-07-26-togaf-marketing-flow-visuals.md",
@@ -1749,7 +1800,7 @@
       "bytes": 17324
     },
     {
-      "id": "B089",
+      "id": "B090",
       "topic": "docs/tools/editor",
       "pages": [
         "docs/tools/editor/andorid-studio/index.md"
@@ -1757,7 +1808,7 @@
       "bytes": 6275
     },
     {
-      "id": "B090",
+      "id": "B091",
       "topic": "docs/tools/git",
       "pages": [
         "docs/tools/git/advanced.md",
@@ -1774,7 +1825,7 @@
       "bytes": 98889
     },
     {
-      "id": "B091",
+      "id": "B092",
       "topic": "docs/tools/git",
       "pages": [
         "docs/tools/git/repository-strategies.md",
@@ -1785,7 +1836,7 @@
       "bytes": 26010
     },
     {
-      "id": "B092",
+      "id": "B093",
       "topic": "docs/tools/mq",
       "pages": [
         "docs/tools/mq/index.md",
@@ -1797,7 +1848,7 @@
       "bytes": 57859
     },
     {
-      "id": "B093",
+      "id": "B094",
       "topic": "docs/tools/sdkman",
       "pages": [
         "docs/tools/sdkman/index.md"
@@ -1805,7 +1856,7 @@
       "bytes": 4856
     },
     {
-      "id": "B094",
+      "id": "B095",
       "topic": "docs/tools/vfox",
       "pages": [
         "docs/tools/vfox/index.md"
@@ -1813,7 +1864,7 @@
       "bytes": 5211
     },
     {
-      "id": "B095",
+      "id": "B096",
       "topic": "docs/tools/vim",
       "pages": [
         "docs/tools/vim/index.md",
@@ -1824,7 +1875,7 @@
       "bytes": 38942
     },
     {
-      "id": "B096",
+      "id": "B097",
       "topic": "docs/wechat",
       "pages": [
         "docs/wechat/adjacent-capabilities.md",
@@ -1843,7 +1894,7 @@
       "bytes": 44520
     },
     {
-      "id": "B097",
+      "id": "B098",
       "topic": "docs/wechat",
       "pages": [
         "docs/wechat/open-platform-and-identity.md",
@@ -1853,7 +1904,7 @@
         "docs/wechat/website-scan-login.md",
         "docs/wechat/wechat-pay.md"
       ],
-      "bytes": 26407
+      "bytes": 26628
     }
   ],
   "pages": [
@@ -4713,21 +4764,22 @@
     },
     {
       "file": "docs/ai/llm-architecture/13-linear-hybrid.md",
-      "contentHash": "139e39e07fcd984ff3be4af676f4eaf964153bcff4f92425813a6c4e9781b257",
-      "reviewHash": "7391d0254affc040a1108b5f7ef042a2cd2ea588fd8cd7c59f5cfc201545e9a4",
+      "contentHash": "0d879696fc6b8d960e86a8fd68f00554e9fbf4d038d025823df4db61a1eb9577",
+      "reviewHash": "9decb1e0b1375628dcd4916380e7d03dc4cbaebc59dfcb14b64b71f9325538d0",
       "dependencies": [
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/LinearCache.vue",
         "public/ai/llm-architecture/linear-hybrid-layers.svg",
-        "public/ai/llm-architecture/linear-memory.svg",
         "public/ai/llm-architecture/linear-state.svg"
       ],
-      "bytes": 17557,
-      "lines": 157,
-      "proseChars": 6742,
+      "bytes": 18970,
+      "lines": 174,
+      "proseChars": 7053,
       "headings": 8,
       "codeLines": 29,
-      "visualCount": 3,
-      "htmlComponents": false,
-      "localReferences": 8,
+      "visualCount": 2,
+      "htmlComponents": true,
+      "localReferences": 7,
       "findings": []
     },
     {
@@ -4758,24 +4810,25 @@
     },
     {
       "file": "docs/ai/llm-architecture/14-multimodal.md",
-      "contentHash": "252649f28007b42646e2128c1b034c2aebc4c1633d1b74b28f5c2604932241af",
-      "reviewHash": "5c719c1c9982e09c4ca664f20077e2a0fadcb8d3bce7795497f17ad9d08d5982",
+      "contentHash": "00ff3a8b4b8997a7443c80cc35cedf7e20c34faab10b8f509a89dcb5b42d6633",
+      "reviewHash": "a966bcb3e6664e0f06cf972f9e9cf53e5b44c12d8bcba4978569188ef94961db",
       "dependencies": [
         ".vitepress/theme/components/study/QuickCheck.vue",
         ".vitepress/theme/components/study/stations/Modern.vue",
         "public/ai/llm-architecture/multimodal-fusion.svg",
         "public/ai/llm-architecture/multimodal-image-tokens.svg",
         "public/ai/llm-architecture/multimodal-mrope.svg",
+        "public/ai/llm-architecture/multimodal-sequence-concat.svg",
         "public/ai/llm-architecture/multimodal-thinker-talker.svg"
       ],
-      "bytes": 20970,
-      "lines": 187,
-      "proseChars": 7880,
+      "bytes": 21990,
+      "lines": 191,
+      "proseChars": 8070,
       "headings": 11,
       "codeLines": 21,
-      "visualCount": 4,
+      "visualCount": 5,
       "htmlComponents": true,
-      "localReferences": 11,
+      "localReferences": 12,
       "findings": []
     },
     {
@@ -5038,21 +5091,22 @@
     },
     {
       "file": "docs/ai/llm-architecture/20-comparison.md",
-      "contentHash": "3ce57c1d4ffba136eb614f59695814dbcd1f5458ebd82ae1c2fc9fe635b19001",
-      "reviewHash": "5481363f7dd9757cb469ba7794bc4df5feadcba654cdc0f10abcfc4b79cd9044",
+      "contentHash": "f0ce5ee156536be9a3836304bbc301eb150e2c4f337b01eee24c2344cbeb62be",
+      "reviewHash": "23a5bebd8bbd70225914be655b24a5ee40da7948a019186c7be50fcf0210c0ae",
       "dependencies": [
         "public/ai/llm-architecture/comparison-kv-100k.svg",
         "public/ai/llm-architecture/comparison-matrix.svg",
-        "public/ai/llm-architecture/comparison-moe-ratio.svg"
+        "public/ai/llm-architecture/comparison-moe-ratio.svg",
+        "public/ai/llm-architecture/comparison-timeline.svg"
       ],
-      "bytes": 13762,
-      "lines": 104,
-      "proseChars": 4864,
+      "bytes": 16656,
+      "lines": 136,
+      "proseChars": 5709,
       "headings": 7,
       "codeLines": 6,
-      "visualCount": 3,
+      "visualCount": 4,
       "htmlComponents": false,
-      "localReferences": 33,
+      "localReferences": 34,
       "findings": []
     },
     {
@@ -5225,19 +5279,21 @@
     },
     {
       "file": "docs/ai/llm-inference/08-paged-attention.md",
-      "contentHash": "d4d57ddfc5c40e9c480d5be6f5e44633895b06023b7911e2ec9f0655f0941a05",
-      "reviewHash": "090d2ab069d1a703839867d21657f49eda67507e53518e788bad3bfa6046f223",
+      "contentHash": "05e3f28f8f46efd8222dea37ee1b0034df0953cac7cc3aa39c8424a2e7793c15",
+      "reviewHash": "82fef2629386bd50b9f9f2b5ad88651c774405fd42129952f0a7aa6eeb01be35",
       "dependencies": [
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/PagedAlloc.vue",
         "public/ai/inference-series/paged-kv.svg",
         "public/ai/llm-inference/kv-fragmentation.svg"
       ],
-      "bytes": 7784,
-      "lines": 92,
-      "proseChars": 2824,
+      "bytes": 9323,
+      "lines": 111,
+      "proseChars": 3074,
       "headings": 8,
       "codeLines": 3,
       "visualCount": 2,
-      "htmlComponents": false,
+      "htmlComponents": true,
       "localReferences": 3,
       "findings": []
     },
@@ -5336,76 +5392,84 @@
     },
     {
       "file": "docs/ai/llm-inference/14-quantization.md",
-      "contentHash": "a60be25bbfad870679e6a48481a8dbd598486b0851e00bc53d394bcee7e15dbe",
-      "reviewHash": "1a59883fcea986526e45dd25221155f9ab45315ff74b79023dfb5d635aa10b1a",
+      "contentHash": "f7b4563daebf9b44470114a0041bd245ed81a6df19f7a9fe45a93c84b9723c8f",
+      "reviewHash": "bec308e8d0ba2500d96c5ac58a5edfb33093b8d48947e659ebeb299b922484ae",
       "dependencies": [
         "public/ai/inference-series/precision-ruler.svg",
-        "public/ai/llm-inference/quant-targets.svg"
+        "public/ai/llm-inference/quant-targets.svg",
+        "public/ai/llm-inference/quant-w4a16-vs-w8a8.svg"
       ],
-      "bytes": 11943,
-      "lines": 154,
-      "proseChars": 4592,
-      "headings": 10,
+      "bytes": 14357,
+      "lines": 174,
+      "proseChars": 5378,
+      "headings": 11,
       "codeLines": 6,
-      "visualCount": 2,
+      "visualCount": 3,
       "htmlComponents": false,
-      "localReferences": 4,
+      "localReferences": 5,
       "findings": []
     },
     {
       "file": "docs/ai/llm-inference/15-speculative-decoding.md",
-      "contentHash": "f6741121095309f90759c2cb9cc3ee0279f7aacb93dbff2e58125287097af670",
-      "reviewHash": "02191a65cf4dc892755162e1b0c73fd773232ee2b084aa881eddef5bdaf53b2d",
+      "contentHash": "483ad21a341cc0bb9644b03edf9f52d02b3e05db8f8787ae3a2272114fb03cd5",
+      "reviewHash": "e8a2e66a1c84755a1f57d0d702f3c25e223c3b7ba01fc0368fcd39c743123dfb",
       "dependencies": [
+        ".vitepress/theme/components/InferenceLab.vue",
+        "public/ai/llm-inference/speculative-pd-handoff.svg",
         "public/ai/llm-inference/speculative-round.svg"
       ],
-      "bytes": 10518,
-      "lines": 125,
-      "proseChars": 3797,
-      "headings": 9,
+      "bytes": 15623,
+      "lines": 154,
+      "proseChars": 5535,
+      "headings": 14,
       "codeLines": 4,
-      "visualCount": 1,
+      "visualCount": 2,
       "htmlComponents": true,
-      "localReferences": 2,
+      "localReferences": 4,
       "findings": []
     },
     {
       "file": "docs/ai/llm-inference/16-distributed.md",
-      "contentHash": "e4b850615d40579a628476ba7f93a8feac1b410d7da8ada8e0a1b85d853f3e1a",
-      "reviewHash": "bccd37c25db95aadeec19583a3903797da4aec2aa9720b4433e5b9a0f176dcc8",
+      "contentHash": "46cb2ad9f425313148538a321c504c4ab19710bbe38c881539680ded58cdde49",
+      "reviewHash": "bf518a18b1b8a13a5a6514fad4db6df314a3beef99c720cf63116615ba08d54e",
       "dependencies": [
         ".vitepress/theme/components/study/QuickCheck.vue",
         ".vitepress/theme/components/study/stations/Parallel.vue",
         "public/ai/inference-series/scaling-choices.svg",
+        "public/ai/llm-inference/ep-dispatch-combine.svg",
         "public/ai/llm-inference/tensor-parallel.svg"
       ],
-      "bytes": 11244,
-      "lines": 148,
-      "proseChars": 3881,
+      "bytes": 13842,
+      "lines": 171,
+      "proseChars": 4752,
       "headings": 9,
       "codeLines": 2,
-      "visualCount": 2,
+      "visualCount": 3,
       "htmlComponents": true,
-      "localReferences": 3,
+      "localReferences": 5,
       "findings": []
     },
     {
       "file": "docs/ai/llm-inference/17-pd-disaggregation.md",
-      "contentHash": "48f428c69d95594e929f56529f011bbd7d3a42ef7958d7cea9ef7ab341bd7829",
-      "reviewHash": "18ca388559b032335ede13c1cfa33efecca35e5d6cba04d7ca1dcdab6a73bdfc",
+      "contentHash": "585ccc7cc5f33bf94b6765202f1b3d60095aaf8bf9c4828100cd827ff3314a6a",
+      "reviewHash": "39cf33e5a9f79226b4c05baa15ce908697c9bd84e3b5bd6cb6b6452616401589",
       "dependencies": [
+        ".vitepress/theme/components/study/lab.css",
         ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stationModel.mjs",
+        ".vitepress/theme/components/study/stations/KvHandoff.vue",
         ".vitepress/theme/components/study/stations/PdRoute.vue",
-        "public/ai/inference-series/pd-deployment.svg"
+        "public/ai/inference-series/pd-deployment.svg",
+        "public/ai/llm-inference/af-disaggregation.svg"
       ],
-      "bytes": 9442,
-      "lines": 146,
-      "proseChars": 3436,
-      "headings": 8,
+      "bytes": 17154,
+      "lines": 197,
+      "proseChars": 5840,
+      "headings": 11,
       "codeLines": 3,
-      "visualCount": 1,
+      "visualCount": 2,
       "htmlComponents": true,
-      "localReferences": 2,
+      "localReferences": 7,
       "findings": []
     },
     {
@@ -5445,54 +5509,57 @@
     },
     {
       "file": "docs/ai/llm-inference/20-benchmark.md",
-      "contentHash": "6a2a7a6ec0d0415b70a47c40373084771513763a49d3e1bf6e97cd53794f96da",
-      "reviewHash": "54b837fc2ceb7e6edef6b2984274854ac1081d210140e139155d973cb8f85e8b",
+      "contentHash": "5c0384ced6573f76bfee7dbb80646294e392a32d3a24f950af8f7f2c0b72f875",
+      "reviewHash": "bf32da5f73c5be0f89fad80ebb6a29fccef416c88a980902c29781198d036dfe",
       "dependencies": [
         "public/ai/inference-series/measurement-path.svg",
-        "public/ai/llm-inference/concurrency-sweep.svg"
+        "public/ai/llm-inference/concurrency-sweep.svg",
+        "public/ai/llm-inference/profiler-window.svg"
       ],
-      "bytes": 10073,
-      "lines": 148,
-      "proseChars": 3086,
-      "headings": 9,
-      "codeLines": 25,
-      "visualCount": 2,
+      "bytes": 19203,
+      "lines": 266,
+      "proseChars": 6044,
+      "headings": 11,
+      "codeLines": 59,
+      "visualCount": 3,
       "htmlComponents": false,
-      "localReferences": 3,
+      "localReferences": 8,
       "findings": []
     },
     {
       "file": "docs/ai/llm-inference/21-production.md",
-      "contentHash": "cefb0e96c8470171439fa565a3fa39c4fb8027d427d18676d286426970f2cef7",
-      "reviewHash": "2c96d067e59e47bd58be25aa62dc3785724aa3f2951861af4fced9a846b60cbc",
+      "contentHash": "943e7b26765614b142034a050af405bae9c261076b21180751e9cfd2ba843f32",
+      "reviewHash": "9f5d188c6e0742184b4b06f2cabd97baf9032c9883fc3ef3934c891e9c597b98",
       "dependencies": [
+        "public/ai/llm-inference/gpu-sharing.svg",
         "public/ai/llm-inference/production-architecture.svg"
       ],
-      "bytes": 8783,
-      "lines": 103,
-      "proseChars": 3087,
-      "headings": 9,
-      "codeLines": 0,
-      "visualCount": 1,
+      "bytes": 18224,
+      "lines": 192,
+      "proseChars": 6285,
+      "headings": 11,
+      "codeLines": 24,
+      "visualCount": 2,
       "htmlComponents": false,
-      "localReferences": 2,
+      "localReferences": 4,
       "findings": []
     },
     {
       "file": "docs/ai/llm-inference/22-edge.md",
-      "contentHash": "2b0cb1220914c0e5d7c1a27500581b2aee19b25f25b2d49c5dfed7e863d377d8",
-      "reviewHash": "79b5172c265697f2882ae36d6cbdd39c421c6d8ff8f7d68cbde80ad5dd9cd718",
+      "contentHash": "b132f6333637c034d42e64a4ac7533a91908a67d0460f140ec9ba5ec2561e440",
+      "reviewHash": "e9f7fffdd3653e92ead4644cac4fee88a319ec7790cb24ae6d39347fe7abb56e",
       "dependencies": [
+        "public/ai/llm-inference/edge-conversion-chains.svg",
         "public/ai/llm-inference/edge-pipeline.svg"
       ],
-      "bytes": 9235,
-      "lines": 109,
-      "proseChars": 3492,
-      "headings": 10,
+      "bytes": 13607,
+      "lines": 143,
+      "proseChars": 4996,
+      "headings": 12,
       "codeLines": 2,
-      "visualCount": 1,
+      "visualCount": 2,
       "htmlComponents": false,
-      "localReferences": 3,
+      "localReferences": 7,
       "findings": []
     },
     {
@@ -5795,22 +5862,24 @@
     },
     {
       "file": "docs/ai/model-training/08-distributed.md",
-      "contentHash": "21fb352107d751f49ce7a64d8a6601eeeefb573c22dc6d82721176ea2bc10425",
-      "reviewHash": "c5f8a026d082402eec167491d86dee46bb0ce5c986dc71be5c0654cfaf01f48b",
+      "contentHash": "6c1a93bb013f2474c11c6fad581b1e9d14bb1b42c87e1146fbc82846e1afdadc",
+      "reviewHash": "30094ccfa0e3cf460cb1866775cc6f7956fdc230480ec9fe2d4b9ce0452c4b50",
       "dependencies": [
+        "public/ai/model-training/cluster-topology.svg",
+        "public/ai/model-training/node-topology.svg",
         "public/ai/model-training/parallel-llama3-layout.svg",
         "public/ai/model-training/parallel-pipeline-schedule.svg",
         "public/ai/model-training/parallel-what-splits.svg",
         "public/ai/model-training/parallel-zero-memory.svg"
       ],
-      "bytes": 16958,
-      "lines": 150,
-      "proseChars": 5739,
-      "headings": 10,
-      "codeLines": 21,
-      "visualCount": 4,
+      "bytes": 27777,
+      "lines": 218,
+      "proseChars": 9447,
+      "headings": 11,
+      "codeLines": 27,
+      "visualCount": 6,
       "htmlComponents": false,
-      "localReferences": 10,
+      "localReferences": 16,
       "findings": []
     },
     {
@@ -7502,20 +7571,21 @@
     },
     {
       "file": "docs/basic/acoustics/noise-reduction.md",
-      "contentHash": "564e2912ad9bf6edd7ef924cbdcddf7025bfdb35813a401b86f76bad20be1d64",
-      "reviewHash": "5a6268e713c2c86b7f58ac53c7b7226d47c13e55c1eddd7cce6b60167bdf3ca7",
+      "contentHash": "514ff24554d0568218f4e04884b375448aad746ee7f53a35c60ee11bc87f070a",
+      "reviewHash": "7d32188facbd12a642747b11b59dae37d069feabb068a3d023effcfd112f87f1",
       "dependencies": [
         "public/acoustics/aec-adaptive-filter.svg",
+        "public/acoustics/se-mask-flow.svg",
         "public/acoustics/three-a-chain.svg"
       ],
-      "bytes": 12234,
-      "lines": 213,
-      "proseChars": 4049,
-      "headings": 23,
-      "codeLines": 0,
-      "visualCount": 2,
+      "bytes": 20115,
+      "lines": 279,
+      "proseChars": 6679,
+      "headings": 26,
+      "codeLines": 1,
+      "visualCount": 3,
       "htmlComponents": false,
-      "localReferences": 4,
+      "localReferences": 6,
       "findings": []
     },
     {
@@ -7690,16 +7760,17 @@
     },
     {
       "file": "docs/basic/acoustics/speaker.md",
-      "contentHash": "416b1a884cedabc3114399abcf7993c3f4b8179c2018bc216575491c15eeb975",
-      "reviewHash": "22e69beedebb50f03448cc37ae6138fb06715abb97e54dcc0fe3163de57ad400",
+      "contentHash": "d6d24b401158fbe03b35c2058d9dc6f5825e6fc34bb113d20af15cfeefc6def5",
+      "reviewHash": "f09bf3ab2b85c50b7b8c6e9ad069f227258eac6c17786cef03bfbe203ba1eccf",
       "dependencies": [
         ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/SpeakerCluster.vue",
         ".vitepress/theme/components/study/stations/Spoof.vue",
         "public/acoustics/speaker-tasks.svg"
       ],
-      "bytes": 10990,
-      "lines": 158,
-      "proseChars": 3708,
+      "bytes": 13279,
+      "lines": 175,
+      "proseChars": 4206,
       "headings": 13,
       "codeLines": 1,
       "visualCount": 1,
@@ -7709,40 +7780,43 @@
     },
     {
       "file": "docs/basic/acoustics/speech-recognition.md",
-      "contentHash": "56abbecea90a3ccd23e62a0bb4869c3ce4ad8984900cfc8af57ef4f2d1707499",
-      "reviewHash": "82a829fe00e8dfac7a33e9c3bbb714aa65d53a55b96eb1c71cc282be38cd5e71",
+      "contentHash": "c2f192520e59857b73ba491a7f8536f0389b061c2a891f99248aac46007d88ba",
+      "reviewHash": "34d31e3b56afc45c2639a3d5d0cde8546ed31f642e3cc15f35c365de06ceaff8",
       "dependencies": [
         ".vitepress/theme/components/study/QuickCheck.vue",
         ".vitepress/theme/components/study/stations/Asr.vue",
+        "public/acoustics/asr-alignment-paths.svg",
         "public/acoustics/asr-decoding.svg"
       ],
-      "bytes": 9141,
-      "lines": 187,
-      "proseChars": 2631,
-      "headings": 14,
+      "bytes": 11235,
+      "lines": 199,
+      "proseChars": 3257,
+      "headings": 15,
       "codeLines": 0,
-      "visualCount": 1,
+      "visualCount": 2,
       "htmlComponents": true,
-      "localReferences": 7,
+      "localReferences": 10,
       "findings": []
     },
     {
       "file": "docs/basic/acoustics/speech-synthesis.md",
-      "contentHash": "5b5e6db5beb0c718cfced06e615a85f0c8f2aaac19146adab3ed366c77a4d870",
-      "reviewHash": "d7e293f0d96552315029d708ebeff150da925231e81917acf5290f33702520d8",
+      "contentHash": "38691ff4581feb6400b3616e5b901dbe4136f59d7304abaea1bb778938dfbe6c",
+      "reviewHash": "e3c0a11b7a99a72ebfb8d0db04422ffd6e547c0379aeed0ce7bfa8b829909269",
       "dependencies": [
         ".vitepress/theme/components/study/QuickCheck.vue",
         ".vitepress/theme/components/study/stations/Tts.vue",
-        "public/acoustics/tts-acoustic-vocoder.svg"
+        "public/acoustics/avatar-lipsync-routes.svg",
+        "public/acoustics/tts-acoustic-vocoder.svg",
+        "public/acoustics/wavenet-dilated-conv.svg"
       ],
-      "bytes": 11867,
-      "lines": 226,
-      "proseChars": 3939,
-      "headings": 14,
+      "bytes": 17853,
+      "lines": 265,
+      "proseChars": 5910,
+      "headings": 16,
       "codeLines": 0,
-      "visualCount": 1,
+      "visualCount": 3,
       "htmlComponents": true,
-      "localReferences": 4,
+      "localReferences": 7,
       "findings": []
     },
     {
@@ -7764,21 +7838,23 @@
     },
     {
       "file": "docs/basic/acoustics/vad/index.md",
-      "contentHash": "01f8f9283a1d55bde4c64ae4e9283e139395256732c5a3d4e54a34a6efffe5cc",
-      "reviewHash": "04b743909f42895946fc15686efa9f015e8a20b28b60f4d52dfea222c9e1009b",
+      "contentHash": "00f8dc591494bbd16dfcd699f30641baac22bd3fa2f00691c26839e221ea9c72",
+      "reviewHash": "3acabe03d29c913fcd82dc77fa18e12618489a0d781eaae679b635df555db7f2",
       "dependencies": [
         ".vitepress/theme/components/study/QuickCheck.vue",
         ".vitepress/theme/components/study/stations/Front.vue",
+        "public/acoustics/vad-device-directed.svg",
+        "public/acoustics/vad-model-evolution.svg",
         "public/acoustics/vad-state-flow.svg"
       ],
-      "bytes": 12105,
-      "lines": 194,
-      "proseChars": 3669,
-      "headings": 13,
+      "bytes": 17274,
+      "lines": 219,
+      "proseChars": 5301,
+      "headings": 15,
       "codeLines": 11,
-      "visualCount": 1,
+      "visualCount": 3,
       "htmlComponents": true,
-      "localReferences": 5,
+      "localReferences": 9,
       "findings": []
     },
     {
@@ -7800,21 +7876,22 @@
     },
     {
       "file": "docs/basic/acoustics/voice-interaction.md",
-      "contentHash": "98e141770672a0364c2210abf40cca260c5edd055196033b896db9f97bfd8b68",
-      "reviewHash": "0630113e3e5a21546163c9241121b6735108cc0bce06676fc413f4a45bebb8c0",
+      "contentHash": "a22aca5ae0406a9d7400ba72ce5a22d82ce623e107dd789415848a4d8dadf8c9",
+      "reviewHash": "9c74debc51fd507d67ef691a5885b95c7794804cf186c10b0d7afee01f3dc682",
       "dependencies": [
         ".vitepress/theme/components/study/QuickCheck.vue",
         ".vitepress/theme/components/study/stations/Talk.vue",
+        "public/acoustics/moshi-multistream.svg",
         "public/acoustics/speech-pipeline.svg"
       ],
-      "bytes": 10934,
-      "lines": 201,
-      "proseChars": 3584,
-      "headings": 12,
+      "bytes": 14140,
+      "lines": 218,
+      "proseChars": 4736,
+      "headings": 13,
       "codeLines": 0,
-      "visualCount": 1,
+      "visualCount": 2,
       "htmlComponents": true,
-      "localReferences": 3,
+      "localReferences": 5,
       "findings": []
     },
     {
@@ -7837,19 +7914,19 @@
     },
     {
       "file": "docs/basic/protocol/application-realtime.md",
-      "contentHash": "ad0b11816208a6e4eaddf4b0093c72e76d9352fc70be0bc10a9ad51d30021b8b",
-      "reviewHash": "81ecfc6dbd63fcd72333c25e69fe2e96cbda90f7e5934cde67be1abfafdf7cce",
+      "contentHash": "821e2d4516ff8a199f0c5cc66f0101a024d385c20723e6a059d101973aaa3d3d",
+      "reviewHash": "3ba0416ec17a590e86c58c84608c6c2a7c85288af4c6d478525e75bea7b7618f",
       "dependencies": [
         "public/protocol/https-encapsulation.svg"
       ],
-      "bytes": 12931,
-      "lines": 266,
-      "proseChars": 5019,
+      "bytes": 12473,
+      "lines": 256,
+      "proseChars": 4785,
       "headings": 21,
       "codeLines": 30,
       "visualCount": 1,
       "htmlComponents": false,
-      "localReferences": 4,
+      "localReferences": 5,
       "findings": []
     },
     {
@@ -8034,20 +8111,20 @@
     },
     {
       "file": "docs/basic/protocol/index.md",
-      "contentHash": "be9a23b594010f574535555c49db9af94ac92846c3767b4123289f5fa075759e",
-      "reviewHash": "132a134a0c4bea872dc0482218bbaf070dd0d94cdfbbb1a6e1733c5d397aacb5",
+      "contentHash": "503d6495805056839050fe199bd4042f7e086826a0610e18c026fb25b390b20b",
+      "reviewHash": "d5a88b8125f5c5ef611872b2d130ba4d1ad7d4a8227f022390a06aa48fc2e418",
       "dependencies": [
         "public/protocol/full-request-path.svg",
         "public/protocol/osi-tcpip-layers.svg"
       ],
-      "bytes": 7176,
-      "lines": 125,
-      "proseChars": 2367,
+      "bytes": 7242,
+      "lines": 126,
+      "proseChars": 2387,
       "headings": 8,
       "codeLines": 20,
       "visualCount": 2,
       "htmlComponents": false,
-      "localReferences": 11,
+      "localReferences": 12,
       "findings": []
     },
     {
@@ -8099,6 +8176,24 @@
       "visualCount": 1,
       "htmlComponents": false,
       "localReferences": 2,
+      "findings": []
+    },
+    {
+      "file": "docs/basic/protocol/webrtc.md",
+      "contentHash": "0cd7274bf6f3089239b9ea24752ab062d63e129f55642b377854f06e49b57bb8",
+      "reviewHash": "27a99b8075b253efa16905cf6c595f0a84bbc1a29bd72c6e21680b4c9547b193",
+      "dependencies": [
+        "public/protocol/webrtc-connection.svg",
+        "public/protocol/webrtc-topology.svg"
+      ],
+      "bytes": 11109,
+      "lines": 132,
+      "proseChars": 3447,
+      "headings": 7,
+      "codeLines": 32,
+      "visualCount": 2,
+      "htmlComponents": false,
+      "localReferences": 9,
       "findings": []
     },
     {
@@ -9741,22 +9836,22 @@
     },
     {
       "file": "docs/design/architecture/index.md",
-      "contentHash": "a5df57e6717524119f3513646aa353f801987cc16af49533034a967b76247a0d",
-      "reviewHash": "43556db851e713bf98eb175f4cee6e306fe29e8803a5399b73aaebdf67b25860",
+      "contentHash": "640db85382d71b5152d56e080f2f059e99a310f03929bb065a315f73b01b07ad",
+      "reviewHash": "e869c23e8fa5cabae5dded88d55a28fdff370b963ceedf7d589edc5fb9bf71bf",
       "dependencies": [
         "public/architecture/architecture-map.svg",
         "public/architecture/decision-flow.svg",
         "public/architecture/evolution-roadmap.svg",
         "public/architecture/selection-matrix.svg"
       ],
-      "bytes": 4478,
-      "lines": 51,
-      "proseChars": 1271,
+      "bytes": 4591,
+      "lines": 52,
+      "proseChars": 1299,
       "headings": 5,
       "codeLines": 0,
       "visualCount": 4,
       "htmlComponents": false,
-      "localReferences": 17,
+      "localReferences": 18,
       "findings": []
     },
     {
@@ -9791,6 +9886,24 @@
       "visualCount": 1,
       "htmlComponents": false,
       "localReferences": 6,
+      "findings": []
+    },
+    {
+      "file": "docs/design/architecture/payment-flow.md",
+      "contentHash": "82b51e57637a63a5f750d20dc598dc4f28164eb297a79f15495c191098b27ac8",
+      "reviewHash": "e325e852a9337c1311b6880dfa6196cb42ec8b5c8c1f95a4aa3a3b316786fac3",
+      "dependencies": [
+        "public/architecture/payment-info-fund-flow.svg",
+        "public/architecture/payment-reconciliation.svg"
+      ],
+      "bytes": 14521,
+      "lines": 183,
+      "proseChars": 3921,
+      "headings": 9,
+      "codeLines": 50,
+      "visualCount": 2,
+      "htmlComponents": false,
+      "localReferences": 7,
       "findings": []
     },
     {
@@ -12739,6 +12852,23 @@
       "findings": []
     },
     {
+      "file": "docs/devlanguage/java/jvm/arthas.md",
+      "contentHash": "53de2e9d9c5797d61e7ff8a4c911807ab81352b3962365c8cb7bf4d547605e5e",
+      "reviewHash": "1e36f70c31e6aa96832c581964957b066e0218bc264d6c17259940b61df988c9",
+      "dependencies": [
+        "public/jvm/arthas-attach.svg"
+      ],
+      "bytes": 12755,
+      "lines": 207,
+      "proseChars": 3672,
+      "headings": 8,
+      "codeLines": 84,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 2,
+      "findings": []
+    },
+    {
       "file": "docs/devlanguage/java/jvm/class-file-bytecode.md",
       "contentHash": "a7a5769817e9650ea0da6d8f407bb0b84374dc65fdb397508ebff89a8308699a",
       "reviewHash": "e29488cefd59432410e7e1088859d08e804c457d76a4e256f7eb27b9029d2d77",
@@ -12774,19 +12904,19 @@
     },
     {
       "file": "docs/devlanguage/java/jvm/diagnostic-cases.md",
-      "contentHash": "97f18ec16c99c00619ded99e0d5db28988c72f226b762d61cc4759e51d51248e",
-      "reviewHash": "f99a6a11dc47b1f4e3d6c8bde7dc9c1fa82e14ef80b21d9fae3c79a17f6e4e8d",
+      "contentHash": "fc77bbcb1627daf449f38880002c2827e1d66341e6dc535aeee679e4c4181ceb",
+      "reviewHash": "7213d91c48a397aa9f2349ed04925e424ca5e5a3e4c85c432b670be8e55afe56",
       "dependencies": [
         "public/jvm/diagnostic-path.svg"
       ],
-      "bytes": 9395,
-      "lines": 112,
-      "proseChars": 3458,
+      "bytes": 9543,
+      "lines": 114,
+      "proseChars": 3507,
       "headings": 9,
       "codeLines": 20,
       "visualCount": 1,
       "htmlComponents": false,
-      "localReferences": 6,
+      "localReferences": 7,
       "findings": []
     },
     {
@@ -15898,19 +16028,37 @@
     },
     {
       "file": "docs/network-proxy/index.md",
-      "contentHash": "2c292f49b4ab9fb374429520d94f5034a75e2c0bc96264a2780b42b3c91deff7",
-      "reviewHash": "fcb483bff5527a0c4bc59ee1d99d233774b40eb469c58452353d4c99089cd6b0",
+      "contentHash": "3f93b1878046899389c333332f6122d62869075294923a88ab19210a00d1247a",
+      "reviewHash": "5438b5fb4f03a72bd33732c03a2e3278d2c11b1c6dbf4d546e5275fac28e26bd",
       "dependencies": [
         "public/network-proxy/architecture-overview.svg"
       ],
-      "bytes": 3797,
-      "lines": 44,
-      "proseChars": 1201,
+      "bytes": 3949,
+      "lines": 46,
+      "proseChars": 1249,
       "headings": 5,
       "codeLines": 0,
       "visualCount": 1,
       "htmlComponents": false,
-      "localReferences": 16,
+      "localReferences": 17,
+      "findings": []
+    },
+    {
+      "file": "docs/network-proxy/mesh-networking.md",
+      "contentHash": "4d409ff8763790eacb9d240b84b91f5aad2c1de10c6f632565fa91c9a01d5734",
+      "reviewHash": "e1010618878012cde52f2f6d362373b2509ebcb4b32627083699d4dc12221c66",
+      "dependencies": [
+        "public/network-proxy/mesh-control-data-plane.svg",
+        "public/network-proxy/nat-hole-punching.svg"
+      ],
+      "bytes": 12109,
+      "lines": 159,
+      "proseChars": 3750,
+      "headings": 7,
+      "codeLines": 30,
+      "visualCount": 2,
+      "htmlComponents": false,
+      "localReferences": 5,
       "findings": []
     },
     {
@@ -16962,20 +17110,20 @@
     },
     {
       "file": "docs/wechat/wechat-pay.md",
-      "contentHash": "32f240ea7651c50aa201681ba9554f198ec08813f98a013b2f9e545afe09789f",
-      "reviewHash": "ebe533c7740bfd036e745df77f7fc7e7c3dc81f08685fd7145c7b90d785cb418",
+      "contentHash": "9f6ae78b09f2226feb358113bf47be0bd61b5ab4a8a3c6583108a0d8194e2a76",
+      "reviewHash": "7b20e9a73681263f68d1054fe8a234865e2180db5d4f077420af6851f584463e",
       "dependencies": [
         ".vitepress/theme/components/wechat/flows.mjs",
         ".vitepress/theme/components/wechat/WechatFlow.vue"
       ],
-      "bytes": 7391,
-      "lines": 76,
-      "proseChars": 2469,
+      "bytes": 7612,
+      "lines": 78,
+      "proseChars": 2528,
       "headings": 6,
       "codeLines": 0,
       "visualCount": 0,
       "htmlComponents": true,
-      "localReferences": 2,
+      "localReferences": 3,
       "findings": []
     },
     {

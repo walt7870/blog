@@ -4,7 +4,7 @@ import { withBase } from 'vitepress'
 
 # 20. 性能测试与分析
 
-前面每一篇都在说“某项优化能让某个指标变好”。这一篇回答怎样证明：怎样做一次有解释力的压测，怎样找到吞吐与延迟的拐点，怎样用分析工具定位瓶颈，以及怎样防止升级后性能悄悄退化。读完你应该能设计一组对照实验，留下可复现的记录，并把一次性能变化归因到具体的机制上，而不是只得到“快了 20%”这样一个数字。
+前面每一篇都在说“某项优化能让某个指标变好”。这一篇回答怎样证明：怎样做一次有解释力的压测，怎样找到吞吐与延迟的拐点，怎样用分析工具定位瓶颈，以及怎样防止升级后性能悄悄退化。读完你应该能设计一组对照实验，留下可复现的记录；能用 torch.profiler 给一段训练或推理代码分段计时，看懂汇总表；并把一次性能变化归因到具体的机制上，而不是只得到“快了 20%”这样一个数字。后半部分的分析工具对训练脚本同样适用。
 
 ## 先固定条件，再改变一个因素
 
@@ -125,11 +125,129 @@ python measure_stream.py \
 然后用工具看细节：
 
 - **引擎指标。** vLLM 和 SGLang 都暴露 Prometheus 格式的指标：运行中和等待中的请求数、KV 缓存使用率、前缀命中率、抢占次数、TTFT 和 TPOT 的直方图。这是线上最先看的东西。
-- **PyTorch Profiler。** 可以看到每一步里 CPU 和 GPU 的时间线，哪些内核耗时最长，GPU 之间有没有空隙。vLLM 支持通过环境变量开启一段时间的采样。
+- **PyTorch Profiler。** 记录一小段时间里每个算子的耗时，GPU 上还能看到 CPU 和 GPU 两条时间线、哪些内核最久、内核之间有没有空隙。下一节动手跑一次。
 - **Nsight Systems。** NVIDIA 的系统级分析工具，能看到 CUDA 内核、内存拷贝、NCCL 通信和 CPU 线程在时间轴上的关系，适合定位“GPU 在等什么”。
 - **Nsight Compute。** 针对单个内核的深入分析，能看到它的算术强度、带宽利用率，落在 Roofline 的哪个位置。
 
 分析时要把客户端观察到的时间和服务端日志对应起来，用请求 ID 串起来。只看一个“GPU 利用率”数字，分不清是在排队、在计算还是在传输。`nvidia-smi` 显示的 GPU 利用率只表示“这段时间里有内核在运行”，不表示算力被用满，Decode 时它可能显示 100%，实际算力利用率只有个位数。
+
+## 动手看一次：torch.profiler
+
+假设一个训练脚本比预期慢。可能是读数据慢，也可能是前向、反向或参数更新慢，只看总耗时分不出来。**torch.profiler** 记录一段时间里调用过的算子（`aten::mm` 是矩阵乘法这一类 PyTorch 底层操作）及其耗时。再用 `record_function` 给自己的代码段起名，结果里就能按“读数据、前向、反向”来看。
+
+记录本身有开销，轨迹文件也增长得很快，所以训练时只录中间几步。下图是下面例子用的采样安排，看每一步处于哪种状态。
+
+![第 0 步跳过，第 1 步预热且结果丢弃，第 2 到 4 步记录并在结束时导出，之后不再记录](/ai/llm-inference/profiler-window.svg)
+
+开头几步常混着初始化和首次分配，`wait` 把它们让过去；`warmup` 吸收 profiler 刚启动时的额外开销；只有 `active` 的数据留下来。代码骨架是这样：
+
+```python
+from torch.profiler import profile, ProfilerActivity, record_function, schedule
+
+with profile(activities=[ProfilerActivity.CPU],
+             schedule=schedule(wait=1, warmup=1, active=3, repeat=1),
+             on_trace_ready=lambda p: p.export_chrome_trace("train_trace.json")) as prof:
+    for _ in range(5):
+        with record_function("data"):
+            batch = load_batch()
+        with record_function("forward"):
+            loss = compute_loss(model, batch)
+        with record_function("backward"):
+            loss.backward()
+        with record_function("optimizer"):
+            optimizer.step()
+            optimizer.zero_grad()
+        prof.step()          # 漏掉这一行，采样安排不会前进
+
+print(prof.key_averages().table(sort_by="self_cpu_time_total", row_limit=8))
+```
+
+<a :href="withBase('/ai/llm-inference/profile_demo.py')" download>下载 profile_demo.py</a> 是一份不需要下载模型和数据的完整版本：两层带注意力的小网络，“读数据”用生成随机数加 `sleep(0.2)` 模拟。在自己的虚拟环境里运行：
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install torch
+.venv/bin/python profile_demo.py train               # 数据读取故意很慢
+.venv/bin/python profile_demo.py train --fast-data   # 去掉 sleep
+.venv/bin/python profile_demo.py infer
+```
+
+下面的结果在一台 Apple M4 笔记本上用 CPU 实测（macOS，Python 3.12.14，PyTorch 2.15.0，限定 4 线程，在隔离虚拟环境中运行），每种情况跑 5 次，列出范围。
+
+**训练：先看分段。** 三个记录步的合计耗时：
+
+| 阶段 | 数据慢 | 去掉 sleep |
+| --- | --- | --- |
+| data | 652—662 ms | 约 21 ms |
+| forward | 51—64 ms | 约 37 ms |
+| backward | 70—86 ms | 64—67 ms |
+| optimizer | 16—23 ms | 15—17 ms |
+
+数据慢时 `data` 占了大约八成。这时换更快的算子几乎没有用，应该先处理读取：多进程加载、预取、提前分词。去掉 `sleep` 后 `data` 仍有约 21 ms，那是生成随机张量本身的开销。
+
+汇总表里有两列时间容易混淆。**CPU total** 包含它调用的子操作，**Self CPU** 只算自己。某次运行中 `data` 一行的 CPU total 是 657.6 ms，Self CPU 是 615.5 ms，差的部分记在它内部的 `aten::normal_` 等操作上。找最耗时的算子按 Self 排序，看某个阶段一共多久看 total。
+
+同一台机器后台任务较多时，这个脚本也跑出过计算阶段慢好几倍的结果。比较之前先看机器是否空闲，重复多次，报告范围。
+
+**推理：再看一步里在做什么。** `infer` 模式先处理 1024 个 token（prefill），再逐个处理 32 个 token（decode），打开了 `record_shapes` 和 `with_flops`：
+
+| 阶段 | 耗时 | 矩阵乘法计算量 |
+| --- | --- | --- |
+| prefill，1 次、1024 个 token | 16—19 ms | 约 12.9 GFLOP |
+| decode，32 次、每次 1 个 token | 29—33 ms | 约 0.40 GFLOP |
+
+表里的 `Total MFLOPs` 列给出全程合计 13,288，上表按两段的 token 数拆开。decode 的矩阵乘法量只有 prefill 的 1/32，耗时却更长，所以时间不能只按计算量估：每次只处理一个 token，同样要调用一遍所有算子、读一遍权重，还要搬运缓存。汇总表里还有一行值得注意：`aten::cat` 调用 128 次，占 Self CPU 约两成。它来自 decode 每一步把新的 K、V 拼到旧缓存后面，**每拼一次就复制一遍整个缓存**。推理引擎预先分好固定大小的显存块、往里写（[第 8 篇](./08-paged-attention.md)），其中一个好处就是不做这种复制。
+
+`with_flops` 用公式估算矩阵乘法和二维卷积，注意力算子那一行显示 `--`，所以上面的计算量不含注意力本身。这组 CPU 数字说明的是读表方法，GPU 上两个阶段的耗时比例和瓶颈要在 GPU 上另测（原理见[第 6 篇](./06-gpu-roofline.md)）。
+
+脚本导出的 `train_trace.json`、`infer_trace.json` 是时间线文件，拖进 [Perfetto](https://ui.perfetto.dev/) 可以逐段放大，看各阶段的先后和空隙。轨迹里可能带有路径、模块名和张量形状，上传到任何在线工具前先确认内部规定。接口说明见 [torch.profiler 文档](https://docs.pytorch.org/docs/2.15/profiler.html)。
+
+## 换到 GPU、多卡和推理服务
+
+本节命令按官方文档整理，**没有在 GPU 上实测**。
+
+**单卡训练。** `activities` 加上 `ProfilerActivity.CUDA`，汇总表按 `self_cuda_time_total` 排序。GPU 内核是异步执行的，CPU 一侧某一段很短，只说明任务很快派发出去了，要在时间线上看 GPU 实际忙到什么时候。
+
+**多卡训练。** 每个进程各录各的。把 `on_trace_ready` 换成 `torch.profiler.tensorboard_trace_handler("./traces")`，它按“主机名_进程号”给文件命名，多个进程可以写进同一目录。注意手动调用 `export_chrome_trace` 时，只能导出采样安排里最后一轮的数据。对照时间线时先看这几种形状：
+
+| 时间线上看到的 | 常见原因 | 下一步 |
+| --- | --- | --- |
+| 每步开头 GPU 空着，CPU 在读数据 | 数据加载跟不上 | 单独测加载速度，调整进程数和预取 |
+| 集合通信条很长，同时没有计算内核 | 通信没和计算重叠，或链路慢 | 核对并行切法和[互联拓扑](../model-training/08-distributed.md) |
+| 多数卡早早进入通信等待，某一张卡很晚才到 | 掉队：这张卡数据更长、硬件降频或链路异常 | 按卡对比同一步的计算时长 |
+| 大量很短的内核，中间都是缝 | CPU 派发慢，或代码里频繁同步（如反复 `.item()`） | 看缝隙处 CPU 在执行什么 |
+
+**显存。** 想知道显存是谁占的、什么时候涨上去的，用 PyTorch 的[显存快照](https://docs.pytorch.org/docs/2.15/torch_cuda_memory.html)，生成的文件拖到 [pytorch.org/memory_viz](https://pytorch.org/memory_viz) 查看：
+
+```python
+torch.cuda.memory._record_memory_history()
+train_a_few_steps()
+torch.cuda.memory._dump_snapshot("my_snapshot.pickle")
+```
+
+它默认只看得到经过 PyTorch 分配器的 CUDA 显存。NCCL 等库自己申请的部分不在里面，所以快照合计会小于 `nvidia-smi` 的读数。接口名带下划线，换版本时对照该版本文档。
+
+**Nsight Systems** 从系统层面录制，Python 之外的 CUDA 内核、NCCL 通信、操作系统调用都能放在一条时间轴上。基本用法是把原来的启动命令放到后面：
+
+```bash
+nsys profile --trace=cuda,nvtx,osrt,nccl -o train_report \
+  torchrun --nproc-per-node=2 train.py
+nsys stats train_report.nsys-rep
+```
+
+代码里用 `torch.cuda.nvtx.range_push("forward")` 和 `range_pop()` 标记阶段，作用类似 `record_function`。各选项见 [Nsight Systems 用户指南](https://docs.nvidia.com/nsight-systems/UserGuide/index.html)。训练脚本同样只跑少量步数。
+
+**推理服务。** vLLM 0.32.0 在启动时用 `--profiler-config` 打开采样能力，再通过接口开始和停止：
+
+```bash
+vllm serve Qwen/Qwen3-8B \
+  --profiler-config '{"profiler": "torch", "torch_profiler_dir": "./vllm_profile"}'
+
+curl -X POST http://127.0.0.1:8000/start_profile
+# 发少量请求
+curl -X POST http://127.0.0.1:8000/stop_profile
+```
+
+每个 worker 各写一份轨迹和汇总表。[vLLM 的性能分析文档](https://github.com/vllm-project/vllm/blob/v0.32.0/docs/contributing/profiling.md)明确提醒：这个功能只面向 vLLM 的开发者和维护者，会明显拖慢推理，vLLM 的最终用户不应打开；要低开销时用 Nsight Systems。确实在参与引擎开发或配合排查时，也应另起实例回放少量请求，不在对外服务上开启。录太久会让轨迹很大，停止时写盘也要很久。SGLang 的对应接口见 [SGLang 篇](../inference-engines/02-sglang.md)。
 
 ## 防止性能悄悄退化
 
@@ -142,6 +260,6 @@ python measure_stream.py \
 
 最后，**不能用一次测试的数字外推**。“在 H100 上用 8B 模型、输入 2000、输出 200 测得 TPOT 12 毫秒”只在这组条件下成立。换了模型、硬件、长度分布或并发，都需要重新测。
 
-可信的性能测试先固定条件、确认输出正确，每次只改一个因素；用 `vllm bench serve` 等工具测 TTFT、TPOT、ITL 的分位数和 Goodput，用并发扫描找到吞吐与延迟的拐点；开环发压更接近线上。定位瓶颈时，从现象缩小范围，再用引擎指标、PyTorch Profiler 和 Nsight 工具看细节。
+可信的性能测试先固定条件、确认输出正确，每次只改一个因素；用 `vllm bench serve` 等工具测 TTFT、TPOT、ITL 的分位数和 Goodput，用并发扫描找到吞吐与延迟的拐点；开环发压更接近线上。定位瓶颈时，从现象缩小范围，先看引擎指标或分段计时，确定是哪一段慢，再用 PyTorch Profiler 和 Nsight 工具看算子、内核和通信；分析时的计时带着采样开销，性能结论仍以关闭分析后的压测为准。
 
 测试证明了部署方案可行，下一步是让它长期稳定地运行。下一篇讲[生产部署与运维](./21-production.md)。

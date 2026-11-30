@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="prof-window-root-title prof-window-root-desc" id="prof-window-root">
+<title id="prof-window-root-title">profiler 的采样窗口：跳过、预热、记录</title>
+<desc id="prof-window-root-desc">五个训练步依次经过 wait、warmup、active 三种状态。第 0 步跳过，第 1 步预热且结果丢弃，第 2 到 4 步记录，记录结束时导出一份时间线。之后的步骤照常训练，不再记录。</desc>
+<defs><style>
+#prof-window-root text { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #172b3a; }
+#prof-window-root .h { font-size: 26px; font-weight: 700; }
+#prof-window-root .t { font-size: 18px; font-weight: 600; }
+#prof-window-root .s { font-size: 15px; fill: #475569; }
+#prof-window-root .blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+#prof-window-root .green { fill: #ecfdf5; stroke: #20a28c; stroke-width: 2; }
+#prof-window-root .orange { fill: #fff7ed; stroke: #f59e0b; stroke-width: 2; }
+#prof-window-root .violet { fill: #f5f3ff; stroke: #8b5cf6; stroke-width: 2; }
+#prof-window-root .gray { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 2; }
+#prof-window-root .white { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+</style><marker id="prof-window-root-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#3b82f6"/></marker><marker id="prof-window-root-b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#20a28c"/></marker><marker id="prof-window-root-c" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#d97706"/></marker><marker id="prof-window-root-d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#7c3aed"/></marker><marker id="prof-window-root-g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+<rect width="960" height="300" fill="#f8fafc"/>
+<text x="32" y="46" class="h">schedule(wait=1, warmup=1, active=3, repeat=1)</text>
+<text x="32" y="78" class="s">每个训练步结束时调用 prof.step()，profiler 靠它知道走到了哪一步。</text>
+<rect x="32" y="110" width="141" height="92" rx="8" class="gray"/>
+<text x="102.5" y="143.0" class="t" text-anchor="middle">第 0 步</text>
+<text x="102.5" y="166.0" class="s" text-anchor="middle">wait</text>
+<text x="102.5" y="186.0" class="s" text-anchor="middle">不记录</text>
+<rect x="183" y="110" width="141" height="92" rx="8" class="orange"/>
+<text x="253.5" y="143.0" class="t" text-anchor="middle">第 1 步</text>
+<text x="253.5" y="166.0" class="s" text-anchor="middle">warmup</text>
+<text x="253.5" y="186.0" class="s" text-anchor="middle">记录后丢弃</text>
+<rect x="334" y="110" width="141" height="92" rx="8" class="green"/>
+<text x="404.5" y="143.0" class="t" text-anchor="middle">第 2 步</text>
+<text x="404.5" y="166.0" class="s" text-anchor="middle">active</text>
+<text x="404.5" y="186.0" class="s" text-anchor="middle">保留</text>
+<rect x="485" y="110" width="141" height="92" rx="8" class="green"/>
+<text x="555.5" y="143.0" class="t" text-anchor="middle">第 3 步</text>
+<text x="555.5" y="166.0" class="s" text-anchor="middle">active</text>
+<text x="555.5" y="186.0" class="s" text-anchor="middle">保留</text>
+<rect x="636" y="110" width="141" height="92" rx="8" class="green"/>
+<text x="706.5" y="143.0" class="t" text-anchor="middle">第 4 步</text>
+<text x="706.5" y="166.0" class="s" text-anchor="middle">active</text>
+<text x="706.5" y="186.0" class="s" text-anchor="middle">保留</text>
+<rect x="787" y="110" width="141" height="92" rx="8" class="white"/>
+<text x="857.5" y="143.0" class="t" text-anchor="middle">第 5 步起</text>
+<text x="857.5" y="166.0" class="s" text-anchor="middle">结束</text>
+<text x="857.5" y="186.0" class="s" text-anchor="middle">不再记录</text>
+<path d="M334 222V232H775V222" fill="none" stroke="#20a28c" stroke-width="2.5"/>
+<path d="M555 232V250" fill="none" stroke="#20a28c" stroke-width="2.5" marker-end="url(#prof-window-root-b)"/>
+<text x="555" y="276" class="s" text-anchor="middle">on_trace_ready：这 3 步结束后导出时间线和汇总表</text>
+</svg>

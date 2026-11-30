@@ -2,7 +2,7 @@
 
 前面十九篇先讲清 Transformer 的骨架，把一个 decoder-only 模型拆成部件，接着看各种改动，最后逐个拆解了 Llama、Qwen、DeepSeek 和其他开源模型。这一篇把它们放在一起比较：哪些设计已经成了所有人的默认选择，哪些地方各家走了不同的路，这几年的改动朝着什么方向，以及拿到一个新模型时，怎样用这些对比快速判断它的位置。
 
-读完你应该能对着任意一个新发布模型的 `config.json`，说出它在注意力、FFN、位置编码和稳定性这四处各选了哪一种方案，估出它放进资料助手、读一本 10 万 token 的员工手册时要多少缓存，并知道这些选择背后的取舍还需要怎样实测。
+读完你应该能按时间说出主要架构改动的先后，对着任意一个新发布模型的 `config.json`，说出它在注意力、FFN、位置编码和稳定性这四处各选了哪一种方案，估出它放进资料助手、读一本 10 万 token 的员工手册时要多少缓存，并知道这些选择背后的取舍还需要怎样实测。
 
 ## 已经统一的骨架
 
@@ -67,7 +67,39 @@ gpt-oss-120b：只有 18 个全局层随长度增长
 
 ## 演进的几条主线
 
-把各家按时间排开，这几年的架构改动大致沿着四条线：
+这些改动是一条接一条出现的，还是同时推进的？下面的时间线分成四列：注意力与 KV、FFN、层的混合、多模态。顺着一列往下看一条线怎样推进，再挑一年横着看同时发生了什么。
+
+![2017 到 2026 年的架构时间线：注意力与 KV 一列从 MQA、GQA、MLA 到 DeepSeek-V4，FFN 一列从 SwiGLU、MoE 到 DeepSeek-V3，层的混合一列从 Mamba、Jamba 到 Qwen3.5，多模态一列从 ViT、LLaVA 到 Llama 4](/ai/llm-architecture/comparison-timeline.svg)
+
+几条线是并行推进的，2024 年尤其密集：MLA、稀疏的 MoE、Mamba 混合、局部与全局交替、门控 DeltaNet 和动态分辨率的视觉输入都在这一年有代表工作。一个想法从提出到进入某个主流模型，中间常隔一段时间，例如 SwiGLU 的论文在 2020 年，LLaMA 在 2023 年采用了它；门控 DeltaNet 的论文在 2024 年 12 月，Qwen3-Next 在 2025 年 9 月发布。图里的日期只说明这项工作何时公开，同一做法可能有更早的研究。
+
+::: details 时间线各节点的日期与原文
+| 日期 | 节点 | 原文 |
+| --- | --- | --- |
+| 2017-06-12 | Transformer | [论文首版](https://arxiv.org/abs/1706.03762v1) |
+| 2019-11-06 | MQA | [论文首版](https://arxiv.org/abs/1911.02150v1) |
+| 2020-02-12 | SwiGLU | [论文首版](https://arxiv.org/abs/2002.05202v1) |
+| 2020-10-22 | ViT | [论文首版](https://arxiv.org/abs/2010.11929v1) |
+| 2021-01-11 | Switch Transformer | [论文首版](https://arxiv.org/abs/2101.03961v1) |
+| 2023-02-27 | LLaMA | [论文首版](https://arxiv.org/abs/2302.13971v1) |
+| 2023-04-17 | LLaVA | [论文首版](https://arxiv.org/abs/2304.08485v1) |
+| 2023-05-22 | GQA | [论文首版](https://arxiv.org/abs/2305.13245v1) |
+| 2023-12-01 | Mamba | [论文首版](https://arxiv.org/abs/2312.00752v1) |
+| 2024-01-08 | Mixtral | [论文首版](https://arxiv.org/abs/2401.04088v1) |
+| 2024-03-28 | Jamba | [论文首版](https://arxiv.org/abs/2403.19887v1) |
+| 2024-05-07 | DeepSeek-V2 | [论文首版](https://arxiv.org/abs/2405.04434v1) |
+| 2024-07-31 | Gemma 2 | [论文首版](https://arxiv.org/abs/2408.00118v1) |
+| 2024-09-18 | Qwen2-VL | [论文首版](https://arxiv.org/abs/2409.12191v1) |
+| 2024-12-09 | Gated DeltaNet | [论文首版](https://arxiv.org/abs/2412.06464v1) |
+| 2024-12-27 | DeepSeek-V3 | [论文首版](https://arxiv.org/abs/2412.19437v1) |
+| 2025-04-05 | Llama 4 | [Meta 发布公告](https://ai.meta.com/blog/llama-4-multimodal-intelligence/) |
+| 2025-09-11 | Qwen3-Next | [Qwen 仓库发布记录](https://github.com/QwenLM/Qwen3.5#news) |
+| 2025-10-30 | Kimi Linear | [论文首版](https://arxiv.org/abs/2510.26692v1) |
+| 2026-02-16 | Qwen3.5 | [Qwen 仓库发布记录](https://github.com/QwenLM/Qwen3.5#news) |
+| 2026-04-24 | DeepSeek-V4 预览 | [DeepSeek 发布公告](https://api-docs.deepseek.com/news/news260424) |
+:::
+
+归纳起来是四条线：
 
 **一是 KV 越来越省。** 从 MHA 到 GQA，再到 MLA 的低秩压缩、局部与全局交替、线性注意力混合和压缩注意力，目标都是让上下文变长时缓存不要线性地吃掉显存。Llama 2 7B 每 token 的 KV 是 512 KiB，Llama 3 8B 用 GQA 降到 128 KiB，DeepSeek-V3 用 MLA 降到 68.6 KiB，Kimi Linear 的增长部分只剩 7.9 KiB。这条线的驱动力来自推理：长上下文、多轮对话和 Agent 任务都要求在同样显存里放下更多 token 和更多并发请求。
 

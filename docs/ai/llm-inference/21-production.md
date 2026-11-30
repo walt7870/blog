@@ -1,6 +1,6 @@
 # 21. 生产部署与运维
 
-前面二十篇解决的是“怎样让模型跑得快、跑得省”。把资料助手正式交给全公司使用，还有另一类问题：服务挂了怎么办，流量翻倍怎么扩，怎样知道它正在变慢，升级怎样不出事故。这一篇把推理引擎放回一套完整的生产系统里，依次讨论部署形态、健康检查、监控、扩缩容与路由、容量规划、安全和升级。读完你应该能为一个推理服务列出上线前的检查清单。
+前面二十篇解决的是“怎样让模型跑得快、跑得省”。把资料助手正式交给全公司使用，还有另一类问题：服务挂了怎么办，流量翻倍怎么扩，怎样知道它正在变慢，升级怎样不出事故。这一篇把推理引擎放回一套完整的生产系统里，依次讨论部署形态、健康检查、Kubernetes 上的 GPU 分配与切分、监控、扩缩容与路由、容量规划、安全和升级。读完你应该能为一个推理服务列出上线前的检查清单，并说清时间切片、MPS、MIG、vGPU 和 DRA 各解决什么问题。
 
 ## 一套生产推理服务长什么样
 
@@ -26,7 +26,96 @@
 - **健康检查分开设置。** Kubernetes 的启动探针要给足时间，否则副本还在加载权重就被判定失败、反复重启。就绪探针要在预热完成后才通过，vLLM 提供 `/health` 接口。
 - **优雅退出。** 下线一个副本时，先停止接收新请求，等进行中的请求完成（或达到超时）再退出，避免用户的回答被截断。
 - **固定版本。** 镜像用摘要而不是 `latest` 标签，引擎版本、驱动、CUDA 版本都要记录。驱动和 CUDA 不匹配，是启动失败最常见的原因之一。
-- **GPU 资源独占。** 一个引擎实例默认会占用所在 GPU 的大部分显存（第 4 篇的 `gpu_memory_utilization`），不要和其他程序共用同一张卡。
+- **算清谁在用这张卡。** 一个引擎实例默认会占用所在 GPU 的大部分显存（第 4 篇的 `gpu_memory_utilization`）。大模型副本通常独占整卡；要让几个小服务合用一张卡，用下一节的办法把份额定清楚。
+
+## Kubernetes 上怎样分配和切分 GPU
+
+资料助手除了主模型，还有几个小服务：向量模型、重排模型、语音识别。每个只用得到几 GB 显存，各占一张 80 GB 的卡太浪费。可是在 Kubernetes 里怎么“要半张卡”？
+
+先看默认情况。Kubernetes 本身不认识 GPU，节点上要装厂商驱动和 **device plugin**（设备插件）。插件向 kubelet 报告“这个节点有 8 个 `nvidia.com/gpu`”，Pod 像申请 CPU 一样申请它：
+
+```yaml
+resources:
+  limits:
+    nvidia.com/gpu: 1
+```
+
+这个机制从 Kubernetes 1.26 起是稳定功能。它只看**数量**：必须是整数，不能超额分配，一个设备不能分给两个容器（[设备插件文档](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/)、[调度 GPU](https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/)）。GPU 型号、显存大小这些差别，要靠节点标签和节点选择器另外表达。
+
+要让多个任务合用一张卡，常见有四种做法。看下图时抓两点：计算是轮流用、同时用还是切开用，显存之间有没有隔开。
+
+![时间切片轮流使用计算且显存共用；MPS 同时执行并限定份额，但致命故障会波及同卡任务；MIG 用硬件分出独立实例；vGPU 把卡分给虚拟机，各有固定显存](/ai/llm-inference/gpu-sharing.svg)
+
+隔离越强，能切出的花样越少、限制越多。挑选时先问：这几个任务是否互相信任，一个崩了或吃光显存，其他的能不能接受。
+
+| 方式 | 显存与故障隔离 | 条件与状态 |
+| --- | --- | --- |
+| 时间切片 | 都没有 | NVIDIA 设备插件的配置项，没有 MIG 的卡也能用 |
+| MPS | 地址空间隔开，插件限定每份显存与算力；故障隔离有限 | 设备插件从 v0.15.0 起标为实验功能，不支持开了 MIG 的卡 |
+| MIG | 硬件级隔离 | Ampere 起的部分型号，一张卡最多 7 个实例，只能按预定规格切 |
+| vGPU | 每个虚拟机有固定显存，显存与故障隔离；MIG 型的服务质量更稳定 | 虚拟化平台上的商业软件，需要 vGPU 许可证 |
+
+**时间切片**其实是“发多张入场券”。下面的配置让插件把每张卡报告成 4 份（`replicas: 4`），8 卡节点就显示 32 个资源：
+
+```yaml
+version: v1
+sharing:
+  timeSlicing:
+    failRequestsGreaterThanOne: true
+    resources:
+    - name: nvidia.com/gpu
+      replicas: 4
+```
+
+这 4 份只是访问名额，算力和显存都没有按四分之一划开：显存没有上限，所有进程在同一个故障域。申请 2 份也不会多得一倍算力，所以[插件文档](https://github.com/NVIDIA/k8s-device-plugin/blob/v0.20.2/README.md)建议打开 `failRequestsGreaterThanOne`，直接拒绝这种申请。它适合互相信任的开发环境或轻负载小服务，每个服务自己限制显存（例如把引擎的 `gpu_memory_utilization` 调低），合计留出余量。监控也要另想办法：[GPU Operator 文档](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html)说明，用设备插件做时间切片时，DCGM-Exporter 无法把指标对应到具体容器。同一个节点上时间切片和 MPS 只能选一种，并且对节点上所有卡生效。
+
+**MPS**（Multi-Process Service）让多个进程经一个控制进程同时往 GPU 上派发计算。NVIDIA 的 [MPS 文档](https://docs.nvidia.com/deploy/mps/when-to-use-mps.html)说明客户端的显存地址空间相互隔离，但错误隔离是有限的：一个进程触发致命 GPU 故障，共用相关 GPU 的客户端都会收到错误。
+
+**MIG**（Multi-Instance GPU）在硬件上把一张卡分成几个实例，各有自己的计算单元、缓存和显存通路，故障也隔开（[MIG 用户指南](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/introduction.html)）。例如 80 GB 的 H100 有 `1g.10gb` 这样的规格。设备插件用 `MIG_STRATEGY` 决定怎样上报：`none`（默认）、`single`、`mixed`；`mixed` 下资源名带规格：
+
+```yaml
+resources:
+  limits:
+    nvidia.com/mig-1g.10gb: 1
+```
+
+节点要事先开启 MIG 并切好规格。切完以后单个任务最多用到一个实例的资源，空闲实例的算力借不过来。多卡任务要特别小心：按[部署注意事项](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/deployment-considerations.html)，R570 驱动下只支持同一张卡内 MIG 实例之间的直接互访（P2P），跨卡不支持；NCCL 从 2.31 起对 MIG 的支持仍标为实验性。需要多卡张量并行的大模型不要放在 MIG 上。时间切片还可以叠在 MIG 实例上。
+
+**vGPU** 解决的是另一层问题：把 GPU 交给**虚拟机**。宿主机上运行 NVIDIA 的 vGPU 管理器，虚拟机里装客户机驱动；Kubernetes 节点如果本身是虚拟机，看到的就是分给它的这块 vGPU。它有两种底座：时间切片型，各虚拟机有固定的显存，计算按时间轮流；MIG 型，先用硬件分区再分给虚拟机。NVIDIA 的 [vGPU 功能说明](https://docs.nvidia.com/vgpu/knowledge-base/latest/vgpu-features.html)称两种都有硬件级的显存与故障隔离，MIG 型的服务质量更稳定，二者都需要 vGPU 许可证。可用的组合取决于 GPU 型号、虚拟化平台和软件版本。注意它和上面的“时间切片”同名但不是一回事：设备插件的时间切片没有给每份划定显存。
+
+### DRA：用“描述需求”代替“数数量”
+
+上面几种是**怎样切卡**。还有一个独立的问题：**怎样向调度器申请**。只会数数的接口说不出“要一张显存不小于 40 GB 的卡”，也说不出“这两个容器共用同一张”。**DRA**（Dynamic Resource Allocation，动态资源分配）是 Kubernetes 为此提供的另一套接口，用法接近存储里的 PVC：
+
+- **ResourceSlice**：驱动发布节点上有哪些设备、各有什么属性；
+- **DeviceClass**：定义一类可申请的设备；
+- **ResourceClaim / ResourceClaimTemplate**：工作负载写明要什么，可以用 CEL 表达式按属性筛选；调度器据此挑设备和节点。
+
+```yaml
+apiVersion: resource.k8s.io/v1
+kind: ResourceClaimTemplate
+metadata:
+  name: single-gpu
+spec:
+  spec:
+    devices:
+      requests:
+      - name: gpu
+        exactly:
+          deviceClassName: gpu.nvidia.com
+```
+
+Pod 在 `spec.resourceClaims` 里引用模板，容器在 `resources.claims` 里引用这份申请；同一个 Pod 的两个容器引用同一份，就能共用一张卡。DRA 本身不提供隔离，能怎样切、隔离到什么程度，仍由驱动和硬件决定。
+
+状态要分三层看（查询于 2026-11-30，当时 Kubernetes 最新版本为 1.37.3）：
+
+- **Kubernetes 核心接口**：1.34 起稳定（`resource.k8s.io/v1`），默认开启。限制之一是调度器**不支持为 DRA 资源做抢占**，高优先级 Pod 只能等占用者退出（[DRA 文档](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/)）。
+- **周边特性各有阶段**：让旧写法 `nvidia.com/gpu: 1` 这类扩展资源由 DRA 承接的能力在 1.37 稳定；可分区设备、按容量共享设备从 1.36 起是 Beta（见各[特性开关](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)）。
+- **NVIDIA 的 DRA 驱动**（v0.5.1）：[GPU Operator 文档](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/dra-intro-install.html)把整卡和预先切好的 MIG 设备分配列为正式可用，要求 Kubernetes 1.34.2 以上；按申请动态创建 MIG、MPS、按容量共享、自定义时间片仍是 Alpha，默认关闭。同一版本的仓库 README 还写着 GPU 分配尚未正式支持，两处说法不一致，上线前按所用版本核对。两条安装路线不要混用：走 GPU Operator 时按它的文档安装；不经 Operator、单独安装该驱动的 Helm chart 时，启用 GPU 分配需要按[该版本安装文档](https://github.com/kubernetes-sigs/dra-driver-nvidia-gpu/blob/v0.5.1/site/content/docs/install.md)设置 `gpuResourcesEnabledOverride=true`，并避免和标准设备插件在同一节点上冲突。另外，用 GPU Operator 时，DRA 和设备插件在一个集群里二选一，文档不支持从原有安装原地迁移。
+
+本节的 YAML 按官方文档整理，**没有在 GPU 集群上实测**。通用的扩展接口见 Kubernetes [扩展点](../../container/kubernetes/advanced/extension-points.md)。
+
+对资料助手来说可以这样选：主模型的副本继续用设备插件申请整卡，最简单；几个自己团队维护的小服务，卡支持 MIG 就切固定实例，不支持就用时间切片并各自限住显存；要分给互不信任的租户，时间切片不够。DRA 适合新建集群、设备型号混杂或需要按属性挑卡时评估，先确认要用的那项能力处在哪个阶段。无论哪种，切完都要在**同卡其他任务满载**时重测第 20 篇的延迟指标。
 
 ## 监控：看哪些指标
 
@@ -97,6 +186,6 @@ vLLM 和 SGLang 都以 Prometheus 格式暴露这些指标，可以直接接入 
 3. **灰度发布**：先把一小部分流量切到新版本，对比两边的错误率、延迟和用户反馈。
 4. **保留回退**：旧版本的镜像、模型和配置保留到新版本稳定运行一段时间之后。
 
-生产推理服务在引擎之外还需要网关、路由、模型存储和监控。启动慢决定了要提前准备权重、放宽健康检查、保留扩容余量；监控从用户体验、引擎状态、硬件三层看；扩容看等待队列和 KV 使用率，而不是 CPU；路由要兼顾前缀缓存和负载；容量规划基于满足 SLO 的单副本容量。鉴权、限流、超时和取消，都要在引擎之外补齐。
+生产推理服务在引擎之外还需要网关、路由、模型存储和监控。启动慢决定了要提前准备权重、放宽健康检查、保留扩容余量；GPU 默认按整卡申请，合用一张卡时按需要的隔离强度选时间切片、MPS、MIG 或 vGPU，DRA 改的是申请和调度的接口；监控从用户体验、引擎状态、硬件三层看；扩容看等待队列和 KV 使用率，而不是 CPU；路由要兼顾前缀缓存和负载；容量规划基于满足 SLO 的单副本容量。鉴权、限流、超时和取消，都要在引擎之外补齐。
 
 最后一篇离开数据中心，看看在手机和笔记本上运行模型时，约束和方法有什么不同：[端侧推理](./22-edge.md)。

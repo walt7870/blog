@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="gpu-share-root-title gpu-share-root-desc" id="gpu-share-root">
+<title id="gpu-share-root-title">四种让多个任务共用一张 GPU 的方式</title>
+<desc id="gpu-share-root-desc">时间切片：多个进程轮流使用整张卡，显存放在一起。MPS：多个进程经控制守护进程同时使用计算单元，设备插件给每份限定相同比例的显存和算力。MIG：硬件把卡分成几个实例，各有独立的计算单元和显存。vGPU：虚拟化层把卡分给多台虚拟机，每台有固定显存，计算部分可以按时间轮流，也可以建立在 MIG 分区上。</desc>
+<defs><style>
+#gpu-share-root text { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #172b3a; }
+#gpu-share-root .h { font-size: 26px; font-weight: 700; }
+#gpu-share-root .t { font-size: 18px; font-weight: 600; }
+#gpu-share-root .s { font-size: 15px; fill: #475569; }
+#gpu-share-root .blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+#gpu-share-root .green { fill: #ecfdf5; stroke: #20a28c; stroke-width: 2; }
+#gpu-share-root .orange { fill: #fff7ed; stroke: #f59e0b; stroke-width: 2; }
+#gpu-share-root .violet { fill: #f5f3ff; stroke: #8b5cf6; stroke-width: 2; }
+#gpu-share-root .gray { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 2; }
+#gpu-share-root .white { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+</style><marker id="gpu-share-root-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#3b82f6"/></marker><marker id="gpu-share-root-b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#20a28c"/></marker><marker id="gpu-share-root-c" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#d97706"/></marker><marker id="gpu-share-root-d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#7c3aed"/></marker><marker id="gpu-share-root-g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+<rect width="960" height="520" fill="#f8fafc"/>
+<text x="32" y="46" class="h">一张卡分给多个任务：分开的是什么</text>
+<text x="32" y="78" class="s">蓝色表示计算，绿色表示显存；实线框之间有隔开的部分，共用一个框表示不隔开。</text>
+<rect x="32" y="100" width="438" height="190" rx="8" class="white"/>
+<text x="52" y="130" class="t">时间切片（time-slicing）</text>
+<text x="52" y="275" class="s">同一故障域：一个任务崩溃，其他任务跟着受影响</text>
+<rect x="52" y="146" width="62" height="40" rx="4" class="blue"/>
+<text x="83" y="172" class="t" text-anchor="middle">A</text>
+<rect x="118" y="146" width="62" height="40" rx="4" class="blue"/>
+<text x="149" y="172" class="t" text-anchor="middle">B</text>
+<rect x="184" y="146" width="62" height="40" rx="4" class="blue"/>
+<text x="215" y="172" class="t" text-anchor="middle">C</text>
+<rect x="250" y="146" width="62" height="40" rx="4" class="blue"/>
+<text x="281" y="172" class="t" text-anchor="middle">A</text>
+<rect x="316" y="146" width="62" height="40" rx="4" class="blue"/>
+<text x="347" y="172" class="t" text-anchor="middle">B</text>
+<rect x="382" y="146" width="62" height="40" rx="4" class="blue"/>
+<text x="413" y="172" class="t" text-anchor="middle">C</text>
+<rect x="52" y="194" width="392" height="50" rx="8" class="green"/>
+<text x="248" y="224" class="s" text-anchor="middle">显存共用，谁先申请谁占，没有上限</text>
+<rect x="490" y="100" width="438" height="190" rx="8" class="white"/>
+<text x="510" y="130" class="t">MPS</text>
+<text x="510" y="275" class="s">地址空间隔开，致命故障仍会波及共用这张卡的任务</text>
+<rect x="510" y="146" width="128" height="40" rx="4" class="blue"/>
+<text x="574" y="172" class="s" text-anchor="middle">A 同时执行</text>
+<rect x="510" y="194" width="128" height="50" rx="4" class="green"/>
+<text x="574" y="224" class="s" text-anchor="middle">限定 1/3</text>
+<rect x="642" y="146" width="128" height="40" rx="4" class="blue"/>
+<text x="706" y="172" class="s" text-anchor="middle">B 同时执行</text>
+<rect x="642" y="194" width="128" height="50" rx="4" class="green"/>
+<text x="706" y="224" class="s" text-anchor="middle">限定 1/3</text>
+<rect x="774" y="146" width="128" height="40" rx="4" class="blue"/>
+<text x="838" y="172" class="s" text-anchor="middle">C 同时执行</text>
+<rect x="774" y="194" width="128" height="50" rx="4" class="green"/>
+<text x="838" y="224" class="s" text-anchor="middle">限定 1/3</text>
+<rect x="32" y="306" width="438" height="190" rx="8" class="white"/>
+<text x="52" y="336" class="t">MIG</text>
+<text x="52" y="481" class="s">硬件分区：计算、显存通路和故障都隔开</text>
+<rect x="52" y="346" width="124" height="100" rx="8" class="violet"/>
+<rect x="60" y="354" width="108" height="40" rx="4" class="blue"/>
+<text x="114" y="380" class="s" text-anchor="middle">实例 A</text>
+<rect x="60" y="400" width="108" height="38" rx="4" class="green"/>
+<text x="114" y="424" class="s" text-anchor="middle">专属显存</text>
+<rect x="186" y="346" width="124" height="100" rx="8" class="violet"/>
+<rect x="194" y="354" width="108" height="40" rx="4" class="blue"/>
+<text x="248" y="380" class="s" text-anchor="middle">实例 B</text>
+<rect x="194" y="400" width="108" height="38" rx="4" class="green"/>
+<text x="248" y="424" class="s" text-anchor="middle">专属显存</text>
+<rect x="320" y="346" width="124" height="100" rx="8" class="violet"/>
+<rect x="328" y="354" width="108" height="40" rx="4" class="blue"/>
+<text x="382" y="380" class="s" text-anchor="middle">实例 C</text>
+<rect x="328" y="400" width="108" height="38" rx="4" class="green"/>
+<text x="382" y="424" class="s" text-anchor="middle">专属显存</text>
+<rect x="490" y="306" width="438" height="190" rx="8" class="white"/>
+<text x="510" y="336" class="t">vGPU</text>
+<text x="510" y="481" class="s">交给虚拟机；需要宿主机管理软件和许可证</text>
+<rect x="510" y="346" width="128" height="66" rx="8" class="orange"/>
+<text x="574" y="372" class="s" text-anchor="middle">虚拟机 A</text>
+<text x="574" y="397" class="s" text-anchor="middle">固定显存</text>
+<rect x="642" y="346" width="128" height="66" rx="8" class="orange"/>
+<text x="706" y="372" class="s" text-anchor="middle">虚拟机 B</text>
+<text x="706" y="397" class="s" text-anchor="middle">固定显存</text>
+<rect x="774" y="346" width="128" height="66" rx="8" class="orange"/>
+<text x="838" y="372" class="s" text-anchor="middle">虚拟机 C</text>
+<text x="838" y="397" class="s" text-anchor="middle">固定显存</text>
+<rect x="510" y="420" width="392" height="34" rx="8" class="gray"/>
+<text x="706" y="442" class="s" text-anchor="middle">vGPU 管理器：按时间轮流，或建在 MIG 上</text>
+</svg>

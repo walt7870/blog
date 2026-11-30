@@ -1,0 +1,517 @@
+{
+ "pages": [
+  {
+   "file": "docs/ai/llm-architecture/13-linear-hybrid.md",
+   "status": "verified",
+   "reviewedHash": "9decb1e0b1375628dcd4916380e7d03dc4cbaebc59dfcb14b64b71f9325538d0",
+   "pageType": "原理讲解",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/stations/LinearCache.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    "public/ai/llm-architecture/linear-state.svg",
+    "public/ai/llm-architecture/linear-hybrid-layers.svg"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-architecture/14-multimodal.md",
+   "status": "verified",
+   "reviewedHash": "a966bcb3e6664e0f06cf972f9e9cf53e5b44c12d8bcba4978569188ef94961db",
+   "pageType": "原理讲解",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/stations/Modern.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    "public/ai/llm-architecture/multimodal-image-tokens.svg",
+    "public/ai/llm-architecture/multimodal-sequence-concat.svg",
+    "public/ai/llm-architecture/multimodal-fusion.svg",
+    "public/ai/llm-architecture/multimodal-mrope.svg",
+    "public/ai/llm-architecture/multimodal-thinker-talker.svg"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-architecture/20-comparison.md",
+   "status": "verified",
+   "reviewedHash": "23a5bebd8bbd70225914be655b24a5ee40da7948a019186c7be50fcf0210c0ae",
+   "pageType": "原理讲解",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    "public/ai/llm-architecture/comparison-matrix.svg",
+    "public/ai/llm-architecture/comparison-kv-100k.svg",
+    "public/ai/llm-architecture/comparison-timeline.svg",
+    "public/ai/llm-architecture/comparison-moe-ratio.svg"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-inference/08-paged-attention.md",
+   "status": "verified",
+   "reviewedHash": "82fef2629386bd50b9f9f2b5ad88651c774405fd42129952f0a7aa6eeb01be35",
+   "pageType": "机制",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/stations/PagedAlloc.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    "public/ai/llm-inference/kv-fragmentation.svg",
+    "public/ai/inference-series/paged-kv.svg"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-inference/14-quantization.md",
+   "status": "verified",
+   "reviewedHash": "bec308e8d0ba2500d96c5ac58a5edfb33093b8d48947e659ebeb299b922484ae",
+   "pageType": "机制",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    "public/ai/inference-series/precision-ruler.svg",
+    "public/ai/llm-inference/quant-targets.svg",
+    "public/ai/llm-inference/quant-w4a16-vs-w8a8.svg"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-inference/15-speculative-decoding.md",
+   "status": "verified",
+   "reviewedHash": "e8a2e66a1c84755a1f57d0d702f3c25e223c3b7ba01fc0368fcd39c743123dfb",
+   "pageType": "机制",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/InferenceLab.vue",
+    "public/ai/llm-inference/speculative-round.svg",
+    "public/ai/llm-inference/speculative-pd-handoff.svg"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-inference/16-distributed.md",
+   "status": "verified",
+   "reviewedHash": "bf518a18b1b8a13a5a6514fad4db6df314a3beef99c720cf63116615ba08d54e",
+   "pageType": "机制",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/stations/Parallel.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    "public/ai/inference-series/scaling-choices.svg",
+    "public/ai/llm-inference/tensor-parallel.svg",
+    "public/ai/llm-inference/ep-dispatch-combine.svg"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-inference/17-pd-disaggregation.md",
+   "status": "verified",
+   "reviewedHash": "39cf33e5a9f79226b4c05baa15ce908697c9bd84e3b5bd6cb6b6452616401589",
+   "pageType": "专题正文",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/lab.css",
+    ".vitepress/theme/components/study/stationModel.mjs",
+    ".vitepress/theme/components/study/stations/KvHandoff.vue",
+    ".vitepress/theme/components/study/stations/PdRoute.vue",
+    "public/ai/llm-inference/af-disaggregation.svg",
+    "public/ai/inference-series/pd-deployment.svg"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-inference/20-benchmark.md",
+   "status": "verified",
+   "reviewedHash": "bf32da5f73c5be0f89fad80ebb6a29fccef416c88a980902c29781198d036dfe",
+   "pageType": "实操",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    "public/ai/inference-series/measurement-path.svg",
+    "public/ai/llm-inference/concurrency-sweep.svg",
+    "public/ai/llm-inference/profiler-window.svg"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-inference/21-production.md",
+   "status": "verified",
+   "reviewedHash": "9f5d188c6e0742184b4b06f2cabd97baf9032c9883fc3ef3934c891e9c597b98",
+   "pageType": "实操",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    "public/ai/llm-inference/production-architecture.svg",
+    "public/ai/llm-inference/gpu-sharing.svg"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-inference/22-edge.md",
+   "status": "verified",
+   "reviewedHash": "e9f7fffdd3653e92ead4644cac4fee88a319ec7790cb24ae6d39347fe7abb56e",
+   "pageType": "机制",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    "public/ai/llm-inference/edge-pipeline.svg",
+    "public/ai/llm-inference/edge-conversion-chains.svg"
+   ]
+  },
+  {
+   "file": "docs/ai/model-training/08-distributed.md",
+   "status": "verified",
+   "reviewedHash": "30094ccfa0e3cf460cb1866775cc6f7956fdc230480ec9fe2d4b9ce0452c4b50",
+   "pageType": "机制",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    "public/ai/model-training/parallel-what-splits.svg",
+    "public/ai/model-training/parallel-zero-memory.svg",
+    "public/ai/model-training/parallel-pipeline-schedule.svg",
+    "public/ai/model-training/node-topology.svg",
+    "public/ai/model-training/cluster-topology.svg",
+    "public/ai/model-training/parallel-llama3-layout.svg"
+   ]
+  },
+  {
+   "file": "docs/basic/acoustics/noise-reduction.md",
+   "status": "verified",
+   "reviewedHash": "7d32188facbd12a642747b11b59dae37d069feabb068a3d023effcfd112f87f1",
+   "pageType": "3A与双讲机制",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    "public/acoustics/three-a-chain.svg",
+    "public/acoustics/aec-adaptive-filter.svg",
+    "public/acoustics/se-mask-flow.svg"
+   ]
+  },
+  {
+   "file": "docs/basic/acoustics/speaker.md",
+   "status": "verified",
+   "reviewedHash": "f09bf3ab2b85c50b7b8c6e9ad069f227258eac6c17786cef03bfbe203ba1eccf",
+   "pageType": "原理讲解",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/stations/Spoof.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/stations/SpeakerCluster.vue",
+    "public/acoustics/speaker-tasks.svg"
+   ]
+  },
+  {
+   "file": "docs/basic/acoustics/speech-recognition.md",
+   "status": "verified",
+   "reviewedHash": "34d31e3b56afc45c2639a3d5d0cde8546ed31f642e3cc15f35c365de06ceaff8",
+   "pageType": "识别与解码边界",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/stations/Asr.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    "public/acoustics/asr-decoding.svg",
+    "public/acoustics/asr-alignment-paths.svg"
+   ]
+  },
+  {
+   "file": "docs/basic/acoustics/speech-synthesis.md",
+   "status": "verified",
+   "reviewedHash": "e3c0a11b7a99a72ebfb8d0db04422ffd6e547c0379aeed0ce7bfa8b829909269",
+   "pageType": "语音生成机制",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/stations/Tts.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    "public/acoustics/tts-acoustic-vocoder.svg",
+    "public/acoustics/wavenet-dilated-conv.svg",
+    "public/acoustics/avatar-lipsync-routes.svg"
+   ]
+  },
+  {
+   "file": "docs/basic/acoustics/vad/index.md",
+   "status": "verified",
+   "reviewedHash": "3acabe03d29c913fcd82dc77fa18e12618489a0d781eaae679b635df555db7f2",
+   "pageType": "VAD状态机制",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/stations/Front.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    "public/acoustics/vad-state-flow.svg",
+    "public/acoustics/vad-model-evolution.svg",
+    "public/acoustics/vad-device-directed.svg"
+   ]
+  },
+  {
+   "file": "docs/basic/acoustics/voice-interaction.md",
+   "status": "verified",
+   "reviewedHash": "9c74debc51fd507d67ef691a5885b95c7794804cf186c10b0d7afee01f3dc682",
+   "pageType": "语音交互状态与取消",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/stations/Talk.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    "public/acoustics/speech-pipeline.svg",
+    "public/acoustics/moshi-multistream.svg"
+   ]
+  },
+  {
+   "file": "docs/basic/protocol/application-realtime.md",
+   "status": "verified",
+   "reviewedHash": "3ba0416ec17a590e86c58c84608c6c2a7c85288af4c6d478525e75bea7b7618f",
+   "pageType": "实时协议相关入口",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    "public/protocol/https-encapsulation.svg"
+   ]
+  },
+  {
+   "file": "docs/basic/protocol/index.md",
+   "status": "verified",
+   "reviewedHash": "d5a88b8125f5c5ef611872b2d130ba4d1ad7d4a8227f022390a06aa48fc2e418",
+   "pageType": "总览",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    "public/protocol/full-request-path.svg",
+    "public/protocol/osi-tcpip-layers.svg"
+   ]
+  },
+  {
+   "file": "docs/basic/protocol/webrtc.md",
+   "status": "verified",
+   "reviewedHash": "27a99b8075b253efa16905cf6c595f0a84bbc1a29bd72c6e21680b4c9547b193",
+   "pageType": "专题正文",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    "public/protocol/webrtc-connection.svg",
+    "public/protocol/webrtc-topology.svg"
+   ]
+  },
+  {
+   "file": "docs/design/architecture/index.md",
+   "status": "verified",
+   "reviewedHash": "e869c23e8fa5cabae5dded88d55a28fdff370b963ceedf7d589edc5fb9bf71bf",
+   "pageType": "专题总览",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    "public/architecture/architecture-map.svg",
+    "public/architecture/selection-matrix.svg",
+    "public/architecture/decision-flow.svg",
+    "public/architecture/evolution-roadmap.svg"
+   ]
+  },
+  {
+   "file": "docs/design/architecture/payment-flow.md",
+   "status": "verified",
+   "reviewedHash": "e325e852a9337c1311b6880dfa6196cb42ec8b5c8c1f95a4aa3a3b316786fac3",
+   "pageType": "专题正文",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    "public/architecture/payment-info-fund-flow.svg",
+    "public/architecture/payment-reconciliation.svg"
+   ]
+  },
+  {
+   "file": "docs/devlanguage/java/jvm/arthas.md",
+   "status": "verified",
+   "reviewedHash": "1e36f70c31e6aa96832c581964957b066e0218bc264d6c17259940b61df988c9",
+   "pageType": "专题正文",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    "public/jvm/arthas-attach.svg"
+   ]
+  },
+  {
+   "file": "docs/devlanguage/java/jvm/diagnostic-cases.md",
+   "status": "verified",
+   "reviewedHash": "7213d91c48a397aa9f2349ed04925e424ca5e5a3e4c85c432b670be8e55afe56",
+   "pageType": "按证据分支的工程诊断",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    "public/jvm/diagnostic-path.svg"
+   ]
+  },
+  {
+   "file": "docs/network-proxy/index.md",
+   "status": "verified",
+   "reviewedHash": "5438b5fb4f03a72bd33732c03a2e3278d2c11b1c6dbf4d546e5275fac28e26bd",
+   "pageType": "专题导读",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    "public/network-proxy/architecture-overview.svg"
+   ]
+  },
+  {
+   "file": "docs/network-proxy/mesh-networking.md",
+   "status": "verified",
+   "reviewedHash": "e1010618878012cde52f2f6d362373b2509ebcb4b32627083699d4dc12221c66",
+   "pageType": "专题正文",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    "public/network-proxy/nat-hole-punching.svg",
+    "public/network-proxy/mesh-control-data-plane.svg"
+   ]
+  },
+  {
+   "file": "docs/wechat/wechat-pay.md",
+   "status": "verified",
+   "reviewedHash": "7b20e9a73681263f68d1054fe8a234865e2180db5d4f077420af6851f584463e",
+   "pageType": "开发指南",
+   "findings": [],
+   "decision": "按内容基础清单补充缺口或增加入口链接。",
+   "validation": [
+    "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
+    "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/wechat/flows.mjs",
+    ".vitepress/theme/components/wechat/WechatFlow.vue"
+   ]
+  }
+ ]
+}

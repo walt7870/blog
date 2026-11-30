@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="692" viewBox="0 0 960 692" role="img" aria-labelledby="w4w8-title w4w8-desc" id="w4w8-root">
+<title id="w4w8-title">只量化权重与权重加激活量化的对比</title>
+<desc id="w4w8-desc">W4A16：4 位权重从显存读出后先反量化成 16 位，再与 16 位激活做矩阵乘法。W8A8：权重以 8 位保存，输入激活在推理时计算缩放系数并量化成 8 位，两者在 8 位计算单元上相乘，输出再换回较高精度。图以硬件和内核支持 8 位矩阵运算、激活动态量化为前提。</desc>
+<defs><style>
+#w4w8-root text { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #172b3a; }
+#w4w8-root .h { font-size: 26px; font-weight: 700; }
+#w4w8-root .t { font-size: 19px; font-weight: 600; }
+#w4w8-root .s { font-size: 15px; fill: #475569; }
+#w4w8-root .blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+#w4w8-root .gray { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 2; }
+#w4w8-root .amber { fill: #fffbeb; stroke: #e0a63a; stroke-width: 2; }
+#w4w8-root .line { stroke: #cbd5e1; stroke-width: 1.5; fill: none; }
+#w4w8-root .edge { fill: none; stroke: #64748b; stroke-width: 2.5; marker-end: url(#w4w8-arrow); }
+</style><marker id="w4w8-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+<rect width="960" height="692" fill="#f8fafc"/>
+<text x="32" y="46" class="h">同一次矩阵乘法，两种量化走法</text>
+<text x="32" y="78" class="s">蓝色是低位数据，灰色是较高精度，橙色是运行时多出来的转换步骤。</text>
+<text x="32" y="126" class="t">只量化权重（W4A16）</text>
+<rect x="32" y="144" width="208" height="76" rx="8" class="blue"/><text x="48" y="175" class="t">显存里的权重</text><text x="48" y="201" class="s">4 位 + 分组 scale</text>
+<rect x="296" y="144" width="208" height="76" rx="8" class="amber"/><text x="312" y="175" class="t">反量化</text><text x="312" y="201" class="s">权重换回 16 位</text>
+<rect x="560" y="144" width="196" height="76" rx="8" class="gray"/><text x="576" y="175" class="t">矩阵乘法</text><text x="576" y="201" class="s">按 16 位计算</text>
+<rect x="780" y="144" width="148" height="76" rx="8" class="gray"/><text x="796" y="175" class="t">输出</text><text x="796" y="201" class="s">16 位</text>
+<rect x="560" y="262" width="196" height="76" rx="8" class="gray"/><text x="576" y="293" class="t">输入激活</text><text x="576" y="319" class="s">保持 16 位，直接用</text>
+<path d="M242 182H290" class="edge"/>
+<path d="M506 182H554" class="edge"/>
+<path d="M758 182H774" class="edge"/>
+<path d="M658 262V226" class="edge"/>
+<text x="32" y="266" class="s">省下：权重少读约 3/4</text>
+<text x="32" y="292" class="s">没省：乘法仍是 16 位，还多一步反量化</text>
+<path d="M32 372H928" class="line"/>
+<text x="32" y="414" class="t">权重和激活都量化（W8A8）</text>
+<rect x="32" y="432" width="208" height="76" rx="8" class="blue"/><text x="48" y="463" class="t">显存里的权重</text><text x="48" y="489" class="s">8 位 + scale</text>
+<rect x="560" y="432" width="196" height="76" rx="8" class="blue"/><text x="576" y="463" class="t">矩阵乘法</text><text x="576" y="489" class="s">用 8 位计算单元</text>
+<rect x="780" y="432" width="148" height="76" rx="8" class="gray"/><text x="796" y="463" class="t">输出</text><text x="796" y="489" class="s">换回较高精度</text>
+<rect x="560" y="550" width="196" height="76" rx="8" class="blue"/><text x="576" y="581" class="t">8 位激活</text><text x="576" y="607" class="s">带本次的 scale</text>
+<rect x="296" y="550" width="208" height="76" rx="8" class="amber"/><text x="312" y="581" class="t">量化激活</text><text x="312" y="607" class="s">推理时算 scale 并转换</text>
+<rect x="32" y="550" width="208" height="76" rx="8" class="gray"/><text x="48" y="581" class="t">输入激活</text><text x="48" y="607" class="s">前面步骤算出的结果</text>
+<path d="M242 470H554" class="edge"/>
+<path d="M758 470H774" class="edge"/>
+<path d="M242 588H290" class="edge"/>
+<path d="M506 588H554" class="edge"/>
+<path d="M658 550V514" class="edge"/>
+<text x="32" y="664" class="s">省下：权重少读约一半；硬件和内核支持时，乘法本身更快。代价：激活也引入误差。</text>
+</svg>

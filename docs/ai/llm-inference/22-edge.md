@@ -1,6 +1,6 @@
 # 22. 端侧推理：在手机和笔记本上运行模型
 
-前面二十一篇都在数据中心里：80 GB 显存、每秒几 TB 的带宽、几十个请求一起批处理。这一篇把模型搬到用户自己的设备上：笔记本、手机、嵌入式设备。约束完全变了：内存只有几 GB 到几十 GB，而且和系统、其他应用共用；带宽低一个数量级；有电池和散热的限制；只服务一个用户，没有批可以凑。读完你应该能估算一个模型在某台设备上能跑多快，了解主流的端侧运行时，并知道端侧测试要额外关注什么。
+前面二十一篇都在数据中心里：80 GB 显存、每秒几 TB 的带宽、几十个请求一起批处理。这一篇把模型搬到用户自己的设备上：笔记本、手机、嵌入式设备。约束完全变了：内存只有几 GB 到几十 GB，而且和系统、其他应用共用；带宽低一个数量级；有电池和散热的限制；只服务一个用户，没有批可以凑。读完你应该能估算一个模型在某台设备上能跑多快，说清常见目标设备需要把模型转成什么文件、用什么工具转，了解主流的端侧运行时，并知道端侧测试要额外关注什么。
 
 ## 为什么要在端侧运行
 
@@ -57,6 +57,40 @@ Apple 芯片的**统一内存**是一个特点：CPU 和 GPU 共用同一块内�
 
 同一个运行时可能支持多个后端，同一个后端也可能被多个运行时使用。“支持 Android”“支持 NPU”“支持这个模型”是三个独立的条件，要确认的是**模型 × 运行时版本 × 后端 × 设备**这个组合确实可用。
 
+### 几条具体的转换链路
+
+假设资料助手选好了一个小模型，手里是一份 PyTorch 或 Hugging Face 格式的权重。要装到不同设备上，拿去转换的工具和最后得到的文件都不一样。下图每一行是一条链路：先按目标设备找到行，再从左往右看起点、电脑上的步骤、产出的文件和设备上由谁加载。
+
+![llama.cpp、ExecuTorch、Core ML、ONNX、RKNN、RKLLM 六条从原始模型到设备文件的转换链路](/ai/llm-inference/edge-conversion-chains.svg)
+
+产出的文件跟着运行时走，一条链路的文件通常不能直接交给另一条的运行时。量化插在哪一步也各不相同：llama.cpp 可以先得到高精度 GGUF，再单独[量化](https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md)；RKNN 和 RKLLM 在 `build` 这一步设置。图中列的是主要步骤，参数以官方文档为准，本文没有实际运行这些转换。
+
+- **ExecuTorch** 的 `.pte` 是按后端专门生成的，要同时部署到 iOS 的 Core ML 和 Android 的 CPU，通常各生成一份。后端不支持的部分回退到 CPU 执行，能跑通，性能可能受影响（[导出文档](https://github.com/pytorch/executorch/blob/main/docs/source/using-executorch-export.md)）。
+- **Core ML** 的[转换指南](https://apple.github.io/coremltools/docs-guides/source/convert-pytorch-workflow.html)把 `torch.jit.trace` 列为稳定路径；`torch.export` 路径从 coremltools 8.0 起提供，查阅时页面仍标为 beta。
+- **ONNX** 是一种通用的模型交换格式，由 PyTorch 的 [`torch.onnx`](https://github.com/pytorch/pytorch/blob/main/docs/source/onnx.md) 导出。图中这条只是最基本的导出；大模型逐 token 生成还要处理 KV 缓存的输入输出和生成循环，导出成功后要单独验证。它也常充当别的工具链的入口。
+
+### 瑞芯微开发板：RKNN 和 RKLLM 是两套工具
+
+嵌入式开发板常见的瑞芯微芯片带 NPU。官方给了两套分开的工具，流程都是在电脑上转换，再把文件拷到板上运行：
+
+| 比较项 | [RKNN-Toolkit2](https://github.com/airockchip/rknn-toolkit2) | [RKNN-LLM（RKLLM）](https://github.com/airockchip/rknn-llm) |
+| --- | --- | --- |
+| 面向 | 一般神经网络模型 | 大语言模型和部分多模态模型的语言部分 |
+| 转换输入 | ONNX、PyTorch（TorchScript）、TensorFlow、TFLite、Caffe、Darknet | Hugging Face 格式；GGUF 只列出 `q4_0` 和 `fp16` |
+| 输出 | `.rknn` | `.rkllm` |
+| 板端接口 | C 语言的 RKNN Runtime，或 Python 的 RKNN-Toolkit-Lite2 | C 语言的 RKLLM Runtime |
+| 查阅时的版本 | 2.5.0 | 1.3.1 |
+
+表中信息查阅于 2026-11-30，输入格式见 RKNN-Toolkit2 仓库 `doc/` 目录里的 Python API 参考，RKLLM 的参数见其 `doc/` 目录里的 [SDK 文档](https://github.com/airockchip/rknn-llm/blob/main/doc/Rockchip_RKLLM_SDK_EN_1.3.1.pdf)。两套工具支持的芯片列表不同，要分别核对。官方的多模态示例两套一起用：视觉编码部分是 `.rknn`，语言部分是 `.rkllm`。
+
+对大模型来说，有三项要在转换时就定下来（以下依据 RKLLM 1.3.1 的 SDK 文档，转换代码可参考[官方示例](https://github.com/airockchip/rknn-llm/blob/main/examples/rkllm_api_demo/export/export_rkllm.py)）：
+
+- **目标芯片**：`target_platform` 在 `build` 时指定。
+- **量化类型**：可选项随芯片变化。比如 RK3588 只列出 `w8a8` 及其分组变体；RK3576 和 RV1126B 还支持 `w4a16` 系列。记号含义见[量化篇](./14-quantization.md)。在别的运行时上按 4 位算过的内存账，到 RK3588 这条链路上要按 8 位权重重算。
+- **最大上下文**：`max_context` 在转换时设置，文档给出的上限是 16384，且要按 32 对齐。
+
+文件生成成功只走完了前半段。还要在目标板上核对输出是否和原模型一致、内存峰值和速度是否达标。模型转换后仍然上不了 NPU 时怎样定位和改算子，站内有一个语音模型的实例：[NPU 上的语音识别](../../basic/acoustics/npu-asr/index.md)和[算子替换](../../basic/acoustics/npu-asr/operators.md)（用的是另一种设备，步骤不能照搬）。
+
 ## 主流的端侧运行时
 
 | 运行时 | 特点 | 适合的场景 |
@@ -99,7 +133,7 @@ llama.cpp 的 GGUF 量化类型名字很多，比如 `Q4_K_M`、`Q8_0`。`Q4_K_M
 
 测试时同样要固定模型文件、量化格式、运行时版本、线程数和后端，预热后多次测量，记录分位数。
 
-端侧推理遵循同样的原理，只是约束更紧：单用户、无批处理，Decode 速度上限由内存带宽除以模型大小决定；内存要和系统共享，Prefill 受限于有限的算力。部署时分清模型格式、运行时和后端三个层次，确认整个组合可用。4 位量化、小模型、投机解码和预先计算的系统提示 KV 是端侧最有效的手段，测试时要额外关注冷启动、内存、功耗和持续运行后的速度。
+端侧推理遵循同样的原理，只是约束更紧：单用户、无批处理，Decode 速度上限由内存带宽除以模型大小决定；内存要和系统共享，Prefill 受限于有限的算力。部署时分清模型格式、运行时和后端三个层次，按目标设备选对转换链路，确认整个组合可用。4 位量化、小模型、投机解码和预先计算的系统提示 KV 是端侧最有效的手段，测试时要额外关注冷启动、内存、功耗和持续运行后的速度。
 
 ## 回到起点
 

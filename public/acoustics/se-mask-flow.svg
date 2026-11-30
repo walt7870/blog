@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450" role="img" aria-labelledby="se-mask-flow-title se-mask-flow-desc" id="se-mask-flow-root">
+<title id="se-mask-flow-title">掩码式语音增强的处理过程</title>
+<desc id="se-mask-flow-desc">带噪波形分帧做短时傅里叶变换，神经网络根据时频表示估计每个时频块的掩码或增益，与带噪频谱相乘后做逆变换，得到增强后的语音。</desc>
+<defs><style>
+#se-mask-flow-root text { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #172b3a; }
+#se-mask-flow-root .h { font-size: 26px; font-weight: 700; }
+#se-mask-flow-root .t { font-size: 18px; font-weight: 600; }
+#se-mask-flow-root .s { font-size: 15px; fill: #475569; }
+#se-mask-flow-root .blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+#se-mask-flow-root .green { fill: #ecfdf5; stroke: #20a28c; stroke-width: 2; }
+#se-mask-flow-root .violet { fill: #f5f3ff; stroke: #8b7cf6; stroke-width: 2; }
+#se-mask-flow-root .amber { fill: #fffbeb; stroke: #d9a22b; stroke-width: 2; }
+#se-mask-flow-root .gray { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 2; }
+#se-mask-flow-root .out { fill: none; stroke: #3b82f6; stroke-width: 2.5; marker-end: url(#se-mask-flow-a); }
+#se-mask-flow-root .back { fill: none; stroke: #20a28c; stroke-width: 2.5; stroke-dasharray: 8 6; marker-end: url(#se-mask-flow-b); }
+#se-mask-flow-root .line { fill: none; stroke: #94a3b8; stroke-width: 1.5; }
+</style><marker id="se-mask-flow-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3b82f6"/></marker><marker id="se-mask-flow-b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#20a28c"/></marker></defs>
+<rect width="960" height="450" fill="#f8fafc"/>
+<text x="32" y="46" class="h">模型型语音增强：估计“每一块留多少”</text>
+<text x="32" y="78" class="s">最常见的结构。网络输出的是掩码或增益，再作用到原来的带噪频谱上。</text>
+<g data-node="in"><rect x="32" y="112" width="196" height="82" rx="8" class="gray"/><text x="46" y="141" class="t">带噪语音</text><text x="46" y="166" class="s">麦克风波形</text></g><g data-node="feat"><rect x="270" y="112" width="196" height="82" rx="8" class="blue"/><text x="284" y="141" class="t">时频表示</text><text x="284" y="166" class="s">分帧后做 STFT</text></g><g data-node="net"><rect x="508" y="112" width="196" height="82" rx="8" class="violet"/><text x="522" y="141" class="t">神经网络</text><text x="522" y="166" class="s">看当前帧和历史帧</text></g><g data-node="mask"><rect x="746" y="112" width="182" height="82" rx="8" class="amber"/><text x="760" y="141" class="t">掩码或增益</text><text x="760" y="166" class="s">每个时频块一个值</text></g><path d="M230 153H264" class="out"/><path d="M468 153H502" class="out"/><path d="M706 153H740" class="out"/><g data-node="mul"><rect x="508" y="262" width="196" height="82" rx="8" class="green"/><text x="522" y="291" class="t">逐块相乘</text><text x="522" y="316" class="s">带噪频谱 × 掩码</text></g><g data-node="inv"><rect x="270" y="262" width="196" height="82" rx="8" class="blue"/><text x="284" y="291" class="t">逆变换</text><text x="284" y="316" class="s">时频块变回波形</text></g><g data-node="o"><rect x="32" y="262" width="196" height="82" rx="8" class="gray"/><text x="46" y="291" class="t">增强后语音</text><text x="46" y="316" class="s">交给通话或 ASR</text></g><path d="M837 196V303H710" class="out"/><path d="M506 303H472" class="out"/><path d="M268 303H234" class="out"/><path d="M368 196V232H570V256" class="back"/><text x="380" y="224" class="s">原带噪频谱</text><text x="32" y="388" class="t">一帧里 6 个频带的增益（示意值）：</text><rect x="360" y="368" width="78" height="26" rx="4" fill="#20a28c" fill-opacity="0.595"/><text x="399" y="386" class="s" text-anchor="middle">0.95</text><rect x="454" y="368" width="78" height="26" rx="4" fill="#20a28c" fill-opacity="0.5700000000000001"/><text x="493" y="386" class="s" text-anchor="middle">0.90</text><rect x="548" y="368" width="78" height="26" rx="4" fill="#20a28c" fill-opacity="0.195"/><text x="587" y="386" class="s" text-anchor="middle">0.15</text><rect x="642" y="368" width="78" height="26" rx="4" fill="#20a28c" fill-opacity="0.16999999999999998"/><text x="681" y="386" class="s" text-anchor="middle">0.10</text><rect x="736" y="368" width="78" height="26" rx="4" fill="#20a28c" fill-opacity="0.52"/><text x="775" y="386" class="s" text-anchor="middle">0.80</text><rect x="830" y="368" width="78" height="26" rx="4" fill="#20a28c" fill-opacity="0.22"/><text x="869" y="386" class="s" text-anchor="middle">0.20</text><text x="32" y="424" class="s">接近 1 的频带原样保留，接近 0 的频带压低。判错时被压掉的是语音，留下的是噪声。</text></svg>

@@ -56,6 +56,7 @@ export const sidebar: DefaultTheme.Sidebar = {
         { text: '基础原理', link: '/docs/network-proxy/fundamentals' },
         { text: '组件链路', link: '/docs/network-proxy/components' },
         { text: '协议、插件与传输', link: '/docs/network-proxy/protocol-stack' },
+        { text: '异地组网：WireGuard、打洞与中继', link: '/docs/network-proxy/mesh-networking' },
         {
           text: '实施部署',
           collapsed: true,
@@ -85,6 +86,7 @@ export const sidebar: DefaultTheme.Sidebar = {
         { text: '分层、寻址与路由', link: '/docs/basic/protocol/network-foundations' },
         { text: 'TCP、UDP 与 Socket', link: '/docs/basic/protocol/transport-socket' },
         { text: '现代应用与实时协议', link: '/docs/basic/protocol/application-realtime' },
+        { text: 'WebRTC：两端怎样连上并实时传音视频', link: '/docs/basic/protocol/webrtc' },
         {
           text: '连接容量',
           collapsed: true,
@@ -806,6 +808,7 @@ export const sidebar: DefaultTheme.Sidebar = {
         { text: '云原生架构', link: '/docs/design/architecture/cloud-native-architecture' },
         { text: 'SOA架构', link: '/docs/design/architecture/soa' },
         { text: '无服务器架构', link: '/docs/design/architecture/serverless-architecture' },
+        { text: '支付链路：资金流、对账与幂等', link: '/docs/design/architecture/payment-flow' },
         {
           text: '领域驱动设计(DDD)',
           collapsed: true,
@@ -1084,6 +1087,7 @@ export const sidebar: DefaultTheme.Sidebar = {
                   ]
                 },
                 { text: '诊断案例', link: '/docs/devlanguage/java/jvm/diagnostic-cases' },
+                { text: 'Arthas 在线诊断', link: '/docs/devlanguage/java/jvm/arthas' },
                 { text: '现代 JVM 发展', link: '/docs/devlanguage/java/jvm/modern-jvm' },
                 { text: 'JNI', link: '/docs/devlanguage/java/jvm/jni' },
               ]

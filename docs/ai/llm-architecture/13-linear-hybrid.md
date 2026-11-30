@@ -1,3 +1,12 @@
+<script setup>
+import LinearCache from '../../../.vitepress/theme/components/study/stations/LinearCache.vue'
+import QuickCheck from '../../../.vitepress/theme/components/study/QuickCheck.vue'
+const cacheQuiz = [
+ { ask: '上下文从 128K 增加到 256K，混合模型缓存里哪一部分翻倍？', options: ['注意力层的 KV', '线性层的固定状态', '两部分都翻倍'], answer: 0, hint: '点 128K 和 256K，看每行下面的两个数。', why: '固定状态与长度无关，只有注意力层的 KV 随长度增长。' },
+ { ask: '上下文只有 1K 时，Nemotron-Nano-9B-v2 和 Llama-3.1-8B 谁的缓存更大？', options: ['Llama-3.1-8B', 'Nemotron-Nano-9B-v2'], answer: 1, hint: '点 1K，比较两行右侧的总量。', why: '这时固定状态占了 Nemotron 缓存的大头，总量超过 Llama 随长度增长的 KV。' },
+]
+</script>
+
 # 13. 线性注意力、状态空间模型与混合架构：用固定大小的状态代替 KV Cache
 
 上一篇的各种办法，都在“少看一点”或“少存一点”上做文章：滑动窗口让大部分层只看近处，稀疏注意力只挑一部分位置计算。但只要还有一层完整注意力，KV Cache 就随上下文线性增长，资料助手把整本员工手册放进去，Llama-3.1-8B 单个请求就要 16 GiB。
@@ -137,7 +146,15 @@ Jelassi 等（2024 年 2 月）从理论上证明，两层 Transformer 就能复
 
 线性层状态按 FP32 计，是因为 Qwen3.5 的 config 里 `mamba_ssm_dtype` 为 `float32`，累加很多步的状态对精度更敏感；用 BF16 存时减半，各推理引擎的默认设置可能不同。
 
-![128K 上下文、单个请求：Llama-3.1-8B 的 KV Cache 16 GiB，几个混合模型降到 1 到 3 GiB，固定状态只占几十到一百多 MiB](/ai/llm-architecture/linear-memory.svg)
+上面的算式停在 128K。换成别的长度，两部分缓存各自怎么变？点“播放增长”让上下文从短到长，或直接拖滑杆；看每一条里橙色的 KV 和蓝色的固定状态。长度很短、色条看不清时，切到放大刻度。
+
+<LinearCache />
+
+橙色部分和长度成正比，蓝色部分从第一个 token 起就是那么大。在这六个模型里，纯注意力的 Llama-3.1-8B 每加 1K token 多占 128 MiB，混合模型只有保留的注意力层在增长，每 1K 多占约 8 到 24 MiB。Qwen3.5-35B-A3B 的 KV 到约 3,200 个 token 才追上固定状态，Nemotron-Nano-9B-v2 要到 8,800 个。比这更短的请求里，缓存大部分是固定状态。
+
+::: details 看完图，自测一下
+<QuickCheck :questions="cacheQuiz" />
+:::
 
 | 模型（单请求） | KV / token | 固定状态 | 8K | 128K | 256K |
 | --- | --- | --- | --- | --- | --- |
@@ -151,6 +168,6 @@ Jelassi 等（2024 年 2 月）从理论上证明，两层 Transformer 就能复
 
 都是按 config 推出的估算（注意力 KV 按 BF16，Kimi Linear 的 MLA 每层每 token 存 512 + 64 维潜向量）。Jamba 一行在 256K 时是 4 GiB，和 Jamba 论文给出的 4GB 一致，论文同表里 Mixtral 是 32GB、Llama-2-7B（每 token 512 KiB 的 MHA）是 128GB。Nemotron-H-8B 本身只支持 8K，这里换成支持 128K 的 Nemotron-Nano-9B-v2，同样 4 层注意力。
 
-有三点要放在一起看。第一，这只是缓存，权重另算：Qwen3.5-35B-A3B 的权重按 BF16 约 70 GB，比 Llama-3.1-8B 大得多，显存总账见推理系列的 [显存账本](../llm-inference/04-memory-budget.md)。第二，短上下文时优势不明显，8K 时几种模型的缓存都在 1 GiB 以内，固定状态甚至可能比少量 token 的 KV 还大；混合架构的收益主要在长上下文和高并发上。第三，固定状态给推理引擎带来了新麻烦。KV Cache 可以按 token 截断、按块共享，[前缀缓存](../llm-inference/10-prefix-cache.md) 和 [PagedAttention](../llm-inference/08-paged-attention.md) 都依赖这一点；而线性层的状态是“读到第 N 个 token 为止的全部历史”揉在一起的结果，没法从中间切开。要复用一段公共前缀，就得在前缀末尾把状态整个保存下来；投机解码猜错要回退时，也得保留回退点的状态快照。引擎要为这两种缓存分别管理，这是混合模型在部署上的额外复杂度。
+有三点要放在一起看。第一，这只是缓存，权重另算：Qwen3.5-35B-A3B 的权重按 BF16 约 70 GB，比 Llama-3.1-8B 大得多，显存总账见推理系列的 [显存账本](../llm-inference/04-memory-budget.md)。第二，短上下文时优势不明显，8K 时几种模型的缓存都在 1 GiB 左右或以内；混合架构的收益主要在长上下文和高并发上。第三，固定状态给推理引擎带来了新麻烦。KV Cache 可以按 token 截断、按块共享，[前缀缓存](../llm-inference/10-prefix-cache.md) 和 [PagedAttention](../llm-inference/08-paged-attention.md) 都依赖这一点；而线性层的状态是“读到第 N 个 token 为止的全部历史”揉在一起的结果，没法从中间切开。要复用一段公共前缀，就得在前缀末尾把状态整个保存下来；投机解码猜错要回退时，也得保留回退点的状态快照。引擎要为这两种缓存分别管理，这是混合模型在部署上的额外复杂度。
 
 线性注意力把 softmax 去掉后，历史就能压成一个固定大小的矩阵，Decode 每一步的计算和存储都不再随上下文增长；代价是容量有限，新内容会干扰旧内容。门控让模型主动遗忘，delta 规则让写入只改差值，Mamba-2、门控 DeltaNet、KDA 都是在管理这份有限的记忆。纯线性模型在关联召回和复制上明显不如注意力（格式跟随上也有个案观察），所以实际模型都保留了 1/8 到 1/4 的完整注意力层，单个 128K 请求的缓存从 16 GiB 降到 1 到 4 GiB。到这里，几条演进线都发生在层的内部：MoE 改 FFN，MLA 和稀疏注意力改注意力，线性层和混合架构改“怎样记住历史”。还有一条线发生在输入端：下一篇[多模态大模型的结构](./14-multimodal.md)看图像和语音怎样变成 token、从哪里接进语言模型。

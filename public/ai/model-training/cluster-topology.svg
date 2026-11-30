@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="cluster-topo-root-title cluster-topo-root-desc" id="cluster-topo-root">
+<title id="cluster-topo-root-title">按轨道布线的计算网络和独立的存储网络</title>
+<desc id="cluster-topo-root-desc">每台服务器里编号相同的计算网卡接到同一台叶交换机，称为一条轨道。不同服务器的同号卡通信只经过一台叶交换机，跨轨道或跨组要经过脊交换机。存储网卡接到另一套交换机和共享存储，读数据和写检查点不占计算网络。</desc>
+<defs><style>
+#cluster-topo-root text { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #172b3a; }
+#cluster-topo-root .h { font-size: 26px; font-weight: 700; }
+#cluster-topo-root .t { font-size: 18px; font-weight: 600; }
+#cluster-topo-root .s { font-size: 15px; fill: #475569; }
+#cluster-topo-root .blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+#cluster-topo-root .green { fill: #ecfdf5; stroke: #20a28c; stroke-width: 2; }
+#cluster-topo-root .orange { fill: #fff7ed; stroke: #f59e0b; stroke-width: 2; }
+#cluster-topo-root .violet { fill: #f5f3ff; stroke: #8b5cf6; stroke-width: 2; }
+#cluster-topo-root .gray { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 2; }
+#cluster-topo-root .white { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+</style><marker id="cluster-topo-root-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#3b82f6"/></marker><marker id="cluster-topo-root-b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#20a28c"/></marker><marker id="cluster-topo-root-c" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#d97706"/></marker><marker id="cluster-topo-root-d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#7c3aed"/></marker><marker id="cluster-topo-root-g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+<rect width="960" height="560" fill="#f8fafc"/>
+<text x="32" y="46" class="h">多台服务器：计算网络与存储网络分开</text>
+<text x="32" y="78" class="s">图中每台只画 2 张计算网卡；8 卡服务器按同样方式接出 8 条轨道。</text>
+<rect x="300" y="104" width="360" height="52" rx="8" class="violet"/>
+<text x="480.0" y="127.0" class="t" text-anchor="middle">脊交换机层</text>
+<text x="480.0" y="150.0" class="s" text-anchor="middle">跨轨道、跨组的流量经过这里</text>
+<rect x="170" y="206" width="240" height="56" rx="8" class="green"/>
+<text x="290.0" y="231.0" class="t" text-anchor="middle">叶交换机 · 轨道 0</text>
+<text x="290.0" y="254.0" class="s" text-anchor="middle">连各台的 0 号网卡</text>
+<rect x="550" y="206" width="240" height="56" rx="8" class="blue"/>
+<text x="670.0" y="231.0" class="t" text-anchor="middle">叶交换机 · 轨道 1</text>
+<text x="670.0" y="254.0" class="s" text-anchor="middle">连各台的 1 号网卡</text>
+<path d="M290 202L400 160" fill="none" stroke="#64748b" stroke-width="2.5"/>
+<path d="M670 202L560 160" fill="none" stroke="#64748b" stroke-width="2.5"/>
+<rect x="40" y="340" width="270" height="92" rx="8" class="white"/>
+<text x="175" y="366" class="t" text-anchor="middle">服务器 A</text>
+<rect x="56" y="380" width="114" height="38" rx="4" class="green"/>
+<text x="113" y="404" class="s" text-anchor="middle">0 号卡+网卡</text>
+<rect x="180" y="380" width="114" height="38" rx="4" class="blue"/>
+<text x="237" y="404" class="s" text-anchor="middle">1 号卡+网卡</text>
+<path d="M113 376C113 310 230 310 230 266" fill="none" stroke="#20a28c" stroke-width="2.5"/>
+<path d="M237 376C237 300 610 330 610 266" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+<path d="M175 436V466" fill="none" stroke="#d97706" stroke-width="2.5"/>
+<rect x="345" y="340" width="270" height="92" rx="8" class="white"/>
+<text x="480" y="366" class="t" text-anchor="middle">服务器 B</text>
+<rect x="361" y="380" width="114" height="38" rx="4" class="green"/>
+<text x="418" y="404" class="s" text-anchor="middle">0 号卡+网卡</text>
+<rect x="485" y="380" width="114" height="38" rx="4" class="blue"/>
+<text x="542" y="404" class="s" text-anchor="middle">1 号卡+网卡</text>
+<path d="M418 376C418 310 290 310 290 266" fill="none" stroke="#20a28c" stroke-width="2.5"/>
+<path d="M542 376C542 300 670 330 670 266" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+<path d="M480 436V466" fill="none" stroke="#d97706" stroke-width="2.5"/>
+<rect x="650" y="340" width="270" height="92" rx="8" class="white"/>
+<text x="785" y="366" class="t" text-anchor="middle">服务器 C</text>
+<rect x="666" y="380" width="114" height="38" rx="4" class="green"/>
+<text x="723" y="404" class="s" text-anchor="middle">0 号卡+网卡</text>
+<rect x="790" y="380" width="114" height="38" rx="4" class="blue"/>
+<text x="847" y="404" class="s" text-anchor="middle">1 号卡+网卡</text>
+<path d="M723 376C723 310 350 310 350 266" fill="none" stroke="#20a28c" stroke-width="2.5"/>
+<path d="M847 376C847 300 730 330 730 266" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+<path d="M785 436V466" fill="none" stroke="#d97706" stroke-width="2.5"/>
+<path d="M175 466H785" fill="none" stroke="#d97706" stroke-width="2.5"/>
+<path d="M480 466V482" fill="none" stroke="#d97706" stroke-width="2.5" marker-end="url(#cluster-topo-root-c)"/>
+<rect x="230" y="486" width="500" height="56" rx="8" class="orange"/>
+<text x="480.0" y="511.0" class="t" text-anchor="middle">存储交换机 → 共享存储</text>
+<text x="480.0" y="534.0" class="s" text-anchor="middle">训练数据、检查点走这套网络（独立的存储网卡）</text>
+</svg>

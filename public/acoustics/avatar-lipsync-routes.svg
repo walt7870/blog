@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="556" viewBox="0 0 960 556" role="img" aria-labelledby="avatar-lipsync-routes-title avatar-lipsync-routes-desc" id="avatar-lipsync-routes-root">
+<title id="avatar-lipsync-routes-title">数字人口型驱动的两条路线</title>
+<desc id="avatar-lipsync-routes-desc">第一条路线由 TTS 给出语音和带时间戳的口型参数，渲染引擎驱动已经制作好的 2D 或 3D 角色。第二条路线把语音和人脸视频或照片交给生成模型，直接输出人脸图像帧。</desc>
+<defs><style>
+#avatar-lipsync-routes-root text { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #172b3a; }
+#avatar-lipsync-routes-root .h { font-size: 26px; font-weight: 700; }
+#avatar-lipsync-routes-root .t { font-size: 18px; font-weight: 600; }
+#avatar-lipsync-routes-root .s { font-size: 15px; fill: #475569; }
+#avatar-lipsync-routes-root .blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+#avatar-lipsync-routes-root .green { fill: #ecfdf5; stroke: #20a28c; stroke-width: 2; }
+#avatar-lipsync-routes-root .violet { fill: #f5f3ff; stroke: #8b7cf6; stroke-width: 2; }
+#avatar-lipsync-routes-root .amber { fill: #fffbeb; stroke: #d9a22b; stroke-width: 2; }
+#avatar-lipsync-routes-root .gray { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 2; }
+#avatar-lipsync-routes-root .out { fill: none; stroke: #3b82f6; stroke-width: 2.5; marker-end: url(#avatar-lipsync-routes-a); }
+#avatar-lipsync-routes-root .back { fill: none; stroke: #20a28c; stroke-width: 2.5; stroke-dasharray: 8 6; marker-end: url(#avatar-lipsync-routes-b); }
+#avatar-lipsync-routes-root .line { fill: none; stroke: #94a3b8; stroke-width: 1.5; }
+</style><marker id="avatar-lipsync-routes-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3b82f6"/></marker><marker id="avatar-lipsync-routes-b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#20a28c"/></marker></defs>
+<rect width="960" height="556" fill="#f8fafc"/>
+<text x="32" y="46" class="h">声音怎样变成嘴型</text>
+<text x="32" y="78" class="s">区别在于模型交出的是控制参数，还是图像本身。</text>
+<text x="32" y="126" class="t">路线一：驱动一个已经做好的角色</text><g data-node="a1"><rect x="32" y="142" width="200" height="104" rx="8" class="gray"/><text x="46" y="171" class="t">文本 → TTS</text><text x="46" y="196" class="s">合成语音</text><text x="46" y="218" class="s">同时给出时间信息</text></g><g data-node="a2"><rect x="278" y="142" width="262" height="104" rx="8" class="blue"/><text x="292" y="171" class="t">口型参数序列</text><text x="292" y="196" class="s">视位编号 + 起始时间</text><text x="292" y="218" class="s">或逐帧的表情系数</text></g><g data-node="a3"><rect x="586" y="142" width="176" height="104" rx="8" class="violet"/><text x="600" y="171" class="t">渲染引擎</text><text x="600" y="196" class="s">2D 或 3D 角色</text><text x="600" y="218" class="s">按参数摆姿势</text></g><g data-node="a4"><rect x="808" y="142" width="120" height="104" rx="8" class="green"/><text x="822" y="171" class="t">画面</text><text x="822" y="196" class="s">角色在说话</text></g><path d="M234 194H272" class="out"/><path d="M542 194H580" class="out"/><path d="M764 194H802" class="out"/><text x="32" y="298" class="t">路线二：直接生成或修改人脸像素</text><g data-node="b0"><rect x="32" y="314" width="200" height="80" rx="8" class="gray"/><text x="46" y="343" class="t">语音</text><text x="46" y="368" class="s">任意来源的音频</text></g><g data-node="b1"><rect x="32" y="410" width="200" height="80" rx="8" class="gray"/><text x="46" y="439" class="t">人脸视频或照片</text><text x="46" y="464" class="s">提供长相和姿态</text></g><g data-node="b2"><rect x="278" y="350" width="262" height="104" rx="8" class="amber"/><text x="292" y="379" class="t">生成模型</text><text x="292" y="404" class="s">改写嘴部区域（视频配音）</text><text x="292" y="426" class="s">或让一张照片动起来</text></g><g data-node="b3"><rect x="586" y="350" width="176" height="104" rx="8" class="blue"/><text x="600" y="379" class="t">输出帧</text><text x="600" y="404" class="s">逐帧人脸图像</text><text x="600" y="426" class="s">需要 GPU 推理</text></g><g data-node="b4"><rect x="808" y="350" width="120" height="104" rx="8" class="green"/><text x="822" y="379" class="t">画面</text><text x="822" y="404" class="s">真人样貌</text></g><path d="M234 354H255V384H272" class="out"/><path d="M234 450H255V420H272" class="out"/><path d="M542 402H580" class="out"/><path d="M764 402H802" class="out"/><text x="32" y="530" class="s">两条路线都要让画面跟着播放时钟走；打断时，音频队列和画面队列一起清掉。</text></svg>

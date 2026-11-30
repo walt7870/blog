@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="af-split-title af-split-desc" id="af-split-root">
+<title id="af-split-title">注意力与前馈分离：每个 MoE 层跨网络往返一次</title>
+<desc id="af-split-desc">左边多台注意力节点各自保存注意力权重和自己那些请求的 KV 缓存；右边多台专家节点各保存一部分专家权重。每个 MoE 层，注意力节点把 token 的中间向量发给选中的专家节点，专家算完再发回原节点。</desc>
+<defs><style>
+#af-split-root text { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #172b3a; }
+#af-split-root .h { font-size: 26px; font-weight: 700; }
+#af-split-root .t { font-size: 19px; font-weight: 600; }
+#af-split-root .s { font-size: 15px; fill: #475569; }
+#af-split-root .blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+#af-split-root .green { fill: #ecfdf5; stroke: #20a28c; stroke-width: 2; }
+#af-split-root .out { fill: none; stroke: #3b82f6; stroke-width: 2.5; marker-end: url(#af-split-a); }
+#af-split-root .back { fill: none; stroke: #20a28c; stroke-width: 2.5; stroke-dasharray: 8 6; marker-end: url(#af-split-b); }
+</style><marker id="af-split-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3b82f6"/></marker><marker id="af-split-b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#20a28c"/></marker></defs>
+<rect width="960" height="460" fill="#f8fafc"/>
+<text x="32" y="46" class="h">注意力与前馈分离（Decode 阶段）</text>
+<text x="32" y="78" class="s">两类节点分开扩容；多个注意力节点的 token 汇到一起，每个专家一次能算更多。</text>
+<rect x="32" y="110" width="270" height="80" rx="8" class="blue"/><text x="52" y="143" class="t">注意力节点 1</text><text x="52" y="170" class="s">注意力权重 + 本节点请求的 KV</text>
+<rect x="658" y="110" width="270" height="80" rx="8" class="green"/><text x="678" y="143" class="t">专家节点 1</text><text x="678" y="170" class="s">一部分专家的权重</text>
+<rect x="32" y="210" width="270" height="80" rx="8" class="blue"/><text x="52" y="243" class="t">注意力节点 2</text><text x="52" y="270" class="s">注意力权重 + 本节点请求的 KV</text>
+<rect x="658" y="210" width="270" height="80" rx="8" class="green"/><text x="678" y="243" class="t">专家节点 2</text><text x="678" y="270" class="s">一部分专家的权重</text>
+<rect x="32" y="310" width="270" height="80" rx="8" class="blue"/><text x="52" y="343" class="t">注意力节点 3</text><text x="52" y="370" class="s">注意力权重 + 本节点请求的 KV</text>
+<rect x="658" y="310" width="270" height="80" rx="8" class="green"/><text x="678" y="343" class="t">专家节点 3</text><text x="678" y="370" class="s">一部分专家的权重</text>
+<path d="M306 136L652 136" class="out"/>
+<path d="M306 136L652 236" class="out"/>
+<path d="M306 236L652 136" class="out"/>
+<path d="M306 236L652 336" class="out"/>
+<path d="M306 336L652 236" class="out"/>
+<path d="M306 336L652 336" class="out"/>
+<path d="M658 150L308 150" class="back"/><path d="M658 250L308 150" class="back"/><path d="M658 150L308 250" class="back"/><path d="M658 350L308 250" class="back"/><path d="M658 250L308 350" class="back"/><path d="M658 350L308 350" class="back"/>
+<path d="M32 424H80" class="out"/><text x="90" y="429" class="s">分发：token 的向量发给选中的专家</text><path d="M420 424H468" class="back"/><text x="478" y="429" class="s">汇合：结果回到原节点，进入下一层</text></svg>

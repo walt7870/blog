@@ -209,15 +209,9 @@ grpcurl -plaintext -d '{"id":1}' localhost:50051 demo.User/Get
 
 ## WebRTC
 
-WebRTC 是一组实时通信机制，而不是单一协议：
+WebRTC 是一组实时通信机制：业务用自己的信令通道交换会话描述和候选地址，ICE 在直连与 TURN 中继之间选出可用路径，DTLS 与 SRTP 加密传输音视频，另有数据通道传任意数据。它面向过时即可丢弃的实时媒体，丢包时不会无限等待重传。
 
-1. 业务信令交换 SDP Offer、Answer 和 ICE Candidate。
-2. ICE 收集 Host、STUN 反射和 TURN 中继 Candidate。
-3. 连通检测选择真正可用的 Candidate Pair。
-4. DTLS 协商密钥，SRTP 加密音视频 RTP。
-5. RTCP 反馈丢包、抖动和带宽估计。
-
-STUN 帮助端点观察 NAT 映射，却不能保证所有 NAT 都能打洞。直连失败时，TURN 承担完整上下行中继流量，需要监控 Relay 占比、地区带宽和分配失败。
+信令、打洞、中继、多人会议拓扑和排查方法见 [WebRTC：两端怎样连上并实时传音视频](./webrtc.md)。
 
 ## 直播媒体协议的分层
 
@@ -231,10 +225,6 @@ WebRTC 解决的是实时互动的一整套机制；摄像头监控和公网直�
 | 浏览器持续拉流 | HTTP-FLV 或 WebRTC | 播放器能力、代理超时、NAT 和缓冲 |
 
 协议选择应同时看方向、浏览器兼容性、端到端延迟和服务端支持。媒体对象、容器、编码和嵌入式硬件路径见[嵌入式音视频专题](/docs/embedded/multimedia/)。
-
-实时媒体不会无限等待重传。接收端使用抖动缓冲，发送端根据 NACK、PLI 和带宽估计调整重传、关键帧、码率、分辨率与帧率。
-
-多人会议通常使用 SFU：每个端点上传一路，服务器按订阅和带宽选择性转发。排查时应查看 Candidate 类型、RTT、丢包、Jitter、发送码率和解码帧率。
 
 ## MQTT 与 CoAP
 

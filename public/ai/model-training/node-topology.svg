@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="node-topo-root-title node-topo-root-desc" id="node-topo-root">
+<title id="node-topo-root-title">一台 8 卡 GPU 服务器内部的三条数据通路</title>
+<desc id="node-topo-root-desc">GPU 之间经 NVSwitch 走 NVLink。每张 GPU 与靠近它的计算网卡经 PCIe 相连，GPUDirect RDMA 让网卡直接读写显存。存储数据从本地 NVMe 或存储网卡进来，GPUDirect Storage 让它直接进出显存，不在系统内存中转。图中只画出 8 张卡里的 2 张。</desc>
+<defs><style>
+#node-topo-root text { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #172b3a; }
+#node-topo-root .h { font-size: 26px; font-weight: 700; }
+#node-topo-root .t { font-size: 18px; font-weight: 600; }
+#node-topo-root .s { font-size: 15px; fill: #475569; }
+#node-topo-root .blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+#node-topo-root .green { fill: #ecfdf5; stroke: #20a28c; stroke-width: 2; }
+#node-topo-root .orange { fill: #fff7ed; stroke: #f59e0b; stroke-width: 2; }
+#node-topo-root .violet { fill: #f5f3ff; stroke: #8b5cf6; stroke-width: 2; }
+#node-topo-root .gray { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 2; }
+#node-topo-root .white { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+</style><marker id="node-topo-root-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#3b82f6"/></marker><marker id="node-topo-root-b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#20a28c"/></marker><marker id="node-topo-root-c" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#d97706"/></marker><marker id="node-topo-root-d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#7c3aed"/></marker><marker id="node-topo-root-g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+<rect width="960" height="600" fill="#f8fafc"/>
+<text x="32" y="46" class="h">一台 8 卡服务器内部（只画出 2 张卡）</text>
+<text x="32" y="78" class="s">沿三种颜色各走一遍：机内卡间、跨机、读写存储。绿线和橙线都经过 PCIe。</text>
+<rect x="300" y="104" width="360" height="56" rx="8" class="violet"/>
+<text x="480.0" y="129.0" class="t" text-anchor="middle">NVSwitch</text>
+<text x="480.0" y="152.0" class="s" text-anchor="middle">机内任意两卡经它互通</text>
+<rect x="120" y="224" width="220" height="70" rx="8" class="blue"/>
+<text x="230.0" y="256.0" class="t" text-anchor="middle">GPU 0</text>
+<text x="230.0" y="279.0" class="s" text-anchor="middle">显存 HBM</text>
+<rect x="620" y="224" width="220" height="70" rx="8" class="blue"/>
+<text x="730.0" y="256.0" class="t" text-anchor="middle">GPU 1</text>
+<text x="730.0" y="279.0" class="s" text-anchor="middle">显存 HBM</text>
+<path d="M230 220V132H296" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#node-topo-root-d)" marker-start="url(#node-topo-root-d)"/>
+<path d="M730 220V132H664" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#node-topo-root-d)" marker-start="url(#node-topo-root-d)"/>
+<text x="244" y="200" class="s">NVLink</text>
+<text x="716" y="200" class="s" text-anchor="end">NVLink</text>
+<rect x="120" y="356" width="220" height="56" rx="8" class="gray"/>
+<text x="230.0" y="391.0" class="t" text-anchor="middle">PCIe 交换芯片</text>
+<rect x="620" y="356" width="220" height="56" rx="8" class="gray"/>
+<text x="730.0" y="391.0" class="t" text-anchor="middle">PCIe 交换芯片</text>
+<path d="M230 298V352" fill="none" stroke="#64748b" stroke-width="2.5"/>
+<path d="M730 298V352" fill="none" stroke="#64748b" stroke-width="2.5"/>
+<rect x="32" y="470" width="196" height="60" rx="8" class="green"/>
+<text x="130.0" y="497.0" class="t" text-anchor="middle">计算网卡 0</text>
+<text x="130.0" y="520.0" class="s" text-anchor="middle">接计算网络</text>
+<rect x="732" y="470" width="196" height="60" rx="8" class="green"/>
+<text x="830.0" y="497.0" class="t" text-anchor="middle">计算网卡 1</text>
+<text x="830.0" y="520.0" class="s" text-anchor="middle">接计算网络</text>
+<path d="M150 466V298" fill="none" stroke="#20a28c" stroke-width="2.5" marker-end="url(#node-topo-root-b)" marker-start="url(#node-topo-root-b)"/>
+<path d="M810 466V298" fill="none" stroke="#20a28c" stroke-width="2.5" marker-end="url(#node-topo-root-b)" marker-start="url(#node-topo-root-b)"/>
+<path d="M96 534V566" fill="none" stroke="#20a28c" stroke-width="2.5" marker-end="url(#node-topo-root-b)"/>
+<path d="M864 534V566" fill="none" stroke="#20a28c" stroke-width="2.5" marker-end="url(#node-topo-root-b)"/>
+<rect x="370" y="340" width="220" height="88" rx="8" class="white"/>
+<text x="480.0" y="371.0" class="t" text-anchor="middle">CPU 与系统内存</text>
+<text x="480.0" y="394.0" class="s" text-anchor="middle">发起读写、做控制</text>
+<text x="480.0" y="414.0" class="s" text-anchor="middle">普通路径在这里中转</text>
+<path d="M344 384H366" fill="none" stroke="#64748b" stroke-width="2.5"/>
+<path d="M594 384H616" fill="none" stroke="#64748b" stroke-width="2.5"/>
+<rect x="284" y="470" width="196" height="60" rx="8" class="orange"/>
+<text x="382.0" y="497.0" class="t" text-anchor="middle">本地 NVMe</text>
+<text x="382.0" y="520.0" class="s" text-anchor="middle">数据缓存</text>
+<rect x="496" y="470" width="196" height="60" rx="8" class="orange"/>
+<text x="594.0" y="497.0" class="t" text-anchor="middle">存储网卡</text>
+<text x="594.0" y="520.0" class="s" text-anchor="middle">接存储网络</text>
+<path d="M340 466L282 416" fill="none" stroke="#64748b" stroke-width="2.5"/>
+<path d="M620 466L678 416" fill="none" stroke="#64748b" stroke-width="2.5"/>
+<path d="M382 466V448H300V292" fill="none" stroke="#d97706" stroke-width="2.5" marker-end="url(#node-topo-root-c)" marker-start="url(#node-topo-root-c)"/>
+<path d="M600 466V448H660V292" fill="none" stroke="#d97706" stroke-width="2.5" marker-end="url(#node-topo-root-c)" marker-start="url(#node-topo-root-c)"/>
+<path d="M594 534V566" fill="none" stroke="#d97706" stroke-width="2.5" marker-end="url(#node-topo-root-c)"/>
+<text x="114" y="584" class="s">到其他服务器</text>
+<text x="846" y="584" class="s" text-anchor="end">到其他服务器</text>
+<text x="580" y="584" class="s" text-anchor="end">到共享存储</text>
+<path d="M32 112H72" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+<text x="82" y="117" class="s">NVLink</text>
+<path d="M32 142H72" fill="none" stroke="#20a28c" stroke-width="2.5"/>
+<text x="82" y="147" class="s">GPUDirect RDMA</text>
+<path d="M32 172H72" fill="none" stroke="#d97706" stroke-width="2.5"/>
+<text x="82" y="177" class="s">GPUDirect Storage</text>
+<path d="M752 112H792" fill="none" stroke="#64748b" stroke-width="2.5"/>
+<text x="802" y="117" class="s">PCIe 连接</text>
+</svg>
