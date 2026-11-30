@@ -1,21 +1,41 @@
 {
   "schemaVersion": 2,
   "summary": {
-    "pages": 813,
-    "bytes": 5945380,
-    "batches": 96,
-    "scanned": 813,
-    "reviewed": 813,
+    "pages": 829,
+    "bytes": 5983115,
+    "batches": 97,
+    "scanned": 829,
+    "reviewed": 810,
     "pending": 0,
     "changesRequired": 0,
-    "stale": [],
+    "stale": [
+      "projects/amphion-cloud.md",
+      "projects/audio-forensics.md",
+      "projects/commerce.md",
+      "projects/delivery-platform.md",
+      "projects/eval-platform.md",
+      "projects/feishu-workflow.md",
+      "projects/gitlab-platform.md",
+      "projects/index.md",
+      "projects/livecode-duplex.md",
+      "projects/marketing-cloud-private.md",
+      "projects/materials-website.md",
+      "projects/memo-ai.md",
+      "projects/private-asr.md",
+      "projects/siwei-marketing-cloud.md",
+      "projects/speech-playground.md",
+      "projects/speech-sdk.md",
+      "projects/sub2api-platform.md",
+      "projects/voice-platform.md",
+      "projects/vpn-console.md"
+    ],
     "missing": [],
-    "brokenLocalReferences": 0,
+    "brokenLocalReferences": 34,
     "openFindings": 3,
-    "themeReviewed": true,
+    "themeReviewed": false,
     "releaseReady": false
   },
-  "sharedHash": "1f5110bc7ecdcc51d3586d070b05dfb111f0b26c8a474e8d70170d2b5adaab2d",
+  "sharedHash": "9bc7869aae06c0c9951ff662fedd9c535f7ccd05e04c21b55e9dfd43b10698f8",
   "sharedInputs": [
     [
       ".vitepress/config.mts",
@@ -31,7 +51,7 @@
     ],
     [
       ".vitepress/sidebar.ts",
-      "4dc19bd5726973c0a789baa4ffabe31f208835a9427db846ab6a80cc7139f174"
+      "c393688f37935df7db1ea662e98722f0e068698b0869d0ec67c6c28f6e5df690"
     ],
     [
       ".vitepress/theme/components/AccumulationLab.vue",
@@ -143,7 +163,7 @@
     ],
     [
       ".vitepress/theme/components/portfolio/caseStudies.ts",
-      "da3eaaab85db2bdb26f63ca23e0d0e516445619eb37b2b4768607b6f37c0730b"
+      "00c4afc14bd1e9a446772c0e96c31e35279d8434e4f8212dbbc8f67759da85ee"
     ],
     [
       ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -151,7 +171,7 @@
     ],
     [
       ".vitepress/theme/components/portfolio/media.ts",
-      "264ff344a5486330c315ea3cab7cba76edd5f53e39bc0d5d6c8ca334f8c92b70"
+      "eb52c8fe370758657677a6b442fd32047a22f804abeeb5d8510afc7ba04c4325"
     ],
     [
       ".vitepress/theme/components/portfolio/portfolio-browser.css",
@@ -175,7 +195,7 @@
     ],
     [
       ".vitepress/theme/components/portfolio/projects.ts",
-      "975f1e63e5e9816783ef785062371c4b394115ba41515fa58fb15d087d51a0ba"
+      "47ecd87d6531dc885891c0c403796bdd65458f3d2f9e2aa3b66ca4e8f5e38fa0"
     ],
     [
       ".vitepress/theme/components/portfolio/showcase.css",
@@ -204,6 +224,118 @@
     [
       ".vitepress/theme/components/StorageFigure.vue",
       "9030846937ab82015b8aad18c0dc5d774558074c6be20005fa55242c85248e91"
+    ],
+    [
+      ".vitepress/theme/components/study/FourierCircles.vue",
+      "a62fe15625c1dfe20eb05081169a36162c774742dc619dd5a850b4deec42692d"
+    ],
+    [
+      ".vitepress/theme/components/study/FourierMixer.vue",
+      "3d437c51aeb86d8735272cf177b8b555dac55049b139645e4c0cbada6185aeb8"
+    ],
+    [
+      ".vitepress/theme/components/study/fourierModel.mjs",
+      "7d3b3a7a2838b917edfdc08584cb739db4d1048fbcd1fcd508bf95534863d4a5"
+    ],
+    [
+      ".vitepress/theme/components/study/fourierModel.test.mjs",
+      "808988ef28f3ea94c8c8de2fe286a7a4715b02a7c0fe17f81ac4cc9f260dad92"
+    ],
+    [
+      ".vitepress/theme/components/study/FourierSpectrogram.vue",
+      "79fd31ba6c22fbfd95ec5157dcf93b8ddc8379f6efe048c299223a238bb083c2"
+    ],
+    [
+      ".vitepress/theme/components/study/FourierWinding.vue",
+      "425b9b74e07cffb818841f009deaf54e03073065eaa4df750393b8934d5201cb"
+    ],
+    [
+      ".vitepress/theme/components/study/lab.css",
+      "12cc67655640a2ea9e15647c953861261a8725d0b7ca0544e231ff8fd761ece3"
+    ],
+    [
+      ".vitepress/theme/components/study/QuickCheck.vue",
+      "fe48ca7b6384a02e85375f001a7b170b2e841c642e30cb80ee01edda2f1cb7d4"
+    ],
+    [
+      ".vitepress/theme/components/study/stationModel.mjs",
+      "7c87d8ab771608921de48d243678336799048280455ed3b0874254a8b3a364d0"
+    ],
+    [
+      ".vitepress/theme/components/study/stationModel.test.mjs",
+      "9979175404819293a6ea5a37b4d03caf09ae0952603f9d171d708a5fd0301c24"
+    ],
+    [
+      ".vitepress/theme/components/study/stations/Asr.vue",
+      "a317ca4784e96a77c7639b7b6a120e1ec0e1be4b4579613dcdfb25942bb72dda"
+    ],
+    [
+      ".vitepress/theme/components/study/stations/Attention.vue",
+      "bfbd1c129adc09eb9c0be79cdf27c8ff45aabd05a48eee0520515a7413be9e0a"
+    ],
+    [
+      ".vitepress/theme/components/study/stations/Backbone.vue",
+      "bd97ee9ad232d967cd78c9234aa31fdcd8bda9a08b681d509fcbb0716986f89d"
+    ],
+    [
+      ".vitepress/theme/components/study/stations/Basic.vue",
+      "c1ea41960ba646aeab41bced8adc3b31eb87bf8654d2d395524b66996e7c1cf7"
+    ],
+    [
+      ".vitepress/theme/components/study/stations/Cluster.vue",
+      "333725ab881f78b5a8aa7700c31e61ec7f04f173a1523007e21860b48543728e"
+    ],
+    [
+      ".vitepress/theme/components/study/stations/Engine.vue",
+      "0eacac54903e2f544d71465cd476f91da5dc7784486917377354e90122efeb3b"
+    ],
+    [
+      ".vitepress/theme/components/study/stations/Front.vue",
+      "f582cb6ba57850aaacb752e99f0e24c8c2806ef7f201f11285bef08fe778cb6b"
+    ],
+    [
+      ".vitepress/theme/components/study/stations/KvCache.vue",
+      "00dafe98d97a6397888679a8bd8e9eb2b9f1a3e573c5db7d3df21798d7c7aa53"
+    ],
+    [
+      ".vitepress/theme/components/study/stations/Modern.vue",
+      "64dd21130941d490bbabec508b1b803f82bbb68ea39661e8d6eb54aed4ce8451"
+    ],
+    [
+      ".vitepress/theme/components/study/stations/Parallel.vue",
+      "7432398c334aa6018a74ea596c3110875c041067703516b03ac98dd600aad024"
+    ],
+    [
+      ".vitepress/theme/components/study/stations/PdRoute.vue",
+      "5b91d18e3db7d60e32e6b5e2b9b6ea94f4958ff7d6ecf7f63d23384338ef4f78"
+    ],
+    [
+      ".vitepress/theme/components/study/stations/Sched.vue",
+      "71b4db706ad5d279a3fffe3e92c8243cda5c9bfc4135dc5ccd16ec3ca7680213"
+    ],
+    [
+      ".vitepress/theme/components/study/stations/Spoof.vue",
+      "5681aa18c8eb5d67eb4285189cc19cb3a203467afa49fc8a869b0d69496e3641"
+    ],
+    [
+      ".vitepress/theme/components/study/stations/Talk.vue",
+      "0d296487f008d5317fa35313541751c03645063f3ba8e60e11fcc7bca9b76b38"
+    ],
+    [
+      ".vitepress/theme/components/study/stations/Tts.vue",
+      "df3aea4bfa574e9685e94c543e9870c3939f2fe832d0ae269a3922c3cd4798a1"
+    ],
+    [
+      ".vitepress/theme/components/study/StudyMap.vue",
+      "64f2b0342bb52e1084537c375f28b1dd69b655364432e6aa880af105eb6bb2f6"
+    ],
+    [
+      ".vitepress/theme/components/study/studyMapData.mjs",
+      "c48efff32d19260d4b28fa9ee91720610cdff61012c65ec7e606b07bc04a10b4"
+    ],
+    [
+      ".vitepress/theme/components/study/useTicker.mjs",
+      "e316854cbdbddf8ef83a8162684eee349522bca20b217db836bd2dba1a43bfa3"
     ],
     [
       ".vitepress/theme/components/TopicDirectory.vue",
@@ -639,7 +771,7 @@
         "docs/ai/llm-architecture/00-transformer.md",
         "docs/ai/llm-architecture/01-overview.md"
       ],
-      "bytes": 14077
+      "bytes": 14188
     },
     {
       "id": "B026",
@@ -861,16 +993,38 @@
         "docs/ai/speech-engineering/performance-and-capacity.md",
         "docs/ai/speech-engineering/pipeline-boundaries.md",
         "docs/ai/speech-engineering/release-and-collaboration.md",
-        "docs/ai/vibe-coding/context-engineering.md",
-        "docs/ai/vibe-coding/harness-engineering.md",
-        "docs/ai/vibe-coding/index.md"
+        "docs/ai/study-map/asr.md",
+        "docs/ai/study-map/attention.md",
+        "docs/ai/study-map/backbone.md"
       ],
-      "bytes": 71015
+      "bytes": 58753
     },
     {
       "id": "B040",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/study-map/basic.md",
+        "docs/ai/study-map/cluster.md",
+        "docs/ai/study-map/engine.md",
+        "docs/ai/study-map/front.md",
+        "docs/ai/study-map/index.md",
+        "docs/ai/study-map/kv.md",
+        "docs/ai/study-map/modern.md",
+        "docs/ai/study-map/parallel.md",
+        "docs/ai/study-map/pd.md",
+        "docs/ai/study-map/sched.md",
+        "docs/ai/study-map/talk.md",
+        "docs/ai/study-map/tts.md"
+      ],
+      "bytes": 23980
+    },
+    {
+      "id": "B041",
+      "topic": "docs/ai",
+      "pages": [
+        "docs/ai/vibe-coding/context-engineering.md",
+        "docs/ai/vibe-coding/harness-engineering.md",
+        "docs/ai/vibe-coding/index.md",
         "docs/ai/vibe-coding/organizational-engineering.md",
         "docs/ai/vibe-coding/project-practice.md",
         "docs/ai/vibe-coding/prompt-engineering.md",
@@ -878,10 +1032,10 @@
         "docs/ai/vibe-coding/tool-agent-engineering.md",
         "docs/ai/vibe-coding/vibe-coding.md"
       ],
-      "bytes": 45461
+      "bytes": 64428
     },
     {
-      "id": "B041",
+      "id": "B042",
       "topic": "docs/algorithm",
       "pages": [
         "docs/algorithm/backtracking.md",
@@ -899,26 +1053,27 @@
       "bytes": 95287
     },
     {
-      "id": "B042",
+      "id": "B043",
       "topic": "docs/basic/acoustics",
       "pages": [
         "docs/basic/acoustics/asr-models.md",
         "docs/basic/acoustics/capture-playback.md",
         "docs/basic/acoustics/engineering.md",
+        "docs/basic/acoustics/fourier.md",
         "docs/basic/acoustics/index.md",
         "docs/basic/acoustics/noise-reduction.md",
         "docs/basic/acoustics/npu-asr/compression.md",
         "docs/basic/acoustics/npu-asr/index.md",
         "docs/basic/acoustics/npu-asr/measurement.md",
-        "docs/basic/acoustics/npu-asr/operators.md",
-        "docs/basic/acoustics/npu-asr/verdict.md"
+        "docs/basic/acoustics/npu-asr/operators.md"
       ],
-      "bytes": 94314
+      "bytes": 88630
     },
     {
-      "id": "B043",
+      "id": "B044",
       "topic": "docs/basic/acoustics",
       "pages": [
+        "docs/basic/acoustics/npu-asr/verdict.md",
         "docs/basic/acoustics/quality-evaluation.md",
         "docs/basic/acoustics/sherpa-onnx/index.md",
         "docs/basic/acoustics/sherpa-onnx/model-selection-deployment.md",
@@ -927,23 +1082,23 @@
         "docs/basic/acoustics/speaker.md",
         "docs/basic/acoustics/speech-recognition.md",
         "docs/basic/acoustics/speech-synthesis.md",
-        "docs/basic/acoustics/structure.md",
-        "docs/basic/acoustics/vad/index.md"
+        "docs/basic/acoustics/structure.md"
       ],
-      "bytes": 88230
+      "bytes": 90193
     },
     {
-      "id": "B044",
+      "id": "B045",
       "topic": "docs/basic/acoustics",
       "pages": [
+        "docs/basic/acoustics/vad/index.md",
         "docs/basic/acoustics/vad/silero-vad.md",
         "docs/basic/acoustics/voice-interaction.md",
         "docs/basic/acoustics/wake-word.md"
       ],
-      "bytes": 28288
+      "bytes": 38948
     },
     {
-      "id": "B045",
+      "id": "B046",
       "topic": "docs/basic/protocol",
       "pages": [
         "docs/basic/protocol/application-realtime.md",
@@ -962,7 +1117,7 @@
       "bytes": 97690
     },
     {
-      "id": "B046",
+      "id": "B047",
       "topic": "docs/basic/protocol",
       "pages": [
         "docs/basic/protocol/network-foundations.md",
@@ -972,7 +1127,7 @@
       "bytes": 28481
     },
     {
-      "id": "B047",
+      "id": "B048",
       "topic": "docs/container",
       "pages": [
         "docs/container/basic/concepts.md",
@@ -991,7 +1146,7 @@
       "bytes": 65086
     },
     {
-      "id": "B048",
+      "id": "B049",
       "topic": "docs/container",
       "pages": [
         "docs/container/kubernetes/advanced/ecosystem.md",
@@ -1010,7 +1165,7 @@
       "bytes": 91597
     },
     {
-      "id": "B049",
+      "id": "B050",
       "topic": "docs/container",
       "pages": [
         "docs/container/kubernetes/resources/configmap.md",
@@ -1029,7 +1184,7 @@
       "bytes": 59759
     },
     {
-      "id": "B050",
+      "id": "B051",
       "topic": "docs/container",
       "pages": [
         "docs/container/kubernetes/resources/pod.md",
@@ -1048,7 +1203,7 @@
       "bytes": 75747
     },
     {
-      "id": "B051",
+      "id": "B052",
       "topic": "docs/container",
       "pages": [
         "docs/container/kubernetes/video-series.md",
@@ -1059,7 +1214,7 @@
       "bytes": 25018
     },
     {
-      "id": "B052",
+      "id": "B053",
       "topic": "docs/database",
       "pages": [
         "docs/database/bigdata/apache-flink.md",
@@ -1075,7 +1230,7 @@
       "bytes": 99744
     },
     {
-      "id": "B053",
+      "id": "B054",
       "topic": "docs/database",
       "pages": [
         "docs/database/elasticsearch.md",
@@ -1088,7 +1243,7 @@
       "bytes": 83081
     },
     {
-      "id": "B054",
+      "id": "B055",
       "topic": "docs/database",
       "pages": [
         "docs/database/mysql/basic-syntax.md",
@@ -1102,7 +1257,7 @@
       "bytes": 89719
     },
     {
-      "id": "B055",
+      "id": "B056",
       "topic": "docs/database",
       "pages": [
         "docs/database/mysql/query-optimization.md",
@@ -1116,7 +1271,7 @@
       "bytes": 94414
     },
     {
-      "id": "B056",
+      "id": "B057",
       "topic": "docs/devlanguage",
       "pages": [
         "docs/devlanguage/index.md"
@@ -1124,7 +1279,7 @@
       "bytes": 2701
     },
     {
-      "id": "B057",
+      "id": "B058",
       "topic": "docs/devlanguage/flutter",
       "pages": [
         "docs/devlanguage/flutter/architecture.md",
@@ -1138,7 +1293,7 @@
       "bytes": 35227
     },
     {
-      "id": "B058",
+      "id": "B059",
       "topic": "docs/devlanguage/front",
       "pages": [
         "docs/devlanguage/front/deployment/index.md",
@@ -1157,7 +1312,7 @@
       "bytes": 46465
     },
     {
-      "id": "B059",
+      "id": "B060",
       "topic": "docs/devlanguage/front",
       "pages": [
         "docs/devlanguage/front/framework/angular.md",
@@ -1176,7 +1331,7 @@
       "bytes": 65552
     },
     {
-      "id": "B060",
+      "id": "B061",
       "topic": "docs/devlanguage/front",
       "pages": [
         "docs/devlanguage/front/frontend-foundations-series/01-modern-frontend-overview.md",
@@ -1195,7 +1350,7 @@
       "bytes": 49318
     },
     {
-      "id": "B061",
+      "id": "B062",
       "topic": "docs/devlanguage/front",
       "pages": [
         "docs/devlanguage/front/frontend-foundations-series/13-browser-event-system.md",
@@ -1214,7 +1369,7 @@
       "bytes": 57590
     },
     {
-      "id": "B062",
+      "id": "B063",
       "topic": "docs/devlanguage/front",
       "pages": [
         "docs/devlanguage/front/frontend-foundations-series/25-frontend-application-architecture.md",
@@ -1233,7 +1388,7 @@
       "bytes": 66015
     },
     {
-      "id": "B063",
+      "id": "B064",
       "topic": "docs/devlanguage/front",
       "pages": [
         "docs/devlanguage/front/package-managers/corepack.md",
@@ -1250,7 +1405,7 @@
       "bytes": 44995
     },
     {
-      "id": "B064",
+      "id": "B065",
       "topic": "docs/devlanguage/java",
       "pages": [
         "docs/devlanguage/java/basic/base-class.md",
@@ -1265,7 +1420,7 @@
       "bytes": 86693
     },
     {
-      "id": "B065",
+      "id": "B066",
       "topic": "docs/devlanguage/java",
       "pages": [
         "docs/devlanguage/java/framework/spring/annotations.md",
@@ -1278,7 +1433,7 @@
       "bytes": 97489
     },
     {
-      "id": "B066",
+      "id": "B067",
       "topic": "docs/devlanguage/java",
       "pages": [
         "docs/devlanguage/java/framework/spring/foundation/platform-boundaries.md",
@@ -1291,7 +1446,7 @@
       "bytes": 96643
     },
     {
-      "id": "B067",
+      "id": "B068",
       "topic": "docs/devlanguage/java",
       "pages": [
         "docs/devlanguage/java/framework/spring/springboot.md",
@@ -1310,7 +1465,7 @@
       "bytes": 86011
     },
     {
-      "id": "B068",
+      "id": "B069",
       "topic": "docs/devlanguage/java",
       "pages": [
         "docs/devlanguage/java/jvm/gc/parnew.md",
@@ -1329,7 +1484,7 @@
       "bytes": 59129
     },
     {
-      "id": "B069",
+      "id": "B070",
       "topic": "docs/devlanguage/java",
       "pages": [
         "docs/devlanguage/java/jvm/runtime-area/method-area.md",
@@ -1344,7 +1499,7 @@
       "bytes": 67607
     },
     {
-      "id": "B070",
+      "id": "B071",
       "topic": "docs/devlanguage/python",
       "pages": [
         "docs/devlanguage/python/basics-series/00-python-basics-course-map.md",
@@ -1363,7 +1518,7 @@
       "bytes": 36472
     },
     {
-      "id": "B071",
+      "id": "B072",
       "topic": "docs/devlanguage/python",
       "pages": [
         "docs/devlanguage/python/basics-series/12-json-api-shape.md",
@@ -1382,7 +1537,7 @@
       "bytes": 32741
     },
     {
-      "id": "B072",
+      "id": "B073",
       "topic": "docs/devlanguage/python",
       "pages": [
         "docs/devlanguage/python/basics-series/24-delivery-package.md",
@@ -1401,7 +1556,7 @@
       "bytes": 58591
     },
     {
-      "id": "B073",
+      "id": "B074",
       "topic": "docs/devlanguage/python",
       "pages": [
         "docs/devlanguage/python/concurrency-series/08-sync-blocking-in-async-system.md",
@@ -1420,7 +1575,7 @@
       "bytes": 51376
     },
     {
-      "id": "B074",
+      "id": "B075",
       "topic": "docs/devlanguage/python",
       "pages": [
         "docs/devlanguage/python/index.md"
@@ -1428,7 +1583,7 @@
       "bytes": 3797
     },
     {
-      "id": "B075",
+      "id": "B076",
       "topic": "docs/devlanguage/rust",
       "pages": [
         "docs/devlanguage/rust/advantages.md",
@@ -1447,7 +1602,7 @@
       "bytes": 47582
     },
     {
-      "id": "B076",
+      "id": "B077",
       "topic": "docs/devlanguage/rust",
       "pages": [
         "docs/devlanguage/rust/type-system.md",
@@ -1456,7 +1611,7 @@
       "bytes": 8757
     },
     {
-      "id": "B077",
+      "id": "B078",
       "topic": "docs/devlanguage/wechat",
       "pages": [
         "docs/devlanguage/wechat/adjacent-capabilities.md",
@@ -1475,7 +1630,7 @@
       "bytes": 5502
     },
     {
-      "id": "B078",
+      "id": "B079",
       "topic": "docs/embedded",
       "pages": [
         "docs/embedded/c-programming.md",
@@ -1494,7 +1649,7 @@
       "bytes": 53792
     },
     {
-      "id": "B079",
+      "id": "B080",
       "topic": "docs/embedded",
       "pages": [
         "docs/embedded/multimedia/05-ffmpeg-gstreamer-practice.md",
@@ -1508,7 +1663,7 @@
       "bytes": 32798
     },
     {
-      "id": "B080",
+      "id": "B081",
       "topic": "docs/latest-tech",
       "pages": [
         "docs/latest-tech/deepinfer.md",
@@ -1518,7 +1673,7 @@
       "bytes": 9321
     },
     {
-      "id": "B081",
+      "id": "B082",
       "topic": "docs/linux",
       "pages": [
         "docs/linux/command/archive-compress.md",
@@ -1537,7 +1692,7 @@
       "bytes": 70764
     },
     {
-      "id": "B082",
+      "id": "B083",
       "topic": "docs/linux",
       "pages": [
         "docs/linux/command/permissions.md",
@@ -1556,7 +1711,7 @@
       "bytes": 88829
     },
     {
-      "id": "B083",
+      "id": "B084",
       "topic": "docs/linux",
       "pages": [
         "docs/linux/concurrency/05-pool-size-and-queueing.md",
@@ -1575,7 +1730,7 @@
       "bytes": 79857
     },
     {
-      "id": "B084",
+      "id": "B085",
       "topic": "docs/network-proxy",
       "pages": [
         "docs/network-proxy/certificate.md",
@@ -1594,7 +1749,7 @@
       "bytes": 91854
     },
     {
-      "id": "B085",
+      "id": "B086",
       "topic": "docs/network-proxy",
       "pages": [
         "docs/network-proxy/user-management.md",
@@ -1603,7 +1758,7 @@
       "bytes": 5905
     },
     {
-      "id": "B086",
+      "id": "B087",
       "topic": "docs/reading",
       "pages": [
         "docs/reading/2022-07-31/高效能人士的7个习惯.md",
@@ -1613,7 +1768,7 @@
       "bytes": 12474
     },
     {
-      "id": "B087",
+      "id": "B088",
       "topic": "docs/superpowers",
       "pages": [
         "docs/superpowers/plans/2026-07-26-togaf-marketing-flow-visuals.md",
@@ -1622,7 +1777,7 @@
       "bytes": 17324
     },
     {
-      "id": "B088",
+      "id": "B089",
       "topic": "docs/tools/editor",
       "pages": [
         "docs/tools/editor/andorid-studio/index.md"
@@ -1630,7 +1785,7 @@
       "bytes": 6275
     },
     {
-      "id": "B089",
+      "id": "B090",
       "topic": "docs/tools/git",
       "pages": [
         "docs/tools/git/advanced.md",
@@ -1647,7 +1802,7 @@
       "bytes": 98889
     },
     {
-      "id": "B090",
+      "id": "B091",
       "topic": "docs/tools/git",
       "pages": [
         "docs/tools/git/repository-strategies.md",
@@ -1658,7 +1813,7 @@
       "bytes": 26010
     },
     {
-      "id": "B091",
+      "id": "B092",
       "topic": "docs/tools/mq",
       "pages": [
         "docs/tools/mq/index.md",
@@ -1670,7 +1825,7 @@
       "bytes": 57859
     },
     {
-      "id": "B092",
+      "id": "B093",
       "topic": "docs/tools/sdkman",
       "pages": [
         "docs/tools/sdkman/index.md"
@@ -1678,7 +1833,7 @@
       "bytes": 4856
     },
     {
-      "id": "B093",
+      "id": "B094",
       "topic": "docs/tools/vfox",
       "pages": [
         "docs/tools/vfox/index.md"
@@ -1686,7 +1841,7 @@
       "bytes": 5211
     },
     {
-      "id": "B094",
+      "id": "B095",
       "topic": "docs/tools/vim",
       "pages": [
         "docs/tools/vim/index.md",
@@ -1697,7 +1852,7 @@
       "bytes": 38942
     },
     {
-      "id": "B095",
+      "id": "B096",
       "topic": "docs/wechat",
       "pages": [
         "docs/wechat/adjacent-capabilities.md",
@@ -1716,7 +1871,7 @@
       "bytes": 44520
     },
     {
-      "id": "B096",
+      "id": "B097",
       "topic": "docs/wechat",
       "pages": [
         "docs/wechat/open-platform-and-identity.md",
@@ -3998,19 +4153,19 @@
     },
     {
       "file": "docs/ai/learning-path.md",
-      "contentHash": "4bd4a8da9d53abce33dca828d605603cfd99114af647f824edd9d7390dbf5053",
-      "reviewHash": "1d8bc94e7d04512ed39c7e1a8ddbf5d8f1b3a9f52a1465e5a07c7ba42e95da2d",
+      "contentHash": "9f198edc509f133ba568f09b73fec28bf4893e56c688a69ae2479a8c0c32546e",
+      "reviewHash": "315b8e9b2451037c1215adcbd45def9549903fde67a0030048ffcd7782915ef7",
       "dependencies": [
         "public/ai/ai-learning-roadmap.svg"
       ],
-      "bytes": 8546,
-      "lines": 175,
-      "proseChars": 2459,
+      "bytes": 8657,
+      "lines": 177,
+      "proseChars": 2490,
       "headings": 12,
       "codeLines": 0,
       "visualCount": 1,
       "htmlComponents": false,
-      "localReferences": 42,
+      "localReferences": 43,
       "findings": []
     },
     {
@@ -6524,6 +6679,406 @@
       ]
     },
     {
+      "file": "docs/ai/study-map/asr.md",
+      "contentHash": "1a5c64d32cddcb1121f4667a3af8a24e3eda50f52f3326874c54be88aef71c46",
+      "reviewHash": "4c32d4f46c05c21a8d445292c07a04c8638e34c74cd87f51ff01f229c13a7b77",
+      "dependencies": [
+        ".vitepress/theme/components/study/lab.css",
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stationModel.mjs",
+        ".vitepress/theme/components/study/stations/Asr.vue"
+      ],
+      "bytes": 2039,
+      "lines": 58,
+      "proseChars": 295,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 6,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "docs/ai/study-map/attention.md",
+      "contentHash": "d71d576eb0cc3d2d67474586ca3fa9a0b9ab87c47d7a296b9d0ae1096a4a4501",
+      "reviewHash": "195e77dfdfb9f0e1aeeb624d62b3a106034c169a62b35c3478dd3ea8c20a521d",
+      "dependencies": [
+        ".vitepress/theme/components/study/lab.css",
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stationModel.mjs",
+        ".vitepress/theme/components/study/stations/Attention.vue"
+      ],
+      "bytes": 2425,
+      "lines": 60,
+      "proseChars": 439,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 7,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "docs/ai/study-map/backbone.md",
+      "contentHash": "c696a001b2667deb75fedddf805e2980553953cfbadc5f66720d1c4d8ed929b9",
+      "reviewHash": "68c5bf52a4cce22c15451ccb94aaa00ee6000908b50a4034f315d9414966bc4b",
+      "dependencies": [
+        ".vitepress/theme/components/study/lab.css",
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stationModel.mjs",
+        ".vitepress/theme/components/study/stations/Backbone.vue",
+        ".vitepress/theme/components/study/useTicker.mjs"
+      ],
+      "bytes": 2241,
+      "lines": 61,
+      "proseChars": 314,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 7,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "docs/ai/study-map/basic.md",
+      "contentHash": "a81c693a4a432fbbf811d6e8d888e3470a55b4b6f0dfccadd4f8a398fdc65338",
+      "reviewHash": "c07b2322ea70ccc4140665a5fcc745bd08f983d7b56c8ab235a425688eb15fd8",
+      "dependencies": [
+        ".vitepress/theme/components/study/lab.css",
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stationModel.mjs",
+        ".vitepress/theme/components/study/stations/Basic.vue",
+        ".vitepress/theme/components/study/useTicker.mjs"
+      ],
+      "bytes": 2173,
+      "lines": 58,
+      "proseChars": 316,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 6,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "docs/ai/study-map/cluster.md",
+      "contentHash": "a5a013926e1952e78e90bcf30eb0cd7b604f3a8ee48a29df016bc4e4c32a94ee",
+      "reviewHash": "5266aa2ad7e6f2de81c061f9289d6e86642b76db70e4fac8a48ae9fbe6039c6f",
+      "dependencies": [
+        ".vitepress/theme/components/study/lab.css",
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stationModel.mjs",
+        ".vitepress/theme/components/study/stations/Cluster.vue",
+        ".vitepress/theme/components/study/useTicker.mjs"
+      ],
+      "bytes": 2538,
+      "lines": 59,
+      "proseChars": 451,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 7,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "docs/ai/study-map/engine.md",
+      "contentHash": "1754536419e70e8da378eed393639ed0b94b74902fbd7591666368d63da5da3d",
+      "reviewHash": "e3a7b6e14a09d3f6ae44e92d340711f705553de2cc87d55d9df8bf9385d442a1",
+      "dependencies": [
+        ".vitepress/theme/components/study/lab.css",
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stationModel.mjs",
+        ".vitepress/theme/components/study/stations/Engine.vue",
+        ".vitepress/theme/components/study/useTicker.mjs"
+      ],
+      "bytes": 2037,
+      "lines": 57,
+      "proseChars": 281,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 5,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "docs/ai/study-map/front.md",
+      "contentHash": "c5d3d770bd0202e41ba938eea01fdfcbf33c2b5552712434da1a3af93158f224",
+      "reviewHash": "a4c8dd4838b22fbbc76b7399e1655b2a54edfdb4804702426849ad37d96f5b48",
+      "dependencies": [
+        ".vitepress/theme/components/study/lab.css",
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stationModel.mjs",
+        ".vitepress/theme/components/study/stations/Front.vue",
+        ".vitepress/theme/components/study/useTicker.mjs"
+      ],
+      "bytes": 2224,
+      "lines": 56,
+      "proseChars": 331,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 4,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "docs/ai/study-map/index.md",
+      "contentHash": "86f191d889c7361e0c806a7c177ed7aa886b2942b04c4604e5ce9e74e8407be9",
+      "reviewHash": "3443ecd671f56cec48569f5fe1d166c1ba0504ca8aca58e8d7f8bcf2c81c82ff",
+      "dependencies": [
+        ".vitepress/theme/components/study/lab.css",
+        ".vitepress/theme/components/study/StudyMap.vue",
+        ".vitepress/theme/components/study/studyMapData.mjs"
+      ],
+      "bytes": 854,
+      "lines": 20,
+      "proseChars": 138,
+      "headings": 1,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 1,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "docs/ai/study-map/kv.md",
+      "contentHash": "3f95bb8031d26a9ab3df781bcedf4ef024387b4398a79451e3b82bd7d729a9d8",
+      "reviewHash": "f7220113bb0552877a27ada9da7c2555ebf7e9e9866f296ab96eb3dfd24b9ad2",
+      "dependencies": [
+        ".vitepress/theme/components/study/lab.css",
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stationModel.mjs",
+        ".vitepress/theme/components/study/stations/KvCache.vue",
+        ".vitepress/theme/components/study/useTicker.mjs"
+      ],
+      "bytes": 2166,
+      "lines": 58,
+      "proseChars": 344,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 6,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "docs/ai/study-map/modern.md",
+      "contentHash": "bfffe798a700606e2e028c2cb1fdd5805ad93066f18a8b0a46edd4f2b9fa3ddc",
+      "reviewHash": "c5897a9a0fe7b43854fd374d3907a41ebfc8e9472736b2dbce433e19cf344aa9",
+      "dependencies": [
+        ".vitepress/theme/components/study/lab.css",
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stationModel.mjs",
+        ".vitepress/theme/components/study/stations/Modern.vue",
+        ".vitepress/theme/components/study/useTicker.mjs"
+      ],
+      "bytes": 2079,
+      "lines": 58,
+      "proseChars": 323,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 5,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "docs/ai/study-map/parallel.md",
+      "contentHash": "a5217ed21e8c6152e154f45a7c68d54b375e2818c1786454e400ff050c1b47e4",
+      "reviewHash": "17d3fac178529b1ca23c0bd21f48d48c3d1ddcc15525fd1ed4db1bd7216a271f",
+      "dependencies": [
+        ".vitepress/theme/components/study/lab.css",
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/Parallel.vue"
+      ],
+      "bytes": 1803,
+      "lines": 56,
+      "proseChars": 226,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 4,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "docs/ai/study-map/pd.md",
+      "contentHash": "86b712b62203505eddf6f427adc40a71bc4acf597b315bef079906dcc9c5aba7",
+      "reviewHash": "4e7ec461a802addc0c749ee8c8503d4461e45449d25ef8702d79545939bedfaf",
+      "dependencies": [
+        ".vitepress/theme/components/study/lab.css",
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stationModel.mjs",
+        ".vitepress/theme/components/study/stations/PdRoute.vue",
+        ".vitepress/theme/components/study/useTicker.mjs"
+      ],
+      "bytes": 1912,
+      "lines": 55,
+      "proseChars": 282,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 3,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "docs/ai/study-map/sched.md",
+      "contentHash": "43ad4d6fc847b3c8058a589cea1c8dc50e6bb907889f7874b6c11e780ba3fed6",
+      "reviewHash": "6c846e148c96f52bf1072682537a2d91ae2342fa6ad59a7cfb1ce1806d07b07e",
+      "dependencies": [
+        ".vitepress/theme/components/inferenceMath.mjs",
+        ".vitepress/theme/components/study/lab.css",
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stations/Sched.vue",
+        ".vitepress/theme/components/study/useTicker.mjs"
+      ],
+      "bytes": 2011,
+      "lines": 58,
+      "proseChars": 277,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 6,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "docs/ai/study-map/talk.md",
+      "contentHash": "edec8400ed59d1fc6bc7322d703840839d8b8a76075dabada8f174c57a3243e5",
+      "reviewHash": "ae1590f4fb45837e43238fae103007aa44140f0b353cf4f9008456d8c3c656ab",
+      "dependencies": [
+        ".vitepress/theme/components/study/lab.css",
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stationModel.mjs",
+        ".vitepress/theme/components/study/stations/Spoof.vue",
+        ".vitepress/theme/components/study/stations/Talk.vue",
+        ".vitepress/theme/components/study/useTicker.mjs"
+      ],
+      "bytes": 2243,
+      "lines": 63,
+      "proseChars": 333,
+      "headings": 5,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 3,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "docs/ai/study-map/tts.md",
+      "contentHash": "f5350cd96750b9c46425780694a35ea8507cd5791e46ea0b193e25a776b386d0",
+      "reviewHash": "fd058d6109b0d57107a6cca8dd4e78100cd33600e5627899ba61fd65a422b700",
+      "dependencies": [
+        ".vitepress/theme/components/study/lab.css",
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/stationModel.mjs",
+        ".vitepress/theme/components/study/stations/Tts.vue",
+        ".vitepress/theme/components/study/useTicker.mjs"
+      ],
+      "bytes": 1940,
+      "lines": 58,
+      "proseChars": 291,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 4,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
       "file": "docs/ai/vibe-coding/context-engineering.md",
       "contentHash": "fef56c3635a4ce12cec31b9e57a6388c906dd35871121bc0deda668da7585c3c",
       "reviewHash": "3e6b91ab9f8c70143595e9b64d6e2930d5c2c0b4ed3a6a397f73d63f84c420a0",
@@ -6912,6 +7467,30 @@
       "codeLines": 0,
       "visualCount": 1,
       "htmlComponents": false,
+      "localReferences": 4,
+      "findings": []
+    },
+    {
+      "file": "docs/basic/acoustics/fourier.md",
+      "contentHash": "e522bac1ed42a57ff0cf330a19bcf5acedf2d7afbd008af746a0a9d75b81f3be",
+      "reviewHash": "555d4acbdef50a46274fffa403a08b4f5d0496e63f56b626dd26ef41e95922ab",
+      "dependencies": [
+        ".vitepress/theme/components/study/FourierCircles.vue",
+        ".vitepress/theme/components/study/FourierMixer.vue",
+        ".vitepress/theme/components/study/fourierModel.mjs",
+        ".vitepress/theme/components/study/FourierSpectrogram.vue",
+        ".vitepress/theme/components/study/FourierWinding.vue",
+        ".vitepress/theme/components/study/lab.css",
+        ".vitepress/theme/components/study/QuickCheck.vue",
+        ".vitepress/theme/components/study/useTicker.mjs"
+      ],
+      "bytes": 6939,
+      "lines": 103,
+      "proseChars": 1347,
+      "headings": 7,
+      "codeLines": 1,
+      "visualCount": 0,
+      "htmlComponents": true,
       "localReferences": 4,
       "findings": []
     },
@@ -16505,7 +17084,7 @@
     {
       "file": "projects/amphion-cloud.md",
       "contentHash": "760d9565d1eaac3d97d87252f73e727a49f91ef4f864a34a07b839e80113be56",
-      "reviewHash": "0f16b85255fdde01007100235280b61784ffe7ad36ed9a2ceb891d0bc335f699",
+      "reviewHash": "d685d9696babd9a33a3aa4677f3222b35af17e19c4760269dd6eac7c52f6de58",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -16574,8 +17153,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 360,
@@ -16588,6 +17165,16 @@
       "localReferences": 0,
       "findings": [
         {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
+        },
+        {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
+        },
+        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -16597,7 +17184,7 @@
     {
       "file": "projects/audio-forensics.md",
       "contentHash": "fa70eec053bc28388b3121e9726fac4eedf2a2e714e02814e5e34882284824dd",
-      "reviewHash": "a1b755fe2adb3be6b3de24fde50c779099c3504755e6ae2870160b81c6dcc76f",
+      "reviewHash": "3f701008d4019549499d0447f12baa537e92d57520a2921a26fcf403ad1abcb2",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -16658,9 +17245,7 @@
         "public/projects/screenshots/speech-playground.webp",
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
-        "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-console.webp"
       ],
       "bytes": 475,
       "lines": 15,
@@ -16672,6 +17257,16 @@
       "localReferences": 0,
       "findings": [
         {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
+        },
+        {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
+        },
+        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -16681,7 +17276,7 @@
     {
       "file": "projects/commerce.md",
       "contentHash": "d8b7ac95fddc50ca9ba499045cae7ea3d7b75cb3d17f01c4c09e5dbc3791b812",
-      "reviewHash": "ed9d3561a948007763f1214ac7ba683a9411f2c25f7ca89e58fe395cbd245c29",
+      "reviewHash": "4c3dbb51436479dcfee32b924fed59933ad722161db01f0bb0812d3b34ae16fb",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -16750,8 +17345,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 340,
@@ -16764,6 +17357,16 @@
       "localReferences": 0,
       "findings": [
         {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
+        },
+        {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
+        },
+        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -16773,7 +17376,7 @@
     {
       "file": "projects/delivery-platform.md",
       "contentHash": "3a38f567db4ea0662344c342acf2614c202e85c33e862dcb7dc0685b629330d2",
-      "reviewHash": "9dcaced697513167152cda15a5e1ef69a8056ad91846285859aee23b30839ef2",
+      "reviewHash": "d2c6575c1f2da64c52b3fc5b673d1f412f18be0f175f96decacad7fb12a8c5ab",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -16842,8 +17445,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 369,
@@ -16856,6 +17457,16 @@
       "localReferences": 0,
       "findings": [
         {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
+        },
+        {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
+        },
+        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -16865,7 +17476,7 @@
     {
       "file": "projects/eval-platform.md",
       "contentHash": "511a801bf61e1f0427a078f3769970425411ec4201bb2002e627c0546128486e",
-      "reviewHash": "4831d203df9393f94d71fd1ca25dd185cc9a0d1afa659666b3dae647013f9989",
+      "reviewHash": "203031a82dc2b04fb8488afe89e373f0bad7d928db802a2b94c2839e77740dff",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -16934,8 +17545,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 351,
@@ -16948,6 +17557,16 @@
       "localReferences": 0,
       "findings": [
         {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
+        },
+        {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
+        },
+        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -16957,7 +17576,7 @@
     {
       "file": "projects/feishu-workflow.md",
       "contentHash": "279bd23875ece328d60434c2a68d9aad23837dc03fc6700b644ef84c771470fa",
-      "reviewHash": "ff761361dd5aee58993abb6031aa8be593d7826a01fe6936e9293bce3c476067",
+      "reviewHash": "1dd975d6e9b74a2ca65742346c268f621b0a48875306329249d4e6dbef527ab5",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17026,8 +17645,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 405,
@@ -17040,6 +17657,16 @@
       "localReferences": 0,
       "findings": [
         {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
+        },
+        {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
+        },
+        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -17049,7 +17676,7 @@
     {
       "file": "projects/gitlab-platform.md",
       "contentHash": "a9b243107876e1770cc7c3721a8711cd6caf1e384e982d7696040d4ccbd82769",
-      "reviewHash": "5a0685745e37bfc58ea277f774d18c00d4f8623ae4efdc0b4c15a16d04d23ce8",
+      "reviewHash": "40bd0bf4bd918c04212051f5a617d95e0e2a7aa975978f182d47755fa0a9529d",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17118,8 +17745,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 360,
@@ -17132,6 +17757,16 @@
       "localReferences": 0,
       "findings": [
         {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
+        },
+        {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
+        },
+        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -17141,7 +17776,7 @@
     {
       "file": "projects/index.md",
       "contentHash": "58ac208f5e47d61bf962d16b340097d929a37feb39c232ab38070291f4d544ed",
-      "reviewHash": "38bdd2585445895f71b50fa5583532f714dd79d39e558211dc92156698fe11ac",
+      "reviewHash": "647aef6fea28c069142f5cad85c4778374c394aee75e9d06bbb9534c9280ac91",
       "dependencies": [
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
         ".vitepress/theme/components/portfolio/media.ts",
@@ -17169,7 +17804,7 @@
     {
       "file": "projects/livecode-duplex.md",
       "contentHash": "e88fa9e6bc6aceb8c982fd2310f0ca3ed695196ed1e6744f69b1ef4fb9b6ed32",
-      "reviewHash": "b9993ca2a9638c77d6d7bbf3a338565790baeba37876f7363f2a8707d057b113",
+      "reviewHash": "91022e4c394f7c9a9bd67cd8e6eaddc1eb83849ed621891f405e6eb896b99b75",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17238,8 +17873,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 379,
@@ -17252,6 +17885,16 @@
       "localReferences": 0,
       "findings": [
         {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
+        },
+        {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
+        },
+        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -17261,7 +17904,7 @@
     {
       "file": "projects/marketing-cloud-private.md",
       "contentHash": "2b4da3fd4fb02fb677f2959abc4f4459c662faef86fc3ba26d5bbd277d849007",
-      "reviewHash": "6d5f267f46229e3c4ba6aa5782934223a33fe208fe5ea30a33302dec17aa9fec",
+      "reviewHash": "893f1ed84f8f94d8d9e5d8464ff1746c7593f15c774dd4ce9a8e63130e9ef550",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17330,8 +17973,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 386,
@@ -17344,6 +17985,16 @@
       "localReferences": 0,
       "findings": [
         {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
+        },
+        {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
+        },
+        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -17353,7 +18004,7 @@
     {
       "file": "projects/materials-website.md",
       "contentHash": "4652aa727af12c408134dbd40890c10472823833764345aafdfe4330652da8d6",
-      "reviewHash": "88d03a1d75db8da4b187ba563707c70c9a56c74b4ee97327251a5ce2a9069333",
+      "reviewHash": "9ac22a819d1d5c450a1d18c1ce2d2c3ffa3094e0a05838353cfd79c5bd857a7f",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17422,8 +18073,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 351,
@@ -17436,6 +18085,16 @@
       "localReferences": 0,
       "findings": [
         {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
+        },
+        {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
+        },
+        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -17445,7 +18104,7 @@
     {
       "file": "projects/memo-ai.md",
       "contentHash": "aac3ec2113658deed4ea4f98cd4c37a2568492a80f0398ea42e598c3e4c28d69",
-      "reviewHash": "f658d89149508d2b2ad14662427cbe552bf9a70fcfe064fdecd6b73009c08158",
+      "reviewHash": "1bed0456930325a4487583c593296d069fe50f08877fcfc5f59fd443a6107578",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17514,8 +18173,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 346,
@@ -17528,6 +18185,16 @@
       "localReferences": 0,
       "findings": [
         {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
+        },
+        {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
+        },
+        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -17537,7 +18204,7 @@
     {
       "file": "projects/private-asr.md",
       "contentHash": "64ce119eb1d6fca138426ef871c7e76132738e2ab8ad52618a91b9cd12d10d1a",
-      "reviewHash": "f9ee93c6fe85e4a9cafede9f31d15bf4e0d58ae8ac56d961071d86ddf34899a5",
+      "reviewHash": "d12ba9909129b5feec61aa7cd95953c7c804ac9c054870dcb1837a64bba4e21d",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17606,8 +18273,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 364,
@@ -17620,6 +18285,16 @@
       "localReferences": 0,
       "findings": [
         {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
+        },
+        {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
+        },
+        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -17629,7 +18304,7 @@
     {
       "file": "projects/siwei-marketing-cloud.md",
       "contentHash": "5bf4f3fc85d0c25a9b8302a395a1dda7d0eb1c90c277f5f88c72017b1238123f",
-      "reviewHash": "7b8f18b1fcf3e065447e2cb5b994425bdebf3fb1580b3d553afa7460879d9309",
+      "reviewHash": "3bf2fa79333c11755dbfaf8c761603082af22f4502c311eaa7abcd5b90d28220",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17698,8 +18373,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 350,
@@ -17712,6 +18385,16 @@
       "localReferences": 0,
       "findings": [
         {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
+        },
+        {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
+        },
+        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -17721,7 +18404,7 @@
     {
       "file": "projects/speech-playground.md",
       "contentHash": "4040bb84e313bb82e5b09356bf4e72821f45a568eb2e79074c3dad01414a3dfd",
-      "reviewHash": "f33a95b6aa049975090624b8c44b10d757aa6d3496d54af88732e1b5c5d3432c",
+      "reviewHash": "8274e08e4ed695140fb4e2d8a95c6426608195d9bd4dcef4f89f97fb42ca07f9",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17790,8 +18473,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 348,
@@ -17804,6 +18485,16 @@
       "localReferences": 0,
       "findings": [
         {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
+        },
+        {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
+        },
+        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -17813,7 +18504,7 @@
     {
       "file": "projects/speech-sdk.md",
       "contentHash": "db5489a79ad711ad403cff053fa6e2c036d896407d2aa08a78325ede286241fe",
-      "reviewHash": "5e00bc4c8ffd41f8b612669099da6623376663dcd253f055032585553fe918c4",
+      "reviewHash": "debb572e211465970f40bd1a7c60998a0286ba501db02d2d3e1bb0d6c6fb8921",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17874,9 +18565,7 @@
         "public/projects/screenshots/speech-playground.webp",
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
-        "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-console.webp"
       ],
       "bytes": 382,
       "lines": 15,
@@ -17888,6 +18577,16 @@
       "localReferences": 0,
       "findings": [
         {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
+        },
+        {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
+        },
+        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -17897,7 +18596,7 @@
     {
       "file": "projects/sub2api-platform.md",
       "contentHash": "abfd6674c8c64d09385b0b483d06bad9e9df184330ef4abc99f3eba69702deb6",
-      "reviewHash": "8613943441ba4a5cf259e1446ebe20722c0560f6a08a8ed19b3c8c885c6fb0cd",
+      "reviewHash": "99f52e31a7f4774e0a4693abf15a1c42a760cdd1d0fabb9115e67e888ec8f6b2",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17966,8 +18665,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 359,
@@ -17980,6 +18677,16 @@
       "localReferences": 0,
       "findings": [
         {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
+        },
+        {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
+        },
+        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -17989,7 +18696,7 @@
     {
       "file": "projects/voice-platform.md",
       "contentHash": "4ea5cea2c63f458439b82b9de31730c8288f6a35f85565e679c094fedf7a4ef2",
-      "reviewHash": "b5341580dd96809695ecd5806147f83e398d4df948f07f0730141ced38c6f782",
+      "reviewHash": "a2102b5acd6053f2aa4e1e908278c9f18e011733365f0391008d93dd25cf5100",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18058,8 +18765,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 349,
@@ -18072,6 +18777,16 @@
       "localReferences": 0,
       "findings": [
         {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
+        },
+        {
+          "kind": "broken-local-reference",
+          "line": 1,
+          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
+        },
+        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -18081,7 +18796,7 @@
     {
       "file": "projects/vpn-console.md",
       "contentHash": "c1b1d6285784d6c2fda445737e33a3b5b1ae37491692645dcd99d096f9705d08",
-      "reviewHash": "c3f5285ccdb9117b62cb1c61ba0a174dba594ab000175da60098e8b040b1141d",
+      "reviewHash": "06e81667ac16c3a2e988b1e5bbf89ec261267fa096aa1a1378a376a48c9ba480",
       "dependencies": [
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
         ".vitepress/theme/components/portfolio/media.ts",

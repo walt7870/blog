@@ -1,0 +1,353 @@
+{
+ "pages": [
+  {
+   "file": "docs/ai/study-map/index.md",
+   "status": "verified",
+   "reviewedHash": "3443ecd671f56cec48569f5fe1d166c1ba0504ca8aca58e8d7f8bcf2c81c82ff",
+   "pageType": "专题导读",
+   "findings": [],
+   "decision": "三条路线 15 站；学习进度存浏览器本地。页面与数据不含阅读清单标题。",
+   "validation": [
+    "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
+    "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
+    "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
+    "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。",
+    "进度勾选刷新后保留、键盘可选站；浏览器拒绝存储时有提示（按代码确认，未实测拒绝场景）。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/StudyMap.vue",
+    ".vitepress/theme/components/study/lab.css",
+    ".vitepress/theme/components/study/studyMapData.mjs"
+   ]
+  },
+  {
+   "file": "docs/ai/study-map/asr.md",
+   "status": "verified",
+   "reviewedHash": "4c32d4f46c05c21a8d445292c07a04c8638e34c74cd87f51ff01f229c13a7b77",
+   "pageType": "科普互动",
+   "findings": [],
+   "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+   "validation": [
+    "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
+    "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
+    "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
+    "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/lab.css",
+    ".vitepress/theme/components/study/stationModel.mjs",
+    ".vitepress/theme/components/study/stations/Asr.vue"
+   ]
+  },
+  {
+   "file": "docs/ai/study-map/attention.md",
+   "status": "verified",
+   "reviewedHash": "195e77dfdfb9f0e1aeeb624d62b3a106034c169a62b35c3478dd3ea8c20a521d",
+   "pageType": "科普互动",
+   "findings": [],
+   "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+   "validation": [
+    "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
+    "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
+    "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
+    "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/lab.css",
+    ".vitepress/theme/components/study/stationModel.mjs",
+    ".vitepress/theme/components/study/stations/Attention.vue"
+   ]
+  },
+  {
+   "file": "docs/ai/study-map/backbone.md",
+   "status": "verified",
+   "reviewedHash": "68c5bf52a4cce22c15451ccb94aaa00ee6000908b50a4034f315d9414966bc4b",
+   "pageType": "科普互动",
+   "findings": [],
+   "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+   "validation": [
+    "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
+    "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
+    "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
+    "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/lab.css",
+    ".vitepress/theme/components/study/stationModel.mjs",
+    ".vitepress/theme/components/study/stations/Backbone.vue",
+    ".vitepress/theme/components/study/useTicker.mjs"
+   ]
+  },
+  {
+   "file": "docs/ai/study-map/basic.md",
+   "status": "verified",
+   "reviewedHash": "c07b2322ea70ccc4140665a5fcc745bd08f983d7b56c8ab235a425688eb15fd8",
+   "pageType": "科普互动",
+   "findings": [],
+   "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+   "validation": [
+    "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
+    "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
+    "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
+    "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/lab.css",
+    ".vitepress/theme/components/study/stationModel.mjs",
+    ".vitepress/theme/components/study/stations/Basic.vue",
+    ".vitepress/theme/components/study/useTicker.mjs"
+   ]
+  },
+  {
+   "file": "docs/ai/study-map/cluster.md",
+   "status": "verified",
+   "reviewedHash": "5266aa2ad7e6f2de81c061f9289d6e86642b76db70e4fac8a48ae9fbe6039c6f",
+   "pageType": "科普互动",
+   "findings": [],
+   "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+   "validation": [
+    "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
+    "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
+    "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
+    "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/lab.css",
+    ".vitepress/theme/components/study/stationModel.mjs",
+    ".vitepress/theme/components/study/stations/Cluster.vue",
+    ".vitepress/theme/components/study/useTicker.mjs"
+   ]
+  },
+  {
+   "file": "docs/ai/study-map/engine.md",
+   "status": "verified",
+   "reviewedHash": "e3a7b6e14a09d3f6ae44e92d340711f705553de2cc87d55d9df8bf9385d442a1",
+   "pageType": "科普互动",
+   "findings": [],
+   "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+   "validation": [
+    "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
+    "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
+    "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
+    "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/lab.css",
+    ".vitepress/theme/components/study/stationModel.mjs",
+    ".vitepress/theme/components/study/stations/Engine.vue",
+    ".vitepress/theme/components/study/useTicker.mjs"
+   ]
+  },
+  {
+   "file": "docs/ai/study-map/front.md",
+   "status": "verified",
+   "reviewedHash": "a4c8dd4838b22fbbc76b7399e1655b2a54edfdb4804702426849ad37d96f5b48",
+   "pageType": "科普互动",
+   "findings": [],
+   "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+   "validation": [
+    "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
+    "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
+    "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
+    "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/lab.css",
+    ".vitepress/theme/components/study/stationModel.mjs",
+    ".vitepress/theme/components/study/stations/Front.vue",
+    ".vitepress/theme/components/study/useTicker.mjs"
+   ]
+  },
+  {
+   "file": "docs/ai/study-map/kv.md",
+   "status": "verified",
+   "reviewedHash": "f7220113bb0552877a27ada9da7c2555ebf7e9e9866f296ab96eb3dfd24b9ad2",
+   "pageType": "科普互动",
+   "findings": [],
+   "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+   "validation": [
+    "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
+    "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
+    "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
+    "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/lab.css",
+    ".vitepress/theme/components/study/stationModel.mjs",
+    ".vitepress/theme/components/study/stations/KvCache.vue",
+    ".vitepress/theme/components/study/useTicker.mjs"
+   ]
+  },
+  {
+   "file": "docs/ai/study-map/modern.md",
+   "status": "verified",
+   "reviewedHash": "c5897a9a0fe7b43854fd374d3907a41ebfc8e9472736b2dbce433e19cf344aa9",
+   "pageType": "科普互动",
+   "findings": [],
+   "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+   "validation": [
+    "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
+    "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
+    "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
+    "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/lab.css",
+    ".vitepress/theme/components/study/stationModel.mjs",
+    ".vitepress/theme/components/study/stations/Modern.vue",
+    ".vitepress/theme/components/study/useTicker.mjs"
+   ]
+  },
+  {
+   "file": "docs/ai/study-map/parallel.md",
+   "status": "verified",
+   "reviewedHash": "17d3fac178529b1ca23c0bd21f48d48c3d1ddcc15525fd1ed4db1bd7216a271f",
+   "pageType": "科普互动",
+   "findings": [],
+   "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+   "validation": [
+    "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
+    "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
+    "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
+    "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/lab.css",
+    ".vitepress/theme/components/study/stations/Parallel.vue"
+   ]
+  },
+  {
+   "file": "docs/ai/study-map/pd.md",
+   "status": "verified",
+   "reviewedHash": "4e7ec461a802addc0c749ee8c8503d4461e45449d25ef8702d79545939bedfaf",
+   "pageType": "科普互动",
+   "findings": [],
+   "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+   "validation": [
+    "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
+    "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
+    "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
+    "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/lab.css",
+    ".vitepress/theme/components/study/stationModel.mjs",
+    ".vitepress/theme/components/study/stations/PdRoute.vue",
+    ".vitepress/theme/components/study/useTicker.mjs"
+   ]
+  },
+  {
+   "file": "docs/ai/study-map/sched.md",
+   "status": "verified",
+   "reviewedHash": "6c846e148c96f52bf1072682537a2d91ae2342fa6ad59a7cfb1ce1806d07b07e",
+   "pageType": "科普互动",
+   "findings": [],
+   "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+   "validation": [
+    "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
+    "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
+    "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
+    "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/inferenceMath.mjs",
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/lab.css",
+    ".vitepress/theme/components/study/stations/Sched.vue",
+    ".vitepress/theme/components/study/useTicker.mjs"
+   ]
+  },
+  {
+   "file": "docs/ai/study-map/talk.md",
+   "status": "verified",
+   "reviewedHash": "ae1590f4fb45837e43238fae103007aa44140f0b353cf4f9008456d8c3c656ab",
+   "pageType": "科普互动",
+   "findings": [],
+   "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+   "validation": [
+    "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
+    "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
+    "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
+    "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/lab.css",
+    ".vitepress/theme/components/study/stationModel.mjs",
+    ".vitepress/theme/components/study/stations/Spoof.vue",
+    ".vitepress/theme/components/study/stations/Talk.vue",
+    ".vitepress/theme/components/study/useTicker.mjs"
+   ]
+  },
+  {
+   "file": "docs/ai/study-map/tts.md",
+   "status": "verified",
+   "reviewedHash": "fd058d6109b0d57107a6cca8dd4e78100cd33600e5627899ba61fd65a422b700",
+   "pageType": "科普互动",
+   "findings": [],
+   "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+   "validation": [
+    "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
+    "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
+    "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
+    "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/lab.css",
+    ".vitepress/theme/components/study/stationModel.mjs",
+    ".vitepress/theme/components/study/stations/Tts.vue",
+    ".vitepress/theme/components/study/useTicker.mjs"
+   ]
+  },
+  {
+   "file": "docs/basic/acoustics/fourier.md",
+   "status": "verified",
+   "reviewedHash": "555d4acbdef50a46274fffa403a08b4f5d0496e63f56b626dd26ef41e95922ab",
+   "pageType": "科普互动",
+   "findings": [],
+   "decision": "以可操作动画解释单一问题，附自测题与对应章节。",
+   "validation": [
+    "2026-11-29 一个无对话上下文的审查子代理读源码与页面做事实核对和模拟新手阅读，提出 24 条问题，均已修改；修改后未再请其复审。这是模拟审查，没有真实读者试读，子代理未看浏览器渲染。",
+    "计算模块单元测试通过（傅里叶与各站共 19 项）；清空缓存后 Node 24 全站构建通过。",
+    "15 个站点页与地图页在 1440 浅色、390 深色下逐个点击图中按钮、拖动滑杆到两端和中点，无脚本错误、异常数值或横向溢出，页内链接可达；动画截图做过目视，发现的标签与字号问题已改，末轮只复看了改动较大的部分图。",
+    "历史年份、语音识别窗长与帧移用网络检索结果复核，来源多为二手资料；示意数据与教学假设在页面上标明。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/FourierCircles.vue",
+    ".vitepress/theme/components/study/FourierMixer.vue",
+    ".vitepress/theme/components/study/FourierSpectrogram.vue",
+    ".vitepress/theme/components/study/FourierWinding.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/fourierModel.mjs",
+    ".vitepress/theme/components/study/lab.css",
+    ".vitepress/theme/components/study/useTicker.mjs"
+   ]
+  },
+  {
+   "file": "docs/ai/learning-path.md",
+   "status": "verified",
+   "reviewedHash": "315b8e9b2451037c1215adcbd45def9549903fde67a0030048ffcd7782915ef7",
+   "pageType": "学习路线",
+   "findings": [],
+   "decision": "新增指向大模型与语音学习地图的一句链接，其余正文未改。",
+   "validation": [
+    "仅复核新增链接：构建与链接检查通过，该页在 1440、390 宽与浅深色下通过 check-pages。正文其余结论沿用此前记录。"
+   ],
+   "dependencyFiles": [
+    "public/ai/ai-learning-roadmap.svg"
+   ]
+  }
+ ]
+}
