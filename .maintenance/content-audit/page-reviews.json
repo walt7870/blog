@@ -12054,14 +12054,15 @@
       "file": "projects/amphion-cloud.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "0f16b85255fdde01007100235280b61784ffe7ad36ed9a2ceb891d0bc335f699",
+      "reviewedHash": "d685d9696babd9a33a3aa4677f3222b35af17e19c4760269dd6eac7c52f6de58",
       "pageType": "项目案例",
       "findings": [],
       "decision": "浏览器标题与页面标题统一。",
       "validation": [
         "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。",
         "作品集仓库 build、verify:diagrams、verify-portfolio（192 项）与 scan:public 通过。",
-        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。",
+        "2026-11-29 复验提交 c4964ce（撤下语音平台案例的两张截图与部分部署描述）：已读该提交差异；记录依赖移除两张已删除的图片。作品集页面检查 192 项、媒体检查 26 项通过，公开内容扫描无命中；19 个作品集页面在 1440、390 宽与浅深色下通过 check-pages，截图只目视了语音交互应用平台的 1440 浅色版。未重新通读各页正文，原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12131,8 +12132,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ]
     },
@@ -12140,7 +12139,7 @@
       "file": "projects/audio-forensics.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "a1b755fe2adb3be6b3de24fde50c779099c3504755e6ae2870160b81c6dcc76f",
+      "reviewedHash": "3f701008d4019549499d0447f12baa537e92d57520a2921a26fcf403ad1abcb2",
       "pageType": "作品集",
       "findings": [
         {
@@ -12160,7 +12159,8 @@
         "博客构建：npx vitepress build --outDir 到会话临时目录（未写 .vitepress/dist），静态服务挂在 /blog/ 下；作品集仓库 npm run scan:public 扫描该产物 65 个文件无命中。",
         "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
         "兼容入口渲染同一案例，<title> 为“语音 SDK 与模型服务（音频鉴伪已并入）”。",
-        "2026-11-28：通读渲染后的页面全文与三个架构图页签说明，查看放大后的遮盖结果和 1440 / 390 首屏；页面文字不含“警务”“派出所”，无横向溢出和页面错误；作品集 192 项检查与公开内容扫描通过。"
+        "2026-11-28：通读渲染后的页面全文与三个架构图页签说明，查看放大后的遮盖结果和 1440 / 390 首屏；页面文字不含“警务”“派出所”，无横向溢出和页面错误；作品集 192 项检查与公开内容扫描通过。",
+        "2026-11-29 复验提交 c4964ce（撤下语音平台案例的两张截图与部分部署描述）：已读该提交差异；记录依赖移除两张已删除的图片。作品集页面检查 192 项、媒体检查 26 项通过，公开内容扫描无命中；19 个作品集页面在 1440、390 宽与浅深色下通过 check-pages，截图只目视了语音交互应用平台的 1440 浅色版。未重新通读各页正文，原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12222,23 +12222,22 @@
         "public/projects/screenshots/speech-playground.webp",
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
-        "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-console.webp"
       ]
     },
     {
       "file": "projects/commerce.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "ed9d3561a948007763f1214ac7ba683a9411f2c25f7ca89e58fe395cbd245c29",
+      "reviewedHash": "4c3dbb51436479dcfee32b924fed59933ad722161db01f0bb0812d3b34ae16fb",
       "pageType": "项目案例",
       "findings": [],
       "decision": "架构图补已接入生产的单店链路，截图图注按画面内容修改。",
       "validation": [
         "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。",
         "作品集仓库 build、verify:diagrams、verify-portfolio（192 项）与 scan:public 通过。",
-        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。",
+        "2026-11-29 复验提交 c4964ce（撤下语音平台案例的两张截图与部分部署描述）：已读该提交差异；记录依赖移除两张已删除的图片。作品集页面检查 192 项、媒体检查 26 项通过，公开内容扫描无命中；19 个作品集页面在 1440、390 宽与浅深色下通过 check-pages，截图只目视了语音交互应用平台的 1440 浅色版。未重新通读各页正文，原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12308,8 +12307,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ]
     },
@@ -12317,7 +12314,7 @@
       "file": "projects/delivery-platform.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "9dcaced697513167152cda15a5e1ef69a8056ad91846285859aee23b30839ef2",
+      "reviewedHash": "d2c6575c1f2da64c52b3fc5b673d1f412f18be0f175f96decacad7fb12a8c5ab",
       "pageType": "作品集",
       "findings": [],
       "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
@@ -12325,7 +12322,8 @@
         "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
         "逐个切换本页全部架构标签并查看 1440 截图；390 宽只核对加载与尺寸、未逐张目视。首张架构图放大、原始尺寸与 Escape 关闭可用，画面切换（如有）正常；本页所用截图或流程预览图按原图查看。整页截图为抽看。",
         "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
-        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。",
+        "2026-11-29 复验提交 c4964ce（撤下语音平台案例的两张截图与部分部署描述）：已读该提交差异；记录依赖移除两张已删除的图片。作品集页面检查 192 项、媒体检查 26 项通过，公开内容扫描无命中；19 个作品集页面在 1440、390 宽与浅深色下通过 check-pages，截图只目视了语音交互应用平台的 1440 浅色版。未重新通读各页正文，原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12395,8 +12393,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ]
     },
@@ -12404,7 +12400,7 @@
       "file": "projects/eval-platform.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "4831d203df9393f94d71fd1ca25dd185cc9a0d1afa659666b3dae647013f9989",
+      "reviewedHash": "203031a82dc2b04fb8488afe89e373f0bad7d928db802a2b94c2839e77740dff",
       "pageType": "作品集",
       "findings": [],
       "decision": "首次审查：全文读 projects.ts 与 infrastructureCases.ts 中本案例。197+3=200 与 99+98=197、两类各 30/30 页内自洽；197 成功/3 失败、14 MB 到约 32 KB、1 QPS 30 秒和未验证范围与作品集 FACTS.md 一致。中英分语种覆盖数、同步屏障参数等实现细节 FACTS.md 未列，未回到压测平台仓库复核。",
@@ -12412,7 +12408,8 @@
         "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
         "两张架构图与两张产品截图在 1440 查看；390 核对加载。放大与关闭、画面切换正常；抽看 1440 浅深色整页与 390 首屏；中文搜索索引能命中本页。宽架构图在页内字号很小，需放大阅读。",
         "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
-        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。",
+        "2026-11-29 复验提交 c4964ce（撤下语音平台案例的两张截图与部分部署描述）：已读该提交差异；记录依赖移除两张已删除的图片。作品集页面检查 192 项、媒体检查 26 项通过，公开内容扫描无命中；19 个作品集页面在 1440、390 宽与浅深色下通过 check-pages，截图只目视了语音交互应用平台的 1440 浅色版。未重新通读各页正文，原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12482,8 +12479,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ]
     },
@@ -12491,7 +12486,7 @@
       "file": "projects/feishu-workflow.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "ff761361dd5aee58993abb6031aa8be593d7826a01fe6936e9293bce3c476067",
+      "reviewedHash": "1dd975d6e9b74a2ca65742346c268f621b0a48875306329249d4e6dbef527ab5",
       "pageType": "作品集",
       "findings": [],
       "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
@@ -12499,7 +12494,8 @@
         "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
         "逐个切换本页全部架构标签并查看 1440 截图；390 宽只核对加载与尺寸、未逐张目视。首张架构图放大、原始尺寸与 Escape 关闭可用，画面切换（如有）正常；本页所用截图或流程预览图按原图查看。整页截图为抽看。",
         "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
-        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。",
+        "2026-11-29 复验提交 c4964ce（撤下语音平台案例的两张截图与部分部署描述）：已读该提交差异；记录依赖移除两张已删除的图片。作品集页面检查 192 项、媒体检查 26 项通过，公开内容扫描无命中；19 个作品集页面在 1440、390 宽与浅深色下通过 check-pages，截图只目视了语音交互应用平台的 1440 浅色版。未重新通读各页正文，原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12569,8 +12565,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ]
     },
@@ -12578,7 +12572,7 @@
       "file": "projects/gitlab-platform.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "5a0685745e37bfc58ea277f774d18c00d4f8623ae4efdc0b4c15a16d04d23ce8",
+      "reviewedHash": "40bd0bf4bd918c04212051f5a617d95e0e2a7aa975978f182d47755fa0a9529d",
       "pageType": "作品集",
       "findings": [],
       "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。架构图呈现迁移期的镜像链路，停用日期由正文说明。",
@@ -12586,7 +12580,8 @@
         "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
         "逐个切换本页全部架构标签并查看 1440 截图；390 宽只核对加载与尺寸、未逐张目视。首张架构图放大、原始尺寸与 Escape 关闭可用，画面切换（如有）正常；本页所用截图或流程预览图按原图查看。整页截图为抽看。",
         "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
-        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。",
+        "2026-11-29 复验提交 c4964ce（撤下语音平台案例的两张截图与部分部署描述）：已读该提交差异；记录依赖移除两张已删除的图片。作品集页面检查 192 项、媒体检查 26 项通过，公开内容扫描无命中；19 个作品集页面在 1440、390 宽与浅深色下通过 check-pages，截图只目视了语音交互应用平台的 1440 浅色版。未重新通读各页正文，原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12656,8 +12651,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ]
     },
@@ -12665,7 +12658,7 @@
       "file": "projects/index.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "38bdd2585445895f71b50fa5583532f714dd79d39e558211dc92156698fe11ac",
+      "reviewedHash": "647aef6fea28c069142f5cad85c4778374c394aee75e9d06bbb9534c9280ac91",
       "pageType": "作品集列表",
       "findings": [
         {
@@ -12688,7 +12681,8 @@
       "validation": [
         "17 个项目、5 项基础设施、分类与搜索空态回归通过；新案例 Hysteria2 搜索唯一匹配。",
         "1440/390 浅深色无破图与横向溢出，新案例详情入口可达。",
-        "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。"
+        "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
+        "2026-11-29 复验提交 c4964ce（撤下语音平台案例的两张截图与部分部署描述）：已读该提交差异；记录依赖移除两张已删除的图片。作品集页面检查 192 项、媒体检查 26 项通过，公开内容扫描无命中；19 个作品集页面在 1440、390 宽与浅深色下通过 check-pages，截图只目视了语音交互应用平台的 1440 浅色版。未重新通读各页正文，原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/projects.ts",
@@ -12703,14 +12697,15 @@
       "file": "projects/livecode-duplex.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "b9993ca2a9638c77d6d7bbf3a338565790baeba37876f7363f2a8707d057b113",
+      "reviewedHash": "91022e4c394f7c9a9bd67cd8e6eaddc1eb83849ed621891f405e6eb896b99b75",
       "pageType": "项目案例",
       "findings": [],
       "decision": "登录截图图注标明为飞书登录接入前版本；重截需要原应用。",
       "validation": [
         "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。",
         "作品集仓库 build、verify:diagrams、verify-portfolio（192 项）与 scan:public 通过。",
-        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。",
+        "2026-11-29 复验提交 c4964ce（撤下语音平台案例的两张截图与部分部署描述）：已读该提交差异；记录依赖移除两张已删除的图片。作品集页面检查 192 项、媒体检查 26 项通过，公开内容扫描无命中；19 个作品集页面在 1440、390 宽与浅深色下通过 check-pages，截图只目视了语音交互应用平台的 1440 浅色版。未重新通读各页正文，原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12780,8 +12775,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ]
     },
@@ -12789,7 +12782,7 @@
       "file": "projects/marketing-cloud-private.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "6d5f267f46229e3c4ba6aa5782934223a33fe208fe5ea30a33302dec17aa9fec",
+      "reviewedHash": "893f1ed84f8f94d8d9e5d8464ff1746c7593f15c774dd4ce9a8e63130e9ef550",
       "pageType": "作品集",
       "findings": [],
       "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
@@ -12797,7 +12790,8 @@
         "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
         "逐个切换本页全部架构标签并查看 1440 截图；390 宽只核对加载与尺寸、未逐张目视。首张架构图放大、原始尺寸与 Escape 关闭可用，画面切换（如有）正常；本页所用截图或流程预览图按原图查看。整页截图为抽看。",
         "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
-        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。",
+        "2026-11-29 复验提交 c4964ce（撤下语音平台案例的两张截图与部分部署描述）：已读该提交差异；记录依赖移除两张已删除的图片。作品集页面检查 192 项、媒体检查 26 项通过，公开内容扫描无命中；19 个作品集页面在 1440、390 宽与浅深色下通过 check-pages，截图只目视了语音交互应用平台的 1440 浅色版。未重新通读各页正文，原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12867,8 +12861,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ]
     },
@@ -12876,7 +12868,7 @@
       "file": "projects/materials-website.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "88d03a1d75db8da4b187ba563707c70c9a56c74b4ee97327251a5ce2a9069333",
+      "reviewedHash": "9ac22a819d1d5c450a1d18c1ce2d2c3ffa3094e0a05838353cfd79c5bd857a7f",
       "pageType": "作品集",
       "findings": [],
       "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
@@ -12884,7 +12876,8 @@
         "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
         "逐个切换本页全部架构标签并查看 1440 截图；390 宽只核对加载与尺寸、未逐张目视。首张架构图放大、原始尺寸与 Escape 关闭可用，画面切换（如有）正常；本页所用截图或流程预览图按原图查看。整页截图为抽看。",
         "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
-        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。",
+        "2026-11-29 复验提交 c4964ce（撤下语音平台案例的两张截图与部分部署描述）：已读该提交差异；记录依赖移除两张已删除的图片。作品集页面检查 192 项、媒体检查 26 项通过，公开内容扫描无命中；19 个作品集页面在 1440、390 宽与浅深色下通过 check-pages，截图只目视了语音交互应用平台的 1440 浅色版。未重新通读各页正文，原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12954,8 +12947,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ]
     },
@@ -12963,14 +12954,15 @@
       "file": "projects/memo-ai.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "f658d89149508d2b2ad14662427cbe552bf9a70fcfe064fdecd6b73009c08158",
+      "reviewedHash": "1bed0456930325a4487583c593296d069fe50f08877fcfc5f59fd443a6107578",
       "pageType": "项目案例",
       "findings": [],
       "decision": "架构图采集节点改为与正文一致的混音描述。",
       "validation": [
         "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。",
         "作品集仓库 build、verify:diagrams、verify-portfolio（192 项）与 scan:public 通过。",
-        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。",
+        "2026-11-29 复验提交 c4964ce（撤下语音平台案例的两张截图与部分部署描述）：已读该提交差异；记录依赖移除两张已删除的图片。作品集页面检查 192 项、媒体检查 26 项通过，公开内容扫描无命中；19 个作品集页面在 1440、390 宽与浅深色下通过 check-pages，截图只目视了语音交互应用平台的 1440 浅色版。未重新通读各页正文，原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13040,8 +13032,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ]
     },
@@ -13049,7 +13039,7 @@
       "file": "projects/private-asr.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "f9ee93c6fe85e4a9cafede9f31d15bf4e0d58ae8ac56d961071d86ddf34899a5",
+      "reviewedHash": "d12ba9909129b5feec61aa7cd95953c7c804ac9c054870dcb1837a64bba4e21d",
       "pageType": "作品集",
       "findings": [],
       "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
@@ -13057,7 +13047,8 @@
         "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
         "逐个切换本页全部架构标签并查看 1440 截图；390 宽只核对加载与尺寸、未逐张目视。首张架构图放大、原始尺寸与 Escape 关闭可用，画面切换（如有）正常；本页所用截图或流程预览图按原图查看。整页截图为抽看。",
         "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
-        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。",
+        "2026-11-29 复验提交 c4964ce（撤下语音平台案例的两张截图与部分部署描述）：已读该提交差异；记录依赖移除两张已删除的图片。作品集页面检查 192 项、媒体检查 26 项通过，公开内容扫描无命中；19 个作品集页面在 1440、390 宽与浅深色下通过 check-pages，截图只目视了语音交互应用平台的 1440 浅色版。未重新通读各页正文，原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13127,8 +13118,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ]
     },
@@ -13136,7 +13125,7 @@
       "file": "projects/siwei-marketing-cloud.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "7b8f18b1fcf3e065447e2cb5b994425bdebf3fb1580b3d553afa7460879d9309",
+      "reviewedHash": "3bf2fa79333c11755dbfaf8c761603082af22f4502c311eaa7abcd5b90d28220",
       "pageType": "作品集",
       "findings": [],
       "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
@@ -13144,7 +13133,8 @@
         "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
         "逐个切换本页全部架构标签并查看 1440 截图；390 宽只核对加载与尺寸、未逐张目视。首张架构图放大、原始尺寸与 Escape 关闭可用，画面切换（如有）正常；本页所用截图或流程预览图按原图查看。整页截图为抽看。",
         "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
-        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。",
+        "2026-11-29 复验提交 c4964ce（撤下语音平台案例的两张截图与部分部署描述）：已读该提交差异；记录依赖移除两张已删除的图片。作品集页面检查 192 项、媒体检查 26 项通过，公开内容扫描无命中；19 个作品集页面在 1440、390 宽与浅深色下通过 check-pages，截图只目视了语音交互应用平台的 1440 浅色版。未重新通读各页正文，原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13214,8 +13204,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ]
     },
@@ -13223,14 +13211,15 @@
       "file": "projects/speech-playground.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "f33a95b6aa049975090624b8c44b10d757aa6d3496d54af88732e1b5c5d3432c",
+      "reviewedHash": "8274e08e4ed695140fb4e2d8a95c6426608195d9bd4dcef4f89f97fb42ca07f9",
       "pageType": "项目案例",
       "findings": [],
       "decision": "现有截图与正文规则不同，图注标明为早期版本界面；重截需要原应用。",
       "validation": [
         "2026-11-27 审查子代理完整阅读后列出问题，本次修正后重新构建；该页在 1440、390 宽与浅深色下通过 check-pages，改动的图示或交互另做截图查看。",
         "作品集仓库 build、verify:diagrams、verify-portfolio（192 项）与 scan:public 通过。",
-        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。",
+        "2026-11-29 复验提交 c4964ce（撤下语音平台案例的两张截图与部分部署描述）：已读该提交差异；记录依赖移除两张已删除的图片。作品集页面检查 192 项、媒体检查 26 项通过，公开内容扫描无命中；19 个作品集页面在 1440、390 宽与浅深色下通过 check-pages，截图只目视了语音交互应用平台的 1440 浅色版。未重新通读各页正文，原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13300,8 +13289,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ]
     },
@@ -13309,7 +13296,7 @@
       "file": "projects/speech-sdk.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "5e00bc4c8ffd41f8b612669099da6623376663dcd253f055032585553fe918c4",
+      "reviewedHash": "debb572e211465970f40bd1a7c60998a0286ba501db02d2d3e1bb0d6c6fb8921",
       "pageType": "作品集",
       "findings": [
         {
@@ -13334,7 +13321,8 @@
         "博客构建：npx vitepress build --outDir 到会话临时目录（未写 .vitepress/dist），静态服务挂在 /blog/ 下；作品集仓库 npm run scan:public 扫描该产物 65 个文件无命中。",
         "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
         "人工查看纵向架构图 390 深色（约 338x612）与 1440 浅色截图；<title> 与 description 与 H1 一致。",
-        "2026-11-28：通读渲染后的页面全文与三个架构图页签说明，查看放大后的遮盖结果和 1440 / 390 首屏；页面文字不含“警务”“派出所”，无横向溢出和页面错误；作品集 192 项检查与公开内容扫描通过。"
+        "2026-11-28：通读渲染后的页面全文与三个架构图页签说明，查看放大后的遮盖结果和 1440 / 390 首屏；页面文字不含“警务”“派出所”，无横向溢出和页面错误；作品集 192 项检查与公开内容扫描通过。",
+        "2026-11-29 复验提交 c4964ce（撤下语音平台案例的两张截图与部分部署描述）：已读该提交差异；记录依赖移除两张已删除的图片。作品集页面检查 192 项、媒体检查 26 项通过，公开内容扫描无命中；19 个作品集页面在 1440、390 宽与浅深色下通过 check-pages，截图只目视了语音交互应用平台的 1440 浅色版。未重新通读各页正文，原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13396,16 +13384,14 @@
         "public/projects/screenshots/speech-playground.webp",
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
-        "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp"
+        "public/projects/screenshots/voice-console.webp"
       ]
     },
     {
       "file": "projects/sub2api-platform.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "8613943441ba4a5cf259e1446ebe20722c0560f6a08a8ed19b3c8c885c6fb0cd",
+      "reviewedHash": "99f52e31a7f4774e0a4693abf15a1c42a760cdd1d0fabb9115e67e888ec8f6b2",
       "pageType": "作品集",
       "findings": [],
       "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
@@ -13413,7 +13399,8 @@
         "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
         "逐个切换本页全部架构标签并查看 1440 截图；390 宽只核对加载与尺寸、未逐张目视。首张架构图放大、原始尺寸与 Escape 关闭可用，画面切换（如有）正常；本页所用截图或流程预览图按原图查看。整页截图为抽看。",
         "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
-        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。",
+        "2026-11-29 复验提交 c4964ce（撤下语音平台案例的两张截图与部分部署描述）：已读该提交差异；记录依赖移除两张已删除的图片。作品集页面检查 192 项、媒体检查 26 项通过，公开内容扫描无命中；19 个作品集页面在 1440、390 宽与浅深色下通过 check-pages，截图只目视了语音交互应用平台的 1440 浅色版。未重新通读各页正文，原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13483,8 +13470,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ]
     },
@@ -13492,7 +13477,7 @@
       "file": "projects/voice-platform.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "b5341580dd96809695ecd5806147f83e398d4df948f07f0730141ced38c6f782",
+      "reviewedHash": "a2102b5acd6053f2aa4e1e908278c9f18e011733365f0391008d93dd25cf5100",
       "pageType": "作品集",
       "findings": [],
       "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
@@ -13500,7 +13485,8 @@
         "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
         "逐个切换本页全部架构标签并查看 1440 截图；390 宽只核对加载与尺寸、未逐张目视。首张架构图放大、原始尺寸与 Escape 关闭可用，画面切换（如有）正常；本页所用截图或流程预览图按原图查看。整页截图为抽看。",
         "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
-        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。"
+        "2026-11-28 复验：依赖变化仅为语音 SDK 截图遮盖和该案例的历史验收标注，本页内容与自身素材未变；作品集 192 项检查通过。原结论与未关闭项保留。",
+        "2026-11-29 复验提交 c4964ce（撤下语音平台案例的两张截图与部分部署描述）：已读该提交差异；记录依赖移除两张已删除的图片。作品集页面检查 192 项、媒体检查 26 项通过，公开内容扫描无命中；19 个作品集页面在 1440、390 宽与浅深色下通过 check-pages，截图只目视了语音交互应用平台的 1440 浅色版。未重新通读各页正文，原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13570,8 +13556,6 @@
         "public/projects/screenshots/speech-sdk.webp",
         "public/projects/screenshots/sub2api-platform.webp",
         "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/voice-experience.webp",
-        "public/projects/screenshots/voice-platform.webp",
         "public/projects/screenshots/vpn-console.webp"
       ]
     },
@@ -13585,7 +13569,8 @@
         "作品集构建通过；37 张图示 657 个标签零违规；192 项页面及 26 项媒体回归通过。",
         "新增案例与列表在博客 1440/390、浅深色下无溢出、破图或运行错误；搜索与跳转、两图切换、放大及 Escape 关闭通过。",
         "截图来自实际应用测试环境，无真实员工、密码或订阅令牌；PNG 到 WebP 回读像素一致。",
-        "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。"
+        "2026-11-27 复验：依赖变化仅为电商、全双工、Playground 三处截图图注及电商、声纪两张架构图，本页内容与自身素材未变；作品集 verify-portfolio 192 项与全站逐页加载通过。原结论与未关闭项保留。",
+        "2026-11-29 复验提交 c4964ce（撤下语音平台案例的两张截图与部分部署描述）：已读该提交差异；记录依赖移除两张已删除的图片。作品集页面检查 192 项、媒体检查 26 项通过，公开内容扫描无命中；19 个作品集页面在 1440、390 宽与浅深色下通过 check-pages，截图只目视了语音交互应用平台的 1440 浅色版。未重新通读各页正文，原结论与未关闭项保留。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/projects.ts",
@@ -13595,7 +13580,7 @@
         "public/projects/diagrams/vpn-console.svg",
         "public/projects/diagrams/vpn-console-install.svg"
       ],
-      "reviewedHash": "c3f5285ccdb9117b62cb1c61ba0a174dba594ab000175da60098e8b040b1141d",
+      "reviewedHash": "06e81667ac16c3a2e988b1e5bbf89ec261267fa096aa1a1378a376a48c9ba480",
       "batch": "B003"
     },
     {

@@ -5,34 +5,14 @@
     "bytes": 5983115,
     "batches": 97,
     "scanned": 829,
-    "reviewed": 810,
+    "reviewed": 829,
     "pending": 0,
     "changesRequired": 0,
-    "stale": [
-      "projects/amphion-cloud.md",
-      "projects/audio-forensics.md",
-      "projects/commerce.md",
-      "projects/delivery-platform.md",
-      "projects/eval-platform.md",
-      "projects/feishu-workflow.md",
-      "projects/gitlab-platform.md",
-      "projects/index.md",
-      "projects/livecode-duplex.md",
-      "projects/marketing-cloud-private.md",
-      "projects/materials-website.md",
-      "projects/memo-ai.md",
-      "projects/private-asr.md",
-      "projects/siwei-marketing-cloud.md",
-      "projects/speech-playground.md",
-      "projects/speech-sdk.md",
-      "projects/sub2api-platform.md",
-      "projects/voice-platform.md",
-      "projects/vpn-console.md"
-    ],
+    "stale": [],
     "missing": [],
-    "brokenLocalReferences": 34,
+    "brokenLocalReferences": 0,
     "openFindings": 3,
-    "themeReviewed": false,
+    "themeReviewed": true,
     "releaseReady": false
   },
   "sharedHash": "9bc7869aae06c0c9951ff662fedd9c535f7ccd05e04c21b55e9dfd43b10698f8",
@@ -17165,16 +17145,6 @@
       "localReferences": 0,
       "findings": [
         {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
-        },
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
-        },
-        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -17256,16 +17226,6 @@
       "htmlComponents": true,
       "localReferences": 0,
       "findings": [
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
-        },
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
-        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -17357,16 +17317,6 @@
       "localReferences": 0,
       "findings": [
         {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
-        },
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
-        },
-        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -17456,16 +17406,6 @@
       "htmlComponents": true,
       "localReferences": 0,
       "findings": [
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
-        },
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
-        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -17557,16 +17497,6 @@
       "localReferences": 0,
       "findings": [
         {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
-        },
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
-        },
-        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -17657,16 +17587,6 @@
       "localReferences": 0,
       "findings": [
         {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
-        },
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
-        },
-        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -17756,16 +17676,6 @@
       "htmlComponents": true,
       "localReferences": 0,
       "findings": [
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
-        },
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
-        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -17885,16 +17795,6 @@
       "localReferences": 0,
       "findings": [
         {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
-        },
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
-        },
-        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -17984,16 +17884,6 @@
       "htmlComponents": true,
       "localReferences": 0,
       "findings": [
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
-        },
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
-        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -18085,16 +17975,6 @@
       "localReferences": 0,
       "findings": [
         {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
-        },
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
-        },
-        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -18184,16 +18064,6 @@
       "htmlComponents": true,
       "localReferences": 0,
       "findings": [
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
-        },
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
-        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -18285,16 +18155,6 @@
       "localReferences": 0,
       "findings": [
         {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
-        },
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
-        },
-        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -18384,16 +18244,6 @@
       "htmlComponents": true,
       "localReferences": 0,
       "findings": [
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
-        },
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
-        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -18485,16 +18335,6 @@
       "localReferences": 0,
       "findings": [
         {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
-        },
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
-        },
-        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -18576,16 +18416,6 @@
       "htmlComponents": true,
       "localReferences": 0,
       "findings": [
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
-        },
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
-        },
         {
           "kind": "short-text-review",
           "line": 1,
@@ -18677,16 +18507,6 @@
       "localReferences": 0,
       "findings": [
         {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
-        },
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
-        },
-        {
           "kind": "short-text-review",
           "line": 1,
           "detail": "需区分目录、迁移、速查与内容不足"
@@ -18776,16 +18596,6 @@
       "htmlComponents": true,
       "localReferences": 0,
       "findings": [
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-experience.webp"
-        },
-        {
-          "kind": "broken-local-reference",
-          "line": 1,
-          "detail": "审查依赖不存在：public/projects/screenshots/voice-platform.webp"
-        },
         {
           "kind": "short-text-review",
           "line": 1,
