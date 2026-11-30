@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "summary": {
     "pages": 833,
-    "bytes": 6113257,
+    "bytes": 6113378,
     "batches": 98,
     "scanned": 833,
     "reviewed": 833,
@@ -15,7 +15,7 @@
     "themeReviewed": true,
     "releaseReady": false
   },
-  "sharedHash": "277377200519ca5638f0c1d98549bcfcaa8d33dc4b0ad6c79883965a3a692b3f",
+  "sharedHash": "a9b2cc11edad32b421b2ae658a18ac1a6ad53057935263ffd6b7f826875786b2",
   "sharedInputs": [
     [
       ".vitepress/config.mts",
@@ -31,7 +31,7 @@
     ],
     [
       ".vitepress/sidebar.ts",
-      "15127b163d799b627c63ab52245948b862c7bdb756ef03eaffae454e8d0a34d7"
+      "783b151ff9b2075f32d7b52fa40545e077f9c20a688e4f6dfb3c4c09cc7d1edc"
     ],
     [
       ".vitepress/theme/components/AccumulationLab.vue",
@@ -1087,7 +1087,7 @@
         "docs/basic/acoustics/npu-asr/measurement.md",
         "docs/basic/acoustics/npu-asr/operators.md"
       ],
-      "bytes": 96544
+      "bytes": 96665
     },
     {
       "id": "B045",
@@ -7532,8 +7532,8 @@
     },
     {
       "file": "docs/basic/acoustics/fourier.md",
-      "contentHash": "8a2f9aa8813c21b9e2c749300821634876e32198d77ec436531e3a65dfd561b1",
-      "reviewHash": "38a9b3afad0ecaa57aa85a3744ed7a35262cc13b0d4805782080122ae7f58672",
+      "contentHash": "ff96423649c1ff71d8c19ecb27f8fc03fc18702ffe37754911f7431e7c0c1579",
+      "reviewHash": "82821269f87433cb4b02371bb90240105cb837ee9ab0d7c4131b3990f024a792",
       "dependencies": [
         ".vitepress/theme/components/study/FourierCircles.vue",
         ".vitepress/theme/components/study/FourierMixer.vue",
@@ -7541,9 +7541,9 @@
         ".vitepress/theme/components/study/FourierWinding.vue",
         ".vitepress/theme/components/study/QuickCheck.vue"
       ],
-      "bytes": 6972,
+      "bytes": 6977,
       "lines": 103,
-      "proseChars": 1358,
+      "proseChars": 1363,
       "headings": 7,
       "codeLines": 1,
       "visualCount": 0,
@@ -7553,20 +7553,20 @@
     },
     {
       "file": "docs/basic/acoustics/index.md",
-      "contentHash": "1a1ce9e3d2eee2e48348014ec8e5f88185b8ce6d9a145095ec8d86b82a4267e3",
-      "reviewHash": "ec7ef4f491e93c1c17d244f776aa35c531861a994b94693030740698857f617d",
+      "contentHash": "66b3d05c1fa4b933a0ff272bf4c22b2f910738eee29fff882fff5995dd37ac86",
+      "reviewHash": "5c4135369a3d66bfb3c9c238a3785efdd81c2b8721002a13e5210d503c805ec5",
       "dependencies": [
         "public/acoustics/acoustic-system-map.svg",
         "public/acoustics/speech-pipeline.svg"
       ],
-      "bytes": 9019,
-      "lines": 128,
-      "proseChars": 2750,
+      "bytes": 9135,
+      "lines": 129,
+      "proseChars": 2784,
       "headings": 10,
       "codeLines": 0,
       "visualCount": 2,
       "htmlComponents": false,
-      "localReferences": 30,
+      "localReferences": 31,
       "findings": []
     },
     {

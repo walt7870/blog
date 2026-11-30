@@ -4376,14 +4376,12 @@
       "file": "docs/basic/acoustics/fourier.md",
       "batch": "B044",
       "status": "verified",
-      "reviewedHash": "38a9b3afad0ecaa57aa85a3744ed7a35262cc13b0d4805782080122ae7f58672",
+      "reviewedHash": "82821269f87433cb4b02371bb90240105cb837ee9ab0d7c4131b3990f024a792",
       "pageType": "科普互动",
       "findings": [],
-      "decision": "在对应章节并入演示或链接，配引导与结论；其余正文未改。",
+      "decision": "统一系列编号：补充篇用子号，导读目录与说明同步。",
       "validation": [
-        "2026-11-29 本次只复核改动段落及其上下文，没有重读全文；此前结论见更早的记录。",
-        "Node 24 全站构建与单元测试通过；含演示的文章在 1440 浅色、390 深色下操作按钮和滑杆，无脚本错误、异常数值或横向溢出，站内链接可达；画面抽样目视，未逐篇看全。",
-        "改动未经独立复审或真实读者试读。"
+        "2026-11-30 只改标题编号、导读目录行或维护说明，阅读改动处；构建与编号检查通过。此前对正文的结论见更早记录。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/study/FourierCircles.vue",
@@ -4397,12 +4395,12 @@
       "file": "docs/basic/acoustics/index.md",
       "batch": "B044",
       "status": "verified",
-      "reviewedHash": "ec7ef4f491e93c1c17d244f776aa35c531861a994b94693030740698857f617d",
+      "reviewedHash": "5c4135369a3d66bfb3c9c238a3785efdd81c2b8721002a13e5210d503c805ec5",
       "pageType": "声学专题相关入口",
       "findings": [],
-      "decision": "在相关系列表中增加嵌入式音视频入口，明确 PCM 之后的媒体工具和硬件编解码边界。",
+      "decision": "统一系列编号：补充篇用子号，导读目录与说明同步。",
       "validation": [
-        "入口链接可达；1440/390 浅深色无溢出。"
+        "2026-11-30 只改标题编号、导读目录行或维护说明，阅读改动处；构建与编号检查通过。此前对正文的结论见更早记录。"
       ],
       "dependencyFiles": []
     },

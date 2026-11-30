@@ -1,0 +1,34 @@
+{
+ "pages": [
+  {
+   "file": "docs/basic/acoustics/fourier.md",
+   "status": "verified",
+   "reviewedHash": "82821269f87433cb4b02371bb90240105cb837ee9ab0d7c4131b3990f024a792",
+   "pageType": "科普互动",
+   "findings": [],
+   "decision": "统一系列编号：补充篇用子号，导读目录与说明同步。",
+   "validation": [
+    "2026-11-30 只改标题编号、导读目录行或维护说明，阅读改动处；构建与编号检查通过。此前对正文的结论见更早记录。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/study/FourierCircles.vue",
+    ".vitepress/theme/components/study/FourierWinding.vue",
+    ".vitepress/theme/components/study/FourierMixer.vue",
+    ".vitepress/theme/components/study/FourierSpectrogram.vue",
+    ".vitepress/theme/components/study/QuickCheck.vue"
+   ]
+  },
+  {
+   "file": "docs/basic/acoustics/index.md",
+   "status": "verified",
+   "reviewedHash": "5c4135369a3d66bfb3c9c238a3785efdd81c2b8721002a13e5210d503c805ec5",
+   "pageType": "声学专题相关入口",
+   "findings": [],
+   "decision": "统一系列编号：补充篇用子号，导读目录与说明同步。",
+   "validation": [
+    "2026-11-30 只改标题编号、导读目录行或维护说明，阅读改动处；构建与编号检查通过。此前对正文的结论见更早记录。"
+   ],
+   "dependencyFiles": []
+  }
+ ]
+}

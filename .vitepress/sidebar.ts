@@ -119,7 +119,7 @@ export const sidebar: DefaultTheme.Sidebar = {
           collapsed: false,
           items: [
             { text: '01. 声音与信号基础', link: '/docs/basic/acoustics/sound-fundamentals' },
-            { text: '傅里叶变换与频谱', link: '/docs/basic/acoustics/fourier' },
+            { text: '01.1 傅里叶变换与频谱', link: '/docs/basic/acoustics/fourier' },
             { text: '02. 声学结构', link: '/docs/basic/acoustics/structure' },
             { text: '03. 采集与播放链路', link: '/docs/basic/acoustics/capture-playback' },
           ],
@@ -272,7 +272,7 @@ export const sidebar: DefaultTheme.Sidebar = {
             { text: '06. 怎样衡量预测好坏', link: '/docs/ai/foundations/06-loss-and-objective' },
             { text: '07. 梯度与学习率', link: '/docs/ai/foundations/07-gradient-and-learning-rate' },
             { text: '08. 写出第一次训练循环', link: '/docs/ai/foundations/08-first-training-loop' },
-            { text: '梯度与学习率：讲解逐字稿', link: '/docs/ai/foundations/gradient-video-transcript' },
+            { text: '附录：梯度与学习率讲解逐字稿', link: '/docs/ai/foundations/gradient-video-transcript' },
           ],
         },
         {
@@ -314,7 +314,7 @@ export const sidebar: DefaultTheme.Sidebar = {
             { text: '04. 混合精度怎样计算', link: '/docs/ai/precision/04-mixed-precision' },
             { text: '05. FP8、FP4 与整数量化', link: '/docs/ai/precision/05-quantization' },
             { text: '06. 怎样选择与验证精度', link: '/docs/ai/precision/06-choosing-precision' },
-            { text: '常见数值格式存储图解', link: '/docs/ai/precision/storage-atlas' },
+            { text: '附录：常见数值格式存储图解', link: '/docs/ai/precision/storage-atlas' },
           ],
         },
         {
@@ -643,7 +643,6 @@ export const sidebar: DefaultTheme.Sidebar = {
             { text: '01. 任务闭环与自治边界', link: '/docs/ai/coding-agent-series/01-ai-coding-agent-era' },
             { text: '02. Coding Agent 怎样工作', link: '/docs/ai/coding-agent-series/02-coding-agent-internals' },
             { text: '03. 工具工作流选型', link: '/docs/ai/coding-agent-series/03-ai-coding-tool-landscape-2026' },
-            { text: 'DeepSeek Harness', link: '/docs/ai/deepseek/11-harness' },
             { text: '04. Vibe、Agentic 与 Spec-Driven', link: '/docs/ai/coding-agent-series/04-vibe-agentic-spec-driven' },
             { text: '05. Agent 可执行的任务契约', link: '/docs/ai/coding-agent-series/05-executable-task-contract' },
             { text: '06. Context Engineering', link: '/docs/ai/coding-agent-series/06-context-engineering' },
@@ -655,6 +654,7 @@ export const sidebar: DefaultTheme.Sidebar = {
             { text: '12. Cloud Agent 与多 Agent', link: '/docs/ai/coding-agent-series/12-cloud-agent-worktree-multi-agent' },
             { text: '13. 安全与团队治理', link: '/docs/ai/coding-agent-series/13-ai-coding-security-governance' },
             { text: '14. AI 编程是否提效', link: '/docs/ai/coding-agent-series/14-does-ai-coding-improve-productivity' },
+            { text: '附录：DeepSeek Harness', link: '/docs/ai/deepseek/11-harness' },
           ],
         },
         {
