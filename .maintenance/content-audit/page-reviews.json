@@ -12079,13 +12079,13 @@
       "file": "miniapp/README.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "34cbc540ce32ed7566ee6c08f8117655c35421f3ce4be9b8ef625cd5445e7b1e",
+      "reviewedHash": "0a7227bd8a60e66fdb4709e296dbfa67f6387e6577f9b4ebaabfef6555f686d4",
       "pageType": "维护说明",
       "findings": [],
-      "decision": "分类数改为 21 个，补 AI 分包按主题拆为 ai、ai-engineering、ai-coding 的例子，与 build-miniapp.mjs、parse-md.mjs、pages.json 一致。",
+      "decision": "按本次依赖升级更新告警说明，写明超出 uni-app 声明版本的验证范围、vue 本体不升级的原因和内置 i18n 运行时的限制。",
       "validation": [
-        "npm ci 后 npm run build:mp-weixin 构建成功；各分包实测字节数均小于 2 MB（最大约 1.44 MB），总约 11.7 MB；catalog.json 各分类文章数非零。",
-        "2026-10-26：overrides 后 npm install，npm audit 由 61 条降为 19 条；覆盖前后 build:mp-weixin 产物 diff -r 无差异。"
+        "2026-12-01：临时工作树内 npm ci 后 npm audit 为 0；build:mp-weixin 与改动前基线 192 个文件逐字节一致；dev:mp-weixin 监听编译完成。",
+        "未在微信开发者工具和真机运行，未构建其他平台。"
       ],
       "dependencyFiles": []
     },

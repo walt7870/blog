@@ -1,0 +1,17 @@
+{
+ "pages": [
+  {
+   "file": "miniapp/README.md",
+   "status": "verified",
+   "reviewedHash": "0a7227bd8a60e66fdb4709e296dbfa67f6387e6577f9b4ebaabfef6555f686d4",
+   "pageType": "维护说明",
+   "findings": [],
+   "decision": "按本次依赖升级更新告警说明，写明超出 uni-app 声明版本的验证范围、vue 本体不升级的原因和内置 i18n 运行时的限制。",
+   "validation": [
+    "2026-12-01：临时工作树内 npm ci 后 npm audit 为 0；build:mp-weixin 与改动前基线 192 个文件逐字节一致；dev:mp-weixin 监听编译完成。",
+    "未在微信开发者工具和真机运行，未构建其他平台。"
+   ],
+   "dependencyFiles": []
+  }
+ ]
+}

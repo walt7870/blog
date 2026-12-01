@@ -20,7 +20,11 @@ search: false
 
 ## 本地操作
 
-`package.json` 的 `overrides` 把 express、jimp 等间接依赖固定在同一主版本内的已修复版本，覆盖前后构建产物逐字节一致。剩余告警来自 uni-app 固定的 vue 3.4.21、vite 5.2.8 及其 esbuild，只影响本地开发服务，要等 uni-app 官方升级后再处理（2026-10-26）。
+`package.json` 的 `overrides` 把 express、jimp 等间接依赖固定在同一主版本内的已修复版本（2026-10-26）。2026-12-01 又把 vite 升到 6.4.6、esbuild 升到 0.25.12、`@vue/server-renderer` 升到 3.5.46、`@intlify/*` 升到 11.4.24，`npm audit` 为 0。两次覆盖前后的 `build:mp-weixin` 产物都逐字节一致。
+
+后一批版本超出了 uni-app 声明支持的范围：uni-app 固定使用 vite 5.2.8，已核对的新版本仍是如此。验证范围是干净安装、生产构建和开发监听编译，没有在微信开发者工具和真机上运行，H5 等其他平台也没有构建过。`vue` 本体要保持 3.4.21：整套升到 3.5 后，`@vue/shared` 3.5 会打进小程序的 `common/vendor.js`，和 uni-app 的运行时混用。
+
+uni-app 内置的 vue-i18n 运行时要从 `@intlify/core-base` 导入 `handleFlatJson` 和 `getLocaleChain`，9.14.5 和 11.4.24 都不提供。本工程没有使用 i18n；以后要用，需要先解决这个版本冲突并重新做安全检查。升级 uni-app 时，先删掉这几项覆盖，再按上面的范围重新验证。
 
 在项目根进入小程序目录，再安装其独立依赖。存在可用锁文件时使用 `npm ci`，调整依赖时使用 `npm install` 并审查锁文件变化。
 
