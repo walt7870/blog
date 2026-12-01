@@ -36,6 +36,7 @@
 | 动态扩容、发布与恢复困难 | [云原生](./cloud-native-architecture) | 运行合同、控制环与证据链 |
 | 事件触发的托管计算 | [Serverless](./serverless-architecture) | 运行限制、状态、并发和成本 |
 | 下单、扣款和到账对不上 | [支付链路](./payment-flow) | 信息流与资金流、幂等和对账 |
+| 让 AI 代人操作后台，怕越权或误操作 | [项目经验：AI 代人操作的权限设计](./agent-permissions) | 权限模型、本人确认、个人授权代用 |
 | 需要表达与沟通模型 | [UML 建模](./uml/) | 结构、交互与状态分开表达 |
 | 选择运行平台与二进制环境 | [开发平台](./platform/) | Linux x86/ARM、Windows、Android 与 iOS |
 | 企业目标与变革治理 | [TOGAF](./togaf/) | ADM、现状/目标/差距与实施治理 |

@@ -1,0 +1,29 @@
+{
+ "pages": [
+  {
+   "file": "docs/design/architecture/agent-permissions.md",
+   "status": "verified",
+   "reviewedHash": "e1821c01c28ac12a0155cd373a94cce7887c9b2f888daaf79851cdf13d57285e",
+   "pageType": "项目经验",
+   "findings": [],
+   "decision": "依据一个内部平台的会话记录与设计文档整理权限设计经验；按项目经验写法组织，去掉项目身份、环境标识和人员。",
+   "validation": [
+    "2026-11-30 通读全文；待确认有效期、新系统默认不开放、授权范围收窄按核心源码与更新日志核对，其余依据会话记录。线上未验证的部分在正文写明。",
+    "构建通过；正文与两张图自查无项目名、人员、地址、发布编号；本页在 1440/390 浅色深色下无横向溢出、失效图片和报错；两张图文字未越框并目视。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/design/architecture/index.md",
+   "status": "verified",
+   "reviewedHash": "59eaf2577f3216fd8e4d00829d8a637c864deace8e246aed3d9f7d2fe557e723",
+   "pageType": "导读",
+   "findings": [],
+   "decision": "阅读表增加新文章一行。",
+   "validation": [
+    "2026-11-30 只增加一行入口并核对链接；页面在两种宽度和主题下通过检查。此前对正文的结论见更早记录。"
+   ],
+   "dependencyFiles": []
+  }
+ ]
+}

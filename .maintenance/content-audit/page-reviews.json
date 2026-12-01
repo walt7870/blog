@@ -6063,6 +6063,20 @@
       ]
     },
     {
+      "file": "docs/design/architecture/agent-permissions.md",
+      "batch": "B004",
+      "status": "verified",
+      "reviewedHash": "e1821c01c28ac12a0155cd373a94cce7887c9b2f888daaf79851cdf13d57285e",
+      "pageType": "项目经验",
+      "findings": [],
+      "decision": "依据一个内部平台的会话记录与设计文档整理权限设计经验；按项目经验写法组织，去掉项目身份、环境标识和人员。",
+      "validation": [
+        "2026-11-30 通读全文；待确认有效期、新系统默认不开放、授权范围收窄按核心源码与更新日志核对，其余依据会话记录。线上未验证的部分在正文写明。",
+        "构建通过；正文与两张图自查无项目名、人员、地址、发布编号；本页在 1440/390 浅色深色下无横向溢出、失效图片和报错；两张图文字未越框并目视。"
+      ],
+      "dependencyFiles": []
+    },
+    {
       "file": "docs/design/architecture/cloud-native-architecture.md",
       "batch": "B004",
       "status": "verified",
@@ -6253,7 +6267,7 @@
     },
     {
       "file": "docs/design/architecture/event-driven-architecture.md",
-      "batch": "B004",
+      "batch": "B005",
       "status": "verified",
       "reviewedHash": "95298539f0f256e5e3710daf4b6d6ed258b5da528fd210d11eda922483871f3b",
       "pageType": "消息协作机制",
@@ -6286,21 +6300,14 @@
       "file": "docs/design/architecture/index.md",
       "batch": "B005",
       "status": "verified",
-      "reviewedHash": "e869c23e8fa5cabae5dded88d55a28fdff370b963ceedf7d589edc5fb9bf71bf",
-      "pageType": "专题总览",
+      "reviewedHash": "59eaf2577f3216fd8e4d00829d8a637c864deace8e246aed3d9f7d2fe557e723",
+      "pageType": "导读",
       "findings": [],
-      "decision": "按内容基础清单补充缺口或增加入口链接。",
+      "decision": "阅读表增加新文章一行。",
       "validation": [
-        "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
-        "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
-        "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+        "2026-11-30 只增加一行入口并核对链接；页面在两种宽度和主题下通过检查。此前对正文的结论见更早记录。"
       ],
-      "dependencyFiles": [
-        "public/architecture/architecture-map.svg",
-        "public/architecture/selection-matrix.svg",
-        "public/architecture/decision-flow.svg",
-        "public/architecture/evolution-roadmap.svg"
-      ]
+      "dependencyFiles": []
     },
     {
       "file": "docs/design/architecture/layered-architecture.md",
@@ -6450,7 +6457,7 @@
     },
     {
       "file": "docs/design/architecture/serverless-architecture.md",
-      "batch": "B005",
+      "batch": "B006",
       "status": "verified",
       "reviewedHash": "b54abaad261f19c5b093fc14078b128ac4c6cf11bed6f1ca8d0781009dd55603",
       "pageType": "架构机制与实践",

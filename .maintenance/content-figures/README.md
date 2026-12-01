@@ -4,6 +4,7 @@
 
 - `acoustics.mjs`：声学与语音各篇（`node`）
 - `inference-training.py`（依赖同目录 `svg.py`）：性能分析、GPU 切分、互联拓扑（`python3`）
+- `agent-permissions.py`：架构设计中 AI 代人操作后台的两张图（`python3`）
 - `multimodal-concat.py`、`comparison-timeline.py`：架构系列（`python3`）
 
 其余同批新增的 SVG 为手写，直接编辑。

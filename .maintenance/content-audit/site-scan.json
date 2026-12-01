@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
   "summary": {
-    "pages": 833,
-    "bytes": 6113378,
+    "pages": 834,
+    "bytes": 6127609,
     "batches": 98,
-    "scanned": 833,
-    "reviewed": 833,
+    "scanned": 834,
+    "reviewed": 834,
     "pending": 0,
     "changesRequired": 0,
     "stale": [],
@@ -15,7 +15,7 @@
     "themeReviewed": true,
     "releaseReady": false
   },
-  "sharedHash": "a9b2cc11edad32b421b2ae658a18ac1a6ad53057935263ffd6b7f826875786b2",
+  "sharedHash": "1d3cd243c17694ad502f055093f7d5f92e82b0b9b25205a62186e038d9d2be1c",
   "sharedInputs": [
     [
       ".vitepress/config.mts",
@@ -31,7 +31,7 @@
     ],
     [
       ".vitepress/sidebar.ts",
-      "783b151ff9b2075f32d7b52fa40545e077f9c20a688e4f6dfb3c4c09cc7d1edc"
+      "42aecfbcc32800de44d93ca91c53c1726fe41576f161af7aca382644542ed935"
     ],
     [
       ".vitepress/theme/components/AccumulationLab.vue",
@@ -438,6 +438,7 @@
       "id": "B004",
       "topic": "01-docs/design/architecture",
       "pages": [
+        "docs/design/architecture/agent-permissions.md",
         "docs/design/architecture/cloud-native-architecture.md",
         "docs/design/architecture/cqrs-architecture.md",
         "docs/design/architecture/DDD/Aggregate.md",
@@ -448,15 +449,15 @@
         "docs/design/architecture/DDD/learn-note.md",
         "docs/design/architecture/DDD/model.md",
         "docs/design/architecture/DDD/practice.md",
-        "docs/design/architecture/DDD/uml/uml.md",
-        "docs/design/architecture/event-driven-architecture.md"
+        "docs/design/architecture/DDD/uml/uml.md"
       ],
-      "bytes": 83941
+      "bytes": 90319
     },
     {
       "id": "B005",
       "topic": "01-docs/design/architecture",
       "pages": [
+        "docs/design/architecture/event-driven-architecture.md",
         "docs/design/architecture/hexagonal-architecture.md",
         "docs/design/architecture/index.md",
         "docs/design/architecture/layered-architecture.md",
@@ -467,15 +468,15 @@
         "docs/design/architecture/platform/ios.md",
         "docs/design/architecture/platform/linux-arm.md",
         "docs/design/architecture/platform/linux-x86.md",
-        "docs/design/architecture/platform/windows.md",
-        "docs/design/architecture/serverless-architecture.md"
+        "docs/design/architecture/platform/windows.md"
       ],
-      "bytes": 83607
+      "bytes": 83590
     },
     {
       "id": "B006",
       "topic": "01-docs/design/architecture",
       "pages": [
+        "docs/design/architecture/serverless-architecture.md",
         "docs/design/architecture/soa.md",
         "docs/design/architecture/togaf/adm-method.md",
         "docs/design/architecture/togaf/application-architecture.md",
@@ -485,7 +486,7 @@
         "docs/design/architecture/togaf/business-architecture.md",
         "docs/design/architecture/togaf/core-questions.md"
       ],
-      "bytes": 91258
+      "bytes": 99128
     },
     {
       "id": "B007",
@@ -9602,6 +9603,24 @@
       "findings": []
     },
     {
+      "file": "docs/design/architecture/agent-permissions.md",
+      "contentHash": "09776a3c5a64a678a7e26ec717ba5851a65ce8e7a268fb70de6229ae29c2f411",
+      "reviewHash": "e1821c01c28ac12a0155cd373a94cce7887c9b2f888daaf79851cdf13d57285e",
+      "dependencies": [
+        "public/architecture/agent-delegation-gates.svg",
+        "public/architecture/agent-one-operation.svg"
+      ],
+      "bytes": 14055,
+      "lines": 147,
+      "proseChars": 4466,
+      "headings": 11,
+      "codeLines": 0,
+      "visualCount": 2,
+      "htmlComponents": false,
+      "localReferences": 4,
+      "findings": []
+    },
+    {
       "file": "docs/design/architecture/cloud-native-architecture.md",
       "contentHash": "9de232318a0c7a0b10b7a0f01a758b3b9e0ce8aa3d6bb457887f145ede69c888",
       "reviewHash": "5a1a24f8a823ffd983b57d8e3e1ad72af30c0753545985dbe1db5d478da1a966",
@@ -9836,22 +9855,22 @@
     },
     {
       "file": "docs/design/architecture/index.md",
-      "contentHash": "640db85382d71b5152d56e080f2f059e99a310f03929bb065a315f73b01b07ad",
-      "reviewHash": "e869c23e8fa5cabae5dded88d55a28fdff370b963ceedf7d589edc5fb9bf71bf",
+      "contentHash": "cf991b6949c079b401c58a725b8bf2d0cf9cb5636b965a40f5a7f2456bc07497",
+      "reviewHash": "59eaf2577f3216fd8e4d00829d8a637c864deace8e246aed3d9f7d2fe557e723",
       "dependencies": [
         "public/architecture/architecture-map.svg",
         "public/architecture/decision-flow.svg",
         "public/architecture/evolution-roadmap.svg",
         "public/architecture/selection-matrix.svg"
       ],
-      "bytes": 4591,
-      "lines": 52,
-      "proseChars": 1299,
+      "bytes": 4767,
+      "lines": 53,
+      "proseChars": 1351,
       "headings": 5,
       "codeLines": 0,
       "visualCount": 4,
       "htmlComponents": false,
-      "localReferences": 18,
+      "localReferences": 19,
       "findings": []
     },
     {

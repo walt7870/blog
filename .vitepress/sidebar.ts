@@ -809,6 +809,7 @@ export const sidebar: DefaultTheme.Sidebar = {
         { text: 'SOA架构', link: '/docs/design/architecture/soa' },
         { text: '无服务器架构', link: '/docs/design/architecture/serverless-architecture' },
         { text: '支付链路：资金流、对账与幂等', link: '/docs/design/architecture/payment-flow' },
+        { text: '项目经验：AI 代人操作的权限设计', link: '/docs/design/architecture/agent-permissions' },
         {
           text: '领域驱动设计(DDD)',
           collapsed: true,
