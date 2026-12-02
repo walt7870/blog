@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "summary": {
     "pages": 834,
-    "bytes": 6128404,
+    "bytes": 6128313,
     "batches": 98,
     "scanned": 834,
     "reviewed": 834,
@@ -432,7 +432,7 @@
         "projects/vpn-console.md",
         "README.md"
       ],
-      "bytes": 5643
+      "bytes": 5552
     },
     {
       "id": "B004",
@@ -18818,24 +18818,21 @@
     },
     {
       "file": "README.md",
-      "contentHash": "0817277ac94603ea89d752e91ce389ff4375afd658f2ca02c0f56a4c7e93eb1f",
-      "reviewHash": "14611a5a43754a6c81965e6157249b43f99d3c0e048a5ebd56446c637974e3f3",
-      "dependencies": [],
-      "bytes": 5272,
-      "lines": 114,
-      "proseChars": 1829,
-      "headings": 8,
-      "codeLines": 13,
-      "visualCount": 0,
+      "contentHash": "02b10569c08682eebfaed1fb9a0309dfd3fd9aad359a86cc23fb9f0719a12339",
+      "reviewHash": "846c0cfd4e25d313aa9042df78f541037b0389d394dd960f51a8b362fd9ca79a",
+      "dependencies": [
+        ".github/readme/article.jpg",
+        ".github/readme/home.jpg"
+      ],
+      "bytes": 5181,
+      "lines": 90,
+      "proseChars": 1507,
+      "headings": 9,
+      "codeLines": 16,
+      "visualCount": 2,
       "htmlComponents": false,
-      "localReferences": 0,
-      "findings": [
-        {
-          "kind": "visual-review",
-          "line": 1,
-          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
-        }
-      ]
+      "localReferences": 2,
+      "findings": []
     }
   ]
 }

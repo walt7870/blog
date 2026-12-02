@@ -13670,16 +13670,18 @@
       "file": "README.md",
       "batch": "B003",
       "status": "verified",
-      "reviewedHash": "14611a5a43754a6c81965e6157249b43f99d3c0e048a5ebd56446c637974e3f3",
+      "reviewedHash": "846c0cfd4e25d313aa9042df78f541037b0389d394dd960f51a8b362fd9ca79a",
       "pageType": "维护说明",
       "findings": [],
-      "decision": "核对 Node 与 VitePress alpha 固定版本、本地搜索配置及构建预览命令；注明预发布性质与验证要求。",
+      "decision": "按 GitHub 仓库首页的读者重写：站点定位与入口、内容分组、阅读体验、质量检查、技术栈、本地运行、目录和发布；原写作原则与新增专题流程已在 AGENTS.md 和 .maintenance，不再重复。统计数字取自首页与仓库文件计数。",
       "validation": [
-        "24页96份四模式全文截图、图片加载与整页宽度检查通过；见evidence/closing。",
-        "23个作品集架构视图逐个切换及原尺寸预览，B站链接、筛选空态和列表/网格切换通过；两张新增图字体边界与双视口原尺寸通过。维护说明不外推为小程序真机测试。",
-        "最终共享UI复验：本页在1280桌面/390像素iframe、浅色/深色四模式分别访问，全文截图、图片加载及整页宽度通过；见evidence/final与final-ui-summary.json。"
+        "2026-12-02 逐条核对：专题分组与 topics.ts 一致，脚本与目录与仓库一致，SVG 约 925 张、含 script setup 的页面 102 个、站点首页统计 735 篇/21 专题/17 案例。",
+        "两张截图取自本地预览的首页与文章页，已被构建打包；页面在 1440/390 浅色深色下检查通过。"
       ],
-      "dependencyFiles": []
+      "dependencyFiles": [
+        ".github/readme/home.jpg",
+        ".github/readme/article.jpg"
+      ]
     }
   ],
   "missing": [
