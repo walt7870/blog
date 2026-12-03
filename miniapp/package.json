@@ -31,7 +31,7 @@
     "send": "0.19.2",
     "qs": "6.16.1",
     "source-map-js": "1.2.2",
-    "ws": "8.22.0",
+    "ws": "8.23.1",
     "postcss": "8.5.31",
     "postcss-selector-parser": "6.1.5",
     "jpeg-js": "0.4.4",
@@ -43,6 +43,7 @@
     "esbuild": "0.25.12",
     "@vue/server-renderer": "3.5.46",
     "@intlify/shared": "11.4.24",
-    "@intlify/message-compiler": "11.4.24"
+    "@intlify/message-compiler": "11.4.24",
+    "terser": "5.51.3"
   }
 }
