@@ -27,7 +27,7 @@ export const aiCapabilities: Capability[] = [
     done: ['语音评测平台支持版本验收、分布式执行与样例级证据。', '客户问题按原音复现、先写判据再修复、整链回归。', '问题反馈进任务系统，上线后核对版本再请提交人验收。'],
     tech: ['CER / WER', '版本验收', '压测', '回归门禁'], cases: ['eval-platform', 'private-asr', 'feishu-workflow'] },
   { id: 'voice', title: '语音与实时多模态', tone: 'green', line: '流式识别、全双工对话与端侧语音',
-    done: ['单卡上的普通、角色分离与目标说话人流式识别。', '单会话全双工模型改造为多路线上服务。', 'Android 与 HarmonyOS 离线语音 SDK 及设备授权。'],
+    done: ['单卡上的普通、角色分离与目标说话人流式识别。', '单会话全双工模型改造为多路线上服务。', '端侧按数量离线授权与语音推理功耗优化。'],
     tech: ['ASR / TTS', '说话人处理', 'WebSocket / WebRTC', '端侧推理'], cases: ['private-asr', 'livecode-duplex', 'speech-sdk'] },
   { id: 'serving', title: '模型服务与推理工程', tone: 'violet', line: '在给定的卡和环境里把模型跑稳',
     done: ['昇腾 910B4 上的模型编译、单卡并发与加密交付。', 'H20 上的批处理多会话引擎与流式声码器。', '推理框架升级先在测试环境做同样本对照。'],

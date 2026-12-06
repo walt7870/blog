@@ -12151,13 +12151,13 @@
       "file": "projects/amphion-cloud.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "b9646ba6ac7ea963ce5744d0f518b34bfa738e9865c9cc02a57b11ad00592348",
+      "reviewedHash": "26864912dd3dce718adc0d8ba65002d06914f306cea43036c42d7d6643fe4c65",
       "pageType": "项目案例",
       "findings": [],
-      "decision": "共享作品集数据更新后复核本页加载与内容。",
+      "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
-        "2026-12-05 作品集页面脚本通过。",
-        "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12234,13 +12234,13 @@
       "file": "projects/audio-forensics.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "fa1acd1dd6e8a335f22139421305cdfee062ab04a8d232e6981ca4e32f15be56",
+      "reviewedHash": "40ea8e1fadb41b466fb4f8b7c46bd23bf5fb1224668458c7a2329b94339a6f6d",
       "pageType": "项目案例",
       "findings": [],
-      "decision": "共享作品集数据更新后复核本页加载与内容。",
+      "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
-        "2026-12-05 作品集页面脚本通过。",
-        "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12309,13 +12309,13 @@
       "file": "projects/commerce.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "e6932cd58d54b733fccdc6c302ca18851c6447fbe996331eba87f6587bda6ef0",
+      "reviewedHash": "f6ec25700b5707c5a75cae6fed8ff3d856506688630e52913ff2ab8f3704d908",
       "pageType": "项目案例",
       "findings": [],
-      "decision": "共享作品集数据更新后复核本页加载与内容。",
+      "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
-        "2026-12-05 作品集页面脚本通过。",
-        "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12392,13 +12392,13 @@
       "file": "projects/delivery-platform.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "13e72f15db8f1b3099ae9a7f2666c742b2dab0eb07396a9de83dd5caad1cb5d4",
+      "reviewedHash": "69f472bd4cd8c440c56fa74252ca1f443fa20eaf383eac94095f32b62026e449",
       "pageType": "项目案例",
       "findings": [],
-      "decision": "共享作品集数据更新后复核本页加载与内容。",
+      "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
-        "2026-12-05 作品集页面脚本通过。",
-        "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12475,13 +12475,13 @@
       "file": "projects/eval-platform.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "4af1a22587f94c47c54839c20d29a97a4203d867acf9940d20fc0c351f47ec82",
+      "reviewedHash": "aa1185fb6082e29d8d0b5d9fc5da38c835e4d03ee99b861af9a31d74e7d88482",
       "pageType": "项目案例",
       "findings": [],
-      "decision": "共享作品集数据更新后复核本页加载与内容。",
+      "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
-        "2026-12-05 作品集页面脚本通过。",
-        "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12558,13 +12558,13 @@
       "file": "projects/feishu-workflow.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "1e894f5405188ef98948e2039870baa0417709e3612711ceface80ad40db997a",
+      "reviewedHash": "79ec5adef6fdb18917c5225882a3a49fac201ae07004fd094903bf419be6b6b0",
       "pageType": "项目案例",
       "findings": [],
-      "decision": "按 2026-12-05 盘点重写为授权平台案例，团队协作部分单独标明。",
+      "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
-        "2026-12-05 作品集构建、公开内容扫描、图示布局检查与页面脚本通过。",
-        "能力页、个人概览、项目列表、授权平台、企业工作台与云平台页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12641,13 +12641,13 @@
       "file": "projects/gitlab-platform.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "d60471006a0a16d667fa5ea519e88d0dc877244d3c2ab5b9767514c416b5c027",
+      "reviewedHash": "34a4c2bc2a1e7c8940562a37519f0b298d91cb1d0c7271ef788dc83519298abd",
       "pageType": "项目案例",
       "findings": [],
-      "decision": "共享作品集数据更新后复核本页加载与内容。",
+      "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
-        "2026-12-05 作品集页面脚本通过。",
-        "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12724,13 +12724,13 @@
       "file": "projects/index.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "fb07d0ee5a6dc7281995016b27ce86c157a60853b55bbdbdb14d4a8e44bf3e3f",
-      "pageType": "项目案例",
+      "reviewedHash": "7eeae82451a92e44c17f1e42d0d8593bc525b5c10abf4c4d5cc76cbd6148837e",
+      "pageType": "项目列表",
       "findings": [],
-      "decision": "共享作品集数据更新后复核本页加载与内容。",
+      "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
-        "2026-12-05 作品集页面脚本通过。",
-        "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/projects.ts",
@@ -12758,13 +12758,13 @@
       "file": "projects/livecode-duplex.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "ce5d93399a5c965d608023d01cc771f0c55351d9ed54c39acce3a2ad2a7f91ce",
+      "reviewedHash": "e2c87c5f8233a8bf629d75cb79c37be52c2dc70790a5d5bac7de5818136b1b1e",
       "pageType": "项目案例",
       "findings": [],
-      "decision": "共享作品集数据更新后复核本页加载与内容。",
+      "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
-        "2026-12-05 作品集页面脚本通过。",
-        "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12841,13 +12841,13 @@
       "file": "projects/marketing-cloud-private.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "e55e7b9b4485abfec73a9db3a0ded06a594e799e31d5c10e20209238c1dfdf9d",
+      "reviewedHash": "c7d76a074ef889643d1befebc1ea0a347b5012c1e0aae073e71e77298bb6a52b",
       "pageType": "项目案例",
       "findings": [],
-      "decision": "共享作品集数据更新后复核本页加载与内容。",
+      "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
-        "2026-12-05 作品集页面脚本通过。",
-        "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12924,13 +12924,13 @@
       "file": "projects/materials-website.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "d826100ef618b2a1ced1ca342ffa1d4f6a1b76ef79365438e0188afc664bd44a",
+      "reviewedHash": "abf85530dee80b27f4647bb77299617fe9e1c9c104fc8bc37523c96a7b1daeb6",
       "pageType": "项目案例",
       "findings": [],
-      "decision": "共享作品集数据更新后复核本页加载与内容。",
+      "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
-        "2026-12-05 作品集页面脚本通过。",
-        "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13007,13 +13007,13 @@
       "file": "projects/memo-ai.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "898ec0cec518b6d907e49b2c45319710fe1a29856ed065b5317cda8a346ee3e9",
+      "reviewedHash": "445cf30952ab7e25efeaf769a124e6a3f64f7e04b4fd93571ba689fed1690832",
       "pageType": "项目案例",
       "findings": [],
-      "decision": "产品名与进展按 11 月记录更新，保留未验收项。",
+      "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
-        "2026-12-05 作品集构建、公开内容扫描、图示布局检查与页面脚本通过。",
-        "能力页、个人概览、项目列表、授权平台、企业工作台与云平台页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13090,13 +13090,13 @@
       "file": "projects/private-asr.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "678b9d1f20645e831c88d4bc71e5d2ccd6850e740d093c477eb7d3f9b143fcbd",
+      "reviewedHash": "9b6f03f2d52dc44c4ec2c46538fd59c7708518b72d1ab095415a4cd698fcd41d",
       "pageType": "项目案例",
       "findings": [],
-      "decision": "共享作品集数据更新后复核本页加载与内容。",
+      "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
-        "2026-12-05 作品集页面脚本通过。",
-        "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13173,13 +13173,13 @@
       "file": "projects/siwei-marketing-cloud.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "335ded12e37d701d4ea5bc1cb5827216bd65d2b2cb34db33702058ae5d25f997",
+      "reviewedHash": "cfa627e9b417b60c21f6533c2c6242b7554eb69fae51804413e0da4e5e280734",
       "pageType": "项目案例",
       "findings": [],
-      "decision": "共享作品集数据更新后复核本页加载与内容。",
+      "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
-        "2026-12-05 作品集页面脚本通过。",
-        "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13256,13 +13256,13 @@
       "file": "projects/speech-playground.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "fc80c7c591be2ff35668d7f612bc3a64683a5024df585a800965388932ea9545",
+      "reviewedHash": "eff9833dd5575315d0c07a43c9a595c0c155fcf906c3101771183f112399221e",
       "pageType": "项目案例",
       "findings": [],
-      "decision": "共享作品集数据更新后复核本页加载与内容。",
+      "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
-        "2026-12-05 作品集页面脚本通过。",
-        "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13339,13 +13339,13 @@
       "file": "projects/speech-sdk.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "fbf9152d862231a560032119868e7ed99992e4547e52d59db87053eff0ef52bd",
+      "reviewedHash": "c3415ac65ac4a62580a72dab88d3de7a2da7cc747a563e587013aa25ccb46eef",
       "pageType": "项目案例",
       "findings": [],
-      "decision": "共享作品集数据更新后复核本页加载与内容。",
+      "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
-        "2026-12-05 作品集页面脚本通过。",
-        "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13414,13 +13414,13 @@
       "file": "projects/sub2api-platform.md",
       "batch": "B003",
       "status": "verified",
-      "reviewedHash": "fbf888468f685b7b1ff96bc8ce5a2caf00f994f789d724b8796c99a4ac99d74f",
+      "reviewedHash": "8b00b01ce3c57044eda5a8e143f00d3a400cdb474bd92520ba998e5344870c82",
       "pageType": "项目案例",
       "findings": [],
-      "decision": "共享作品集数据更新后复核本页加载与内容。",
+      "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
-        "2026-12-05 作品集页面脚本通过。",
-        "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13497,13 +13497,13 @@
       "file": "projects/voice-platform.md",
       "batch": "B003",
       "status": "verified",
-      "reviewedHash": "8528eca283438b4d80fd81d10165bd1daa4db161df48d437dea00cd1f2b87c50",
+      "reviewedHash": "89e6f5f37965353898c4a32774d4b6b12cf484bc46f18e2f5c122c5b9ca2e2c2",
       "pageType": "项目案例",
       "findings": [],
-      "decision": "共享作品集数据更新后复核本页加载与内容。",
+      "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
-        "2026-12-05 作品集页面脚本通过。",
-        "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13580,11 +13580,11 @@
       "file": "projects/vpn-console.md",
       "status": "verified",
       "pageType": "项目案例",
-      "decision": "共享作品集数据更新后复核本页加载与内容。",
+      "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "findings": [],
       "validation": [
-        "2026-12-05 作品集页面脚本通过。",
-        "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/projects.ts",
@@ -13594,7 +13594,7 @@
         "public/projects/diagrams/vpn-console.svg",
         "public/projects/diagrams/vpn-console-install.svg"
       ],
-      "reviewedHash": "ed85b5e1f71dec732926405fc96290a52f30790be3bf8d9b997884802263acf2",
+      "reviewedHash": "2fbc0bc1d75c69738c969967df574aca637e0e0938e075694197bbcb3c334749",
       "batch": "B003"
     },
     {
