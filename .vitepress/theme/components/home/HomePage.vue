@@ -14,7 +14,7 @@ const groupMeta: Record<string, { icon: typeof Code2; tone: string; tag: string 
   tools: { icon: Wrench, tone: 'violet', tag: 'Git · 编辑器 · 运行时' },
 }
 
-const showcase = ['amphion-cloud', 'memo-ai', 'voice-platform'].map(id => projects.find(p => p.id === id)!).map(p => ({
+const showcase = ['ai-cloud', 'memo-ai', 'voice-platform'].map(id => projects.find(p => p.id === id)!).map(p => ({
   ...p,
   image: projectMedia[p.id]?.[0],
   evidence: caseStudies[p.id]?.evidence?.[0],

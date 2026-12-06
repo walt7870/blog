@@ -1,349 +1,349 @@
 {
-  "pages": [
-    {
-      "file": "docs/ai/deepseek/01-evolution.md",
-      "status": "verified",
-      "reviewedHash": "1c3821e3f255f8eef68e03602bbf3e950ecab5c35c849013f94a863d426687aa",
-      "contentReviewedHash": "1c3821e3f255f8eef68e03602bbf3e950ecab5c35c849013f94a863d426687aa",
-      "pageType": "mechanism",
-      "findings": [],
-      "decision": "正文已逐篇连读，已检查版本、蒸馏底座与许可。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ]
-    },
-    {
-      "file": "docs/ai/deepseek/02-mla.md",
-      "status": "verified",
-      "reviewedHash": "ddcf8dca8db15f9a507158888784bcc60d74a413ee1e9f8175df2a6783585e4a",
-      "contentReviewedHash": "ddcf8dca8db15f9a507158888784bcc60d74a413ee1e9f8175df2a6783585e4a",
-      "pageType": "mechanism",
-      "findings": [],
-      "decision": "正文已逐篇连读，已检查潜向量、矩阵吸收与缓存算例。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ]
-    },
-    {
-      "file": "docs/ai/deepseek/03-moe.md",
-      "status": "verified",
-      "reviewedHash": "80bf8c730c2d4c8bd21080ec683bbed34c9b8c073a9f38954c6a5622567797e8",
-      "contentReviewedHash": "80bf8c730c2d4c8bd21080ec683bbed34c9b8c073a9f38954c6a5622567797e8",
-      "pageType": "mechanism",
-      "findings": [],
-      "decision": "正文已逐篇连读，已检查路由、均衡、激活与存储口径。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ]
-    },
-    {
-      "file": "docs/ai/deepseek/04-mtp.md",
-      "status": "verified",
-      "reviewedHash": "a7ceced0fb6856797a317500fb32105d2c91929ac8b714acf5e2c9670420b568",
-      "contentReviewedHash": "a7ceced0fb6856797a317500fb32105d2c91929ac8b714acf5e2c9670420b568",
-      "pageType": "mechanism",
-      "findings": [],
-      "decision": "正文已逐篇连读，已检查预测模块、接受回退、共享与存储。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ]
-    },
-    {
-      "file": "docs/ai/deepseek/05-training-systems.md",
-      "status": "verified",
-      "reviewedHash": "0ee648fd1cd1cc329f9abfa4b58cf2610771231c1f80fc3fd7584e19129ed4a1",
-      "contentReviewedHash": "0ee648fd1cd1cc329f9abfa4b58cf2610771231c1f80fc3fd7584e19129ed4a1",
-      "pageType": "mechanism",
-      "findings": [],
-      "decision": "正文已逐篇连读，已检查FP8、缩放、通信与训练成本边界。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ]
-    },
-    {
-      "file": "docs/ai/deepseek/06-r1-grpo.md",
-      "status": "verified",
-      "reviewedHash": "f279350a55059e0aebba525456c68cc2010f8babecc69540f2ced3b85a7fb1cd",
-      "contentReviewedHash": "f279350a55059e0aebba525456c68cc2010f8babecc69540f2ced3b85a7fb1cd",
-      "pageType": "mechanism",
-      "findings": [],
-      "decision": "正文已逐篇连读，已检查奖励函数、GRPO、R1 阶段与蒸馏。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ]
-    },
-    {
-      "file": "docs/ai/deepseek/07-sparse-attention.md",
-      "status": "verified",
-      "reviewedHash": "f784bfe2199768b9eba23922213c247aae102d6b1d789ab95a643c5453c0ccc5",
-      "contentReviewedHash": "f784bfe2199768b9eba23922213c247aae102d6b1d789ab95a643c5453c0ccc5",
-      "pageType": "mechanism",
-      "findings": [],
-      "decision": "正文已逐篇连读，已检查NSA/DSA、索引精度、复杂度与训练。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ]
-    },
-    {
-      "file": "docs/ai/deepseek/08-v4-memory.md",
-      "status": "verified",
-      "reviewedHash": "fe25fe30515f38b888cf6e09e1efeac790a859f758de85e1011e3179c588b677",
-      "contentReviewedHash": "fe25fe30515f38b888cf6e09e1efeac790a859f758de85e1011e3179c588b677",
-      "pageType": "mechanism",
-      "findings": [],
-      "decision": "正文已逐篇连读，已检查CSA/HCA、mHC、CED 与条件记忆。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ]
-    },
-    {
-      "file": "docs/ai/deepseek/09-inference-systems.md",
-      "status": "verified",
-      "reviewedHash": "3e8a833719dad2ca9f719148ce4addd98a1e15103497ab929525e188afe14b83",
-      "contentReviewedHash": "3e8a833719dad2ca9f719148ce4addd98a1e15103497ab929525e188afe14b83",
-      "pageType": "mechanism",
-      "findings": [],
-      "decision": "正文已逐篇连读，已检查DP/EP 关系、版本与工程验收。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ]
-    },
-    {
-      "file": "docs/ai/deepseek/10-deepinfer.md",
-      "status": "verified",
-      "reviewedHash": "7dba4d4a446b2e57005070be3e43b5f402f1f7f65f6e9f30d327bc0af4d1b149",
-      "contentReviewedHash": "306dd2299353d88a2eb9fc12f1dd7c6baad0249dadfd9a622763b171e6efda10",
-      "pageType": "mechanism",
-      "findings": [],
-      "decision": "正文已逐篇连读，已检查交互迁移、有界重放、服务边界。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ],
-      "dependencyFiles": [
-        ".vitepress/theme/components/latest-tech/InferenceSequence.vue",
-        "public/latest-tech/deepinfer-path.svg",
-        "public/latest-tech/deepinfer-path-mobile.svg"
-      ]
-    },
-    {
-      "file": "docs/ai/deepseek/11-harness.md",
-      "status": "verified",
-      "reviewedHash": "13b038e1e8fb330713a4d66f14937ac031c7750699302f6cfe49c13caf4594ca",
-      "contentReviewedHash": "8309047555a58f7707af923a3a0107b0a12926fecce1c435a1b255727665153d",
-      "pageType": "mechanism",
-      "findings": [],
-      "decision": "正文已逐篇连读，已检查交互迁移、工具权限与开发者预览。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ],
-      "dependencyFiles": [
-        ".vitepress/theme/components/coding-agent/DeepSeekTrace.vue",
-        "public/ai/coding-agent-series/deepseek-harness.svg"
-      ]
-    },
-    {
-      "file": "docs/ai/deepseek/12-inspection.md",
-      "status": "verified",
-      "reviewedHash": "3725513d30d756cb29a5c9dff11a99598f2ac29a5be8873519e184e5fd09a172",
-      "contentReviewedHash": "3725513d30d756cb29a5c9dff11a99598f2ac29a5be8873519e184e5fd09a172",
-      "pageType": "mechanism",
-      "findings": [],
-      "decision": "正文已逐篇连读，已检查配置、复算与任务验收。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ]
-    },
-    {
-      "file": "docs/ai/deepseek/index.md",
-      "status": "verified",
-      "reviewedHash": "6bca13f576421d169850994232c1c554f177e65287de2f983c01e6bafed3358d",
-      "contentReviewedHash": "6bca13f576421d169850994232c1c554f177e65287de2f983c01e6bafed3358d",
-      "pageType": "overview",
-      "findings": [],
-      "decision": "正文已逐篇连读，已检查主题地图、分层职责与阅读路径。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ]
-    },
-    {
-      "file": "docs/ai/llm-architecture/17-deepseek.md",
-      "status": "verified",
-      "reviewedHash": "ad95ea673871321ae5571a79dd04d5eea751b900a204b0bd84ca4ab38fa92c81",
-      "contentReviewedHash": "ad95ea673871321ae5571a79dd04d5eea751b900a204b0bd84ca4ab38fa92c81",
-      "pageType": "navigation-or-existing",
-      "findings": [],
-      "decision": "已核对本次修改与迁移/交叉链接；不扩大原页事实审查范围。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ]
-    },
-    {
-      "file": "docs/ai/llm-architecture/15-deepseek.md",
-      "status": "verified",
-      "reviewedHash": "4b58b4ccd24ddada8702d37e25457c3caa04b1480d1b4f0ee53ad8fb6ac895ea",
-      "contentReviewedHash": "4b58b4ccd24ddada8702d37e25457c3caa04b1480d1b4f0ee53ad8fb6ac895ea",
-      "pageType": "navigation-or-existing",
-      "findings": [],
-      "decision": "已核对本次修改与迁移/交叉链接；不扩大原页事实审查范围。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ]
-    },
-    {
-      "file": "docs/ai/coding-agent-series/deepseek-harness.md",
-      "status": "verified",
-      "reviewedHash": "768a9d483b82de6cd0f862e6d3017af854b7b7a92e3bde1a4e14584875f985e7",
-      "contentReviewedHash": "768a9d483b82de6cd0f862e6d3017af854b7b7a92e3bde1a4e14584875f985e7",
-      "pageType": "navigation-or-existing",
-      "findings": [],
-      "decision": "已核对本次修改与迁移/交叉链接；不扩大原页事实审查范围。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ]
-    },
-    {
-      "file": "docs/latest-tech/deepinfer.md",
-      "status": "verified",
-      "reviewedHash": "cca7f3bf1392c63871ebf96519f30893ffc6f173322d31b2dae32d4f0408688d",
-      "contentReviewedHash": "cca7f3bf1392c63871ebf96519f30893ffc6f173322d31b2dae32d4f0408688d",
-      "pageType": "navigation-or-existing",
-      "findings": [],
-      "decision": "已核对本次修改与迁移/交叉链接；不扩大原页事实审查范围。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ]
-    },
-    {
-      "file": "docs/ai/llm-architecture/index.md",
-      "status": "verified",
-      "reviewedHash": "3f44e021ea25166540a421af152cad7da3500dbb0bf411b7ecc6022ce5b510b2",
-      "contentReviewedHash": "3f44e021ea25166540a421af152cad7da3500dbb0bf411b7ecc6022ce5b510b2",
-      "pageType": "navigation-or-existing",
-      "findings": [],
-      "decision": "已核对本次修改与迁移/交叉链接；不扩大原页事实审查范围。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ]
-    },
-    {
-      "file": "docs/ai/llm-architecture/11-moe.md",
-      "status": "verified",
-      "reviewedHash": "838ebc7dc516e3e5663360802f1a0e235ceca2c2ad15abaf81f6cc328b4e915d",
-      "contentReviewedHash": "838ebc7dc516e3e5663360802f1a0e235ceca2c2ad15abaf81f6cc328b4e915d",
-      "pageType": "navigation-or-existing",
-      "findings": [],
-      "decision": "已核对本次修改与迁移/交叉链接；不扩大原页事实审查范围。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ]
-    },
-    {
-      "file": "docs/ai/coding-agent-series/index.md",
-      "status": "verified",
-      "reviewedHash": "7a877e24c3ce1d8e81b71d5e7f2d3081c55f4cfa779e99876717eefb8347bd2b",
-      "contentReviewedHash": "7a877e24c3ce1d8e81b71d5e7f2d3081c55f4cfa779e99876717eefb8347bd2b",
-      "pageType": "navigation-or-existing",
-      "findings": [],
-      "decision": "已核对本次修改与迁移/交叉链接；不扩大原页事实审查范围。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ]
-    },
-    {
-      "file": "docs/ai/index.md",
-      "status": "verified",
-      "reviewedHash": "24aa5f22dd569d4608e49b9dfd8b5dd8fbd8ab053ad1a53b06cdf6a3a042d40b",
-      "contentReviewedHash": "24aa5f22dd569d4608e49b9dfd8b5dd8fbd8ab053ad1a53b06cdf6a3a042d40b",
-      "pageType": "navigation-or-existing",
-      "findings": [],
-      "decision": "已核对本次修改与迁移/交叉链接；不扩大原页事实审查范围。最终页面布局与适用的交互、迁移入口复验通过。",
-      "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
-      ]
-    }
-  ]
+ "pages": [
+  {
+   "file": "docs/ai/deepseek/01-evolution.md",
+   "status": "verified",
+   "reviewedHash": "1c3821e3f255f8eef68e03602bbf3e950ecab5c35c849013f94a863d426687aa",
+   "contentReviewedHash": "1c3821e3f255f8eef68e03602bbf3e950ecab5c35c849013f94a863d426687aa",
+   "pageType": "mechanism",
+   "findings": [],
+   "decision": "正文已逐篇连读，已检查版本、蒸馏底座与许可。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ]
+  },
+  {
+   "file": "docs/ai/deepseek/02-mla.md",
+   "status": "verified",
+   "reviewedHash": "ddcf8dca8db15f9a507158888784bcc60d74a413ee1e9f8175df2a6783585e4a",
+   "contentReviewedHash": "ddcf8dca8db15f9a507158888784bcc60d74a413ee1e9f8175df2a6783585e4a",
+   "pageType": "mechanism",
+   "findings": [],
+   "decision": "正文已逐篇连读，已检查潜向量、矩阵吸收与缓存算例。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ]
+  },
+  {
+   "file": "docs/ai/deepseek/03-moe.md",
+   "status": "verified",
+   "reviewedHash": "80bf8c730c2d4c8bd21080ec683bbed34c9b8c073a9f38954c6a5622567797e8",
+   "contentReviewedHash": "80bf8c730c2d4c8bd21080ec683bbed34c9b8c073a9f38954c6a5622567797e8",
+   "pageType": "mechanism",
+   "findings": [],
+   "decision": "正文已逐篇连读，已检查路由、均衡、激活与存储口径。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ]
+  },
+  {
+   "file": "docs/ai/deepseek/04-mtp.md",
+   "status": "verified",
+   "reviewedHash": "a7ceced0fb6856797a317500fb32105d2c91929ac8b714acf5e2c9670420b568",
+   "contentReviewedHash": "a7ceced0fb6856797a317500fb32105d2c91929ac8b714acf5e2c9670420b568",
+   "pageType": "mechanism",
+   "findings": [],
+   "decision": "正文已逐篇连读，已检查预测模块、接受回退、共享与存储。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ]
+  },
+  {
+   "file": "docs/ai/deepseek/05-training-systems.md",
+   "status": "verified",
+   "reviewedHash": "0ee648fd1cd1cc329f9abfa4b58cf2610771231c1f80fc3fd7584e19129ed4a1",
+   "contentReviewedHash": "0ee648fd1cd1cc329f9abfa4b58cf2610771231c1f80fc3fd7584e19129ed4a1",
+   "pageType": "mechanism",
+   "findings": [],
+   "decision": "正文已逐篇连读，已检查FP8、缩放、通信与训练成本边界。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ]
+  },
+  {
+   "file": "docs/ai/deepseek/06-r1-grpo.md",
+   "status": "verified",
+   "reviewedHash": "f279350a55059e0aebba525456c68cc2010f8babecc69540f2ced3b85a7fb1cd",
+   "contentReviewedHash": "f279350a55059e0aebba525456c68cc2010f8babecc69540f2ced3b85a7fb1cd",
+   "pageType": "mechanism",
+   "findings": [],
+   "decision": "正文已逐篇连读，已检查奖励函数、GRPO、R1 阶段与蒸馏。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ]
+  },
+  {
+   "file": "docs/ai/deepseek/07-sparse-attention.md",
+   "status": "verified",
+   "reviewedHash": "f784bfe2199768b9eba23922213c247aae102d6b1d789ab95a643c5453c0ccc5",
+   "contentReviewedHash": "f784bfe2199768b9eba23922213c247aae102d6b1d789ab95a643c5453c0ccc5",
+   "pageType": "mechanism",
+   "findings": [],
+   "decision": "正文已逐篇连读，已检查NSA/DSA、索引精度、复杂度与训练。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ]
+  },
+  {
+   "file": "docs/ai/deepseek/08-v4-memory.md",
+   "status": "verified",
+   "reviewedHash": "fe25fe30515f38b888cf6e09e1efeac790a859f758de85e1011e3179c588b677",
+   "contentReviewedHash": "fe25fe30515f38b888cf6e09e1efeac790a859f758de85e1011e3179c588b677",
+   "pageType": "mechanism",
+   "findings": [],
+   "decision": "正文已逐篇连读，已检查CSA/HCA、mHC、CED 与条件记忆。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ]
+  },
+  {
+   "file": "docs/ai/deepseek/09-inference-systems.md",
+   "status": "verified",
+   "reviewedHash": "3e8a833719dad2ca9f719148ce4addd98a1e15103497ab929525e188afe14b83",
+   "contentReviewedHash": "3e8a833719dad2ca9f719148ce4addd98a1e15103497ab929525e188afe14b83",
+   "pageType": "mechanism",
+   "findings": [],
+   "decision": "正文已逐篇连读，已检查DP/EP 关系、版本与工程验收。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ]
+  },
+  {
+   "file": "docs/ai/deepseek/10-deepinfer.md",
+   "status": "verified",
+   "reviewedHash": "7dba4d4a446b2e57005070be3e43b5f402f1f7f65f6e9f30d327bc0af4d1b149",
+   "contentReviewedHash": "306dd2299353d88a2eb9fc12f1dd7c6baad0249dadfd9a622763b171e6efda10",
+   "pageType": "mechanism",
+   "findings": [],
+   "decision": "正文已逐篇连读，已检查交互迁移、有界重放、服务边界。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/latest-tech/InferenceSequence.vue",
+    "public/latest-tech/deepinfer-path-mobile.svg",
+    "public/latest-tech/deepinfer-path.svg"
+   ]
+  },
+  {
+   "file": "docs/ai/deepseek/11-harness.md",
+   "status": "verified",
+   "reviewedHash": "13b038e1e8fb330713a4d66f14937ac031c7750699302f6cfe49c13caf4594ca",
+   "contentReviewedHash": "8309047555a58f7707af923a3a0107b0a12926fecce1c435a1b255727665153d",
+   "pageType": "mechanism",
+   "findings": [],
+   "decision": "正文已逐篇连读，已检查交互迁移、工具权限与开发者预览。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/coding-agent/DeepSeekTrace.vue",
+    "public/ai/coding-agent-series/deepseek-harness.svg"
+   ]
+  },
+  {
+   "file": "docs/ai/deepseek/12-inspection.md",
+   "status": "verified",
+   "reviewedHash": "3725513d30d756cb29a5c9dff11a99598f2ac29a5be8873519e184e5fd09a172",
+   "contentReviewedHash": "3725513d30d756cb29a5c9dff11a99598f2ac29a5be8873519e184e5fd09a172",
+   "pageType": "mechanism",
+   "findings": [],
+   "decision": "正文已逐篇连读，已检查配置、复算与任务验收。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ]
+  },
+  {
+   "file": "docs/ai/deepseek/index.md",
+   "status": "verified",
+   "reviewedHash": "6bca13f576421d169850994232c1c554f177e65287de2f983c01e6bafed3358d",
+   "contentReviewedHash": "6bca13f576421d169850994232c1c554f177e65287de2f983c01e6bafed3358d",
+   "pageType": "overview",
+   "findings": [],
+   "decision": "正文已逐篇连读，已检查主题地图、分层职责与阅读路径。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-architecture/17-deepseek.md",
+   "status": "verified",
+   "reviewedHash": "ad95ea673871321ae5571a79dd04d5eea751b900a204b0bd84ca4ab38fa92c81",
+   "contentReviewedHash": "ad95ea673871321ae5571a79dd04d5eea751b900a204b0bd84ca4ab38fa92c81",
+   "pageType": "navigation-or-existing",
+   "findings": [],
+   "decision": "已核对本次修改与迁移/交叉链接；不扩大原页事实审查范围。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-architecture/15-deepseek.md",
+   "status": "verified",
+   "reviewedHash": "4b58b4ccd24ddada8702d37e25457c3caa04b1480d1b4f0ee53ad8fb6ac895ea",
+   "contentReviewedHash": "4b58b4ccd24ddada8702d37e25457c3caa04b1480d1b4f0ee53ad8fb6ac895ea",
+   "pageType": "navigation-or-existing",
+   "findings": [],
+   "decision": "已核对本次修改与迁移/交叉链接；不扩大原页事实审查范围。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ]
+  },
+  {
+   "file": "docs/ai/coding-agent-series/deepseek-harness.md",
+   "status": "verified",
+   "reviewedHash": "768a9d483b82de6cd0f862e6d3017af854b7b7a92e3bde1a4e14584875f985e7",
+   "contentReviewedHash": "768a9d483b82de6cd0f862e6d3017af854b7b7a92e3bde1a4e14584875f985e7",
+   "pageType": "navigation-or-existing",
+   "findings": [],
+   "decision": "已核对本次修改与迁移/交叉链接；不扩大原页事实审查范围。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ]
+  },
+  {
+   "file": "docs/latest-tech/deepinfer.md",
+   "status": "verified",
+   "reviewedHash": "cca7f3bf1392c63871ebf96519f30893ffc6f173322d31b2dae32d4f0408688d",
+   "contentReviewedHash": "cca7f3bf1392c63871ebf96519f30893ffc6f173322d31b2dae32d4f0408688d",
+   "pageType": "navigation-or-existing",
+   "findings": [],
+   "decision": "已核对本次修改与迁移/交叉链接；不扩大原页事实审查范围。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-architecture/index.md",
+   "status": "verified",
+   "reviewedHash": "3f44e021ea25166540a421af152cad7da3500dbb0bf411b7ecc6022ce5b510b2",
+   "contentReviewedHash": "3f44e021ea25166540a421af152cad7da3500dbb0bf411b7ecc6022ce5b510b2",
+   "pageType": "navigation-or-existing",
+   "findings": [],
+   "decision": "已核对本次修改与迁移/交叉链接；不扩大原页事实审查范围。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ]
+  },
+  {
+   "file": "docs/ai/llm-architecture/11-moe.md",
+   "status": "verified",
+   "reviewedHash": "838ebc7dc516e3e5663360802f1a0e235ceca2c2ad15abaf81f6cc328b4e915d",
+   "contentReviewedHash": "838ebc7dc516e3e5663360802f1a0e235ceca2c2ad15abaf81f6cc328b4e915d",
+   "pageType": "navigation-or-existing",
+   "findings": [],
+   "decision": "已核对本次修改与迁移/交叉链接；不扩大原页事实审查范围。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ]
+  },
+  {
+   "file": "docs/ai/coding-agent-series/index.md",
+   "status": "verified",
+   "reviewedHash": "7a877e24c3ce1d8e81b71d5e7f2d3081c55f4cfa779e99876717eefb8347bd2b",
+   "contentReviewedHash": "7a877e24c3ce1d8e81b71d5e7f2d3081c55f4cfa779e99876717eefb8347bd2b",
+   "pageType": "navigation-or-existing",
+   "findings": [],
+   "decision": "已核对本次修改与迁移/交叉链接；不扩大原页事实审查范围。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ]
+  },
+  {
+   "file": "docs/ai/index.md",
+   "status": "verified",
+   "reviewedHash": "24aa5f22dd569d4608e49b9dfd8b5dd8fbd8ab053ad1a53b06cdf6a3a042d40b",
+   "contentReviewedHash": "24aa5f22dd569d4608e49b9dfd8b5dd8fbd8ab053ad1a53b06cdf6a3a042d40b",
+   "pageType": "navigation-or-existing",
+   "findings": [],
+   "decision": "已核对本次修改与迁移/交叉链接；不扩大原页事实审查范围。最终页面布局与适用的交互、迁移入口复验通过。",
+   "validation": [
+    "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
+    "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
+    "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
+    "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
+    "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+   ]
+  }
+ ]
 }

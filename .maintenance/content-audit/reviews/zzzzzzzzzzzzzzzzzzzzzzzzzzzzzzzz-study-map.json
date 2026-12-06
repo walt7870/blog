@@ -15,9 +15,7 @@
     "进度勾选刷新后保留、键盘可选站；浏览器拒绝存储时有提示（按代码确认，未实测拒绝场景）。"
    ],
    "dependencyFiles": [
-    ".vitepress/theme/components/study/StudyMap.vue",
-    ".vitepress/theme/components/study/lab.css",
-    ".vitepress/theme/components/study/studyMapData.mjs"
+    ".vitepress/theme/components/study/lab.css"
    ]
   },
   {

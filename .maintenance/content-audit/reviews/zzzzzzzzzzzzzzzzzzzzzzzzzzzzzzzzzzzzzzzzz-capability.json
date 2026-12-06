@@ -73,18 +73,6 @@
    ]
   },
   {
-   "file": "projects/amphion-cloud.md",
-   "status": "verified",
-   "reviewedHash": "b9646ba6ac7ea963ce5744d0f518b34bfa738e9865c9cc02a57b11ad00592348",
-   "pageType": "项目案例",
-   "findings": [],
-   "decision": "共享作品集数据更新后复核本页加载与内容。",
-   "validation": [
-    "2026-12-05 作品集页面脚本通过。",
-    "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
-   ]
-  },
-  {
    "file": "projects/commerce.md",
    "status": "verified",
    "reviewedHash": "e6932cd58d54b733fccdc6c302ca18851c6447fbe996331eba87f6587bda6ef0",

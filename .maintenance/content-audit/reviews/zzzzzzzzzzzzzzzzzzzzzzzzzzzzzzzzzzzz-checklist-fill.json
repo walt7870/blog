@@ -13,10 +13,10 @@
     "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
    ],
    "dependencyFiles": [
-    ".vitepress/theme/components/study/stations/LinearCache.vue",
     ".vitepress/theme/components/study/QuickCheck.vue",
-    "public/ai/llm-architecture/linear-state.svg",
-    "public/ai/llm-architecture/linear-hybrid-layers.svg"
+    ".vitepress/theme/components/study/stations/LinearCache.vue",
+    "public/ai/llm-architecture/linear-hybrid-layers.svg",
+    "public/ai/llm-architecture/linear-state.svg"
    ]
   },
   {
@@ -32,12 +32,12 @@
     "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
    ],
    "dependencyFiles": [
-    ".vitepress/theme/components/study/stations/Modern.vue",
     ".vitepress/theme/components/study/QuickCheck.vue",
-    "public/ai/llm-architecture/multimodal-image-tokens.svg",
-    "public/ai/llm-architecture/multimodal-sequence-concat.svg",
+    ".vitepress/theme/components/study/stations/Modern.vue",
     "public/ai/llm-architecture/multimodal-fusion.svg",
+    "public/ai/llm-architecture/multimodal-image-tokens.svg",
     "public/ai/llm-architecture/multimodal-mrope.svg",
+    "public/ai/llm-architecture/multimodal-sequence-concat.svg",
     "public/ai/llm-architecture/multimodal-thinker-talker.svg"
    ]
   },
@@ -54,10 +54,10 @@
     "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
    ],
    "dependencyFiles": [
-    "public/ai/llm-architecture/comparison-matrix.svg",
     "public/ai/llm-architecture/comparison-kv-100k.svg",
-    "public/ai/llm-architecture/comparison-timeline.svg",
-    "public/ai/llm-architecture/comparison-moe-ratio.svg"
+    "public/ai/llm-architecture/comparison-matrix.svg",
+    "public/ai/llm-architecture/comparison-moe-ratio.svg",
+    "public/ai/llm-architecture/comparison-timeline.svg"
    ]
   },
   {
@@ -73,10 +73,10 @@
     "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
    ],
    "dependencyFiles": [
-    ".vitepress/theme/components/study/stations/PagedAlloc.vue",
     ".vitepress/theme/components/study/QuickCheck.vue",
-    "public/ai/llm-inference/kv-fragmentation.svg",
-    "public/ai/inference-series/paged-kv.svg"
+    ".vitepress/theme/components/study/stations/PagedAlloc.vue",
+    "public/ai/inference-series/paged-kv.svg",
+    "public/ai/llm-inference/kv-fragmentation.svg"
    ]
   },
   {
@@ -111,8 +111,8 @@
    ],
    "dependencyFiles": [
     ".vitepress/theme/components/InferenceLab.vue",
-    "public/ai/llm-inference/speculative-round.svg",
-    "public/ai/llm-inference/speculative-pd-handoff.svg"
+    "public/ai/llm-inference/speculative-pd-handoff.svg",
+    "public/ai/llm-inference/speculative-round.svg"
    ]
   },
   {
@@ -128,11 +128,11 @@
     "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
    ],
    "dependencyFiles": [
-    ".vitepress/theme/components/study/stations/Parallel.vue",
     ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/stations/Parallel.vue",
     "public/ai/inference-series/scaling-choices.svg",
-    "public/ai/llm-inference/tensor-parallel.svg",
-    "public/ai/llm-inference/ep-dispatch-combine.svg"
+    "public/ai/llm-inference/ep-dispatch-combine.svg",
+    "public/ai/llm-inference/tensor-parallel.svg"
    ]
   },
   {
@@ -153,8 +153,8 @@
     ".vitepress/theme/components/study/stationModel.mjs",
     ".vitepress/theme/components/study/stations/KvHandoff.vue",
     ".vitepress/theme/components/study/stations/PdRoute.vue",
-    "public/ai/llm-inference/af-disaggregation.svg",
-    "public/ai/inference-series/pd-deployment.svg"
+    "public/ai/inference-series/pd-deployment.svg",
+    "public/ai/llm-inference/af-disaggregation.svg"
    ]
   },
   {
@@ -188,8 +188,8 @@
     "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
    ],
    "dependencyFiles": [
-    "public/ai/llm-inference/production-architecture.svg",
-    "public/ai/llm-inference/gpu-sharing.svg"
+    "public/ai/llm-inference/gpu-sharing.svg",
+    "public/ai/llm-inference/production-architecture.svg"
    ]
   },
   {
@@ -205,8 +205,8 @@
     "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
    ],
    "dependencyFiles": [
-    "public/ai/llm-inference/edge-pipeline.svg",
-    "public/ai/llm-inference/edge-conversion-chains.svg"
+    "public/ai/llm-inference/edge-conversion-chains.svg",
+    "public/ai/llm-inference/edge-pipeline.svg"
    ]
   },
   {
@@ -222,12 +222,12 @@
     "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
    ],
    "dependencyFiles": [
-    "public/ai/model-training/parallel-what-splits.svg",
-    "public/ai/model-training/parallel-zero-memory.svg",
-    "public/ai/model-training/parallel-pipeline-schedule.svg",
-    "public/ai/model-training/node-topology.svg",
     "public/ai/model-training/cluster-topology.svg",
-    "public/ai/model-training/parallel-llama3-layout.svg"
+    "public/ai/model-training/node-topology.svg",
+    "public/ai/model-training/parallel-llama3-layout.svg",
+    "public/ai/model-training/parallel-pipeline-schedule.svg",
+    "public/ai/model-training/parallel-what-splits.svg",
+    "public/ai/model-training/parallel-zero-memory.svg"
    ]
   },
   {
@@ -243,9 +243,9 @@
     "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
    ],
    "dependencyFiles": [
-    "public/acoustics/three-a-chain.svg",
     "public/acoustics/aec-adaptive-filter.svg",
-    "public/acoustics/se-mask-flow.svg"
+    "public/acoustics/se-mask-flow.svg",
+    "public/acoustics/three-a-chain.svg"
    ]
   },
   {
@@ -261,9 +261,9 @@
     "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
    ],
    "dependencyFiles": [
-    ".vitepress/theme/components/study/stations/Spoof.vue",
     ".vitepress/theme/components/study/QuickCheck.vue",
     ".vitepress/theme/components/study/stations/SpeakerCluster.vue",
+    ".vitepress/theme/components/study/stations/Spoof.vue",
     "public/acoustics/speaker-tasks.svg"
    ]
   },
@@ -280,10 +280,10 @@
     "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
    ],
    "dependencyFiles": [
-    ".vitepress/theme/components/study/stations/Asr.vue",
     ".vitepress/theme/components/study/QuickCheck.vue",
-    "public/acoustics/asr-decoding.svg",
-    "public/acoustics/asr-alignment-paths.svg"
+    ".vitepress/theme/components/study/stations/Asr.vue",
+    "public/acoustics/asr-alignment-paths.svg",
+    "public/acoustics/asr-decoding.svg"
    ]
   },
   {
@@ -299,11 +299,11 @@
     "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
    ],
    "dependencyFiles": [
-    ".vitepress/theme/components/study/stations/Tts.vue",
     ".vitepress/theme/components/study/QuickCheck.vue",
+    ".vitepress/theme/components/study/stations/Tts.vue",
+    "public/acoustics/avatar-lipsync-routes.svg",
     "public/acoustics/tts-acoustic-vocoder.svg",
-    "public/acoustics/wavenet-dilated-conv.svg",
-    "public/acoustics/avatar-lipsync-routes.svg"
+    "public/acoustics/wavenet-dilated-conv.svg"
    ]
   },
   {
@@ -319,11 +319,11 @@
     "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
    ],
    "dependencyFiles": [
-    ".vitepress/theme/components/study/stations/Front.vue",
     ".vitepress/theme/components/study/QuickCheck.vue",
-    "public/acoustics/vad-state-flow.svg",
+    ".vitepress/theme/components/study/stations/Front.vue",
+    "public/acoustics/vad-device-directed.svg",
     "public/acoustics/vad-model-evolution.svg",
-    "public/acoustics/vad-device-directed.svg"
+    "public/acoustics/vad-state-flow.svg"
    ]
   },
   {
@@ -339,10 +339,10 @@
     "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
    ],
    "dependencyFiles": [
-    ".vitepress/theme/components/study/stations/Talk.vue",
     ".vitepress/theme/components/study/QuickCheck.vue",
-    "public/acoustics/speech-pipeline.svg",
-    "public/acoustics/moshi-multistream.svg"
+    ".vitepress/theme/components/study/stations/Talk.vue",
+    "public/acoustics/moshi-multistream.svg",
+    "public/acoustics/speech-pipeline.svg"
    ]
   },
   {
@@ -409,9 +409,9 @@
    ],
    "dependencyFiles": [
     "public/architecture/architecture-map.svg",
-    "public/architecture/selection-matrix.svg",
     "public/architecture/decision-flow.svg",
-    "public/architecture/evolution-roadmap.svg"
+    "public/architecture/evolution-roadmap.svg",
+    "public/architecture/selection-matrix.svg"
    ]
   },
   {
@@ -492,8 +492,8 @@
     "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
    ],
    "dependencyFiles": [
-    "public/network-proxy/nat-hole-punching.svg",
-    "public/network-proxy/mesh-control-data-plane.svg"
+    "public/network-proxy/mesh-control-data-plane.svg",
+    "public/network-proxy/nat-hole-punching.svg"
    ]
   },
   {
@@ -509,8 +509,8 @@
     "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
    ],
    "dependencyFiles": [
-    ".vitepress/theme/components/wechat/flows.mjs",
-    ".vitepress/theme/components/wechat/WechatFlow.vue"
+    ".vitepress/theme/components/wechat/WechatFlow.vue",
+    ".vitepress/theme/components/wechat/flows.mjs"
    ]
   }
  ]

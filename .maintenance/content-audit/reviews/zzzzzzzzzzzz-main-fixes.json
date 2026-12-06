@@ -181,8 +181,8 @@
    "decision": "锁文件移除 ChromaDB 及其依赖（46 个包），安装命令去掉 langchain-chroma，Chroma 安全边界移到第 3 篇；请求流程图右下标签移出方框；“不代表”句改为说明质量要接入真实模型评估。",
    "findings": [],
    "dependencyFiles": [
-    "public/ai/examples/workflow_demo.py",
-    "public/ai/examples/requirements-lock.txt"
+    "public/ai/examples/requirements-lock.txt",
+    "public/ai/examples/workflow_demo.py"
    ],
    "validation": [
     "全文复读（另一子任务已于 2026-10-26 审查并无其他问题）。",

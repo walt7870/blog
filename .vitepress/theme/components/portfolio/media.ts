@@ -2,7 +2,7 @@ export type ProjectMedia = { id: string; label: string; kind?: 'flow' | 'phone' 
 export const projectMedia: Record<string, ProjectMedia[]> = {
   'vpn-console': [{ id: 'vpn-console', label: '订阅账号 · 创建、停用与个人链接' }],
   'eval-platform': [{ id: 'eval-platform', label: '数据集管理 · 版本与参考' }, { id: 'eval-runs', label: '版本验收 · 测试配置' }],
-  'amphion-cloud': [{ id: 'amphion-cloud', label: '开发者控制台 · 用量与消费趋势' }, { id: 'cloud-entitlements', label: '企业控制台 · 权益与授权（改版前界面）' }, { id: 'cloud-licenses', label: '企业控制台 · 离线许可证（改版前界面）' }, { id: 'cloud-devices', label: '企业控制台 · 在线激活与设备（改版前界面）' }],
+  'ai-cloud': [{ id: 'ai-cloud', label: '开发者控制台 · 用量与消费趋势' }, { id: 'cloud-entitlements', label: '企业控制台 · 权益与授权（改版前界面）' }, { id: 'cloud-licenses', label: '企业控制台 · 离线许可证（改版前界面）' }, { id: 'cloud-devices', label: '企业控制台 · 在线激活与设备（改版前界面）' }],
   'livecode-duplex': [{ id: 'livecode-duplex', label: '宿主与模型服务', kind: 'flow' }],
   'dsh-mobile': [{ id: 'dsh-mobile', label: '手机、中转与电脑', kind: 'flow' }],
   'xiaoan-browser': [{ id: 'xiaoan-browser', label: '插件、宠物与智能体', kind: 'flow' }],

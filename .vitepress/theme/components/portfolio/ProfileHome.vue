@@ -10,7 +10,7 @@ import './showcase.css';
 
 defineProps<{ showKnowledge?: boolean; contactEmail?: string }>();
 
-const featuredIds = ['feishu-workflow', 'amphion-cloud', 'private-asr'];
+const featuredIds = ['feishu-workflow', 'ai-cloud', 'private-asr'];
 const featured = featuredIds.map(id => projects.find(p => p.id === id)!).map(p => ({
   ...p,
   tone: toneOf(p.category),
