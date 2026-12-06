@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="cloud-license-title cloud-license-desc" data-layout="editorial">
+<title id="cloud-license-title">一份合同，一本可核对的额度账</title>
+<desc id="cloud-license-desc">额度在授权行上共用；提交、审批与签发分属不同权限</desc>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;letter-spacing:0;fill:#203c31}.title{font-size:28px;font-weight:600}.subtitle{font-size:14px;fill:#53685f}.zone-title{font-size:14px;font-weight:600}.node-title{font-size:18px;font-weight:600}.node-detail{font-size:14px;fill:#53685f}.tag{font-size:11px;fill:#357457}.arrow-label{font-size:13px;fill:#4b718c}.note{font-size:13px;fill:#53685f}</style>
+<defs>
+<marker id="arrow-blue" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 8 4 L 0 8 Z" fill="#4b718c">
+</path>
+</marker>
+<marker id="arrow-muted" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 8 4 L 0 8 Z" fill="#6c8379">
+</path>
+</marker>
+</defs>
+<rect width="1280" height="720" fill="#fff">
+</rect>
+<text x="48" y="48" class="title">一份合同，一本可核对的额度账</text>
+<text x="48" y="76" class="subtitle">额度在授权行上共用；提交、审批与签发分属不同权限</text>
+<g class="edge" data-from="order" data-to="line">
+<path data-points="[[288,216],[360,216]]" d="M 288 216 L 360 216" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="line" data-to="change">
+<path data-points="[[600,216],[672,216]]" d="M 600 216 L 672 216" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="change" data-to="ledger">
+<path data-points="[[912,216],[984,216]]" d="M 912 216 L 984 216" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="devices" data-to="submit">
+<path data-points="[[288,504],[360,504]]" d="M 288 504 L 360 504" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="submit" data-to="approve">
+<path data-points="[[600,504],[672,504]]" d="M 600 504 L 672 504" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="approve" data-to="sign">
+<path data-points="[[912,504],[984,504]]" d="M 912 504 L 984 504" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="submit" data-to="line">
+<path data-points="[[480,448],[480,272]]" d="M 480 448 L 480 272" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge-label" data-edge="0">
+<rect x="303" y="181" width="42" height="22" fill="#fff">
+</rect>
+<text x="324" y="196" text-anchor="middle" class="arrow-label">拆分</text>
+</g>
+<g class="edge-label" data-edge="1">
+<rect x="615" y="181" width="42" height="22" fill="#fff">
+</rect>
+<text x="636" y="196" text-anchor="middle" class="arrow-label">变更</text>
+</g>
+<g class="edge-label" data-edge="2">
+<rect x="927" y="181" width="42" height="22" fill="#fff">
+</rect>
+<text x="948" y="196" text-anchor="middle" class="arrow-label">记账</text>
+</g>
+<g class="edge-label" data-edge="3">
+<rect x="303" y="469" width="42" height="22" fill="#fff">
+</rect>
+<text x="324" y="484" text-anchor="middle" class="arrow-label">选择</text>
+</g>
+<g class="edge-label" data-edge="4">
+<rect x="615" y="469" width="42" height="22" fill="#fff">
+</rect>
+<text x="636" y="484" text-anchor="middle" class="arrow-label">申请</text>
+</g>
+<g class="edge-label" data-edge="5">
+<rect x="927" y="469" width="42" height="22" fill="#fff">
+</rect>
+<text x="948" y="484" text-anchor="middle" class="arrow-label">任务</text>
+</g>
+<g class="edge-label" data-edge="6">
+<rect x="502" y="345" width="68" height="22" fill="#fff">
+</rect>
+<text x="536" y="360" text-anchor="middle" class="arrow-label">占用额度</text>
+</g>
+<g class="node" data-id="order">
+<title>授权单</title>
+<rect class="node-box" x="48" y="160" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="64" y="182" class="tag">合同</text>
+<text x="64" y="210" class="node-title">授权单</text>
+<text x="64" y="235" class="node-detail">企业 × 合同</text>
+<text x="64" y="256" class="node-detail">范围与有效期</text>
+</g>
+<g class="node" data-id="line">
+<title>授权行</title>
+<rect class="node-box" x="360" y="160" width="240" height="112" rx="6" fill="#eef6f1" stroke="#357457" stroke-width="1.6">
+</rect>
+<text x="376" y="182" class="tag">额度单位</text>
+<text x="376" y="210" class="node-title">授权行</text>
+<text x="376" y="235" class="node-detail">共用设备额度</text>
+<text x="376" y="256" class="node-detail">平台与能力版本</text>
+</g>
+<g class="node" data-id="change">
+<title>变更单</title>
+<rect class="node-box" x="672" y="160" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="688" y="182" class="tag">变更</text>
+<text x="688" y="210" class="node-title">变更单</text>
+<text x="688" y="235" class="node-detail">扩容 · 续期 · 换机</text>
+<text x="688" y="256" class="node-detail">逐项留痕</text>
+</g>
+<g class="node" data-id="ledger">
+<title>数量流水</title>
+<rect class="node-box" x="984" y="160" width="240" height="112" rx="6" fill="#eef6f1" stroke="#357457" stroke-width="1.6">
+</rect>
+<text x="1000" y="182" class="tag">账本</text>
+<text x="1000" y="210" class="node-title">数量流水</text>
+<text x="1000" y="235" class="node-detail">同事务追加</text>
+<text x="1000" y="256" class="node-detail">固定加锁顺序</text>
+</g>
+<g class="node" data-id="devices">
+<title>统一设备清单</title>
+<rect class="node-box" x="48" y="448" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="64" y="470" class="tag">设备</text>
+<text x="64" y="498" class="node-title">统一设备清单</text>
+<text x="64" y="523" class="node-detail">加密保存 · 版本锁</text>
+<text x="64" y="544" class="node-detail">同一设备只计一次</text>
+</g>
+<g class="node" data-id="submit">
+<title>预核对与提交</title>
+<rect class="node-box" x="360" y="448" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="376" y="470" class="tag">企业侧</text>
+<text x="376" y="498" class="node-title">预核对与提交</text>
+<text x="376" y="523" class="node-detail">行锁内核对额度</text>
+<text x="376" y="544" class="node-detail">超额拒绝</text>
+</g>
+<g class="node" data-id="approve">
+<title>批准</title>
+<rect class="node-box" x="672" y="448" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="688" y="470" class="tag">平台侧</text>
+<text x="688" y="498" class="node-title">批准</text>
+<text x="688" y="523" class="node-detail">额度内直批</text>
+<text x="688" y="544" class="node-detail">或飞书卡片审批</text>
+</g>
+<g class="node" data-id="sign">
+<title>签名 Worker</title>
+<rect class="node-box" x="984" y="448" width="240" height="112" rx="6" fill="#eef6f1" stroke="#357457" stroke-width="1.6">
+</rect>
+<text x="1000" y="470" class="tag">独立权限</text>
+<text x="1000" y="498" class="node-title">签名 Worker</text>
+<text x="1000" y="523" class="node-detail">租约领取 · 自验签</text>
+<text x="1000" y="544" class="node-detail">设备本地验签</text>
+</g>
+<line x1="48" x2="1232" y1="652" y2="652" stroke="#dce5df">
+</line>
+<text x="48" y="676" class="note">授权格式与下发方式是编译期插件；新增格式不改动额度与审批主流程。</text>
+<text x="48" y="700" class="note">图示为在线审批与离线签发链路，不含设备端的激活实现。</text>
+</svg>

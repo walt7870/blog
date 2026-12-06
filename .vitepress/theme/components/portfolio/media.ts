@@ -2,7 +2,7 @@ export type ProjectMedia = { id: string; label: string; kind?: 'flow' | 'phone' 
 export const projectMedia: Record<string, ProjectMedia[]> = {
   'vpn-console': [{ id: 'vpn-console', label: '订阅账号 · 创建、停用与个人链接' }],
   'eval-platform': [{ id: 'eval-platform', label: '数据集管理 · 版本与参考' }, { id: 'eval-runs', label: '版本验收 · 测试配置' }],
-  'amphion-cloud': [{ id: 'amphion-cloud', label: '开发者控制台 · 用量与消费趋势' }, { id: 'cloud-entitlements', label: '企业控制台 · 权益与授权' }, { id: 'cloud-licenses', label: '企业控制台 · 离线许可证' }, { id: 'cloud-devices', label: '企业控制台 · 在线激活与设备' }],
+  'amphion-cloud': [{ id: 'amphion-cloud', label: '开发者控制台 · 用量与消费趋势' }, { id: 'cloud-entitlements', label: '企业控制台 · 权益与授权（改版前界面）' }, { id: 'cloud-licenses', label: '企业控制台 · 离线许可证（改版前界面）' }, { id: 'cloud-devices', label: '企业控制台 · 在线激活与设备（改版前界面）' }],
   'livecode-duplex': [{ id: 'livecode', label: '管理后台 · 在线会话与手机下发的任务', kind: 'phone' }, { id: 'livecode-call', label: '手机网页 · 通话与连接详情', kind: 'phone' }, { id: 'livecode-login', label: '手机网页 · 邀请码登录（飞书登录接入前的版本）', kind: 'phone' }],
   'memo-ai': [{ id: 'memo-ai', label: '会议记录 · 转写与纪要并排' }, { id: 'memo-workspace', label: '工作台 · 快速会议与最近会议' }, { id: 'memo-search', label: '会议集合与检索 · 查原文 / 语义 / 问会议' }],
   'voice-platform': [{ id: 'voice-console', label: '平台总览 · 能力资源与近 7 日观测' }],
@@ -12,7 +12,8 @@ export const projectMedia: Record<string, ProjectMedia[]> = {
   'speech-sdk': [{ id: 'speech-sdk', label: 'Android 离线语音识别 Demo' }, { id: 'sdk-tts', label: 'Android 离线语音合成 Demo' }],
   'materials-website': [{ id: 'materials-website', label: '材料详情 · 参数与实物展示' }],
   'speech-playground': [{ id: 'speech-playground', label: '模型对比与热词体验工作台（早期版本界面）' }],
-  'feishu-workflow': [{ id: 'feishu-workflow', label: '消息、审批与运维链路', kind: 'flow' }],
+  'ai-workbench': [{ id: 'ai-workbench', label: '客户端、服务端与公司能力', kind: 'flow' }],
+  'feishu-workflow': [{ id: 'feishu-workflow', label: '入口、授权网关与子系统', kind: 'flow' }],
   'gitlab-platform': [{ id: 'gitlab-platform', label: 'GitLab 实例与代码迁移链路', kind: 'flow' }],
   'delivery-platform': [{ id: 'delivery-platform', label: '制品晋级与发布信任边界', kind: 'flow' }],
   'sub2api-platform': [{ id: 'sub2api-platform', label: '内部客户端与模型接入链路', kind: 'flow' }],

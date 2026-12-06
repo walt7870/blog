@@ -1,72 +1,29 @@
 ---
-title: 能力集汇总
+title: 能力与技术栈
+layout: page
+pageClass: portfolio-page
 sidebar: false
 docHeader: false
 ---
 
-# 能力集汇总
+<script setup>
+import { withBase } from 'vitepress'
+import CapabilityMap from '../.vitepress/theme/components/portfolio/CapabilityMap.vue'
+</script>
 
-工作重点是把语音与 AI 能力接入真实业务：从实时链路和模型服务，到移动端 SDK、评测、部署与交付。相关实践也涵盖业务系统架构、产品开发、研发平台和 AI Agent 协作。这里按解决的问题组织能力，具体项目的负责范围和验证结果可进入案例查看。
+<div class="cap-page">
+  <header>
+    <h1>能力与技术栈</h1>
+    <p>分两层：AI Native 技术栈是当前的主要方向，通识能力是它依赖的工程与管理底座。每一项都列出做过的事和对应案例，数字与适用范围在案例页里。</p>
+    <p><a :href="withBase('/profile/')">个人概览</a> · <a :href="withBase('/projects/')">全部项目案例</a></p>
+  </header>
+  <CapabilityMap detailed />
+</div>
 
-## 语音 AI 与实时交互
-
-围绕语音识别、合成、声纹和说话人处理，参与流式会话、语音活动检测（VAD）、断句、热词、文本归一化与延迟分析。问题定位从原音和事件时间线入手，结合固定样本回放、参数对照与回归，检查漏字、重复、噪声误识别和会话终态等现象。
-
-在会议与实时交互场景中，识别结果还需要和说话人、轮次、音频播放及重连状态关联。角色精度、重叠语音和模型质量须在具体数据与环境中分别评测。
-
-相关实践：[私有化流式语音系统](/projects/private-asr) · [多路全双工语音服务](/projects/livecode-duplex) · [声纪 · 会议工作台](/projects/memo-ai) · [语音交互应用平台](/projects/voice-platform)
-
-## 跨端 SDK 与模型交付
-
-参与 Android 和 HarmonyOS 离线语音 SDK 的接口与事件对齐、原生桥接、模型资源集成和设备验证。交付从 SDK、示例应用和原生依赖的构建开始，还包括设备与能力授权、包内资源检查、集成说明及目标环境运行验证。
-
-模型服务也覆盖服务器私有镜像和 Windows 离线环境。不同平台的运行时、硬件和授权条件各自核验，构建成功只是接入验证的起点。
-
-相关实践：[语音 SDK 与模型服务](/projects/speech-sdk)
-
-## 评测与质量工程
-
-组织测试集、参考文本、服务协议和逐样例结果，使用中文字符错误率（CER）、英文词错误率（WER）以及首响、尾延迟和并发等指标观察变化。比较结果时保留数据版本、参考状态、失败样本和有效覆盖范围，避免把不同输入或不同延迟口径放在同一标尺上。
-
-问题音频复现、固定样本回归、真机测试和部署后回读分别回答不同问题；单次延迟或低负载结果需要结合对应测试条件理解。
-
-相关实践：[语音评测与压测平台](/projects/eval-platform) · [语音模型 Playground](/projects/speech-playground)
-
-## 系统架构与全栈产品
-
-从业务入口、服务边界和数据所有权出发设计系统，处理身份权限、异步任务、消息投递、状态一致性和故障恢复。实践覆盖营销云服务化、AI 能力平台、会议工作台和企业管理工具，涉及前端交互、后端接口、数据与外部系统接入。
-
-以营销云为例，身份、支付、配置和事件等公共能力逐步从业务主线拆出；事件中心承接通知、统计和外部同步等副作用，同时保留消费状态与补偿路径。服务拆分后仍需维护接口契约、版本和跨服务追踪。
-
-相关实践：[思为科技营销云](/projects/siwei-marketing-cloud) · [AI 能力云平台](/projects/amphion-cloud) · [飞书助手与 Flow 运维台](/projects/feishu-workflow)
-
-## 云平台、交付与运维
-
-参与容器化、多环境部署、持续集成、模型服务运行和发布回滚。排查覆盖日志与链路追踪、数据库执行计划、资源及磁盘使用；对迁移和发布分别核对配置、依赖、数据边界和服务可用性。
-
-研发基础设施方面，实践包括 GitLab、Runner、多仓协作、构建与验证门禁，以及按环境区分权限的交付流程。服务恢复、备份和回滚均需通过对应环境的实际检查确认。
-
-相关实践：[GitLab 搭建与代码治理](/projects/gitlab-platform) · [平台 CI 与持续交付](/projects/delivery-platform) · [营销云私有化交付](/projects/marketing-cloud-private)
-
-## AI Agent 协作与技术表达
-
-在项目中结合 Coding Agent 开展代码实现、测试、排查和文档维护。仓库规则约束操作范围，交接记录保留上下文，测试、设备验证和线上回读用于核对结果；架构判断、授权与发布仍由人把关。飞书应用和 MCP 接入则将工具能力连接到具体业务流程，并通过身份、权限和审计控制使用范围。
-
-同时沉淀技术文档、架构图、接入说明和知识专题，让方案、验证口径与适用边界可以被后续使用者理解和复查。
-
-相关实践：[飞书助手与 Flow 运维台](/projects/feishu-workflow) · [AI 编程实战手记](/docs/ai/ai-coding-practice/) · [全部项目案例](/projects/)
-
-## 技术栈
-
-以下技术用于上述项目的开发、接入、分析或验证，具体使用深度以项目范围为准。
-
-| 领域 | 技术与工具 |
-| --- | --- |
-| 服务端 | Java、Spring Cloud、Go、Rust、Python、HTTP、WebSocket |
-| 前端与跨端 | Vue、TypeScript、Flutter、Android、HarmonyOS、原生桥接 |
-| 语音与模型 | ASR、TTS、VAD、声纹、说话人分离、音频鉴伪、模型推理 |
-| 数据与评测 | MySQL、PostgreSQL、Redis、RocketMQ、CER、WER、延迟与并发测试 |
-| 平台与交付 | Linux、Docker、Kubernetes、GitLab CI、GPU、昇腾、离线授权 |
-| 协作与自动化 | Git、飞书开放平台、MCP、Coding Agent、日志与链路追踪 |
-
-从 [个人概览](/profile/) 可以按项目领域浏览更多案例，也可以进入 [技术笔记](/) 查看相关知识专题。
+<style scoped>
+.cap-page { width: min(1080px, 100% - 32px); margin: 0 auto; padding: 40px 0 80px; }
+.cap-page h1 { margin: 0 0 10px; font-size: 32px; font-weight: 800; line-height: 1.3; }
+.cap-page header { margin-bottom: 32px; }
+.cap-page header p { margin: 6px 0 0; color: var(--vp-c-text-2); font-size: 15px; line-height: 1.8; }
+.cap-page header a { color: var(--vp-c-brand-1); }
+</style>

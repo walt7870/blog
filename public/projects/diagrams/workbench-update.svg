@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="workbench-update-title workbench-update-desc" data-layout="editorial">
+<title id="workbench-update-title">签名通过、空闲且可加载，才切换版本</title>
+<desc id="workbench-update-desc">更新链路不依赖对服务器的信任</desc>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;letter-spacing:0;fill:#203c31}.title{font-size:28px;font-weight:600}.subtitle{font-size:14px;fill:#53685f}.zone-title{font-size:14px;font-weight:600}.node-title{font-size:18px;font-weight:600}.node-detail{font-size:14px;fill:#53685f}.tag{font-size:11px;fill:#357457}.arrow-label{font-size:13px;fill:#4b718c}.note{font-size:13px;fill:#53685f}</style>
+<defs>
+<marker id="arrow-blue" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 8 4 L 0 8 Z" fill="#4b718c">
+</path>
+</marker>
+<marker id="arrow-muted" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 8 4 L 0 8 Z" fill="#6c8379">
+</path>
+</marker>
+</defs>
+<rect width="1280" height="720" fill="#fff">
+</rect>
+<text x="48" y="48" class="title">签名通过、空闲且可加载，才切换版本</text>
+<text x="48" y="76" class="subtitle">更新链路不依赖对服务器的信任</text>
+<g class="edge" data-from="sign" data-to="server">
+<path data-points="[[288,216],[360,216]]" d="M 288 216 L 360 216" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="server" data-to="check">
+<path data-points="[[600,216],[672,216]]" d="M 600 216 L 672 216" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="check" data-to="download">
+<path data-points="[[912,216],[984,216]]" d="M 912 216 L 984 216" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="download" data-to="verify">
+<path data-points="[[1104,272],[1104,448]]" d="M 1104 272 L 1104 448" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="verify" data-to="idle">
+<path data-points="[[984,504],[912,504]]" d="M 984 504 L 912 504" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="idle" data-to="swap">
+<path data-points="[[672,504],[600,504]]" d="M 672 504 L 600 504" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="swap" data-to="back">
+<path data-points="[[360,504],[288,504]]" d="M 360 504 L 288 504" fill="none" stroke="#6c8379" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-muted)">
+</path>
+</g>
+<g class="edge-label" data-edge="0">
+<rect x="303" y="181" width="42" height="22" fill="#fff">
+</rect>
+<text x="324" y="196" text-anchor="middle" class="arrow-label">上传</text>
+</g>
+<g class="edge-label" data-edge="1">
+<rect x="615" y="181" width="42" height="22" fill="#fff">
+</rect>
+<text x="636" y="196" text-anchor="middle" class="arrow-label">清单</text>
+</g>
+<g class="edge-label" data-edge="2">
+<rect x="927" y="181" width="42" height="22" fill="#fff">
+</rect>
+<text x="948" y="196" text-anchor="middle" class="arrow-label">新版</text>
+</g>
+<g class="edge-label" data-edge="3">
+<rect x="1125.5" y="345" width="29" height="22" fill="#fff">
+</rect>
+<text x="1140" y="360" text-anchor="middle" class="arrow-label">包</text>
+</g>
+<g class="edge-label" data-edge="4">
+<rect x="927" y="469" width="42" height="22" fill="#fff">
+</rect>
+<text x="948" y="484" text-anchor="middle" class="arrow-label">通过</text>
+</g>
+<g class="edge-label" data-edge="5">
+<rect x="615" y="469" width="42" height="22" fill="#fff">
+</rect>
+<text x="636" y="484" text-anchor="middle" class="arrow-label">安装</text>
+</g>
+<g class="edge-label" data-edge="6">
+<rect x="303" y="469" width="42" height="22" fill="#fff">
+</rect>
+<text x="324" y="484" text-anchor="middle" class="arrow-label">失败</text>
+</g>
+<g class="node" data-id="sign">
+<title>离线签名</title>
+<rect class="node-box" x="48" y="160" width="240" height="112" rx="6" fill="#eef6f1" stroke="#357457" stroke-width="1.6">
+</rect>
+<text x="64" y="182" class="tag">发布</text>
+<text x="64" y="210" class="node-title">离线签名</text>
+<text x="64" y="235" class="node-detail">发布清单</text>
+<text x="64" y="256" class="node-detail">私钥不上服务器</text>
+</g>
+<g class="node" data-id="server">
+<title>发布清单服务</title>
+<rect class="node-box" x="360" y="160" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="376" y="182" class="tag">服务端</text>
+<text x="376" y="210" class="node-title">发布清单服务</text>
+<text x="376" y="235" class="node-detail">版本 · 灰度比例</text>
+<text x="376" y="256" class="node-detail">最低版本</text>
+</g>
+<g class="node" data-id="check">
+<title>客户端检查</title>
+<rect class="node-box" x="672" y="160" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="688" y="182" class="tag">客户端</text>
+<text x="688" y="210" class="node-title">客户端检查</text>
+<text x="688" y="235" class="node-detail">启动后与定时</text>
+<text x="688" y="256" class="node-detail">发布时提示</text>
+</g>
+<g class="node" data-id="download">
+<title>后台下载</title>
+<rect class="node-box" x="984" y="160" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="1000" y="182" class="tag">客户端</text>
+<text x="1000" y="210" class="node-title">后台下载</text>
+<text x="1000" y="235" class="node-detail">不打断当前会话</text>
+</g>
+<g class="node" data-id="verify">
+<title>逐项校验</title>
+<rect class="node-box" x="984" y="448" width="240" height="112" rx="6" fill="#eef6f1" stroke="#357457" stroke-width="1.6">
+</rect>
+<text x="1000" y="470" class="tag">门禁</text>
+<text x="1000" y="498" class="node-title">逐项校验</text>
+<text x="1000" y="523" class="node-detail">签名 · 摘要 · 大小</text>
+<text x="1000" y="544" class="node-detail">入口可加载</text>
+</g>
+<g class="node" data-id="idle">
+<title>等待空闲</title>
+<rect class="node-box" x="672" y="448" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="688" y="470" class="tag">时机</text>
+<text x="688" y="498" class="node-title">等待空闲</text>
+<text x="688" y="523" class="node-detail">没有进行中的工作</text>
+</g>
+<g class="node" data-id="swap">
+<title>安装与热重载</title>
+<rect class="node-box" x="360" y="448" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="376" y="470" class="tag">切换</text>
+<text x="376" y="498" class="node-title">安装与热重载</text>
+<text x="376" y="523" class="node-detail">切换到新版本</text>
+</g>
+<g class="node" data-id="back">
+<title>失败回退</title>
+<rect class="node-box" x="48" y="448" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="64" y="470" class="tag">兜底</text>
+<text x="64" y="498" class="node-title">失败回退</text>
+<text x="64" y="523" class="node-detail">保留并恢复旧版</text>
+</g>
+<line x1="48" x2="1232" y1="652" y2="652" stroke="#dce5df">
+</line>
+<text x="48" y="676" class="note">校验任一项不通过则丢弃下载内容。</text>
+<text x="48" y="700" class="note">桌面应用本体更换上游版本时仍需重新执行一次安装。</text>
+</svg>
