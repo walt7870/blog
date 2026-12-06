@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
   "summary": {
-    "pages": 836,
-    "bytes": 6124736,
+    "pages": 839,
+    "bytes": 6125922,
     "batches": 98,
-    "scanned": 836,
-    "reviewed": 836,
+    "scanned": 839,
+    "reviewed": 839,
     "pending": 0,
     "changesRequired": 0,
     "stale": [],
@@ -15,7 +15,7 @@
     "themeReviewed": true,
     "releaseReady": true
   },
-  "sharedHash": "2986f1dab28cfac6566dec0081e9a52344ad2420c1255ec3340fd590e34791f2",
+  "sharedHash": "5beb19fbc297aad1593eedb5ad9fb5375572e3750e4a4340988d1e82ebc0ca02",
   "sharedInputs": [
     [
       ".vitepress/config.mts",
@@ -143,7 +143,7 @@
     ],
     [
       ".vitepress/theme/components/portfolio/capabilities.ts",
-      "f0d9b0c5762a24e85110a74b33e354fd3736d585a88fb541025c1f51a32de4d5"
+      "8316dbc031e1973316002902033093965593d4688e645d76e91811b2c07ceb66"
     ],
     [
       ".vitepress/theme/components/portfolio/CapabilityMap.vue",
@@ -151,7 +151,7 @@
     ],
     [
       ".vitepress/theme/components/portfolio/caseStudies.ts",
-      "e42fca111f63593c38cf4eaadd6fb525af8ba9e1b76b2974b737bbf63388cf8c"
+      "f23d14cd0eeaf65593285e0f91599e2811f7f8375ccc24d10a08c98588c72ed4"
     ],
     [
       ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -159,7 +159,7 @@
     ],
     [
       ".vitepress/theme/components/portfolio/media.ts",
-      "8cb437db60dcbb3fe20b3cb62f5eac494d4e05350e61d69c5d3f118b7c6a5a0e"
+      "6d56e6064117d80f475a13b6da2f3ca9e27fdc7b173edffc82ca36dbf4ae8e4c"
     ],
     [
       ".vitepress/theme/components/portfolio/portfolio-browser.css",
@@ -183,7 +183,7 @@
     ],
     [
       ".vitepress/theme/components/portfolio/projects.ts",
-      "d6e21b22142290a6b71153fe8d468855f88e397f494664691d9bd46fb5ac9e84"
+      "e3c50a4ac0019ace6d134e81a89e3dce2a4ec93e21629920f2115c65896efec0"
     ],
     [
       ".vitepress/theme/components/portfolio/showcase.css",
@@ -410,14 +410,15 @@
         "projects/audio-forensics.md",
         "projects/commerce.md",
         "projects/delivery-platform.md",
-        "projects/eval-platform.md"
+        "projects/dsh-mobile.md"
       ],
-      "bytes": 39725
+      "bytes": 39762
     },
     {
       "id": "B002",
       "topic": "00-站点与作品集",
       "pages": [
+        "projects/eval-platform.md",
         "projects/feishu-workflow.md",
         "projects/gitlab-platform.md",
         "projects/index.md",
@@ -427,22 +428,24 @@
         "projects/materials-website.md",
         "projects/memo-ai.md",
         "projects/private-asr.md",
-        "projects/siwei-marketing-cloud.md",
-        "projects/speech-playground.md",
-        "projects/speech-sdk.md"
+        "projects/project-collab.md",
+        "projects/siwei-marketing-cloud.md"
       ],
-      "bytes": 4470
+      "bytes": 4498
     },
     {
       "id": "B003",
       "topic": "00-站点与作品集",
       "pages": [
+        "projects/speech-playground.md",
+        "projects/speech-sdk.md",
         "projects/sub2api-platform.md",
         "projects/voice-platform.md",
         "projects/vpn-console.md",
+        "projects/xiaoan-browser.md",
         "README.md"
       ],
-      "bytes": 6260
+      "bytes": 7381
     },
     {
       "id": "B004",
@@ -17280,7 +17283,7 @@
     {
       "file": "projects/amphion-cloud.md",
       "contentHash": "760d9565d1eaac3d97d87252f73e727a49f91ef4f864a34a07b839e80113be56",
-      "reviewHash": "f5143cc406f5408e46e04a8f017e18408ff11a864197b062e25e0be97d5bbb9c",
+      "reviewHash": "dc5a6da8bd3f706709ee806a3b1d0c97a272b328977edfcf06dc8ee6229cfec3",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17370,7 +17373,7 @@
     {
       "file": "projects/audio-forensics.md",
       "contentHash": "fa70eec053bc28388b3121e9726fac4eedf2a2e714e02814e5e34882284824dd",
-      "reviewHash": "a5d5ac8f882429c7d51e0fd0d74bcb3143e8c50248c3a51537847510172eb503",
+      "reviewHash": "fac762e0a6ac891f15484a108f5088d16a20cfd40a757447d686a5d3703ee666",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17452,7 +17455,7 @@
     {
       "file": "projects/commerce.md",
       "contentHash": "d8b7ac95fddc50ca9ba499045cae7ea3d7b75cb3d17f01c4c09e5dbc3791b812",
-      "reviewHash": "8b21c279d3458613baef1029e6d6d27298be3bfe598ffa398328013f3ab599e8",
+      "reviewHash": "e36b9cfde75881d6cb5575d1661bc8dc2509419facdb4b7e9eadf3723b00824f",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17542,7 +17545,7 @@
     {
       "file": "projects/delivery-platform.md",
       "contentHash": "3a38f567db4ea0662344c342acf2614c202e85c33e862dcb7dc0685b629330d2",
-      "reviewHash": "958e8b29c261443fe330a4239f28d1be48e353ddb7030194fd14ca5da46fc49b",
+      "reviewHash": "3cb758a05a860de1b723cc34841d104166a9fcb75646ce5616600ee9051e79b1",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17630,9 +17633,30 @@
       ]
     },
     {
+      "file": "projects/dsh-mobile.md",
+      "contentHash": "db2c50b066b0a8602fcec53743152c1cb5bcbcc902abb9993871c19cfdde3b7a",
+      "reviewHash": "4ede7ef164f537af8f90cfa4fbec7298c9feaa927197d5a694e4ec1baa2fa0cd",
+      "dependencies": [],
+      "bytes": 388,
+      "lines": 15,
+      "proseChars": 0,
+      "headings": 0,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 0,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
       "file": "projects/eval-platform.md",
       "contentHash": "511a801bf61e1f0427a078f3769970425411ec4201bb2002e627c0546128486e",
-      "reviewHash": "61f9cce0dd65f3c5f5c158d70931ad0fe9f7bebe878e79d8026d7ecae1d01c4e",
+      "reviewHash": "cbbc57392839a505167b63ca9adb1ba031a2b9a348d863f00ee521cfe329e19d",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17722,7 +17746,7 @@
     {
       "file": "projects/feishu-workflow.md",
       "contentHash": "7e420aadef5b1ccac7880c06f9c9e9426e842eea13b0395037a6f6182dbb4d9b",
-      "reviewHash": "f4482f05a80d59ad098090b01eec96e06c877963438df30b22fa2f4261e8a3ad",
+      "reviewHash": "b224337ecaaf3fb3df0ed3333b2779487c80adb7503d900ce18b544e07e0bcb3",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17812,7 +17836,7 @@
     {
       "file": "projects/gitlab-platform.md",
       "contentHash": "a9b243107876e1770cc7c3721a8711cd6caf1e384e982d7696040d4ccbd82769",
-      "reviewHash": "199981613dfbf817f1d5ef83efea7110645042e412390f3e558f1c888e431364",
+      "reviewHash": "2417972b15887b790b336b5b93a47b612a5540de9ceed1ab761c44e6b1634bdf",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17902,7 +17926,7 @@
     {
       "file": "projects/index.md",
       "contentHash": "58ac208f5e47d61bf962d16b340097d929a37feb39c232ab38070291f4d544ed",
-      "reviewHash": "7eeae82451a92e44c17f1e42d0d8593bc525b5c10abf4c4d5cc76cbd6148837e",
+      "reviewHash": "a792cf2f4196313a06231d0fc0b047c43cf05b3b9aa8b3a704d2aebe68f9a4f8",
       "dependencies": [
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
         ".vitepress/theme/components/portfolio/media.ts",
@@ -17950,8 +17974,8 @@
     },
     {
       "file": "projects/livecode-duplex.md",
-      "contentHash": "e88fa9e6bc6aceb8c982fd2310f0ca3ed695196ed1e6744f69b1ef4fb9b6ed32",
-      "reviewHash": "f1759d0d65d5cfb7d57747cb3f6c7be2f4c879177b77516cad785b411282dacd",
+      "contentHash": "cb152a0c58643392e3eba8e74aadb8248be95b437486a1e68341cd90a9592e68",
+      "reviewHash": "d8cc206b28e130e2740ce9e0343f8f8710f1aed2bea2aefd0582b0d8a03f6957",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18022,7 +18046,7 @@
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/vpn-console.webp"
       ],
-      "bytes": 379,
+      "bytes": 383,
       "lines": 15,
       "proseChars": 0,
       "headings": 0,
@@ -18041,7 +18065,7 @@
     {
       "file": "projects/marketing-cloud-private.md",
       "contentHash": "2b4da3fd4fb02fb677f2959abc4f4459c662faef86fc3ba26d5bbd277d849007",
-      "reviewHash": "d9fa309950c835c3d8013472ba004079eb0daa474528133b7efe9360f76db8df",
+      "reviewHash": "edd6305d38b83367be94e2f8805a697e7db6562d3f8a1b5203f716d77f98edf4",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18131,7 +18155,7 @@
     {
       "file": "projects/materials-website.md",
       "contentHash": "4652aa727af12c408134dbd40890c10472823833764345aafdfe4330652da8d6",
-      "reviewHash": "ec1f328c210da84eeef26ab554064e4eb735b24aa2b090bcf2b912eeb27c4e2e",
+      "reviewHash": "4ccf5373f287eaacbde469e5a15103e3096ce1a5304579d62bd94208600e7bb6",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18220,8 +18244,8 @@
     },
     {
       "file": "projects/memo-ai.md",
-      "contentHash": "aac3ec2113658deed4ea4f98cd4c37a2568492a80f0398ea42e598c3e4c28d69",
-      "reviewHash": "1151eab31d0b56277156917b2b0c38d5444f52949b6e6df08d636522a0465aae",
+      "contentHash": "b5a0d0a0f01c8c54572f8252b960a8d1d21e4053744c612cb463b4017a5bf4a5",
+      "reviewHash": "b67d4e98a270df85048541796a9fb3a86b7ab71b1866acec5d950c72df803960",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18292,7 +18316,7 @@
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/vpn-console.webp"
       ],
-      "bytes": 346,
+      "bytes": 352,
       "lines": 15,
       "proseChars": 0,
       "headings": 0,
@@ -18311,7 +18335,7 @@
     {
       "file": "projects/private-asr.md",
       "contentHash": "64ce119eb1d6fca138426ef871c7e76132738e2ab8ad52618a91b9cd12d10d1a",
-      "reviewHash": "054fcc8afe524539b08225e2d78afaafce48cfb13f0e44068877f1015e063d03",
+      "reviewHash": "4d4fa548472a3b4b78274d96965bf3be6fbc86211e1abc2f880018f78b045030",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18399,9 +18423,30 @@
       ]
     },
     {
+      "file": "projects/project-collab.md",
+      "contentHash": "0f40dd9b7d126b9747039efb3dd39036f52d4c8feb46943dd90b69439f45f73e",
+      "reviewHash": "fda8bfd16b0041c1cb5f399310c3b9b6f30fdc796ccf60d39ac6918d6fcd7934",
+      "dependencies": [],
+      "bytes": 397,
+      "lines": 15,
+      "proseChars": 0,
+      "headings": 0,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 0,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
       "file": "projects/siwei-marketing-cloud.md",
       "contentHash": "5bf4f3fc85d0c25a9b8302a395a1dda7d0eb1c90c277f5f88c72017b1238123f",
-      "reviewHash": "2c4321c54e554773326e897641ae39ffa6a6c4c52942c301c2985b249d07a83a",
+      "reviewHash": "2185e7b95931778c6051854d6e0264db9fedd1db55b68bcc7a0a48d5b10c2faf",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18491,7 +18536,7 @@
     {
       "file": "projects/speech-playground.md",
       "contentHash": "4040bb84e313bb82e5b09356bf4e72821f45a568eb2e79074c3dad01414a3dfd",
-      "reviewHash": "30c73c074579255616c936e92e56c8181ca72becdb72fce131ce28488faccd6e",
+      "reviewHash": "2ae00f27a52e93969827904383a818d0adf6140c3a422063138b1ad497ac9ee9",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18581,7 +18626,7 @@
     {
       "file": "projects/speech-sdk.md",
       "contentHash": "db5489a79ad711ad403cff053fa6e2c036d896407d2aa08a78325ede286241fe",
-      "reviewHash": "0129f75e6c4019847c8eb44ca97384867bf9ddfe7fb5f7658f8a54cf952742b1",
+      "reviewHash": "4794a95d2129795a6625c6cd6e195150dd346803bad7059392013e2877e9ddc8",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18663,7 +18708,7 @@
     {
       "file": "projects/sub2api-platform.md",
       "contentHash": "abfd6674c8c64d09385b0b483d06bad9e9df184330ef4abc99f3eba69702deb6",
-      "reviewHash": "726ad124ea29652e73e4c801a4b0be609658aa546be1a4870a99e4fbac87038b",
+      "reviewHash": "4afa256fd3401e8892b4c01ec10443b51525c261ae11b44b2e067dbd4bc091a6",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18753,7 +18798,7 @@
     {
       "file": "projects/voice-platform.md",
       "contentHash": "4ea5cea2c63f458439b82b9de31730c8288f6a35f85565e679c094fedf7a4ef2",
-      "reviewHash": "cac648bea9dc60ae61568b52be631d8202c52535438429ee47e64c66e54757f5",
+      "reviewHash": "764100a62cf880b54883fd056b74dee47559ec8ea944bc3c3787687e4040550b",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18843,7 +18888,7 @@
     {
       "file": "projects/vpn-console.md",
       "contentHash": "c1b1d6285784d6c2fda445737e33a3b5b1ae37491692645dcd99d096f9705d08",
-      "reviewHash": "2fbc0bc1d75c69738c969967df574aca637e0e0938e075694197bbcb3c334749",
+      "reviewHash": "ac24be0845e514b27749ecdea2878f99396ccd6e41f3f59c00038db98656c12c",
       "dependencies": [
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
         ".vitepress/theme/components/portfolio/media.ts",
@@ -18853,6 +18898,27 @@
         "public/projects/screenshots/vpn-console.webp"
       ],
       "bytes": 371,
+      "lines": 15,
+      "proseChars": 0,
+      "headings": 0,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 0,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "projects/xiaoan-browser.md",
+      "contentHash": "71feb26ec33f9bf31690d9d8f6d26f54a4385297e748d9763c3bc108c21e1e5b",
+      "reviewHash": "1370dbd21cf840c04c9c148ac9a7250995d38f6f1261336b39cdb9affd33e98a",
+      "dependencies": [],
+      "bytes": 391,
       "lines": 15,
       "proseChars": 0,
       "headings": 0,

@@ -3,7 +3,7 @@
   {
    "file": "projects/amphion-cloud.md",
    "status": "verified",
-   "reviewedHash": "f5143cc406f5408e46e04a8f017e18408ff11a864197b062e25e0be97d5bbb9c",
+   "reviewedHash": "dc5a6da8bd3f706709ee806a3b1d0c97a272b328977edfcf06dc8ee6229cfec3",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
@@ -15,7 +15,7 @@
   {
    "file": "projects/audio-forensics.md",
    "status": "verified",
-   "reviewedHash": "a5d5ac8f882429c7d51e0fd0d74bcb3143e8c50248c3a51537847510172eb503",
+   "reviewedHash": "fac762e0a6ac891f15484a108f5088d16a20cfd40a757447d686a5d3703ee666",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
@@ -27,7 +27,7 @@
   {
    "file": "projects/commerce.md",
    "status": "verified",
-   "reviewedHash": "8b21c279d3458613baef1029e6d6d27298be3bfe598ffa398328013f3ab599e8",
+   "reviewedHash": "e36b9cfde75881d6cb5575d1661bc8dc2509419facdb4b7e9eadf3723b00824f",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
@@ -39,7 +39,7 @@
   {
    "file": "projects/delivery-platform.md",
    "status": "verified",
-   "reviewedHash": "958e8b29c261443fe330a4239f28d1be48e353ddb7030194fd14ca5da46fc49b",
+   "reviewedHash": "3cb758a05a860de1b723cc34841d104166a9fcb75646ce5616600ee9051e79b1",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
@@ -51,7 +51,7 @@
   {
    "file": "projects/eval-platform.md",
    "status": "verified",
-   "reviewedHash": "61f9cce0dd65f3c5f5c158d70931ad0fe9f7bebe878e79d8026d7ecae1d01c4e",
+   "reviewedHash": "cbbc57392839a505167b63ca9adb1ba031a2b9a348d863f00ee521cfe329e19d",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
@@ -63,7 +63,7 @@
   {
    "file": "projects/feishu-workflow.md",
    "status": "verified",
-   "reviewedHash": "f4482f05a80d59ad098090b01eec96e06c877963438df30b22fa2f4261e8a3ad",
+   "reviewedHash": "b224337ecaaf3fb3df0ed3333b2779487c80adb7503d900ce18b544e07e0bcb3",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
@@ -75,7 +75,7 @@
   {
    "file": "projects/gitlab-platform.md",
    "status": "verified",
-   "reviewedHash": "199981613dfbf817f1d5ef83efea7110645042e412390f3e558f1c888e431364",
+   "reviewedHash": "2417972b15887b790b336b5b93a47b612a5540de9ceed1ab761c44e6b1634bdf",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
@@ -87,7 +87,7 @@
   {
    "file": "projects/index.md",
    "status": "verified",
-   "reviewedHash": "7eeae82451a92e44c17f1e42d0d8593bc525b5c10abf4c4d5cc76cbd6148837e",
+   "reviewedHash": "a792cf2f4196313a06231d0fc0b047c43cf05b3b9aa8b3a704d2aebe68f9a4f8",
    "pageType": "项目列表",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
@@ -99,7 +99,7 @@
   {
    "file": "projects/livecode-duplex.md",
    "status": "verified",
-   "reviewedHash": "f1759d0d65d5cfb7d57747cb3f6c7be2f4c879177b77516cad785b411282dacd",
+   "reviewedHash": "d8cc206b28e130e2740ce9e0343f8f8710f1aed2bea2aefd0582b0d8a03f6957",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
@@ -111,7 +111,7 @@
   {
    "file": "projects/marketing-cloud-private.md",
    "status": "verified",
-   "reviewedHash": "d9fa309950c835c3d8013472ba004079eb0daa474528133b7efe9360f76db8df",
+   "reviewedHash": "edd6305d38b83367be94e2f8805a697e7db6562d3f8a1b5203f716d77f98edf4",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
@@ -123,7 +123,7 @@
   {
    "file": "projects/materials-website.md",
    "status": "verified",
-   "reviewedHash": "ec1f328c210da84eeef26ab554064e4eb735b24aa2b090bcf2b912eeb27c4e2e",
+   "reviewedHash": "4ccf5373f287eaacbde469e5a15103e3096ce1a5304579d62bd94208600e7bb6",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
@@ -135,7 +135,7 @@
   {
    "file": "projects/memo-ai.md",
    "status": "verified",
-   "reviewedHash": "1151eab31d0b56277156917b2b0c38d5444f52949b6e6df08d636522a0465aae",
+   "reviewedHash": "b67d4e98a270df85048541796a9fb3a86b7ab71b1866acec5d950c72df803960",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
@@ -147,7 +147,7 @@
   {
    "file": "projects/private-asr.md",
    "status": "verified",
-   "reviewedHash": "054fcc8afe524539b08225e2d78afaafce48cfb13f0e44068877f1015e063d03",
+   "reviewedHash": "4d4fa548472a3b4b78274d96965bf3be6fbc86211e1abc2f880018f78b045030",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
@@ -159,7 +159,7 @@
   {
    "file": "projects/siwei-marketing-cloud.md",
    "status": "verified",
-   "reviewedHash": "2c4321c54e554773326e897641ae39ffa6a6c4c52942c301c2985b249d07a83a",
+   "reviewedHash": "2185e7b95931778c6051854d6e0264db9fedd1db55b68bcc7a0a48d5b10c2faf",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
@@ -171,7 +171,7 @@
   {
    "file": "projects/speech-playground.md",
    "status": "verified",
-   "reviewedHash": "30c73c074579255616c936e92e56c8181ca72becdb72fce131ce28488faccd6e",
+   "reviewedHash": "2ae00f27a52e93969827904383a818d0adf6140c3a422063138b1ad497ac9ee9",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
@@ -183,7 +183,7 @@
   {
    "file": "projects/speech-sdk.md",
    "status": "verified",
-   "reviewedHash": "0129f75e6c4019847c8eb44ca97384867bf9ddfe7fb5f7658f8a54cf952742b1",
+   "reviewedHash": "4794a95d2129795a6625c6cd6e195150dd346803bad7059392013e2877e9ddc8",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
@@ -195,7 +195,7 @@
   {
    "file": "projects/sub2api-platform.md",
    "status": "verified",
-   "reviewedHash": "726ad124ea29652e73e4c801a4b0be609658aa546be1a4870a99e4fbac87038b",
+   "reviewedHash": "4afa256fd3401e8892b4c01ec10443b51525c261ae11b44b2e067dbd4bc091a6",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
@@ -207,7 +207,7 @@
   {
    "file": "projects/voice-platform.md",
    "status": "verified",
-   "reviewedHash": "cac648bea9dc60ae61568b52be631d8202c52535438429ee47e64c66e54757f5",
+   "reviewedHash": "764100a62cf880b54883fd056b74dee47559ec8ea944bc3c3787687e4040550b",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
@@ -219,12 +219,48 @@
   {
    "file": "projects/vpn-console.md",
    "status": "verified",
-   "reviewedHash": "2fbc0bc1d75c69738c969967df574aca637e0e0938e075694197bbcb3c334749",
+   "reviewedHash": "ac24be0845e514b27749ecdea2878f99396ccd6e41f3f59c00038db98656c12c",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
    "validation": [
     "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
+    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+   ]
+  },
+  {
+   "file": "projects/dsh-mobile.md",
+   "status": "verified",
+   "reviewedHash": "4ede7ef164f537af8f90cfa4fbec7298c9feaa927197d5a694e4ec1baa2fa0cd",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "新增案例，按仓库文档与 README 撰写，区分已发布、内部使用与未接入部分。",
+   "validation": [
+    "2026-12-05 作品集构建、公开内容扫描、图示布局检查与页面脚本通过。",
+    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+   ]
+  },
+  {
+   "file": "projects/xiaoan-browser.md",
+   "status": "verified",
+   "reviewedHash": "1370dbd21cf840c04c9c148ac9a7250995d38f6f1261336b39cdb9affd33e98a",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "新增案例，按仓库文档与 README 撰写，区分已发布、内部使用与未接入部分。",
+   "validation": [
+    "2026-12-05 作品集构建、公开内容扫描、图示布局检查与页面脚本通过。",
+    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+   ]
+  },
+  {
+   "file": "projects/project-collab.md",
+   "status": "verified",
+   "reviewedHash": "fda8bfd16b0041c1cb5f399310c3b9b6f30fdc796ccf60d39ac6918d6fcd7934",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "新增案例，按仓库文档与 README 撰写，区分已发布、内部使用与未接入部分。",
+   "validation": [
+    "2026-12-05 作品集构建、公开内容扫描、图示布局检查与页面脚本通过。",
     "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
    ]
   }

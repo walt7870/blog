@@ -1,8 +1,8 @@
 ---
 layout: page
 pageClass: portfolio-page
-title: 多路全双工语音服务
-description: 单张 H20 上的多路全双工语音对话、随时打断与手机指挥电脑。
+title: 全双工语音智能体栈
+description: 多路批处理推理服务，以及让编程智能体用语音指挥的接入框架。
 sidebar: false
 outline: false
 ---
