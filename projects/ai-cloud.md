@@ -11,4 +11,4 @@ outline: false
 import ProjectPortfolio from '../.vitepress/theme/components/portfolio/ProjectPortfolio.vue'
 </script>
 
-<ProjectPortfolio project-id="amphion-cloud" />
+<ProjectPortfolio project-id="ai-cloud" />

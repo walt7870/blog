@@ -12,9 +12,9 @@
    ],
    "dependencyFiles": [
     ".vitepress/theme/components/study/FourierCircles.vue",
-    ".vitepress/theme/components/study/FourierWinding.vue",
     ".vitepress/theme/components/study/FourierMixer.vue",
     ".vitepress/theme/components/study/FourierSpectrogram.vue",
+    ".vitepress/theme/components/study/FourierWinding.vue",
     ".vitepress/theme/components/study/QuickCheck.vue"
    ]
   },

@@ -1,8 +1,8 @@
 ---
 layout: page
 pageClass: portfolio-page
-title: 飞书助手与 Flow 运维台
-description: 单一 Rust 服务承接飞书消息、授权审批卡片、GPU 机器与进程视图和云财务通知。
+title: AI 原生统一授权平台
+description: 统一 MCP 网关、授权与审计，让 AI 工具和飞书助手以本人身份访问企业系统，高风险操作由本人确认。
 sidebar: false
 outline: false
 ---

@@ -11,7 +11,10 @@
     "2026-12-02 逐条核对：专题分组与 topics.ts 一致，脚本与目录与仓库一致，SVG 约 925 张、含 script setup 的页面 102 个、站点首页统计 735 篇/21 专题/17 案例。",
     "两张截图取自本地预览的首页与文章页，已被构建打包；页面在 1440/390 浅色深色下检查通过。"
    ],
-   "dependencyFiles": [".github/readme/home.jpg", ".github/readme/article.jpg"]
+   "dependencyFiles": [
+    ".github/readme/article.jpg",
+    ".github/readme/home.jpg"
+   ]
   }
  ]
 }

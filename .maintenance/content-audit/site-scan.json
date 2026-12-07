@@ -1,21 +1,21 @@
 {
   "schemaVersion": 2,
   "summary": {
-    "pages": 834,
-    "bytes": 6128313,
+    "pages": 839,
+    "bytes": 6125917,
     "batches": 98,
-    "scanned": 834,
-    "reviewed": 834,
+    "scanned": 839,
+    "reviewed": 839,
     "pending": 0,
     "changesRequired": 0,
     "stale": [],
     "missing": [],
     "brokenLocalReferences": 0,
-    "openFindings": 3,
+    "openFindings": 0,
     "themeReviewed": true,
-    "releaseReady": false
+    "releaseReady": true
   },
-  "sharedHash": "1d3cd243c17694ad502f055093f7d5f92e82b0b9b25205a62186e038d9d2be1c",
+  "sharedHash": "bbddeae4e046888b63c31d594ff9673c60bd8ae6d819c548b6e75d53dd893f3e",
   "sharedInputs": [
     [
       ".vitepress/config.mts",
@@ -23,7 +23,7 @@
     ],
     [
       ".vitepress/navbar.ts",
-      "03922c47682c1fae6cecc2de3508a20304ca80ac9e2c2bf308879c946e37bcae"
+      "938e5ffb122ddc3e1a28cd91e4b7c879b8c63b0173b32e8e12d274c1b1206ceb"
     ],
     [
       ".vitepress/seo.mts",
@@ -99,7 +99,7 @@
     ],
     [
       ".vitepress/theme/components/home/HomePage.vue",
-      "80505087ae7f5fbabacea0d46a14093d3a0661ff6588a6cc17ac9f7c1d992877"
+      "c9e4ad7ef88f88c97f040af73de46b04d6b69b1e63fe5a0d2b66609f006fd7ba"
     ],
     [
       ".vitepress/theme/components/ImageLightbox.vue",
@@ -142,16 +142,24 @@
       "3a1ace419584d7aea0ff1cb206b64648035bafeeca6221084af7d1d3a97cdb64"
     ],
     [
+      ".vitepress/theme/components/portfolio/capabilities.ts",
+      "09cde10c4529e29e5545aec9ffa1ef00324d2dad10d7a7aec252fc85c525aba3"
+    ],
+    [
+      ".vitepress/theme/components/portfolio/CapabilityMap.vue",
+      "8bf5c91113444479ca958437f194e52410544391e0a27577d6aa24034877e7b0"
+    ],
+    [
       ".vitepress/theme/components/portfolio/caseStudies.ts",
-      "00c4afc14bd1e9a446772c0e96c31e35279d8434e4f8212dbbc8f67759da85ee"
+      "3bee375c012da725f6df90db7fbadb391515f68d0eca16a798620d7cfcdee021"
     ],
     [
       ".vitepress/theme/components/portfolio/infrastructureCases.ts",
-      "879702c86c48275a8508ceb4c6e512c84d5d7fc24cb111e6886aeefabb0b3172"
+      "7b1d362069cc2c458a617336b12868a302158f095a9517e5eeacb2102b5ebc8b"
     ],
     [
       ".vitepress/theme/components/portfolio/media.ts",
-      "eb52c8fe370758657677a6b442fd32047a22f804abeeb5d8510afc7ba04c4325"
+      "fd477f25b9b367cc075ca103c07060c9a24fd36296a6e536ecae7d3bb0205e69"
     ],
     [
       ".vitepress/theme/components/portfolio/portfolio-browser.css",
@@ -167,7 +175,7 @@
     ],
     [
       ".vitepress/theme/components/portfolio/ProfileHome.vue",
-      "cd6cd3888a28ac34555e815f54b34e5ac3bc98314baa54ecc0571e0ecdf03c75"
+      "e2bff813e6471dbfa9109c8867091b4cfa8ec4b0916505120c12b6db41650a70"
     ],
     [
       ".vitepress/theme/components/portfolio/ProjectPortfolio.vue",
@@ -175,7 +183,7 @@
     ],
     [
       ".vitepress/theme/components/portfolio/projects.ts",
-      "47ecd87d6531dc885891c0c403796bdd65458f3d2f9e2aa3b66ca4e8f5e38fa0"
+      "868be74e8315d4ab01808dc0a0ae7ab2db57cff813c4494c411ab83c7847ac57"
     ],
     [
       ".vitepress/theme/components/portfolio/showcase.css",
@@ -183,7 +191,7 @@
     ],
     [
       ".vitepress/theme/components/portfolio/tones.ts",
-      "d8e86bad4453b760c189039ca2fb321efadb05befd737e3d28c3137a7a46edc6"
+      "d3d0f7f0c3eee0c2e37af7001b6f8173cba28fd453b89df886132f40c1fe65af"
     ],
     [
       ".vitepress/theme/components/PrecisionCanvas.vue",
@@ -397,42 +405,47 @@
         "notes.md",
         "profile/capabilities.md",
         "profile/index.md",
-        "projects/amphion-cloud.md",
+        "projects/ai-cloud.md",
+        "projects/ai-workbench.md",
         "projects/audio-forensics.md",
         "projects/commerce.md",
         "projects/delivery-platform.md",
-        "projects/eval-platform.md",
-        "projects/feishu-workflow.md"
+        "projects/dsh-mobile.md"
       ],
-      "bytes": 44158
+      "bytes": 39757
     },
     {
       "id": "B002",
       "topic": "00-站点与作品集",
       "pages": [
+        "projects/eval-platform.md",
+        "projects/feishu-workflow.md",
         "projects/gitlab-platform.md",
         "projects/index.md",
+        "projects/kjg-approval.md",
         "projects/livecode-duplex.md",
         "projects/marketing-cloud-private.md",
         "projects/materials-website.md",
         "projects/memo-ai.md",
         "projects/private-asr.md",
-        "projects/siwei-marketing-cloud.md",
-        "projects/speech-playground.md",
-        "projects/speech-sdk.md",
-        "projects/sub2api-platform.md",
-        "projects/voice-platform.md"
+        "projects/project-collab.md",
+        "projects/siwei-marketing-cloud.md"
       ],
-      "bytes": 4322
+      "bytes": 4498
     },
     {
       "id": "B003",
       "topic": "00-站点与作品集",
       "pages": [
+        "projects/speech-playground.md",
+        "projects/speech-sdk.md",
+        "projects/sub2api-platform.md",
+        "projects/voice-platform.md",
         "projects/vpn-console.md",
+        "projects/xiaoan-browser.md",
         "README.md"
       ],
-      "bytes": 5552
+      "bytes": 7381
     },
     {
       "id": "B004",
@@ -17206,22 +17219,22 @@
     },
     {
       "file": "profile/capabilities.md",
-      "contentHash": "34a63bcf19b12b5ba9c787d641d80d880409d40978609aa7fc802b58dfe056b3",
-      "reviewHash": "31b180361a9f7d3324a5de029b44a19b1333f838aa0c193def0721e45f4054a5",
+      "contentHash": "d2d27a2cdca1c3a294728938beb2c1578e5cbbab6888e29ecda8547ea0571af4",
+      "reviewHash": "c445b53d4facb6ba147b082aaf5edddf349fd526498169477e8048aeef8c5e6c",
       "dependencies": [],
-      "bytes": 5536,
-      "lines": 73,
-      "proseChars": 1862,
-      "headings": 8,
+      "bytes": 1092,
+      "lines": 30,
+      "proseChars": 0,
+      "headings": 0,
       "codeLines": 0,
       "visualCount": 0,
-      "htmlComponents": false,
-      "localReferences": 18,
+      "htmlComponents": true,
+      "localReferences": 0,
       "findings": [
         {
-          "kind": "visual-review",
+          "kind": "short-text-review",
           "line": 1,
-          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+          "detail": "需区分目录、迁移、速查与内容不足"
         }
       ]
     },
@@ -17247,80 +17260,32 @@
       ]
     },
     {
-      "file": "projects/amphion-cloud.md",
-      "contentHash": "760d9565d1eaac3d97d87252f73e727a49f91ef4f864a34a07b839e80113be56",
-      "reviewHash": "d685d9696babd9a33a3aa4677f3222b35af17e19c4760269dd6eac7c52f6de58",
-      "dependencies": [
-        ".vitepress/theme/components/portfolio/caseStudies.ts",
-        ".vitepress/theme/components/portfolio/infrastructureCases.ts",
-        ".vitepress/theme/components/portfolio/media.ts",
-        ".vitepress/theme/components/portfolio/projects.ts",
-        "public/projects/diagrams/audio-forensics.svg",
-        "public/projects/diagrams/cloud-control.svg",
-        "public/projects/diagrams/cloud-deployment.svg",
-        "public/projects/diagrams/cloud-domains.svg",
-        "public/projects/diagrams/cloud-recovery.svg",
-        "public/projects/diagrams/cloud-signing.svg",
-        "public/projects/diagrams/cloud-task.svg",
-        "public/projects/diagrams/commerce.svg",
-        "public/projects/diagrams/delivery-platform-preview.svg",
-        "public/projects/diagrams/delivery-platform.svg",
-        "public/projects/diagrams/eval-platform-preview.svg",
-        "public/projects/diagrams/eval-platform-regions.svg",
-        "public/projects/diagrams/eval-platform.svg",
-        "public/projects/diagrams/feishu-workflow-preview.svg",
-        "public/projects/diagrams/feishu-workflow.svg",
-        "public/projects/diagrams/gitlab-platform-preview.svg",
-        "public/projects/diagrams/gitlab-platform.svg",
-        "public/projects/diagrams/infrastructure-overview.svg",
-        "public/projects/diagrams/livecode-duplex.svg",
-        "public/projects/diagrams/marketing-cloud-private-flow.svg",
-        "public/projects/diagrams/marketing-cloud-private-preview.svg",
-        "public/projects/diagrams/marketing-cloud-private.svg",
-        "public/projects/diagrams/materials-website.svg",
-        "public/projects/diagrams/memo-ai.svg",
-        "public/projects/diagrams/private-asr.svg",
-        "public/projects/diagrams/sdk-session.svg",
-        "public/projects/diagrams/siwei-marketing-cloud-data-flow.svg",
-        "public/projects/diagrams/siwei-marketing-cloud-preview.svg",
-        "public/projects/diagrams/siwei-marketing-cloud.svg",
-        "public/projects/diagrams/speech-playground.svg",
-        "public/projects/diagrams/speech-sdk.svg",
-        "public/projects/diagrams/sub2api-operations.svg",
-        "public/projects/diagrams/sub2api-platform-preview.svg",
-        "public/projects/diagrams/sub2api-platform.svg",
-        "public/projects/diagrams/voice-platform.svg",
-        "public/projects/diagrams/vpn-console-install.svg",
-        "public/projects/diagrams/vpn-console.svg",
-        "public/projects/screenshots/amphion-cloud.webp",
-        "public/projects/screenshots/cloud-devices.webp",
-        "public/projects/screenshots/cloud-entitlements.webp",
-        "public/projects/screenshots/cloud-licenses.webp",
-        "public/projects/screenshots/commerce-app.webp",
-        "public/projects/screenshots/commerce.webp",
-        "public/projects/screenshots/delivery-platform.webp",
-        "public/projects/screenshots/eval-platform.webp",
-        "public/projects/screenshots/eval-runs.webp",
-        "public/projects/screenshots/feishu-workflow.webp",
-        "public/projects/screenshots/gitlab-platform.webp",
-        "public/projects/screenshots/livecode-call.webp",
-        "public/projects/screenshots/livecode-login.webp",
-        "public/projects/screenshots/livecode.webp",
-        "public/projects/screenshots/marketing-cloud-private.webp",
-        "public/projects/screenshots/materials-website.webp",
-        "public/projects/screenshots/memo-ai.webp",
-        "public/projects/screenshots/memo-search.webp",
-        "public/projects/screenshots/memo-workspace.webp",
-        "public/projects/screenshots/private-asr.webp",
-        "public/projects/screenshots/sdk-tts.webp",
-        "public/projects/screenshots/siwei-marketing-cloud.webp",
-        "public/projects/screenshots/speech-playground.webp",
-        "public/projects/screenshots/speech-sdk.webp",
-        "public/projects/screenshots/sub2api-platform.webp",
-        "public/projects/screenshots/voice-console.webp",
-        "public/projects/screenshots/vpn-console.webp"
-      ],
-      "bytes": 360,
+      "file": "projects/ai-cloud.md",
+      "contentHash": "b0036bbd9ef3250e41c986e29b6987484440c5f8d86f7d436bea74ae6eecd059",
+      "reviewHash": "533800679ddd3409f9fe4980ebf08be34557e16f6a639dd576427e96313912bf",
+      "dependencies": [],
+      "bytes": 355,
+      "lines": 15,
+      "proseChars": 0,
+      "headings": 0,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 0,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
+      "file": "projects/ai-workbench.md",
+      "contentHash": "25cc7325523f2d865df6b76e8d4923db123411cbc674ff15e936cb53f67a23d1",
+      "reviewHash": "600e3bb9e81710e6555610fe37ef92968bc56167aa9e0fb5bf5cc4087b06831e",
+      "dependencies": [],
+      "bytes": 416,
       "lines": 15,
       "proseChars": 0,
       "headings": 0,
@@ -17339,7 +17304,7 @@
     {
       "file": "projects/audio-forensics.md",
       "contentHash": "fa70eec053bc28388b3121e9726fac4eedf2a2e714e02814e5e34882284824dd",
-      "reviewHash": "3f701008d4019549499d0447f12baa537e92d57520a2921a26fcf403ad1abcb2",
+      "reviewHash": "d4e10031d64b9914b8b20e1b7d19aa7c66fff83e41f8b91688b056ec6aabb340",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17377,7 +17342,7 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
-        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/ai-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
         "public/projects/screenshots/cloud-licenses.webp",
@@ -17421,7 +17386,7 @@
     {
       "file": "projects/commerce.md",
       "contentHash": "d8b7ac95fddc50ca9ba499045cae7ea3d7b75cb3d17f01c4c09e5dbc3791b812",
-      "reviewHash": "4c3dbb51436479dcfee32b924fed59933ad722161db01f0bb0812d3b34ae16fb",
+      "reviewHash": "26044c580d67f3f7fb68871b889872f03a6b17c3c1e9373a747192b83370e3e3",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17464,7 +17429,7 @@
         "public/projects/diagrams/voice-platform.svg",
         "public/projects/diagrams/vpn-console-install.svg",
         "public/projects/diagrams/vpn-console.svg",
-        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/ai-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
         "public/projects/screenshots/cloud-licenses.webp",
@@ -17511,7 +17476,7 @@
     {
       "file": "projects/delivery-platform.md",
       "contentHash": "3a38f567db4ea0662344c342acf2614c202e85c33e862dcb7dc0685b629330d2",
-      "reviewHash": "d2c6575c1f2da64c52b3fc5b673d1f412f18be0f175f96decacad7fb12a8c5ab",
+      "reviewHash": "33e9d85ef0491f92cc7fb268dde9a2b0a4dcb7be663e619547364c42bc380f08",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17554,7 +17519,7 @@
         "public/projects/diagrams/voice-platform.svg",
         "public/projects/diagrams/vpn-console-install.svg",
         "public/projects/diagrams/vpn-console.svg",
-        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/ai-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
         "public/projects/screenshots/cloud-licenses.webp",
@@ -17599,9 +17564,30 @@
       ]
     },
     {
+      "file": "projects/dsh-mobile.md",
+      "contentHash": "db2c50b066b0a8602fcec53743152c1cb5bcbcc902abb9993871c19cfdde3b7a",
+      "reviewHash": "4ede7ef164f537af8f90cfa4fbec7298c9feaa927197d5a694e4ec1baa2fa0cd",
+      "dependencies": [],
+      "bytes": 388,
+      "lines": 15,
+      "proseChars": 0,
+      "headings": 0,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 0,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
       "file": "projects/eval-platform.md",
       "contentHash": "511a801bf61e1f0427a078f3769970425411ec4201bb2002e627c0546128486e",
-      "reviewHash": "203031a82dc2b04fb8488afe89e373f0bad7d928db802a2b94c2839e77740dff",
+      "reviewHash": "83133374a9b85a923616b4e7c73d232194d2eaaf0a90554ad75433e86438687a",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17644,7 +17630,7 @@
         "public/projects/diagrams/voice-platform.svg",
         "public/projects/diagrams/vpn-console-install.svg",
         "public/projects/diagrams/vpn-console.svg",
-        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/ai-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
         "public/projects/screenshots/cloud-licenses.webp",
@@ -17690,8 +17676,8 @@
     },
     {
       "file": "projects/feishu-workflow.md",
-      "contentHash": "279bd23875ece328d60434c2a68d9aad23837dc03fc6700b644ef84c771470fa",
-      "reviewHash": "1dd975d6e9b74a2ca65742346c268f621b0a48875306329249d4e6dbef527ab5",
+      "contentHash": "7e420aadef5b1ccac7880c06f9c9e9426e842eea13b0395037a6f6182dbb4d9b",
+      "reviewHash": "bea8cc0de76aa6215ef2143e22d7a6cfc34352eeddc7fd18268929fcd9e7e8d5",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17734,7 +17720,7 @@
         "public/projects/diagrams/voice-platform.svg",
         "public/projects/diagrams/vpn-console-install.svg",
         "public/projects/diagrams/vpn-console.svg",
-        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/ai-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
         "public/projects/screenshots/cloud-licenses.webp",
@@ -17762,7 +17748,7 @@
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/vpn-console.webp"
       ],
-      "bytes": 405,
+      "bytes": 431,
       "lines": 15,
       "proseChars": 0,
       "headings": 0,
@@ -17781,7 +17767,7 @@
     {
       "file": "projects/gitlab-platform.md",
       "contentHash": "a9b243107876e1770cc7c3721a8711cd6caf1e384e982d7696040d4ccbd82769",
-      "reviewHash": "40bd0bf4bd918c04212051f5a617d95e0e2a7aa975978f182d47755fa0a9529d",
+      "reviewHash": "26570da798221fe799588562455d40123dadf746c42629435a333aa40684fbbe",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17824,7 +17810,7 @@
         "public/projects/diagrams/voice-platform.svg",
         "public/projects/diagrams/vpn-console-install.svg",
         "public/projects/diagrams/vpn-console.svg",
-        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/ai-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
         "public/projects/screenshots/cloud-licenses.webp",
@@ -17871,7 +17857,7 @@
     {
       "file": "projects/index.md",
       "contentHash": "58ac208f5e47d61bf962d16b340097d929a37feb39c232ab38070291f4d544ed",
-      "reviewHash": "647aef6fea28c069142f5cad85c4778374c394aee75e9d06bbb9534c9280ac91",
+      "reviewHash": "49812814485aef2e011009a095d92d9c9c349c68ff24f714ea7748d50d26b309",
       "dependencies": [
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
         ".vitepress/theme/components/portfolio/media.ts",
@@ -17897,9 +17883,30 @@
       ]
     },
     {
+      "file": "projects/kjg-approval.md",
+      "contentHash": "29fee0467f8453a4bba67e9a4a41e2da885424420aa5397f9f987987be019ab1",
+      "reviewHash": "d9117ae6b55b017325772f84be1a1a24bc116077feda6dc1e6fb40e0c27abeff",
+      "dependencies": [],
+      "bytes": 425,
+      "lines": 15,
+      "proseChars": 0,
+      "headings": 0,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 0,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
       "file": "projects/livecode-duplex.md",
-      "contentHash": "e88fa9e6bc6aceb8c982fd2310f0ca3ed695196ed1e6744f69b1ef4fb9b6ed32",
-      "reviewHash": "91022e4c394f7c9a9bd67cd8e6eaddc1eb83849ed621891f405e6eb896b99b75",
+      "contentHash": "cb152a0c58643392e3eba8e74aadb8248be95b437486a1e68341cd90a9592e68",
+      "reviewHash": "ddabc1a8c6f48b7e9dbf3e16af64a9091cda50a30fe56db463f2182287293306",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17942,7 +17949,7 @@
         "public/projects/diagrams/voice-platform.svg",
         "public/projects/diagrams/vpn-console-install.svg",
         "public/projects/diagrams/vpn-console.svg",
-        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/ai-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
         "public/projects/screenshots/cloud-licenses.webp",
@@ -17970,7 +17977,7 @@
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/vpn-console.webp"
       ],
-      "bytes": 379,
+      "bytes": 383,
       "lines": 15,
       "proseChars": 0,
       "headings": 0,
@@ -17989,7 +17996,7 @@
     {
       "file": "projects/marketing-cloud-private.md",
       "contentHash": "2b4da3fd4fb02fb677f2959abc4f4459c662faef86fc3ba26d5bbd277d849007",
-      "reviewHash": "893f1ed84f8f94d8d9e5d8464ff1746c7593f15c774dd4ce9a8e63130e9ef550",
+      "reviewHash": "ee36345fbfaa6c2296b5b3c1cca08fbe748fb33191479ae8eb1803f7440cea81",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18032,7 +18039,7 @@
         "public/projects/diagrams/voice-platform.svg",
         "public/projects/diagrams/vpn-console-install.svg",
         "public/projects/diagrams/vpn-console.svg",
-        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/ai-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
         "public/projects/screenshots/cloud-licenses.webp",
@@ -18079,7 +18086,7 @@
     {
       "file": "projects/materials-website.md",
       "contentHash": "4652aa727af12c408134dbd40890c10472823833764345aafdfe4330652da8d6",
-      "reviewHash": "9ac22a819d1d5c450a1d18c1ce2d2c3ffa3094e0a05838353cfd79c5bd857a7f",
+      "reviewHash": "e9a9c6ae989cc31c7dd3863523f199fe9dc327efe9a2e2a24b531ccc57996114",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18122,7 +18129,7 @@
         "public/projects/diagrams/voice-platform.svg",
         "public/projects/diagrams/vpn-console-install.svg",
         "public/projects/diagrams/vpn-console.svg",
-        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/ai-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
         "public/projects/screenshots/cloud-licenses.webp",
@@ -18168,8 +18175,8 @@
     },
     {
       "file": "projects/memo-ai.md",
-      "contentHash": "aac3ec2113658deed4ea4f98cd4c37a2568492a80f0398ea42e598c3e4c28d69",
-      "reviewHash": "1bed0456930325a4487583c593296d069fe50f08877fcfc5f59fd443a6107578",
+      "contentHash": "b5a0d0a0f01c8c54572f8252b960a8d1d21e4053744c612cb463b4017a5bf4a5",
+      "reviewHash": "e6f1c8d8d062828946d7ae899c0e64c7b17f04b5e0da0032926c80770efb37e9",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18212,7 +18219,7 @@
         "public/projects/diagrams/voice-platform.svg",
         "public/projects/diagrams/vpn-console-install.svg",
         "public/projects/diagrams/vpn-console.svg",
-        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/ai-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
         "public/projects/screenshots/cloud-licenses.webp",
@@ -18240,7 +18247,7 @@
         "public/projects/screenshots/voice-console.webp",
         "public/projects/screenshots/vpn-console.webp"
       ],
-      "bytes": 346,
+      "bytes": 352,
       "lines": 15,
       "proseChars": 0,
       "headings": 0,
@@ -18259,7 +18266,7 @@
     {
       "file": "projects/private-asr.md",
       "contentHash": "64ce119eb1d6fca138426ef871c7e76132738e2ab8ad52618a91b9cd12d10d1a",
-      "reviewHash": "d12ba9909129b5feec61aa7cd95953c7c804ac9c054870dcb1837a64bba4e21d",
+      "reviewHash": "d943b9ff6c5099ce86e5b2fe58f4aaaa3655bc4cfdb2904b338a8bffdb843e6c",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18302,7 +18309,7 @@
         "public/projects/diagrams/voice-platform.svg",
         "public/projects/diagrams/vpn-console-install.svg",
         "public/projects/diagrams/vpn-console.svg",
-        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/ai-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
         "public/projects/screenshots/cloud-licenses.webp",
@@ -18347,9 +18354,30 @@
       ]
     },
     {
+      "file": "projects/project-collab.md",
+      "contentHash": "0f40dd9b7d126b9747039efb3dd39036f52d4c8feb46943dd90b69439f45f73e",
+      "reviewHash": "fda8bfd16b0041c1cb5f399310c3b9b6f30fdc796ccf60d39ac6918d6fcd7934",
+      "dependencies": [],
+      "bytes": 397,
+      "lines": 15,
+      "proseChars": 0,
+      "headings": 0,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 0,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
       "file": "projects/siwei-marketing-cloud.md",
       "contentHash": "5bf4f3fc85d0c25a9b8302a395a1dda7d0eb1c90c277f5f88c72017b1238123f",
-      "reviewHash": "3bf2fa79333c11755dbfaf8c761603082af22f4502c311eaa7abcd5b90d28220",
+      "reviewHash": "2a6448b2882c87d94087241e043e52637957cdfb2436a2637379570a9db655c4",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18392,7 +18420,7 @@
         "public/projects/diagrams/voice-platform.svg",
         "public/projects/diagrams/vpn-console-install.svg",
         "public/projects/diagrams/vpn-console.svg",
-        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/ai-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
         "public/projects/screenshots/cloud-licenses.webp",
@@ -18439,7 +18467,7 @@
     {
       "file": "projects/speech-playground.md",
       "contentHash": "4040bb84e313bb82e5b09356bf4e72821f45a568eb2e79074c3dad01414a3dfd",
-      "reviewHash": "8274e08e4ed695140fb4e2d8a95c6426608195d9bd4dcef4f89f97fb42ca07f9",
+      "reviewHash": "6be8b077b564f78772aca52ee87802632bfaaa30699a628af91ca82c2e03ded0",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18482,7 +18510,7 @@
         "public/projects/diagrams/voice-platform.svg",
         "public/projects/diagrams/vpn-console-install.svg",
         "public/projects/diagrams/vpn-console.svg",
-        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/ai-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
         "public/projects/screenshots/cloud-licenses.webp",
@@ -18529,7 +18557,7 @@
     {
       "file": "projects/speech-sdk.md",
       "contentHash": "db5489a79ad711ad403cff053fa6e2c036d896407d2aa08a78325ede286241fe",
-      "reviewHash": "debb572e211465970f40bd1a7c60998a0286ba501db02d2d3e1bb0d6c6fb8921",
+      "reviewHash": "6e5bd391d486a31489f304e0307045eec8d67bc0da9a5ff1c444ab25b8144745",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18567,7 +18595,7 @@
         "public/projects/diagrams/sub2api-platform-preview.svg",
         "public/projects/diagrams/sub2api-platform.svg",
         "public/projects/diagrams/voice-platform.svg",
-        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/ai-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
         "public/projects/screenshots/cloud-licenses.webp",
@@ -18611,7 +18639,7 @@
     {
       "file": "projects/sub2api-platform.md",
       "contentHash": "abfd6674c8c64d09385b0b483d06bad9e9df184330ef4abc99f3eba69702deb6",
-      "reviewHash": "99f52e31a7f4774e0a4693abf15a1c42a760cdd1d0fabb9115e67e888ec8f6b2",
+      "reviewHash": "12ab91d135d9a349a5ff9c63f86e3ace50ae0575d9553a8f5a197721f431f3f6",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18654,7 +18682,7 @@
         "public/projects/diagrams/voice-platform.svg",
         "public/projects/diagrams/vpn-console-install.svg",
         "public/projects/diagrams/vpn-console.svg",
-        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/ai-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
         "public/projects/screenshots/cloud-licenses.webp",
@@ -18701,7 +18729,7 @@
     {
       "file": "projects/voice-platform.md",
       "contentHash": "4ea5cea2c63f458439b82b9de31730c8288f6a35f85565e679c094fedf7a4ef2",
-      "reviewHash": "a2102b5acd6053f2aa4e1e908278c9f18e011733365f0391008d93dd25cf5100",
+      "reviewHash": "fe720b7fd15359ced6761315197efda3779c5a6a2f9c746fb11afbf820817f13",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18744,7 +18772,7 @@
         "public/projects/diagrams/voice-platform.svg",
         "public/projects/diagrams/vpn-console-install.svg",
         "public/projects/diagrams/vpn-console.svg",
-        "public/projects/screenshots/amphion-cloud.webp",
+        "public/projects/screenshots/ai-cloud.webp",
         "public/projects/screenshots/cloud-devices.webp",
         "public/projects/screenshots/cloud-entitlements.webp",
         "public/projects/screenshots/cloud-licenses.webp",
@@ -18791,7 +18819,7 @@
     {
       "file": "projects/vpn-console.md",
       "contentHash": "c1b1d6285784d6c2fda445737e33a3b5b1ae37491692645dcd99d096f9705d08",
-      "reviewHash": "06e81667ac16c3a2e988b1e5bbf89ec261267fa096aa1a1378a376a48c9ba480",
+      "reviewHash": "66bd64e31b7e8bee04e86d133a0a4225a380824f57f9d556405593bc6cf9da31",
       "dependencies": [
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
         ".vitepress/theme/components/portfolio/media.ts",
@@ -18817,9 +18845,30 @@
       ]
     },
     {
+      "file": "projects/xiaoan-browser.md",
+      "contentHash": "71feb26ec33f9bf31690d9d8f6d26f54a4385297e748d9763c3bc108c21e1e5b",
+      "reviewHash": "1370dbd21cf840c04c9c148ac9a7250995d38f6f1261336b39cdb9affd33e98a",
+      "dependencies": [],
+      "bytes": 391,
+      "lines": 15,
+      "proseChars": 0,
+      "headings": 0,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": true,
+      "localReferences": 0,
+      "findings": [
+        {
+          "kind": "short-text-review",
+          "line": 1,
+          "detail": "需区分目录、迁移、速查与内容不足"
+        }
+      ]
+    },
+    {
       "file": "README.md",
-      "contentHash": "02b10569c08682eebfaed1fb9a0309dfd3fd9aad359a86cc23fb9f0719a12339",
-      "reviewHash": "846c0cfd4e25d313aa9042df78f541037b0389d394dd960f51a8b362fd9ca79a",
+      "contentHash": "cbbd34969618480df3ad3dcca8c607d795cb79c0968a4d21fa6db0d82ad0273f",
+      "reviewHash": "9983a9dfafefa7448e7eec1bd7deb57ddeb9f8fabce524fb2426b898278a758a",
       "dependencies": [
         ".github/readme/article.jpg",
         ".github/readme/home.jpg"

@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="ai-workbench-title ai-workbench-desc" data-layout="editorial">
+<title id="ai-workbench-title">公司能力经服务端下发，会话仍在自己的电脑上</title>
+<desc id="ai-workbench-desc">端到端加密只覆盖手机与电脑之间的会话转发</desc>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;letter-spacing:0;fill:#203c31}.title{font-size:28px;font-weight:600}.subtitle{font-size:14px;fill:#53685f}.zone-title{font-size:14px;font-weight:600}.node-title{font-size:18px;font-weight:600}.node-detail{font-size:14px;fill:#53685f}.tag{font-size:11px;fill:#357457}.arrow-label{font-size:13px;fill:#4b718c}.note{font-size:13px;fill:#53685f}</style>
+<defs>
+<marker id="arrow-blue" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 8 4 L 0 8 Z" fill="#4b718c">
+</path>
+</marker>
+<marker id="arrow-muted" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 8 4 L 0 8 Z" fill="#6c8379">
+</path>
+</marker>
+</defs>
+<rect width="1280" height="720" fill="#fff">
+</rect>
+<text x="48" y="48" class="title">公司能力经服务端下发，会话仍在自己的电脑上</text>
+<text x="48" y="76" class="subtitle">端到端加密只覆盖手机与电脑之间的会话转发</text>
+<g class="cluster">
+<rect x="344" y="112" width="296" height="520" rx="6" fill="#f7f9f8" stroke="#b5c8be" stroke-dasharray="5 4">
+</rect>
+<text x="360" y="137" class="zone-title">工作台服务端</text>
+</g>
+<g class="cluster">
+<rect x="976" y="112" width="272" height="520" rx="6" fill="#f7f9f8" stroke="#b5c8be" stroke-dasharray="5 4">
+</rect>
+<text x="992" y="137" class="zone-title">公司能力</text>
+</g>
+<g class="edge" data-from="desktop" data-to="proxy">
+<path data-points="[[288,200],[368,200]]" d="M 288 200 L 368 200" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="proxy" data-to="gateway">
+<path data-points="[[608,216],[992,216]]" d="M 608 216 L 992 216" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="desktop" data-to="meeting">
+<path data-points="[[288,240],[336,240],[336,360],[368,360]]" d="M 288 240 L 328 240 Q 336 240 336 248 L 336 352 Q 336 360 344 360 L 368 360" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="meeting" data-to="asr">
+<path data-points="[[608,400],[800,400],[800,536],[992,536]]" d="M 608 400 L 792 400 Q 800 400 800 408 L 800 528 Q 800 536 808 536 L 992 536" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="gateway" data-to="task">
+<path data-points="[[1104,272],[1104,320]]" d="M 1104 272 L 1104 320" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="phone" data-to="relay">
+<path data-points="[[288,548],[368,548]]" d="M 288 548 L 368 548" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="phone" data-to="desktop">
+<path data-points="[[120,480],[120,272]]" d="M 120 480 L 120 272" fill="none" stroke="#6c8379" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-muted)">
+</path>
+</g>
+<g class="edge" data-from="relay" data-to="desktop">
+<path data-points="[[368,500],[310,500],[310,420],[232,420],[232,272]]" d="M 368 500 L 318 500 Q 310 500 310 492 L 310 428 Q 310 420 302 420 L 240 420 Q 232 420 232 412 L 232 272" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge-label" data-edge="0">
+<rect x="307" y="165" width="42" height="22" fill="#fff">
+</rect>
+<text x="328" y="180" text-anchor="middle" class="arrow-label">令牌</text>
+</g>
+<g class="edge-label" data-edge="1">
+<rect x="766" y="181" width="68" height="22" fill="#fff">
+</rect>
+<text x="800" y="196" text-anchor="middle" class="arrow-label">代理调用</text>
+</g>
+<g class="edge-label" data-edge="2">
+<rect x="351" y="285" width="42" height="22" fill="#fff">
+</rect>
+<text x="372" y="300" text-anchor="middle" class="arrow-label">音频</text>
+</g>
+<g class="edge-label" data-edge="3">
+<rect x="821.5" y="455" width="81" height="22" fill="#fff">
+</rect>
+<text x="862" y="470" text-anchor="middle" class="arrow-label">识别与纪要</text>
+</g>
+<g class="edge-label" data-edge="4">
+<rect x="1125" y="287" width="42" height="22" fill="#fff">
+</rect>
+<text x="1146" y="302" text-anchor="middle" class="arrow-label">确认</text>
+</g>
+<g class="edge-label" data-edge="5">
+<rect x="307" y="555" width="42" height="22" fill="#fff">
+</rect>
+<text x="328" y="570" text-anchor="middle" class="arrow-label">中转</text>
+</g>
+<g class="edge-label" data-edge="6">
+<rect x="40" y="361" width="68" height="22" fill="#fff">
+</rect>
+<text x="74" y="376" text-anchor="middle" class="arrow-label">直连优先</text>
+</g>
+<g class="edge-label" data-edge="7">
+<rect x="242.5" y="335" width="55" height="22" fill="#fff">
+</rect>
+<text x="270" y="350" text-anchor="middle" class="arrow-label">密文帧</text>
+</g>
+<g class="node" data-id="desktop">
+<title>桌面应用与插件</title>
+<rect class="node-box" x="48" y="160" width="240" height="112" rx="6" fill="#eef6f1" stroke="#357457" stroke-width="1.6">
+</rect>
+<text x="64" y="182" class="tag">客户端</text>
+<text x="64" y="210" class="node-title">桌面应用与插件</text>
+<text x="64" y="235" class="node-detail">会话与文件在本机</text>
+<text x="64" y="256" class="node-detail">本机语音识别</text>
+</g>
+<g class="node" data-id="phone">
+<title>手机网页与安卓</title>
+<rect class="node-box" x="48" y="480" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="64" y="502" class="tag">客户端</text>
+<text x="64" y="530" class="node-title">手机网页与安卓</text>
+<text x="64" y="555" class="node-detail">接续同一会话</text>
+<text x="64" y="576" class="node-detail">待处理与会议</text>
+</g>
+<g class="node" data-id="proxy">
+<title>模型与授权代理</title>
+<rect class="node-box" x="368" y="160" width="240" height="112" rx="6" fill="#eef6f1" stroke="#357457" stroke-width="1.6">
+</rect>
+<text x="384" y="182" class="tag">服务端</text>
+<text x="384" y="210" class="node-title">模型与授权代理</text>
+<text x="384" y="235" class="node-detail">登录 · 个人 Key</text>
+<text x="384" y="256" class="node-detail">令牌串行续期</text>
+</g>
+<g class="node" data-id="meeting">
+<title>会议网关</title>
+<rect class="node-box" x="368" y="320" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="384" y="342" class="tag">服务端</text>
+<text x="384" y="370" class="node-title">会议网关</text>
+<text x="384" y="395" class="node-detail">按人识别并合并</text>
+<text x="384" y="416" class="node-detail">纪要草稿</text>
+</g>
+<g class="node" data-id="relay">
+<title>会话中转</title>
+<rect class="node-box" x="368" y="480" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="384" y="502" class="tag">服务端</text>
+<text x="384" y="530" class="node-title">会话中转</text>
+<text x="384" y="555" class="node-detail">转发密文帧</text>
+<text x="384" y="576" class="node-detail">直连失败时使用</text>
+</g>
+<g class="node" data-id="gateway">
+<title>授权网关</title>
+<rect class="node-box" x="992" y="160" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="1008" y="182" class="tag">业务系统</text>
+<text x="1008" y="210" class="node-title">授权网关</text>
+<text x="1008" y="235" class="node-detail">按本人权限调用</text>
+<text x="1008" y="256" class="node-detail">审计</text>
+</g>
+<g class="node" data-id="asr">
+<title>识别与模型接口</title>
+<rect class="node-box" x="992" y="480" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="1008" y="502" class="tag">模型</text>
+<text x="1008" y="530" class="node-title">识别与模型接口</text>
+<text x="1008" y="555" class="node-detail">云端语音识别</text>
+<text x="1008" y="576" class="node-detail">公司模型接口</text>
+</g>
+<g class="node" data-id="task">
+<title>任务系统与飞书</title>
+<rect class="node-box" x="992" y="320" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="1008" y="342" class="tag">业务系统</text>
+<text x="1008" y="370" class="node-title">任务系统与飞书</text>
+<text x="1008" y="395" class="node-detail">本人确认后写入</text>
+<text x="1008" y="416" class="node-detail">建任务 · 发消息</text>
+</g>
+<line x1="48" x2="1232" y1="652" y2="652" stroke="#dce5df">
+</line>
+<text x="48" y="676" class="note">虚线：可用时的点对点直连；实线：经服务端的路径。</text>
+<text x="48" y="700" class="note">会议功能处于内部试用；云端工作区尚未开放，未在图中表示。</text>
+</svg>

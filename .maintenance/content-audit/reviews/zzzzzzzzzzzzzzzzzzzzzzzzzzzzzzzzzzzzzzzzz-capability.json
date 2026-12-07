@@ -1,0 +1,268 @@
+{
+ "pages": [
+  {
+   "file": "projects/feishu-workflow.md",
+   "status": "verified",
+   "reviewedHash": "1e894f5405188ef98948e2039870baa0417709e3612711ceface80ad40db997a",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "按 2026-12-05 盘点重写为授权平台案例，团队协作部分单独标明。",
+   "validation": [
+    "2026-12-05 作品集构建、公开内容扫描、图示布局检查与页面脚本通过。",
+    "能力页、个人概览、项目列表、授权平台、企业工作台与云平台页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "projects/ai-workbench.md",
+   "status": "verified",
+   "reviewedHash": "600e3bb9e81710e6555610fe37ef92968bc56167aa9e0fb5bf5cc4087b06831e",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "新增企业 AI 工作台案例，区分本人与同事实现、内部试用与未开放能力。",
+   "validation": [
+    "2026-12-05 作品集构建、公开内容扫描、图示布局检查与页面脚本通过。",
+    "能力页、个人概览、项目列表、授权平台、企业工作台与云平台页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "projects/memo-ai.md",
+   "status": "verified",
+   "reviewedHash": "898ec0cec518b6d907e49b2c45319710fe1a29856ed065b5317cda8a346ee3e9",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "产品名与进展按 11 月记录更新，保留未验收项。",
+   "validation": [
+    "2026-12-05 作品集构建、公开内容扫描、图示布局检查与页面脚本通过。",
+    "能力页、个人概览、项目列表、授权平台、企业工作台与云平台页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "profile/capabilities.md",
+   "status": "verified",
+   "reviewedHash": "c445b53d4facb6ba147b082aaf5edddf349fd526498169477e8048aeef8c5e6c",
+   "pageType": "个人能力页",
+   "findings": [],
+   "decision": "由长段落改为两层能力卡片，每项链接案例。",
+   "validation": [
+    "2026-12-05 作品集构建、公开内容扫描、图示布局检查与页面脚本通过。",
+    "能力页、个人概览、项目列表、授权平台、企业工作台与云平台页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "README.md",
+   "status": "verified",
+   "reviewedHash": "9983a9dfafefa7448e7eec1bd7deb57ddeb9f8fabce524fb2426b898278a758a",
+   "pageType": "维护说明",
+   "findings": [],
+   "decision": "项目案例数量更新。",
+   "validation": [
+    "2026-12-05 作品集构建、公开内容扫描、图示布局检查与页面脚本通过。",
+    "能力页、个人概览、项目列表、授权平台、企业工作台与云平台页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "projects/audio-forensics.md",
+   "status": "verified",
+   "reviewedHash": "fa1acd1dd6e8a335f22139421305cdfee062ab04a8d232e6981ca4e32f15be56",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "共享作品集数据更新后复核本页加载与内容。",
+   "validation": [
+    "2026-12-05 作品集页面脚本通过。",
+    "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "projects/commerce.md",
+   "status": "verified",
+   "reviewedHash": "e6932cd58d54b733fccdc6c302ca18851c6447fbe996331eba87f6587bda6ef0",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "共享作品集数据更新后复核本页加载与内容。",
+   "validation": [
+    "2026-12-05 作品集页面脚本通过。",
+    "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "projects/delivery-platform.md",
+   "status": "verified",
+   "reviewedHash": "13e72f15db8f1b3099ae9a7f2666c742b2dab0eb07396a9de83dd5caad1cb5d4",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "共享作品集数据更新后复核本页加载与内容。",
+   "validation": [
+    "2026-12-05 作品集页面脚本通过。",
+    "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "projects/eval-platform.md",
+   "status": "verified",
+   "reviewedHash": "4af1a22587f94c47c54839c20d29a97a4203d867acf9940d20fc0c351f47ec82",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "共享作品集数据更新后复核本页加载与内容。",
+   "validation": [
+    "2026-12-05 作品集页面脚本通过。",
+    "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "projects/gitlab-platform.md",
+   "status": "verified",
+   "reviewedHash": "d60471006a0a16d667fa5ea519e88d0dc877244d3c2ab5b9767514c416b5c027",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "共享作品集数据更新后复核本页加载与内容。",
+   "validation": [
+    "2026-12-05 作品集页面脚本通过。",
+    "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "projects/index.md",
+   "status": "verified",
+   "reviewedHash": "fb07d0ee5a6dc7281995016b27ce86c157a60853b55bbdbdb14d4a8e44bf3e3f",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "共享作品集数据更新后复核本页加载与内容。",
+   "validation": [
+    "2026-12-05 作品集页面脚本通过。",
+    "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "projects/livecode-duplex.md",
+   "status": "verified",
+   "reviewedHash": "ce5d93399a5c965d608023d01cc771f0c55351d9ed54c39acce3a2ad2a7f91ce",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "共享作品集数据更新后复核本页加载与内容。",
+   "validation": [
+    "2026-12-05 作品集页面脚本通过。",
+    "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "projects/marketing-cloud-private.md",
+   "status": "verified",
+   "reviewedHash": "e55e7b9b4485abfec73a9db3a0ded06a594e799e31d5c10e20209238c1dfdf9d",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "共享作品集数据更新后复核本页加载与内容。",
+   "validation": [
+    "2026-12-05 作品集页面脚本通过。",
+    "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "projects/materials-website.md",
+   "status": "verified",
+   "reviewedHash": "d826100ef618b2a1ced1ca342ffa1d4f6a1b76ef79365438e0188afc664bd44a",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "共享作品集数据更新后复核本页加载与内容。",
+   "validation": [
+    "2026-12-05 作品集页面脚本通过。",
+    "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "projects/private-asr.md",
+   "status": "verified",
+   "reviewedHash": "678b9d1f20645e831c88d4bc71e5d2ccd6850e740d093c477eb7d3f9b143fcbd",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "共享作品集数据更新后复核本页加载与内容。",
+   "validation": [
+    "2026-12-05 作品集页面脚本通过。",
+    "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "projects/siwei-marketing-cloud.md",
+   "status": "verified",
+   "reviewedHash": "335ded12e37d701d4ea5bc1cb5827216bd65d2b2cb34db33702058ae5d25f997",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "共享作品集数据更新后复核本页加载与内容。",
+   "validation": [
+    "2026-12-05 作品集页面脚本通过。",
+    "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "projects/speech-playground.md",
+   "status": "verified",
+   "reviewedHash": "fc80c7c591be2ff35668d7f612bc3a64683a5024df585a800965388932ea9545",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "共享作品集数据更新后复核本页加载与内容。",
+   "validation": [
+    "2026-12-05 作品集页面脚本通过。",
+    "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "projects/speech-sdk.md",
+   "status": "verified",
+   "reviewedHash": "fbf9152d862231a560032119868e7ed99992e4547e52d59db87053eff0ef52bd",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "共享作品集数据更新后复核本页加载与内容。",
+   "validation": [
+    "2026-12-05 作品集页面脚本通过。",
+    "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "projects/sub2api-platform.md",
+   "status": "verified",
+   "reviewedHash": "fbf888468f685b7b1ff96bc8ce5a2caf00f994f789d724b8796c99a4ac99d74f",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "共享作品集数据更新后复核本页加载与内容。",
+   "validation": [
+    "2026-12-05 作品集页面脚本通过。",
+    "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "projects/voice-platform.md",
+   "status": "verified",
+   "reviewedHash": "8528eca283438b4d80fd81d10165bd1daa4db161df48d437dea00cd1f2b87c50",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "共享作品集数据更新后复核本页加载与内容。",
+   "validation": [
+    "2026-12-05 作品集页面脚本通过。",
+    "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "projects/vpn-console.md",
+   "status": "verified",
+   "reviewedHash": "ed85b5e1f71dec732926405fc96290a52f30790be3bf8d9b997884802263acf2",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "共享作品集数据更新后复核本页加载与内容。",
+   "validation": [
+    "2026-12-05 作品集页面脚本通过。",
+    "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  },
+  {
+   "file": "projects/kjg-approval.md",
+   "status": "verified",
+   "reviewedHash": "d9117ae6b55b017325772f84be1a1a24bc116077feda6dc1e6fb40e0c27abeff",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "补登记此前未审的案例页；迁移与端到端数量按测试报告改为 6 个阶段。",
+   "validation": [
+    "2026-12-05 对照原仓库测试报告核对端到端阶段与迁移脚本数量。",
+    "本页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+   ]
+  }
+ ]
+}

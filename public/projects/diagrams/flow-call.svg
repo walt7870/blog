@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="flow-call-title flow-call-desc" data-layout="editorial">
+<title id="flow-call-title">读取直接执行，高风险由本人确认</title>
+<desc id="flow-call-desc">控制台、MCP 与飞书共用同一份平台操作声明</desc>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;letter-spacing:0;fill:#203c31}.title{font-size:28px;font-weight:600}.subtitle{font-size:14px;fill:#53685f}.zone-title{font-size:14px;font-weight:600}.node-title{font-size:18px;font-weight:600}.node-detail{font-size:14px;fill:#53685f}.tag{font-size:11px;fill:#357457}.arrow-label{font-size:13px;fill:#4b718c}.note{font-size:13px;fill:#53685f}</style>
+<defs>
+<marker id="arrow-blue" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 8 4 L 0 8 Z" fill="#4b718c">
+</path>
+</marker>
+<marker id="arrow-muted" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 8 4 L 0 8 Z" fill="#6c8379">
+</path>
+</marker>
+</defs>
+<rect width="1280" height="720" fill="#fff">
+</rect>
+<text x="48" y="48" class="title">读取直接执行，高风险由本人确认</text>
+<text x="48" y="76" class="subtitle">控制台、MCP 与飞书共用同一份平台操作声明</text>
+<g class="edge" data-from="ask" data-to="check">
+<path data-points="[[288,216],[360,216]]" d="M 288 216 L 360 216" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="check" data-to="read">
+<path data-points="[[600,216],[672,216]]" d="M 600 216 L 672 216" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="read" data-to="system">
+<path data-points="[[912,216],[984,216]]" d="M 912 216 L 984 216" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="check" data-to="dry">
+<path data-points="[[480,272],[480,448]]" d="M 480 272 L 480 448" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="dry" data-to="pending">
+<path data-points="[[600,504],[672,504]]" d="M 600 504 L 672 504" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="pending" data-to="exec">
+<path data-points="[[912,504],[984,504]]" d="M 912 504 L 984 504" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="exec" data-to="system">
+<path data-points="[[1104,448],[1104,272]]" d="M 1104 448 L 1104 272" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge-label" data-edge="0">
+<rect x="303" y="181" width="42" height="22" fill="#fff">
+</rect>
+<text x="324" y="196" text-anchor="middle" class="arrow-label">请求</text>
+</g>
+<g class="edge-label" data-edge="1">
+<rect x="615" y="181" width="42" height="22" fill="#fff">
+</rect>
+<text x="636" y="196" text-anchor="middle" class="arrow-label">只读</text>
+</g>
+<g class="edge-label" data-edge="2">
+<rect x="927" y="181" width="42" height="22" fill="#fff">
+</rect>
+<text x="948" y="196" text-anchor="middle" class="arrow-label">调用</text>
+</g>
+<g class="edge-label" data-edge="3">
+<rect x="506.5" y="345" width="179" height="22" fill="#fff">
+</rect>
+<text x="596" y="360" text-anchor="middle" class="arrow-label">改权限 · 外发 · 删除 · 批量</text>
+</g>
+<g class="edge-label" data-edge="4">
+<rect x="615" y="469" width="42" height="22" fill="#fff">
+</rect>
+<text x="636" y="484" text-anchor="middle" class="arrow-label">起草</text>
+</g>
+<g class="edge-label" data-edge="5">
+<rect x="927" y="469" width="42" height="22" fill="#fff">
+</rect>
+<text x="948" y="484" text-anchor="middle" class="arrow-label">确认</text>
+</g>
+<g class="edge-label" data-edge="6">
+<rect x="1129" y="345" width="42" height="22" fill="#fff">
+</rect>
+<text x="1150" y="360" text-anchor="middle" class="arrow-label">执行</text>
+</g>
+<g class="node" data-id="ask">
+<title>提出请求</title>
+<rect class="node-box" x="48" y="160" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="64" y="182" class="tag">入口</text>
+<text x="64" y="210" class="node-title">提出请求</text>
+<text x="64" y="235" class="node-detail">AI 工具或飞书对话</text>
+<text x="64" y="256" class="node-detail">解析为平台操作</text>
+</g>
+<g class="node" data-id="check">
+<title>权限与风险判定</title>
+<rect class="node-box" x="360" y="160" width="240" height="112" rx="6" fill="#eef6f1" stroke="#357457" stroke-width="1.6">
+</rect>
+<text x="376" y="182" class="tag">校验</text>
+<text x="376" y="210" class="node-title">权限与风险判定</text>
+<text x="376" y="235" class="node-detail">当前权限 ∩ 授权范围</text>
+<text x="376" y="256" class="node-detail">按风险分级</text>
+</g>
+<g class="node" data-id="read">
+<title>只读执行</title>
+<rect class="node-box" x="672" y="160" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="688" y="182" class="tag">低风险</text>
+<text x="688" y="210" class="node-title">只读执行</text>
+<text x="688" y="235" class="node-detail">直接返回结果</text>
+<text x="688" y="256" class="node-detail">写调用记录</text>
+</g>
+<g class="node" data-id="dry">
+<title>试运行</title>
+<rect class="node-box" x="360" y="448" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="376" y="470" class="tag">高风险</text>
+<text x="376" y="498" class="node-title">试运行</text>
+<text x="376" y="523" class="node-detail">计算变更明细</text>
+<text x="376" y="544" class="node-detail">尚不产生副作用</text>
+</g>
+<g class="node" data-id="pending">
+<title>待我确认</title>
+<rect class="node-box" x="672" y="448" width="240" height="112" rx="6" fill="#eef6f1" stroke="#357457" stroke-width="1.6">
+</rect>
+<text x="688" y="470" class="tag">本人</text>
+<text x="688" y="498" class="node-title">待我确认</text>
+<text x="688" y="523" class="node-detail">控制台或飞书卡片</text>
+<text x="688" y="544" class="node-detail">默认 10 分钟有效</text>
+</g>
+<g class="node" data-id="exec">
+<title>重新校验后执行</title>
+<rect class="node-box" x="984" y="448" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="1000" y="470" class="tag">执行</text>
+<text x="1000" y="498" class="node-title">重新校验后执行</text>
+<text x="1000" y="523" class="node-detail">权限变化则拒绝</text>
+<text x="1000" y="544" class="node-detail">写操作审计</text>
+</g>
+<g class="node" data-id="system">
+<title>子系统</title>
+<rect class="node-box" x="984" y="160" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="1000" y="182" class="tag">业务系统</text>
+<text x="1000" y="210" class="node-title">子系统</text>
+<text x="1000" y="235" class="node-detail">校验调用人断言</text>
+<text x="1000" y="256" class="node-detail">返回结果或错误</text>
+</g>
+<line x1="48" x2="1232" y1="652" y2="652" stroke="#dce5df">
+</line>
+<text x="48" y="676" class="note">凭据类操作不下发给 AI。</text>
+<text x="48" y="700" class="note">读取过外部内容后的写操作，没有确认卡片时先原样列出，回复同意才执行一次。</text>
+</svg>
