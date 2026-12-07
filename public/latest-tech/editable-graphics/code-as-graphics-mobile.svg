@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 690" role="img" aria-labelledby="title desc">
+  <title id="title">两条让模型输出可编辑图形的路线</title>
+  <desc id="desc">从需求出发：智能体写 Forma-Pipe 脚本，引擎执行检查，得到 3D 零件。从图片出发：Unlimited SVG 读图写 SVG，浏览器渲染得到矢量图。</desc>
+  <rect width="400" height="690" fill="#f5f9f8"/>
+  <g fill="none" stroke="#64818a" stroke-width="2">
+    <path d="M200 106v18M200 180v18M200 254v18"/>
+    <path d="M195 117l5 7 5-7M195 191l5 7 5-7M195 265l5 7 5-7"/>
+    <path d="M200 432v18M200 506v18M200 580v18"/>
+    <path d="M195 443l5 7 5-7M195 517l5 7 5-7M195 591l5 7 5-7"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#263d45" text-anchor="middle">
+    <text x="200" y="34" font-size="16" fill="#536c73">从需求出发（01 篇）</text>
+    <rect x="60" y="50" width="280" height="56" rx="4" fill="#e1ecef"/>
+    <text x="200" y="74" font-size="17" font-weight="600">文字需求</text>
+    <text x="200" y="96" font-size="13">“带五个孔的法兰”</text>
+    <rect x="60" y="124" width="280" height="56" rx="4" fill="#fff0d7"/>
+    <text x="200" y="148" font-size="17" font-weight="600">模型写代码</text>
+    <text x="200" y="170" font-size="13">智能体写 Forma-Pipe 脚本</text>
+    <rect x="60" y="198" width="280" height="56" rx="4" fill="#e8f1e7"/>
+    <text x="200" y="222" font-size="17" font-weight="600">程序执行并检查</text>
+    <text x="200" y="244" font-size="13">建模、水密检查、出预览</text>
+    <rect x="60" y="272" width="280" height="56" rx="4" fill="#dcebe6"/>
+    <text x="200" y="296" font-size="17" font-weight="600">3D 零件</text>
+    <text x="200" y="318" font-size="13">GLB、3MF、STEP</text>
+    <text x="200" y="360" font-size="16" fill="#536c73">从图片出发（02 篇）</text>
+    <rect x="60" y="376" width="280" height="56" rx="4" fill="#e1ecef"/>
+    <text x="200" y="400" font-size="17" font-weight="600">一张位图</text>
+    <text x="200" y="422" font-size="13">插画、图表、照片</text>
+    <rect x="60" y="450" width="280" height="56" rx="4" fill="#fff0d7"/>
+    <text x="200" y="474" font-size="17" font-weight="600">模型写代码</text>
+    <text x="200" y="496" font-size="13">读图后逐个写出 SVG 元素</text>
+    <rect x="60" y="524" width="280" height="56" rx="4" fill="#e8f1e7"/>
+    <text x="200" y="548" font-size="17" font-weight="600">程序执行并检查</text>
+    <text x="200" y="570" font-size="13">浏览器渲染、与原图对比</text>
+    <rect x="60" y="598" width="280" height="56" rx="4" fill="#dcebe6"/>
+    <text x="200" y="622" font-size="17" font-weight="600">矢量图</text>
+    <text x="200" y="644" font-size="13">可改颜色、移动元素</text>
+    <text x="200" y="676" font-size="13" fill="#536c73">两条路线都由程序执行模型写出的代码</text>
+  </g>
+</svg>

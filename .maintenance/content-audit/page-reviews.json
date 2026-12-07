@@ -10599,6 +10599,45 @@
       "contentReviewedHash": "cca7f3bf1392c63871ebf96519f30893ffc6f173322d31b2dae32d4f0408688d"
     },
     {
+      "file": "docs/latest-tech/editable-graphics/01-forma.md",
+      "batch": "B082",
+      "status": "verified",
+      "reviewedHash": "d0873939e6611a138dffb333cd17cfacb7d727370dcf0b80786ea912222731a7",
+      "pageType": "经验",
+      "findings": [],
+      "decision": "新增 Forma 实测篇：法兰贯穿案例、事务回滚、导出互通、400 孔失败反例与验收方法；数字与 research/editable-graphics.md 逐项核对，Blender 对比区分布尔与整体耗时。",
+      "validation": [
+        "2026-12-07 全文阅读并对照实测记录核对数字；npm run docs:build 通过（含 Pagefind）。",
+        "check-pages.mjs 在 1440/390、浅/深下无横向溢出、坏图和页面错误；check-editable-graphics.mjs 验证跳转、响应图源与中文搜索。"
+      ]
+    },
+    {
+      "file": "docs/latest-tech/editable-graphics/02-unlimited-svg.md",
+      "batch": "B082",
+      "status": "verified",
+      "reviewedHash": "34d5a121e6040a696ac7a740fffd41eac3cb7ee20b80584595ef14d3fa735bc3",
+      "pageType": "经验",
+      "findings": [],
+      "decision": "新增 Unlimited SVG 实测篇：三张自绘测试图对比 VTracer，记录遮挡补全成功与失败、文字识别、坐标偏差、齿轮未完成和 Mac 未跑通；结构说法限定为公开配置。",
+      "validation": [
+        "2026-12-07 全文阅读并对照实测记录核对数字；npm run docs:build 通过（含 Pagefind）。",
+        "check-pages.mjs 在 1440/390、浅/深下无横向溢出、坏图和页面错误；check-editable-graphics.mjs 验证跳转、响应图源与中文搜索。"
+      ]
+    },
+    {
+      "file": "docs/latest-tech/editable-graphics/index.md",
+      "batch": "B082",
+      "status": "verified",
+      "reviewedHash": "0084fbe7a756ab8057c2bc1a3eb28753658892a5152fad91a91587fd035dcfd0",
+      "pageType": "专题导读",
+      "findings": [],
+      "decision": "新增系列导读：两条路线示意图（横向与手机版），比较传统做法，阅读路径链到两篇和既有模型结构页。",
+      "validation": [
+        "2026-12-07 全文阅读并对照实测记录核对数字；npm run docs:build 通过（含 Pagefind）。",
+        "check-pages.mjs 在 1440/390、浅/深下无横向溢出、坏图和页面错误；check-editable-graphics.mjs 验证跳转、响应图源与中文搜索。"
+      ]
+    },
+    {
       "file": "docs/latest-tech/harness2.md",
       "batch": "B082",
       "status": "verified",
@@ -10619,13 +10658,13 @@
       "file": "docs/latest-tech/index.md",
       "batch": "B082",
       "status": "verified",
-      "reviewedHash": "575e75bec29ea138693d22088f30bab036271c7ad160e54cc4d044309f3bede1",
+      "reviewedHash": "f2c12766ccbd25e39593f85924ff5ab89b3366db36379404c1d6984ba25bc5ee",
       "pageType": "栏目导读",
       "findings": [],
-      "decision": "首次审查：短栏目导读，职责清楚，两篇文章的核对日期均在目标页中可见，无需配图。DeepInfer 链接经旧址 deepinfer.md 跳转到现页面，可达；改为直链属可选优化。",
+      "decision": "补充新系列入口一段，原有两篇段落改为明确指称 Harness² 和 DeepInfer。",
       "validation": [
-        "npm run docs:build（Node 24）成功；构建时工作区含其他会话未提交的微信专题改动，与本页无关。vitepress preview 4851 上以 script/check-pages.mjs 检查本页 1440/390、浅色/深色，无横向溢出、失效图片、页面错误或 4xx/5xx（本批 28 个路径共 112 次加载全部通过，截图只抽看一部分）。",
-        "浏览器点击 DeepInfer 链接实际到达 docs/ai/deepseek/10-deepinfer.html；抽看 1440 深色截图；中文搜索索引能命中本页。"
+        "2026-12-07 全文阅读并对照实测记录核对数字；npm run docs:build 通过（含 Pagefind）。",
+        "check-pages.mjs 在 1440/390、浅/深下无横向溢出、坏图和页面错误；check-editable-graphics.mjs 验证跳转、响应图源与中文搜索。"
       ],
       "dependencyFiles": []
     },

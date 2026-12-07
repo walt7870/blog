@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 690" role="img" aria-labelledby="title desc">
+  <title id="title">传统描边与模型重绘的处理过程</title>
+  <desc id="desc">传统描边按颜色分区后沿边界拟合曲线；Unlimited SVG 由视觉编码器压缩图片，语言模型逐个 token 写出 SVG。</desc>
+  <rect width="400" height="690" fill="#f5f9f8"/>
+  <g fill="none" stroke="#64818a" stroke-width="2">
+    <path d="M200 106v18M200 180v18M200 254v18"/>
+    <path d="M195 117l5 7 5-7M195 191l5 7 5-7M195 265l5 7 5-7"/>
+    <path d="M200 432v18M200 506v18M200 580v18"/>
+    <path d="M195 443l5 7 5-7M195 517l5 7 5-7M195 591l5 7 5-7"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#263d45" text-anchor="middle">
+    <text x="200" y="34" font-size="16" fill="#536c73">传统描边（VTracer、Potrace）</text>
+    <rect x="60" y="50" width="280" height="56" rx="4" fill="#e1ecef"/>
+    <text x="200" y="74" font-size="17" font-weight="600">位图</text>
+    <text x="200" y="96" font-size="13">像素网格</text>
+    <rect x="60" y="124" width="280" height="56" rx="4" fill="#fff0d7"/>
+    <text x="200" y="148" font-size="17" font-weight="600">按颜色分区</text>
+    <text x="200" y="170" font-size="13">相近颜色的像素归成一块</text>
+    <rect x="60" y="198" width="280" height="56" rx="4" fill="#e8f1e7"/>
+    <text x="200" y="222" font-size="17" font-weight="600">沿边界拟合曲线</text>
+    <text x="200" y="244" font-size="13">每块区域的轮廓变成路径</text>
+    <rect x="60" y="272" width="280" height="56" rx="4" fill="#dcebe6"/>
+    <text x="200" y="296" font-size="17" font-weight="600">平铺的路径</text>
+    <text x="200" y="318" font-size="13">文字也成了轮廓</text>
+    <text x="200" y="360" font-size="16" fill="#536c73">模型重绘（Unlimited SVG）</text>
+    <rect x="60" y="376" width="280" height="56" rx="4" fill="#e1ecef"/>
+    <text x="200" y="400" font-size="17" font-weight="600">位图</text>
+    <text x="200" y="422" font-size="13">补成 2048 见方</text>
+    <rect x="60" y="450" width="280" height="56" rx="4" fill="#fff0d7"/>
+    <text x="200" y="474" font-size="17" font-weight="600">视觉编码器</text>
+    <text x="200" y="496" font-size="13">压成 1024 个视觉 token</text>
+    <rect x="60" y="524" width="280" height="56" rx="4" fill="#e8f1e7"/>
+    <text x="200" y="548" font-size="17" font-weight="600">语言模型逐字写</text>
+    <text x="200" y="570" font-size="13">每个 token 激活约 0.5B 参数</text>
+    <rect x="60" y="598" width="280" height="56" rx="4" fill="#dcebe6"/>
+    <text x="200" y="622" font-size="17" font-weight="600">SVG 代码</text>
+    <text x="200" y="644" font-size="13">先写在下，后写在上</text>
+    <text x="200" y="676" font-size="13" fill="#536c73">重绘要先判断对象和前后关系</text>
+  </g>
+</svg>

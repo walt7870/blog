@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <g id="background">
+    <path fill="#AED9EB" d="M0 0H1024V1024H0Z"/>
+  </g>
+  <g id="sun">
+    <path fill="#FBCD2C" d="M864 261A120 120 0 1 1 619 261 120 120 0 1 1 864 261Z"/>
+  </g>
+  <g id="landscape">
+    <path fill="#5D7B98" d="M451 700 700 243 1024 700Z"/>
+    <path fill="#70A84B" d="M0 700H1024V1024H0Z"/>
+  </g>
+  <g id="house">
+    <path fill="#E5D5B5" d="M150 512H451V777H150Z"/>
+  </g>
+  <g id="house-roof">
+    <path fill="#B43E30" d="M120 512 300 380 480 512Z"/>
+  </g>
+  <g id="windows">
+    <path fill="#8CC9E2" d="M180 560H241V640H180ZM360 560H421V640H360Z"/>
+  </g>
+  <g id="door">
+    <path fill="#70492B" d="M256 640H341V777H256Z"/>
+  </g>
+  <g id="tree-trunk">
+    <path fill="#70492B" d="M560 680H592V821H560Z"/>
+  </g>
+  <g id="tree-crown">
+    <path fill="#328039" d="M671 596A98 98 0 1 1 475 596 98 98 0 1 1 671 596Z"/>
+  </g>
+</svg>

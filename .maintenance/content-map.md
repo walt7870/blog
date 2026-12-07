@@ -75,6 +75,7 @@
 | 项目经验：AI 代人操作的权限设计 | design/architecture/agent-permissions | 静图 | 重新授权、代码仓库真实账号、对话防护的线上验证有结果后更新 |
 | Java 在线诊断（Arthas） | devlanguage/java/jvm/arthas | 静图（macOS 实跑） | Linux、容器与 redefine 待实测 |
 | 容器工具 | container | 已有基础内容 | 按需补 |
+| 模型生成可编辑图形（Forma、Unlimited SVG） | latest-tech/editable-graphics | 静图 + 实测对比图 | 齿轮渲染图待额度恢复后续写；Mac 本地推理未跑通；Forma 配套引擎未测 |
 
 ## 当前待办
 

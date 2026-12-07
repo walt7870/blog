@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
   "summary": {
-    "pages": 839,
-    "bytes": 6125917,
+    "pages": 842,
+    "bytes": 6153986,
     "batches": 98,
-    "scanned": 839,
-    "reviewed": 839,
+    "scanned": 842,
+    "reviewed": 842,
     "pending": 0,
     "changesRequired": 0,
     "stale": [],
@@ -15,7 +15,7 @@
     "themeReviewed": true,
     "releaseReady": true
   },
-  "sharedHash": "bbddeae4e046888b63c31d594ff9673c60bd8ae6d819c548b6e75d53dd893f3e",
+  "sharedHash": "39146c1cee517e7f53e3c0be69d332823b774542a6f2f4d45414338adb7b6a3e",
   "sharedInputs": [
     [
       ".vitepress/config.mts",
@@ -31,7 +31,7 @@
     ],
     [
       ".vitepress/sidebar.ts",
-      "42aecfbcc32800de44d93ca91c53c1726fe41576f161af7aca382644542ed935"
+      "4085bdb739d3446fbc7b958b7f6304b5243c8b681085a71496bd7503c7ec3a0b"
     ],
     [
       ".vitepress/theme/components/AccumulationLab.vue",
@@ -1703,10 +1703,13 @@
       "topic": "docs/latest-tech",
       "pages": [
         "docs/latest-tech/deepinfer.md",
+        "docs/latest-tech/editable-graphics/01-forma.md",
+        "docs/latest-tech/editable-graphics/02-unlimited-svg.md",
+        "docs/latest-tech/editable-graphics/index.md",
         "docs/latest-tech/harness2.md",
         "docs/latest-tech/index.md"
       ],
-      "bytes": 9321
+      "bytes": 37390
     },
     {
       "id": "B083",
@@ -15279,6 +15282,51 @@
       ]
     },
     {
+      "file": "docs/latest-tech/editable-graphics/01-forma.md",
+      "contentHash": "e471dd6a10744e7c42ca1de36f4b65128f0197c1cfd6c4bd9a3e85e1f3153ddf",
+      "reviewHash": "d0873939e6611a138dffb333cd17cfacb7d727370dcf0b80786ea912222731a7",
+      "dependencies": [],
+      "bytes": 10913,
+      "lines": 113,
+      "proseChars": 3674,
+      "headings": 7,
+      "codeLines": 10,
+      "visualCount": 4,
+      "htmlComponents": false,
+      "localReferences": 1,
+      "findings": []
+    },
+    {
+      "file": "docs/latest-tech/editable-graphics/02-unlimited-svg.md",
+      "contentHash": "5ef6fd35609ab009d63f55a03fe075ca9b36d23408edc4e17322cc9cfba5d0d8",
+      "reviewHash": "34d5a121e6040a696ac7a740fffd41eac3cb7ee20b80584595ef14d3fa735bc3",
+      "dependencies": [],
+      "bytes": 12695,
+      "lines": 125,
+      "proseChars": 4362,
+      "headings": 8,
+      "codeLines": 14,
+      "visualCount": 4,
+      "htmlComponents": false,
+      "localReferences": 4,
+      "findings": []
+    },
+    {
+      "file": "docs/latest-tech/editable-graphics/index.md",
+      "contentHash": "0c53cdc6cb2e45080365295d0ff7668bed003a89044a2c370a1fb630dba5170a",
+      "reviewHash": "0084fbe7a756ab8057c2bc1a3eb28753658892a5152fad91a91587fd035dcfd0",
+      "dependencies": [],
+      "bytes": 4094,
+      "lines": 37,
+      "proseChars": 1251,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 5,
+      "findings": []
+    },
+    {
       "file": "docs/latest-tech/harness2.md",
       "contentHash": "64451e4407994e8b8bc1fcad94fdcb9f1620e74fa873ce21661556505b9fd6ff",
       "reviewHash": "ee6843cfa39b430c16b891591c6810ca07bbb6c998037c56388e2f9609c5f585",
@@ -15298,17 +15346,17 @@
     },
     {
       "file": "docs/latest-tech/index.md",
-      "contentHash": "457f7b1bad6d2e6903644762c5a60a8bca00a8a5bf50faeed3640db86e8bbf3c",
-      "reviewHash": "575e75bec29ea138693d22088f30bab036271c7ad160e54cc4d044309f3bede1",
+      "contentHash": "e0a4f80ed4c0a24bedf648d1128891070feffb9cdc2cdfbbea6ca228e92ae67b",
+      "reviewHash": "f2c12766ccbd25e39593f85924ff5ab89b3366db36379404c1d6984ba25bc5ee",
       "dependencies": [],
-      "bytes": 1546,
-      "lines": 14,
-      "proseChars": 496,
+      "bytes": 1913,
+      "lines": 16,
+      "proseChars": 646,
       "headings": 2,
       "codeLines": 0,
       "visualCount": 0,
       "htmlComponents": false,
-      "localReferences": 4,
+      "localReferences": 5,
       "findings": [
         {
           "kind": "visual-review",

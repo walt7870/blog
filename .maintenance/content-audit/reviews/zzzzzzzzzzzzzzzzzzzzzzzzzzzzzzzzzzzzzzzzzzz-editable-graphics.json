@@ -1,0 +1,52 @@
+{
+ "pages": [
+  {
+   "file": "docs/latest-tech/editable-graphics/index.md",
+   "status": "verified",
+   "reviewedHash": "0084fbe7a756ab8057c2bc1a3eb28753658892a5152fad91a91587fd035dcfd0",
+   "pageType": "专题导读",
+   "findings": [],
+   "decision": "新增系列导读：两条路线示意图（横向与手机版），比较传统做法，阅读路径链到两篇和既有模型结构页。",
+   "validation": [
+    "2026-12-07 全文阅读并对照实测记录核对数字；npm run docs:build 通过（含 Pagefind）。",
+    "check-pages.mjs 在 1440/390、浅/深下无横向溢出、坏图和页面错误；check-editable-graphics.mjs 验证跳转、响应图源与中文搜索。"
+   ]
+  },
+  {
+   "file": "docs/latest-tech/editable-graphics/01-forma.md",
+   "status": "verified",
+   "reviewedHash": "d0873939e6611a138dffb333cd17cfacb7d727370dcf0b80786ea912222731a7",
+   "pageType": "经验",
+   "findings": [],
+   "decision": "新增 Forma 实测篇：法兰贯穿案例、事务回滚、导出互通、400 孔失败反例与验收方法；数字与 research/editable-graphics.md 逐项核对，Blender 对比区分布尔与整体耗时。",
+   "validation": [
+    "2026-12-07 全文阅读并对照实测记录核对数字；npm run docs:build 通过（含 Pagefind）。",
+    "check-pages.mjs 在 1440/390、浅/深下无横向溢出、坏图和页面错误；check-editable-graphics.mjs 验证跳转、响应图源与中文搜索。"
+   ]
+  },
+  {
+   "file": "docs/latest-tech/editable-graphics/02-unlimited-svg.md",
+   "status": "verified",
+   "reviewedHash": "34d5a121e6040a696ac7a740fffd41eac3cb7ee20b80584595ef14d3fa735bc3",
+   "pageType": "经验",
+   "findings": [],
+   "decision": "新增 Unlimited SVG 实测篇：三张自绘测试图对比 VTracer，记录遮挡补全成功与失败、文字识别、坐标偏差、齿轮未完成和 Mac 未跑通；结构说法限定为公开配置。",
+   "validation": [
+    "2026-12-07 全文阅读并对照实测记录核对数字；npm run docs:build 通过（含 Pagefind）。",
+    "check-pages.mjs 在 1440/390、浅/深下无横向溢出、坏图和页面错误；check-editable-graphics.mjs 验证跳转、响应图源与中文搜索。"
+   ]
+  },
+  {
+   "file": "docs/latest-tech/index.md",
+   "status": "verified",
+   "reviewedHash": "f2c12766ccbd25e39593f85924ff5ab89b3366db36379404c1d6984ba25bc5ee",
+   "pageType": "栏目导读",
+   "findings": [],
+   "decision": "补充新系列入口一段，原有两篇段落改为明确指称 Harness² 和 DeepInfer。",
+   "validation": [
+    "2026-12-07 全文阅读并对照实测记录核对数字；npm run docs:build 通过（含 Pagefind）。",
+    "check-pages.mjs 在 1440/390、浅/深下无横向溢出、坏图和页面错误；check-editable-graphics.mjs 验证跳转、响应图源与中文搜索。"
+   ]
+  }
+ ]
+}

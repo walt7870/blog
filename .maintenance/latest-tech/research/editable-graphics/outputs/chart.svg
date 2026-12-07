@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <g id="background">
+    <path fill="#fff" d="M0 128H1024V896H0Z"/>
+  </g>
+  <g id="chart-bars">
+    <path fill="#4285f4" d="M180 443H300V780H180Z"/>
+    <path fill="#db4437" d="M380 312H500V780H380Z"/>
+    <path fill="#f4b400" d="M580 498H701V780H580Z"/>
+    <path fill="#0f9d58" d="M780 262H900V780H780Z"/>
+  </g>
+  <g id="chart-axes" fill="none" stroke="#000" stroke-width="3">
+    <path d="M121 245V779H961"/>
+  </g>
+  <g id="chart-title" fill="#000" font-family="Arial, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="41" font-weight="400">
+    <text x="312" y="201"><tspan font-family="Arial, sans-serif">2026</tspan> 季度营收（万元）</text>
+  </g>
+  <g id="value-labels" fill="#000" font-family="Arial, sans-serif" font-size="30" font-weight="400" text-anchor="middle">
+    <text x="240" y="447">320</text>
+    <text x="440" y="316">450</text>
+    <text x="640" y="487">280</text>
+    <text x="840" y="258">510</text>
+  </g>
+  <g id="category-labels" fill="#000" font-family="Arial, sans-serif" font-size="30" font-weight="400" text-anchor="middle">
+    <text x="240" y="829">Q1</text>
+    <text x="440" y="829">Q2</text>
+    <text x="640" y="829">Q3</text>
+    <text x="840" y="829">Q4</text>
+  </g>
+</svg>

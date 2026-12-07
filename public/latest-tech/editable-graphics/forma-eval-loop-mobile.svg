@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-labelledby="title desc">
+  <title id="title">Forma 一次 eval 的处理过程</title>
+  <desc id="desc">智能体提交脚本，引擎在副本上建模并检查；通过则提交并返回变化摘要，不通过则整次回滚并返回错误位置。</desc>
+  <rect width="400" height="600" fill="#f5f9f8"/>
+  <g fill="none" stroke="#64818a" stroke-width="2">
+    <path d="M200 100v28M200 198v28M200 296v24"/>
+    <path d="M195 121l5 7 5-7M195 219l5 7 5-7"/>
+    <path d="M200 320H110v22M200 320h90v22"/>
+    <path d="M105 335l5 7 5-7M285 335l5 7 5-7"/>
+    <path d="M110 422v36M290 422v36M110 458h180"/>
+    <path d="M200 458v40"/>
+    <path d="M195 491l5 7 5-7"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#263d45" text-anchor="middle">
+    <rect x="70" y="30" width="260" height="70" rx="4" fill="#e1ecef"/>
+    <text x="200" y="60" font-size="19" font-weight="600">智能体写脚本</text>
+    <text x="200" y="85" font-size="14">Forma-Pipe 代码</text>
+    <rect x="70" y="128" width="260" height="70" rx="4" fill="#fff0d7"/>
+    <text x="200" y="158" font-size="19" font-weight="600">在副本上建模</text>
+    <text x="200" y="183" font-size="14">基本体、布尔、倒角</text>
+    <rect x="70" y="226" width="260" height="70" rx="4" fill="#e8f1e7"/>
+    <text x="200" y="256" font-size="19" font-weight="600">严格检查</text>
+    <text x="200" y="281" font-size="14">水密 WT、非流形边 NM</text>
+    <rect x="24" y="342" width="172" height="80" rx="4" fill="#dcebe6"/>
+    <text x="110" y="372" font-size="17" font-weight="600">通过：提交</text>
+    <text x="110" y="397" font-size="13">返回体积、包围盒</text>
+    <rect x="204" y="342" width="172" height="80" rx="4" fill="#f6e1dc"/>
+    <text x="290" y="372" font-size="17" font-weight="600">不通过：回滚</text>
+    <text x="290" y="397" font-size="13">场景不变，报出错处</text>
+    <rect x="50" y="498" width="300" height="66" rx="4" fill="#e1ecef"/>
+    <text x="200" y="527" font-size="16" font-weight="600">回到智能体</text>
+    <text x="200" y="551" font-size="13">据摘要或错误决定下一次修改</text>
+  </g>
+</svg>

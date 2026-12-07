@@ -242,6 +242,14 @@ export const sidebar: DefaultTheme.Sidebar = {
         { text: 'DeepInfer：大模型推理执行', link: '/docs/ai/deepseek/10-deepinfer' },
       ],
     },
+    {
+      text: '让模型输出可编辑的图形', collapsed: false,
+      items: [
+        { text: '系列导读', link: '/docs/latest-tech/editable-graphics/' },
+        { text: '01. Forma：让智能体用代码搭 3D 零件', link: '/docs/latest-tech/editable-graphics/01-forma' },
+        { text: '02. Unlimited SVG：把图片重画成分层矢量图', link: '/docs/latest-tech/editable-graphics/02-unlimited-svg' },
+      ],
+    },
   ],
 
   '/docs/ai/': [
