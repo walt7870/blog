@@ -2,6 +2,23 @@
 import type { DefaultTheme } from 'vitepress';
 
 export const sidebar: DefaultTheme.Sidebar = {
+  '/docs/gpu/': [
+    {
+      text: '显卡与 AI 加速卡', collapsed: false, items: [
+        { text: '系列导读', link: '/docs/gpu/' },
+        { text: '01. 从显卡到 AI 加速卡', link: '/docs/gpu/01-foundations' },
+        { text: '02. NVIDIA 消费级与专业显卡', link: '/docs/gpu/02-nvidia-geforce' },
+        { text: '03. NVIDIA 数据中心 GPU', link: '/docs/gpu/03-nvidia-datacenter' },
+        { text: '04. AMD：Radeon 与 Instinct', link: '/docs/gpu/04-amd' },
+        { text: '05. Intel、Apple 与集成 GPU', link: '/docs/gpu/05-intel-apple' },
+        { text: '06. 华为昇腾：从芯片到超节点', link: '/docs/gpu/06-huawei' },
+        { text: '07. 摩尔线程：全功能 GPU', link: '/docs/gpu/07-mthreads' },
+        { text: '08. 国内其他 GPU 与 AI 加速器', link: '/docs/gpu/08-china-accelerators' },
+        { text: '09. 云端专用芯片与端侧 NPU', link: '/docs/gpu/09-specialized' },
+        { text: '10. 综合对比与选型', link: '/docs/gpu/10-comparison' },
+      ],
+    },
+  ],
   '/docs/ai/deepseek/': [
     { text: 'DeepSeek 技术解析', collapsed: false, items: [
       { text: '系列导读', link: '/docs/ai/deepseek/' },

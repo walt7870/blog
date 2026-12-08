@@ -1,0 +1,136 @@
+{
+  "pages": [
+    {
+      "file": "docs/gpu/01-foundations.md",
+      "status": "verified",
+      "reviewedHash": "498631a50ade6174a6e5d7244ed2554a436faf9bcb52f172355bfd75617520c2",
+      "pageType": "机制",
+      "findings": [],
+      "decision": "GPU/NPU 主机链路示意、核心、GDDR/HBM，16 Gbit/s × 256 ÷ 8 = 512 GB/s、8B 权重和访存估算复算。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/gpu/02-nvidia-geforce.md",
+      "status": "verified",
+      "reviewedHash": "f76677a7f051862c8bacdf7a4fddbf7043be39c186cacddbd6f3c9ba2c392161",
+      "pageType": "产品科普",
+      "findings": [],
+      "decision": "梳理 GeForce、Quadro 与工作站 GPU 代际及典型型号；型号表表达规格，比较表承担分类功能。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/gpu/03-nvidia-datacenter.md",
+      "status": "verified",
+      "reviewedHash": "f4b7d613cafb7f31ea0b88415b9545b3ce5cc0103ed5a98567563b0a4dfdfef4",
+      "pageType": "产品科普",
+      "findings": [],
+      "decision": "按 Tesla、Ampere、Ada、Hopper、Blackwell、Rubin 代际和单卡、整机、机柜层级讲解，附系统形态图。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/gpu/04-amd.md",
+      "status": "verified",
+      "reviewedHash": "25498fb894a9eef503f01c8b2575521d4ee67d8ab6497a0257c83e29fb594232",
+      "pageType": "产品科普",
+      "findings": [],
+      "decision": "核对 Radeon、Instinct MI300/MI350/MI400 产品系列和公开内存规格，产品映射用表格呈现。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/gpu/05-intel-apple.md",
+      "status": "verified",
+      "reviewedHash": "871f0c5ce2ebe59c4246bde6efb6a8345fa5ec31a0a3df6421fec5a90893f2e9",
+      "pageType": "产品科普",
+      "findings": [],
+      "decision": "区分 Arc、Gaudi 和 Apple 统一内存；Intel 官网 403 的限制记入资料记录，型号表为公开代表。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/gpu/06-huawei.md",
+      "status": "verified",
+      "reviewedHash": "42d59af81fe1e65a10013a15e25e2d1a809ea8c0d7d9853afe0569463cdc3079",
+      "pageType": "产品科普",
+      "findings": [],
+      "decision": "核对昇腾官网 Atlas 350、650E、950 SuperPoD、200I A2 规格及 CANN 适配链路图。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/gpu/07-mthreads.md",
+      "status": "verified",
+      "reviewedHash": "1308368cc544bb46caca0ffc69ca8a1c524b6be480400bfd18e6b3a5c47590e3",
+      "pageType": "产品科普",
+      "findings": [],
+      "decision": "核对 S80、S3000、S4000、S5000 及官方产品中心，产品表按常见形态组织。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/gpu/08-china-accelerators.md",
+      "status": "verified",
+      "reviewedHash": "c57b915696a9a33e7e2560664fda92bf99d4591aee2527a47947c0811ee982ca",
+      "pageType": "产品科普",
+      "findings": [],
+      "decision": "核对国产厂商公开产品目录及沐曦、寒武纪、昆仑芯规格，区分单芯片、双芯板卡、模组。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/gpu/09-specialized.md",
+      "status": "verified",
+      "reviewedHash": "e3449f4b4a192b8515dbd1fd5237ba8d496370df0295590ae799fa2e688f9a76",
+      "pageType": "产品科普",
+      "findings": [],
+      "decision": "按 TPU、Trainium 等云服务和终端处理器产品类别比较，表格说明获取方式与软件。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/gpu/10-comparison.md",
+      "status": "verified",
+      "reviewedHash": "aefb0f11d4a2e5053ab8c8fd7cf7ad4ec4cd5ec3a0bd3d1b80792efba94e9f0b",
+      "pageType": "对比选型",
+      "findings": [],
+      "decision": "按用途、显存、带宽、软件和实测指标比较，附筛选流程，复算 8B 和 70B 权重容量。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/gpu/index.md",
+      "status": "verified",
+      "reviewedHash": "437f1149aca6c3aeed888883cfdc6e04b3410e45422902e9873e063472683744",
+      "pageType": "专题导读",
+      "findings": [],
+      "decision": "新增独立专题地图、范围与分篇阅读入口，区分公开型号与实际采购。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
   "summary": {
-    "pages": 842,
-    "bytes": 6153986,
-    "batches": 98,
-    "scanned": 842,
-    "reviewed": 842,
+    "pages": 853,
+    "bytes": 6200411,
+    "batches": 99,
+    "scanned": 853,
+    "reviewed": 853,
     "pending": 0,
     "changesRequired": 0,
     "stale": [],
@@ -15,7 +15,7 @@
     "themeReviewed": true,
     "releaseReady": true
   },
-  "sharedHash": "39146c1cee517e7f53e3c0be69d332823b774542a6f2f4d45414338adb7b6a3e",
+  "sharedHash": "f07c4c2f3da89025c3c52684476f9901f7a351deaa030a41b0fe06fc402655ad",
   "sharedInputs": [
     [
       ".vitepress/config.mts",
@@ -31,7 +31,7 @@
     ],
     [
       ".vitepress/sidebar.ts",
-      "4085bdb739d3446fbc7b958b7f6304b5243c8b681085a71496bd7503c7ec3a0b"
+      "8a55428fe1620cdcec6d3d4044ad6d8cac2deabacf3e6f3f8d590736e4a40640"
     ],
     [
       ".vitepress/theme/components/AccumulationLab.vue",
@@ -391,7 +391,7 @@
     ],
     [
       ".vitepress/topics.ts",
-      "2d655c035f970a30eeccfb739d8532e0ddf0efd0b06f534f0021aad6acc9fd45"
+      "8ae24d2bcf06cfc9fb23acd1f25685e79882cf0ec391270347f9348efd1b7eb5"
     ]
   ],
   "batches": [
@@ -1700,6 +1700,24 @@
     },
     {
       "id": "B082",
+      "topic": "docs/gpu",
+      "pages": [
+        "docs/gpu/01-foundations.md",
+        "docs/gpu/02-nvidia-geforce.md",
+        "docs/gpu/03-nvidia-datacenter.md",
+        "docs/gpu/04-amd.md",
+        "docs/gpu/05-intel-apple.md",
+        "docs/gpu/06-huawei.md",
+        "docs/gpu/07-mthreads.md",
+        "docs/gpu/08-china-accelerators.md",
+        "docs/gpu/09-specialized.md",
+        "docs/gpu/10-comparison.md",
+        "docs/gpu/index.md"
+      ],
+      "bytes": 46425
+    },
+    {
+      "id": "B083",
       "topic": "docs/latest-tech",
       "pages": [
         "docs/latest-tech/deepinfer.md",
@@ -1712,7 +1730,7 @@
       "bytes": 37390
     },
     {
-      "id": "B083",
+      "id": "B084",
       "topic": "docs/linux",
       "pages": [
         "docs/linux/command/archive-compress.md",
@@ -1731,7 +1749,7 @@
       "bytes": 70764
     },
     {
-      "id": "B084",
+      "id": "B085",
       "topic": "docs/linux",
       "pages": [
         "docs/linux/command/permissions.md",
@@ -1750,7 +1768,7 @@
       "bytes": 88829
     },
     {
-      "id": "B085",
+      "id": "B086",
       "topic": "docs/linux",
       "pages": [
         "docs/linux/concurrency/05-pool-size-and-queueing.md",
@@ -1769,7 +1787,7 @@
       "bytes": 79857
     },
     {
-      "id": "B086",
+      "id": "B087",
       "topic": "docs/network-proxy",
       "pages": [
         "docs/network-proxy/certificate.md",
@@ -1788,7 +1806,7 @@
       "bytes": 98541
     },
     {
-      "id": "B087",
+      "id": "B088",
       "topic": "docs/network-proxy",
       "pages": [
         "docs/network-proxy/server-systemd.md",
@@ -1798,7 +1816,7 @@
       "bytes": 11479
     },
     {
-      "id": "B088",
+      "id": "B089",
       "topic": "docs/reading",
       "pages": [
         "docs/reading/2022-07-31/高效能人士的7个习惯.md",
@@ -1808,7 +1826,7 @@
       "bytes": 12474
     },
     {
-      "id": "B089",
+      "id": "B090",
       "topic": "docs/superpowers",
       "pages": [
         "docs/superpowers/plans/2026-07-26-togaf-marketing-flow-visuals.md",
@@ -1817,7 +1835,7 @@
       "bytes": 17324
     },
     {
-      "id": "B090",
+      "id": "B091",
       "topic": "docs/tools/editor",
       "pages": [
         "docs/tools/editor/andorid-studio/index.md"
@@ -1825,7 +1843,7 @@
       "bytes": 6275
     },
     {
-      "id": "B091",
+      "id": "B092",
       "topic": "docs/tools/git",
       "pages": [
         "docs/tools/git/advanced.md",
@@ -1842,7 +1860,7 @@
       "bytes": 98889
     },
     {
-      "id": "B092",
+      "id": "B093",
       "topic": "docs/tools/git",
       "pages": [
         "docs/tools/git/repository-strategies.md",
@@ -1853,7 +1871,7 @@
       "bytes": 26010
     },
     {
-      "id": "B093",
+      "id": "B094",
       "topic": "docs/tools/mq",
       "pages": [
         "docs/tools/mq/index.md",
@@ -1865,7 +1883,7 @@
       "bytes": 57859
     },
     {
-      "id": "B094",
+      "id": "B095",
       "topic": "docs/tools/sdkman",
       "pages": [
         "docs/tools/sdkman/index.md"
@@ -1873,7 +1891,7 @@
       "bytes": 4856
     },
     {
-      "id": "B095",
+      "id": "B096",
       "topic": "docs/tools/vfox",
       "pages": [
         "docs/tools/vfox/index.md"
@@ -1881,7 +1899,7 @@
       "bytes": 5211
     },
     {
-      "id": "B096",
+      "id": "B097",
       "topic": "docs/tools/vim",
       "pages": [
         "docs/tools/vim/index.md",
@@ -1892,7 +1910,7 @@
       "bytes": 38942
     },
     {
-      "id": "B097",
+      "id": "B098",
       "topic": "docs/wechat",
       "pages": [
         "docs/wechat/adjacent-capabilities.md",
@@ -1911,7 +1929,7 @@
       "bytes": 44520
     },
     {
-      "id": "B098",
+      "id": "B099",
       "topic": "docs/wechat",
       "pages": [
         "docs/wechat/open-platform-and-identity.md",
@@ -15253,6 +15271,217 @@
       "visualCount": 1,
       "htmlComponents": false,
       "localReferences": 2,
+      "findings": []
+    },
+    {
+      "file": "docs/gpu/01-foundations.md",
+      "contentHash": "84f92fd7217f791d5902482bc90ab99d323caaea8d4e841cd8f466c8f116f998",
+      "reviewHash": "498631a50ade6174a6e5d7244ed2554a436faf9bcb52f172355bfd75617520c2",
+      "dependencies": [
+        "public/gpu/device-path.svg"
+      ],
+      "bytes": 6172,
+      "lines": 70,
+      "proseChars": 2314,
+      "headings": 7,
+      "codeLines": 1,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 3,
+      "findings": []
+    },
+    {
+      "file": "docs/gpu/02-nvidia-geforce.md",
+      "contentHash": "89615d08f8140c828a2386b0c128c4d5b771484827cbdd745145d4afbe67df72",
+      "reviewHash": "f76677a7f051862c8bacdf7a4fddbf7043be39c186cacddbd6f3c9ba2c392161",
+      "dependencies": [],
+      "bytes": 4149,
+      "lines": 55,
+      "proseChars": 1889,
+      "headings": 5,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": false,
+      "localReferences": 1,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        }
+      ]
+    },
+    {
+      "file": "docs/gpu/03-nvidia-datacenter.md",
+      "contentHash": "91f8feb1fa97703750618c14864a471c384dc790f878aa93e41449ecae5789f9",
+      "reviewHash": "f4b7d613cafb7f31ea0b88415b9545b3ce5cc0103ed5a98567563b0a4dfdfef4",
+      "dependencies": [
+        "public/gpu/nvidia-system.svg"
+      ],
+      "bytes": 4817,
+      "lines": 56,
+      "proseChars": 2243,
+      "headings": 5,
+      "codeLines": 0,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 2,
+      "findings": []
+    },
+    {
+      "file": "docs/gpu/04-amd.md",
+      "contentHash": "6ef579b071771bdc31cdaec7a2b464e72e6ea225da6c54ba74382f70d49eb577",
+      "reviewHash": "25498fb894a9eef503f01c8b2575521d4ee67d8ab6497a0257c83e29fb594232",
+      "dependencies": [],
+      "bytes": 3795,
+      "lines": 44,
+      "proseChars": 1902,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": false,
+      "localReferences": 1,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        }
+      ]
+    },
+    {
+      "file": "docs/gpu/05-intel-apple.md",
+      "contentHash": "4115c81e40bf2f77dac8b97280c466fe62f40335d396f1f0c99b4969ec368669",
+      "reviewHash": "871f0c5ce2ebe59c4246bde6efb6a8345fa5ec31a0a3df6421fec5a90893f2e9",
+      "dependencies": [],
+      "bytes": 3111,
+      "lines": 33,
+      "proseChars": 1419,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": false,
+      "localReferences": 1,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        }
+      ]
+    },
+    {
+      "file": "docs/gpu/06-huawei.md",
+      "contentHash": "35db58305e8aeb9c37d64db35d919c85aed835178de087f1ad35470146a68c35",
+      "reviewHash": "42d59af81fe1e65a10013a15e25e2d1a809ea8c0d7d9853afe0569463cdc3079",
+      "dependencies": [
+        "public/gpu/ascend-stack.svg"
+      ],
+      "bytes": 4235,
+      "lines": 51,
+      "proseChars": 1715,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 2,
+      "findings": []
+    },
+    {
+      "file": "docs/gpu/07-mthreads.md",
+      "contentHash": "64e1564fc91c2ffe349e4ed2abca14cbaa2b81609a23ee1d0c85d5011510eb6a",
+      "reviewHash": "1308368cc544bb46caca0ffc69ca8a1c524b6be480400bfd18e6b3a5c47590e3",
+      "dependencies": [],
+      "bytes": 3013,
+      "lines": 34,
+      "proseChars": 1228,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": false,
+      "localReferences": 1,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        }
+      ]
+    },
+    {
+      "file": "docs/gpu/08-china-accelerators.md",
+      "contentHash": "b62d2c643315a299d7fd898d2b70479a2017c1216df320432f16f9bd2c4dbf87",
+      "reviewHash": "c57b915696a9a33e7e2560664fda92bf99d4591aee2527a47947c0811ee982ca",
+      "dependencies": [],
+      "bytes": 4237,
+      "lines": 49,
+      "proseChars": 1639,
+      "headings": 5,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": false,
+      "localReferences": 1,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        }
+      ]
+    },
+    {
+      "file": "docs/gpu/09-specialized.md",
+      "contentHash": "205ebfa15c904c3cefd84636b66fbf9effd736907768214cdab07c9b5ffb018d",
+      "reviewHash": "e3449f4b4a192b8515dbd1fd5237ba8d496370df0295590ae799fa2e688f9a76",
+      "dependencies": [],
+      "bytes": 3100,
+      "lines": 37,
+      "proseChars": 1275,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": false,
+      "localReferences": 1,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        }
+      ]
+    },
+    {
+      "file": "docs/gpu/10-comparison.md",
+      "contentHash": "65b2ee4c70121e4053fe16ea072991f5c73685d187f0eb1816fadba165686149",
+      "reviewHash": "aefb0f11d4a2e5053ab8c8fd7cf7ad4ec4cd5ec3a0bd3d1b80792efba94e9f0b",
+      "dependencies": [
+        "public/gpu/selection.svg"
+      ],
+      "bytes": 6418,
+      "lines": 81,
+      "proseChars": 2622,
+      "headings": 6,
+      "codeLines": 0,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 2,
+      "findings": []
+    },
+    {
+      "file": "docs/gpu/index.md",
+      "contentHash": "471fbcddb4b10c5cbdcf312a608dd90cce00b1c0bd90679ee1f6c6f910137102",
+      "reviewHash": "437f1149aca6c3aeed888883cfdc6e04b3410e45422902e9873e063472683744",
+      "dependencies": [
+        "public/gpu/market-map.svg"
+      ],
+      "bytes": 3378,
+      "lines": 34,
+      "proseChars": 1204,
+      "headings": 3,
+      "codeLines": 0,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 13,
       "findings": []
     },
     {

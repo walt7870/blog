@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" role="img" aria-labelledby="title desc">
+  <title id="title">从个人设备到数据中心的算力产品地图</title>
+  <desc id="desc">从共享内存集成 GPU 到独立显卡、专业工作站、服务器加速器以及机柜和云服务，逐步提高容量和通信规模。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="1000" height="400" rx="16" fill="#f8fafc"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#172d40">
+    <text x="30" y="37" font-size="22" font-weight="700">算力设备的形态与规模</text>
+    <path d="M88 80H912" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="30" y="67" font-size="15" fill="#475569">本地工作负载</text><text x="970" y="67" text-anchor="end" font-size="15" fill="#475569">多设备协作</text>
+    <g transform="translate(18 102)">
+      <rect width="180" height="235" rx="10" fill="#e1f0fa" stroke="#8fb5d0"/>
+      <rect x="32" y="21" width="116" height="76" rx="8" fill="#fff" stroke="#5a90b8"/>
+      <rect x="43" y="32" width="38" height="36" rx="3" fill="#6c9fc4"/><rect x="89" y="32" width="48" height="36" rx="3" fill="#0d7182"/>
+      <text x="62" y="54" text-anchor="middle" fill="white" font-size="11">CPU</text><text x="113" y="54" text-anchor="middle" fill="white" font-size="11">GPU</text>
+      <rect x="43" y="75" width="94" height="13" rx="3" fill="#b8ceda"/>
+      <text x="90" y="126" font-size="18" font-weight="700" text-anchor="middle">集成 GPU</text><text x="90" y="150" font-size="14" text-anchor="middle">共享系统内存</text>
+      <text x="90" y="184" font-size="16" text-anchor="middle">Intel / AMD 核显</text><text x="90" y="208" font-size="14" text-anchor="middle">Apple Silicon</text>
+    </g>
+    <g transform="translate(213 102)">
+      <rect width="180" height="235" rx="10" fill="#e7f6eb" stroke="#9bc7a7"/>
+      <rect x="31" y="29" width="118" height="60" rx="7" fill="#237653"/>
+      <circle cx="64" cy="59" r="17" fill="#d9f2e4"/><circle cx="116" cy="59" r="17" fill="#d9f2e4"/>
+      <path d="M45 88v8h46v-8m19 0v8h25v-8" stroke="#b78e2c" stroke-width="4" fill="none"/>
+      <text x="90" y="126" font-size="18" font-weight="700" text-anchor="middle">消费独显</text><text x="90" y="150" font-size="14" text-anchor="middle">独立显存与图形接口</text>
+      <text x="90" y="184" font-size="15" text-anchor="middle">GeForce / Radeon</text><text x="90" y="208" font-size="14" text-anchor="middle">Arc / MTT</text>
+    </g>
+    <g transform="translate(408 102)">
+      <rect width="180" height="235" rx="10" fill="#fff0d8" stroke="#d9b576"/>
+      <rect x="29" y="24" width="122" height="73" rx="6" fill="#bd8130"/>
+      <rect x="41" y="36" width="46" height="46" rx="4" fill="#f6e6c9"/>
+      <g fill="#fff4df"><rect x="97" y="36" width="43" height="12" rx="2"/><rect x="97" y="53" width="43" height="12" rx="2"/><rect x="97" y="70" width="43" height="12" rx="2"/></g>
+      <text x="90" y="126" font-size="18" font-weight="700" text-anchor="middle">专业工作站</text><text x="90" y="150" font-size="14" text-anchor="middle">认证与大容量显存</text>
+      <text x="90" y="184" font-size="15" text-anchor="middle">RTX PRO / Radeon PRO</text><text x="90" y="208" font-size="14" text-anchor="middle">Arc Pro / 国产图形卡</text>
+    </g>
+    <g transform="translate(603 102)">
+      <rect width="180" height="235" rx="10" fill="#edeafb" stroke="#b5a7dc"/>
+      <rect x="24" y="25" width="132" height="72" rx="6" fill="#56448e"/>
+      <g fill="#e6dcfa"><rect x="35" y="36" width="46" height="22" rx="4"/><rect x="99" y="36" width="46" height="22" rx="4"/><rect x="35" y="65" width="46" height="22" rx="4"/><rect x="99" y="65" width="46" height="22" rx="4"/></g>
+      <path d="M81 47h18M81 76h18M60 58v7M122 58v7" stroke="#bca6f8" stroke-width="3"/>
+      <text x="90" y="126" font-size="18" font-weight="700" text-anchor="middle">服务器加速器</text><text x="90" y="150" font-size="14" text-anchor="middle">单卡与多卡计算</text>
+      <text x="90" y="184" font-size="15" text-anchor="middle">NVIDIA / Instinct</text><text x="90" y="208" font-size="14" text-anchor="middle">昇腾 / 国内智算卡</text>
+    </g>
+    <g transform="translate(798 102)">
+      <rect width="180" height="235" rx="10" fill="#dff4ee" stroke="#8ec8b9"/>
+      <g fill="#226b6b"><rect x="34" y="20" width="50" height="80" rx="4"/><rect x="96" y="20" width="50" height="80" rx="4"/></g>
+      <g stroke="#bbefe3" stroke-width="3"><path d="M43 34h32m-32 13h32m-32 13h32m-32 13h32m-32 13h32M105 34h32m-32 13h32m-32 13h32m-32 13h32m-32 13h32M84 59h12"/></g>
+      <text x="90" y="126" font-size="18" font-weight="700" text-anchor="middle">集群与云服务</text><text x="90" y="150" font-size="14" text-anchor="middle">高速互联与调度</text>
+      <text x="90" y="184" font-size="15" text-anchor="middle">NVL72 / SuperPoD</text><text x="90" y="208" font-size="14" text-anchor="middle">TPU / Trainium</text>
+    </g>
+    <text x="500" y="375" text-anchor="middle" font-size="15" fill="#475569">比较时先确定设备形态，再比较同一工作负载的容量、性能和成本</text>
+  </g>
+</svg>

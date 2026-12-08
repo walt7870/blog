@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" role="img" aria-labelledby="t d">
+  <title id="t">按工作负载选型的检查过程</title><desc id="d">先确定目标，再依次判断容量、软件支持、实测性能与部署成本；失败时回到候选列表调整。</desc>
+  <rect width="960" height="350" rx="12" fill="#f8fafc"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#426178"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b56a27"/></marker></defs>
+  <g font-family="system-ui, 'PingFang SC', sans-serif" fill="#17334a">
+    <rect x="20" y="29" width="920" height="61" rx="8" fill="#e4eef8" stroke="#9eb9d6"/><text x="480" y="54" font-size="18" text-anchor="middle" font-weight="700">固定使用目标</text><text x="480" y="77" text-anchor="middle" font-size="14">游戏 / 渲染 / 本地模型 / 多人在线推理 / 训练</text>
+    <path d="M117 90v38" stroke="#426178" stroke-width="2.5" marker-end="url(#a)"/>
+    <g transform="translate(20 129)">
+      <rect width="196" height="100" rx="8" fill="#ddefe4" stroke="#97c2a3"/><text x="98" y="30" text-anchor="middle" font-weight="700" font-size="17">容量够用</text><text x="98" y="57" text-anchor="middle" font-size="14">权重、缓存、素材</text><text x="98" y="79" text-anchor="middle" font-size="14">能放在哪里？</text>
+    </g>
+    <path d="M216 179h39" stroke="#426178" stroke-width="2.5" marker-end="url(#a)"/>
+    <g transform="translate(258 129)"><rect width="196" height="100" rx="8" fill="#e3edf9" stroke="#a2bcd6"/><text x="98" y="30" text-anchor="middle" font-weight="700" font-size="17">软件可运行</text><text x="98" y="57" text-anchor="middle" font-size="14">驱动、框架、算子</text><text x="98" y="79" text-anchor="middle" font-size="14">能完成实际任务？</text></g>
+    <path d="M454 179h39" stroke="#426178" stroke-width="2.5" marker-end="url(#a)"/>
+    <g transform="translate(496 129)"><rect width="196" height="100" rx="8" fill="#f1ebfc" stroke="#bea9dc"/><text x="98" y="30" text-anchor="middle" font-weight="700" font-size="17">性能满足目标</text><text x="98" y="57" text-anchor="middle" font-size="14">帧率、延迟、吞吐</text><text x="98" y="79" text-anchor="middle" font-size="14">稳定工作多久？</text></g>
+    <path d="M692 179h39" stroke="#426178" stroke-width="2.5" marker-end="url(#a)"/>
+    <g transform="translate(734 129)"><rect width="206" height="100" rx="8" fill="#fff0db" stroke="#dfba82"/><text x="103" y="30" text-anchor="middle" font-weight="700" font-size="17">部署成本可接受</text><text x="103" y="57" text-anchor="middle" font-size="14">供货、机房、功耗</text><text x="103" y="79" text-anchor="middle" font-size="14">设备与运维总成本</text></g>
+    <path d="M118 230v55H835V230M356 230v55M594 230v55" fill="none" stroke="#b56a27" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M118 285H37V92" fill="none" stroke="#b56a27" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#b)"/>
+    <text x="480" y="315" text-anchor="middle" fill="#9c571b" font-size="15">任一项无法满足时，重新选择候选或调整模型和部署规格</text>
+  </g>
+</svg>

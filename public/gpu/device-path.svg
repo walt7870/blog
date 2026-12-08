@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="t d">
+  <title id="t">从 CPU 主机到 GPU/NPU 的计算链路</title><desc id="d">应用经过 CPU 及运行时提交工作，数据通过主机接口进入设备内存，再由计算单元处理。</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#52677b"/></marker></defs>
+  <rect width="960" height="360" rx="14" fill="#f8fafc"/>
+  <g font-family="system-ui, 'PingFang SC', sans-serif" fill="#163047">
+    <rect x="24" y="32" width="242" height="286" rx="12" fill="#e9f0f7" stroke="#a4bed0"/>
+    <text x="145" y="60" font-size="19" text-anchor="middle" font-weight="700">主机</text>
+    <rect x="51" y="78" width="188" height="54" rx="6" fill="#fff" stroke="#91a9bb"/><text x="145" y="110" font-size="17" text-anchor="middle">应用 / 推理框架</text>
+    <path d="M145 132v22" stroke="#52677b" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="51" y="156" width="188" height="58" rx="6" fill="#326eae"/><text x="145" y="190" fill="white" font-size="17" text-anchor="middle">CPU 与运行时</text>
+    <path d="M145 214v22" stroke="#52677b" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="51" y="238" width="188" height="54" rx="6" fill="#fff" stroke="#91a9bb"/><text x="145" y="270" font-size="17" text-anchor="middle">系统内存</text>
+    <path d="M266 185h118" stroke="#52677b" stroke-width="3" marker-start="url(#a)" marker-end="url(#a)"/>
+    <text x="325" y="156" font-size="15" text-anchor="middle">任务与数据</text><text x="325" y="212" font-size="14" text-anchor="middle">PCIe 等接口</text>
+    <rect x="390" y="32" width="546" height="286" rx="12" fill="#e4f3ed" stroke="#a0c8b6"/>
+    <text x="663" y="60" font-size="19" font-weight="700" text-anchor="middle">GPU / AI 加速器</text>
+    <rect x="417" y="87" width="145" height="198" rx="7" fill="#dbedf9" stroke="#82adc6"/>
+    <g fill="#347d9a"><rect x="435" y="107" width="109" height="25" rx="4"/><rect x="435" y="141" width="109" height="25" rx="4"/><rect x="435" y="175" width="109" height="25" rx="4"/><rect x="435" y="209" width="109" height="25" rx="4"/></g>
+    <text x="489" y="263" text-anchor="middle" font-size="16" font-weight="600">显存（数据）</text>
+    <path d="M563 171h115" stroke="#52677b" stroke-width="3" marker-start="url(#a)" marker-end="url(#a)"/>
+    <text x="620" y="143" text-anchor="middle" font-size="14">设备带宽</text><text x="620" y="198" text-anchor="middle" font-size="14">读写数据</text>
+    <rect x="680" y="87" width="230" height="198" rx="7" fill="#fff" stroke="#8ab79d"/>
+    <g fill="#2c805b"><rect x="700" y="108" width="40" height="35" rx="4"/><rect x="750" y="108" width="40" height="35" rx="4"/><rect x="800" y="108" width="40" height="35" rx="4"/><rect x="850" y="108" width="40" height="35" rx="4"/><rect x="700" y="153" width="40" height="35" rx="4"/><rect x="750" y="153" width="40" height="35" rx="4"/><rect x="800" y="153" width="40" height="35" rx="4"/><rect x="850" y="153" width="40" height="35" rx="4"/></g>
+    <text x="795" y="220" text-anchor="middle" font-size="16" font-weight="600">向量 / 矩阵计算单元</text><text x="795" y="247" text-anchor="middle" font-size="14" fill="#475569">多个运算并行执行</text>
+    <text x="480" y="343" font-size="14" text-anchor="middle" fill="#475569">示意独立加速器，集成 GPU 的物理内存组织有所不同</text>
+  </g>
+</svg>
