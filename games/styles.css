@@ -556,8 +556,11 @@ progress {
   color: var(--ink);
   text-decoration: none;
 }
-.game-card:first-child,
-.game-card:nth-child(2) {
+.game-card:first-child {
+  grid-column: 1 / -1;
+}
+.game-card:nth-child(2),
+.game-card:nth-child(3) {
   grid-column: span 3;
 }
 .game-card img {
@@ -569,8 +572,11 @@ progress {
   background: var(--tint);
   transition: filter 0.18s;
 }
-.game-card:first-child img,
-.game-card:nth-child(2) img {
+.game-card:first-child img {
+  height: 260px;
+}
+.game-card:nth-child(2) img,
+.game-card:nth-child(3) img {
   height: 195px;
 }
 .caption {
@@ -712,14 +718,16 @@ progress {
     gap: 14px;
   }
   .game-card,
-  .game-card:nth-child(2) {
+  .game-card:nth-child(3) {
     grid-column: span 1;
   }
-  .game-card:first-child {
+  .game-card:first-child,
+  .game-card:nth-child(2) {
     grid-column: 1/-1;
   }
   .game-card img,
-  .game-card:nth-child(2) img {
+  .game-card:nth-child(2) img,
+  .game-card:nth-child(3) img {
     height: 108px;
   }
   .game-card:first-child img {

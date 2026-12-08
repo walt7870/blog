@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b1026" />
+    <title>弹弹擂台 · 手柄</title>
+    <link rel="stylesheet" href="party.css" />
+    <script defer src="js/pad.js"></script>
+  </head>
+  <body class="pad">
+    <form id="joinForm" class="pad-form" novalidate>
+      <div class="card">
+        <p class="eyebrow">弹弹擂台 · 手机手柄</p>
+        <h1>加入对战</h1>
+        <label>房间码（大屏上的 4 个字母）
+          <input id="codeInput" name="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="latin" required />
+        </label>
+        <label>你的昵称（最多 8 个字）
+          <input id="nameInput" name="name" maxlength="8" autocomplete="nickname" required />
+        </label>
+        <p id="formError" class="form-error" role="alert"></p>
+        <button type="submit" id="joinBtn" class="btn primary">加入</button>
+      </div>
+    </form>
+
+    <section id="waitView" class="pad-wait" hidden>
+      <div class="card">
+        <div id="waitDot" class="big-dot"></div>
+        <h2 id="waitTitle"></h2>
+        <p id="waitText"></p>
+        <button type="button" id="startBtn" class="btn primary" hidden>开始对战</button>
+        <button type="button" id="leaveBtn2" class="btn">退出房间</button>
+      </div>
+    </section>
+
+    <section id="padView" class="pad-screen" hidden>
+      <header class="pad-top">
+        <span id="meDot" class="me-dot"></span>
+        <div class="me-text">
+          <p id="meName" class="me-name"></p>
+          <p id="meSub" class="me-sub" role="status"></p>
+        </div>
+        <span id="meScore" class="me-score" aria-label="积分">0</span>
+      </header>
+      <div id="controls" class="controls">
+        <p id="banner" class="pad-banner" hidden></p>
+        <div id="stickZone" class="stick-zone idle" aria-label="方向摇杆：按住拖动">
+          <div id="stickBase" class="stick-base"></div>
+          <div id="stickKnob" class="stick-knob"></div>
+          <p class="zone-hint">按住任意位置拖动</p>
+        </div>
+        <div class="dash-zone">
+          <button type="button" id="dashBtn" class="dash-btn" aria-label="冲撞：按住蓄力，松开冲出">
+            <span class="ring"></span>冲<small id="dashHint">按住蓄力</small>
+          </button>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
