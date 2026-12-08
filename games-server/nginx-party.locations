@@ -1,6 +1,6 @@
-# 放进 www.niuwancheng.cn 的 server 块。只转发 WebSocket，静态页面仍由 /blog/ 提供。
+# 服务器位置 /etc/party-relay/openresty-location.conf，由 www.niuwancheng.cn 的 server 块 include。只转发 WebSocket，静态页面仍由 /blog/ 提供。
 location = /party-ws {
-    proxy_pass http://127.0.0.1:18960;
+    proxy_pass http://127.0.0.1:18962;
     proxy_http_version 1.1;
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection "upgrade";

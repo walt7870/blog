@@ -7,7 +7,7 @@ import { randomBytes, randomInt } from 'node:crypto';
 import { extname, join, normalize, resolve } from 'node:path';
 import { WebSocketServer } from 'ws';
 
-const PORT = Number(process.env.PORT || 18960);
+const PORT = Number(process.env.PORT || 18962);
 const HOST = process.env.HOST || '127.0.0.1';
 const WS_PATH = process.env.WS_PATH || '/party-ws';
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || 'https://www.niuwancheng.cn')

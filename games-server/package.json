@@ -7,7 +7,7 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "start": "node server.mjs",
-    "dev": "DEV_STATIC=../games PORT=18960 HOST=0.0.0.0 node server.mjs"
+    "dev": "DEV_STATIC=../games PORT=18962 HOST=0.0.0.0 node server.mjs"
   },
   "dependencies": {
     "ws": "8.23.1"
