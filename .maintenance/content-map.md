@@ -19,7 +19,8 @@
 | --- | --- | --- | --- |
 | 生成主流程 | 03-overview | 交互 | — |
 | 注意力与因果掩码 | 05-attention | 交互 | — |
-| MHA、GQA、MLA 演进 | 06-multi-head | 静图（含缓存大小对比） | — |
+| MHA、MQA、GQA、MLA | 06-multi-head | 静图、共享 K 下两个查询头的点积算例 | 从架构导读的百万 token 路线进入 |
+| 长上下文的存储、筛选和压缩 | 12-efficient-attention、deepseek/08-v4-memory | 成本图、掩码图、单层候选数实验、CSA/HCA 缓存图 | 精确引用和跨条款问题的模型表现需实测 |
 | 混合专家 | 11-moe | 交互 | — |
 | 线性注意力与混合架构 | 13-linear-hybrid | 交互 | — |
 | 多模态结构 | 14-multimodal | 交互（切块）+ 静图（拼接） | — |

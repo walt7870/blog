@@ -1,0 +1,40 @@
+{
+  "pages": [
+    {
+      "file": "docs/ai/llm-architecture/index.md",
+      "status": "verified",
+      "pageType": "专题导读",
+      "decision": "按百万上下文问题串联已有四站，保留原系列和导航。",
+      "validation": [
+        "2026-12-09，独立模拟读者审查、Node 24 全站构建、1440/390 深浅色本地页面检查。",
+        "核对六集题目，验证路线直达实验。"
+      ],
+      "reviewedHash": "1756ab180f599e6e899156dd48b12e9ded93b2a49ba0d762e5cfd4d96ab7beda"
+    },
+    {
+      "file": "docs/ai/llm-architecture/06-multi-head.md",
+      "status": "verified",
+      "pageType": "原理讲解",
+      "decision": "补两个查询共享相同键的手算推导。",
+      "validation": [
+        "2026-12-09，独立模拟读者审查、Node 24 全站构建、1440/390 深浅色本地页面检查。",
+        "复算两个查询的点积和 32/8/1 组缓存。"
+      ],
+      "reviewedHash": "ae9f0def3037869a89f40af69200e7de9423e55f3a707c4da860963b9f4563a6"
+    },
+    {
+      "file": "docs/ai/llm-architecture/12-efficient-attention.md",
+      "status": "verified",
+      "pageType": "原理讲解",
+      "decision": "按单步和预填充分开核算，加入证据入选实验与 CSA 对照。",
+      "validation": [
+        "2026-12-09，独立模拟读者审查、Node 24 全站构建、1440/390 深浅色本地页面检查。",
+        "复算十进制百万位置的净 KV；滑块 1—4 和回退操作验证证据计数。"
+      ],
+      "dependencyFiles": [
+        "docs/ai/llm-architecture/_components/EvidenceSelection.vue"
+      ],
+      "reviewedHash": "8400374a3ca48112559e70aeac5ebfdb29f84922dd0342521b1285395e1f2bfb"
+    }
+  ]
+}

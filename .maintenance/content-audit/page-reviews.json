@@ -1955,15 +1955,13 @@
       "file": "docs/ai/llm-architecture/06-multi-head.md",
       "batch": "B026",
       "status": "verified",
-      "reviewedHash": "350e920ff7adca1bccdaf26bf65eb62de3895308a7cfdf20d38a098e06e0dac9",
+      "reviewedHash": "ae9f0def3037869a89f40af69200e7de9423e55f3a707c4da860963b9f4563a6",
       "pageType": "原理讲解",
       "findings": [],
-      "decision": "大模型架构系列（2026-10-28 新建），按 .maintenance/llm-architecture/brief.md 的章节职责撰写。",
+      "decision": "补两个查询共享相同键的手算推导。",
       "validation": [
-        "全文阅读；各篇按 Hugging Face 官方 config.json、模型卡、技术报告和 Transformers 5.21.0 源码核对（含 2026 年 6 月以后发布的 Qwen3.5—3.8、DeepSeek-V4、Gemma 4、GLM-5 等），记录见 .maintenance/llm-architecture/research/facts-*.md；三位无写作上下文的审查代理用脚本逐篇重算参数量、FLOPs、KV 字节数、注意力/SwiGLU/RMSNorm/RoPE/softmax 手算值、MoE 总参数与激活参数、图像 token 数，并抽查约 45 份 config，修正二十余处（层号口径、GQA 版本范围、14336 推导表述、Jamba 对照模型、Gemma 4 发布批次、多模态投影层结构等）；模拟审查不代替真实读者试读。",
-        "实践篇在 Apple M4、torch 2.14.1、transformers 5.21.0 上用 Qwen2.5-0.5B-Instruct 实际运行，输出保存在 .maintenance/llm-architecture/layer-practice/result.json；第 18 篇 arch_calc.py 对 8 份真实 config 实际运行，与 HF 参数统计逐位一致。",
-        "npm run docs:build 通过；check-pages 对系列 21 页与 AI 总览、核心概念、学习路线 1440/390 浅深色无整页横向溢出、失效图片与运行错误（仅本地根路径 favicon 404）；64 张 SVG 由 .maintenance/llm-architecture/diagrams-*.mjs 生成，check-svg 全部 ok，PNG 人工查看。",
-        "2026-10-28 系列重排：按“从 Transformer 到大模型 / 逐层拆解 / 架构演进 / 主流模型拆解 / 读懂与对比”五部分重新编号为 01—20，修正各篇开头结尾的衔接，删去第 02 篇与第 01、20 篇重复的“现代配方”一节，精简第 15、17、18 篇与机制篇重复的段落；docs:build 通过，check-pages 对系列 22 页与入口页 1440/390 浅深色无溢出、坏图与运行错误（仅本地 favicon 404）。"
+        "2026-12-09，独立模拟读者审查、Node 24 全站构建、1440/390 深浅色本地页面检查。",
+        "复算两个查询的点积和 32/8/1 组缓存。"
       ],
       "dependencyFiles": []
     },
@@ -2132,17 +2130,17 @@
       "file": "docs/ai/llm-architecture/12-efficient-attention.md",
       "batch": "B028",
       "status": "verified",
-      "reviewedHash": "ecc8f5bddefc2a370f1dfed46179830dc58bc2d2dd24ad96d488e555affd7fb4",
+      "reviewedHash": "8400374a3ca48112559e70aeac5ebfdb29f84922dd0342521b1285395e1f2bfb",
       "pageType": "原理讲解",
       "findings": [],
-      "decision": "大模型架构系列（2026-10-28 新建），按 .maintenance/llm-architecture/brief.md 的章节职责撰写。",
+      "decision": "按单步和预填充分开核算，加入证据入选实验与 CSA 对照。",
       "validation": [
-        "全文阅读；各篇按 Hugging Face 官方 config.json、模型卡、技术报告和 Transformers 5.21.0 源码核对（含 2026 年 6 月以后发布的 Qwen3.5—3.8、DeepSeek-V4、Gemma 4、GLM-5 等），记录见 .maintenance/llm-architecture/research/facts-*.md；三位无写作上下文的审查代理用脚本逐篇重算参数量、FLOPs、KV 字节数、注意力/SwiGLU/RMSNorm/RoPE/softmax 手算值、MoE 总参数与激活参数、图像 token 数，并抽查约 45 份 config，修正二十余处（层号口径、GQA 版本范围、14336 推导表述、Jamba 对照模型、Gemma 4 发布批次、多模态投影层结构等）；模拟审查不代替真实读者试读。",
-        "实践篇在 Apple M4、torch 2.14.1、transformers 5.21.0 上用 Qwen2.5-0.5B-Instruct 实际运行，输出保存在 .maintenance/llm-architecture/layer-practice/result.json；第 18 篇 arch_calc.py 对 8 份真实 config 实际运行，与 HF 参数统计逐位一致。",
-        "npm run docs:build 通过；check-pages 对系列 21 页与 AI 总览、核心概念、学习路线 1440/390 浅深色无整页横向溢出、失效图片与运行错误（仅本地根路径 favicon 404）；64 张 SVG 由 .maintenance/llm-architecture/diagrams-*.mjs 生成，check-svg 全部 ok，PNG 人工查看。",
-        "2026-10-28 系列重排：按“从 Transformer 到大模型 / 逐层拆解 / 架构演进 / 主流模型拆解 / 读懂与对比”五部分重新编号为 01—20，修正各篇开头结尾的衔接，删去第 02 篇与第 01、20 篇重复的“现代配方”一节，精简第 15、17、18 篇与机制篇重复的段落；docs:build 通过，check-pages 对系列 22 页与入口页 1440/390 浅深色无溢出、坏图与运行错误（仅本地 favicon 404）。"
+        "2026-12-09，独立模拟读者审查、Node 24 全站构建、1440/390 深浅色本地页面检查。",
+        "复算十进制百万位置的净 KV；滑块 1—4 和回退操作验证证据计数。"
       ],
-      "dependencyFiles": []
+      "dependencyFiles": [
+        "docs/ai/llm-architecture/_components/EvidenceSelection.vue"
+      ]
     },
     {
       "file": "docs/ai/llm-architecture/12-linear-hybrid.md",
@@ -2402,16 +2400,13 @@
       "file": "docs/ai/llm-architecture/index.md",
       "batch": "B030",
       "status": "verified",
-      "reviewedHash": "3f44e021ea25166540a421af152cad7da3500dbb0bf411b7ecc6022ce5b510b2",
-      "pageType": "navigation-or-existing",
+      "reviewedHash": "1756ab180f599e6e899156dd48b12e9ded93b2a49ba0d762e5cfd4d96ab7beda",
+      "pageType": "专题导读",
       "findings": [],
-      "decision": "已核对本次修改与迁移/交叉链接；不扩大原页事实审查范围。最终页面布局与适用的交互、迁移入口复验通过。",
+      "decision": "按百万上下文问题串联已有四站，保留原系列和导航。",
       "validation": [
-        "2026-11-16 隔离工作树 Node 24 构建通过，Pagefind 729 页。",
-        "最终 21 路由 × 1440/390 × 浅深色共 84 项通过，无整页溢出、坏图、页面异常和 HTTP 错误。",
-        "已查看桌面正文布局、手机首屏及浅深色截图；新 SVG 文字边界与连线检查通过。",
-        "顶部入口、相邻篇、旧入口 hash、图示放大、手机局部滚动、DeepInfer/Harness 交互与搜索点击通过，详见 .maintenance/deepseek/validation.md。",
-        "静态扫描无本地死链；仅更新本次逐页验收记录，不改无关页面或全局主题哈希。"
+        "2026-12-09，独立模拟读者审查、Node 24 全站构建、1440/390 深浅色本地页面检查。",
+        "核对六集题目，验证路线直达实验。"
       ],
       "dependencyFiles": [],
       "contentReviewedHash": "3f44e021ea25166540a421af152cad7da3500dbb0bf411b7ecc6022ce5b510b2"
