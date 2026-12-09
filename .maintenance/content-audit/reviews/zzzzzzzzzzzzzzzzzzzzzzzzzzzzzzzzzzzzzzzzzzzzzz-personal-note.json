@@ -1,0 +1,30 @@
+{
+ "pages": [
+  {
+   "file": "projects/personal-note.md",
+   "status": "verified",
+   "reviewedHash": "62f8ee06e0281bac3a7c1b48a3c17688ca60a889d9bf306302d143961a01e4bd",
+   "pageType": "作品集",
+   "decision": "新增个人笔记案例。正文只写已实现并有记录的能力；未在真机 / 真实 Windows 上验证的更新能力在机制、指标和 AI 协作段落中分别标明。不写线上地址、域名、服务器、账号与真实收藏内容，不写厂商名。",
+   "findings": [],
+   "validation": [
+    "源头修改：作品集仓库提交 4176f5f；同步时只复制本案例文件并把案例块单独插入 caseStudies.ts，保留工作区中另一会话的全双工案例改动。",
+    "作品集仓库 npm run build、verify:diagrams（54 张 0 违规）；对博客开发服务运行 verify-portfolio 234 项、verify-media-views 40 项通过。",
+    "博客 npx vitepress build 到会话临时目录（未写 .vitepress/dist），作品集仓库 npm run scan:public 扫描 96 个文件无命中。",
+    "script/check-pages.mjs 对 projects/personal-note、projects/、profile/ 在 1440 / 390、浅色 / 深色共 12 次加载：无横向溢出、无失效图片、无页面错误；目视新案例 1440 浅色全页、1440 深色架构段与 390 深色首屏，以及安卓热更新架构图。",
+    "截图为笔记仓库 Web 端开发服务器 + 模拟接口展示数据（虚构内容、演示账号），1440×900 无损 WebP，像素与 PNG 原图一致。"
+   ],
+   "dependencyFiles": [
+    ".vitepress/theme/components/portfolio/caseStudies.ts",
+    ".vitepress/theme/components/portfolio/infrastructureCases.ts",
+    ".vitepress/theme/components/portfolio/media.ts",
+    ".vitepress/theme/components/portfolio/projects.ts",
+    "public/projects/diagrams/personal-note.svg",
+    "public/projects/diagrams/note-update.svg",
+    "public/projects/screenshots/note-app.webp",
+    "public/projects/screenshots/note-space.webp",
+    "public/projects/screenshots/note-search.webp"
+   ]
+  }
+ ]
+}

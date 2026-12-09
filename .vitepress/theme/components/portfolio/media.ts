@@ -8,6 +8,7 @@ export const projectMedia: Record<string, ProjectMedia[]> = {
   'xiaoan-browser': [{ id: 'xiaoan-browser', label: '插件、宠物与智能体', kind: 'flow' }],
   'project-collab': [{ id: 'project-collab', label: '登录、接口与部署', kind: 'flow' }],
   'memo-ai': [{ id: 'memo-ai', label: '会议记录 · 转写与纪要并排' }, { id: 'memo-workspace', label: '工作台 · 快速会议与最近会议' }, { id: 'memo-search', label: '会议集合与检索 · 查原文 / 语义 / 问会议' }],
+  'personal-note': [{ id: 'note-app', label: '收件箱 · 按来源分组与来源补全' }, { id: 'note-space', label: '知识库 · 目录树与文档' }, { id: 'note-search', label: '全文检索 · 中文命中高亮' }],
   'voice-platform': [{ id: 'voice-console', label: '平台总览 · 能力资源与近 7 日观测' }],
   'kjg-approval': [{ id: 'kjg-approval', label: '政务端 · 项目分布：筛选、列表与地图' }, { id: 'kjg-flow', label: '政务端 · 项目审批全流程' }, { id: 'kjg-declaration', label: '企业端 · 申报详情：审批进度、办理记录与电子证照' }, { id: 'kjg-login', label: '登录页 · 演示环境按角色进入' }],
   commerce: [{ id: 'commerce', label: '内部商品管理 · 查询、导入与新增入口' }, { id: 'commerce-app', label: '移动端商品与购物车入口' }],

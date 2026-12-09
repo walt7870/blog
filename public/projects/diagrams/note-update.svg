@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="note-update-title note-update-desc" data-layout="editorial">
+<title id="note-update-title">校验通过才切换，界面不确认就退回</title>
+<desc id="note-update-desc">安卓界面包随部署下发；需要新原生能力的版本改走安装包更新</desc>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;letter-spacing:0;fill:#203c31}.title{font-size:28px;font-weight:600}.subtitle{font-size:14px;fill:#53685f}.zone-title{font-size:14px;font-weight:600}.node-title{font-size:18px;font-weight:600}.node-detail{font-size:14px;fill:#53685f}.tag{font-size:11px;fill:#357457}.arrow-label{font-size:13px;fill:#4b718c}.note{font-size:13px;fill:#53685f}</style>
+<defs>
+<marker id="arrow-blue" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 8 4 L 0 8 Z" fill="#4b718c">
+</path>
+</marker>
+<marker id="arrow-muted" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 8 4 L 0 8 Z" fill="#6c8379">
+</path>
+</marker>
+</defs>
+<rect width="1280" height="720" fill="#fff">
+</rect>
+<text x="48" y="48" class="title">校验通过才切换，界面不确认就退回</text>
+<text x="48" y="76" class="subtitle">安卓界面包随部署下发；需要新原生能力的版本改走安装包更新</text>
+<g class="edge" data-from="deploy" data-to="manifest">
+<path data-points="[[288,216],[360,216]]" d="M 288 216 L 360 216" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="manifest" data-to="check">
+<path data-points="[[600,216],[672,216]]" d="M 600 216 L 672 216" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="check" data-to="verify">
+<path data-points="[[912,216],[984,216]]" d="M 912 216 L 984 216" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="verify" data-to="staged">
+<path data-points="[[1104,272],[1104,448]]" d="M 1104 272 L 1104 448" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="staged" data-to="trial">
+<path data-points="[[984,504],[912,504]]" d="M 984 504 L 912 504" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="trial" data-to="ok">
+<path data-points="[[672,504],[600,504]]" d="M 672 504 L 600 504" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="trial" data-to="back">
+<path data-points="[[792,560],[792,616],[168,616],[168,560]]" d="M 792 560 L 792 608 Q 792 616 784 616 L 176 616 Q 168 616 168 608 L 168 560" fill="none" stroke="#6c8379" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-muted)">
+</path>
+</g>
+<g class="edge-label" data-edge="0">
+<rect x="303" y="181" width="42" height="22" fill="#fff">
+</rect>
+<text x="324" y="196" text-anchor="middle" class="arrow-label">上传</text>
+</g>
+<g class="edge-label" data-edge="1">
+<rect x="615" y="181" width="42" height="22" fill="#fff">
+</rect>
+<text x="636" y="196" text-anchor="middle" class="arrow-label">清单</text>
+</g>
+<g class="edge-label" data-edge="2">
+<rect x="927" y="181" width="42" height="22" fill="#fff">
+</rect>
+<text x="948" y="196" text-anchor="middle" class="arrow-label">新版</text>
+</g>
+<g class="edge-label" data-edge="3">
+<rect x="1119" y="345" width="42" height="22" fill="#fff">
+</rect>
+<text x="1140" y="360" text-anchor="middle" class="arrow-label">通过</text>
+</g>
+<g class="edge-label" data-edge="4">
+<rect x="927" y="469" width="42" height="22" fill="#fff">
+</rect>
+<text x="948" y="484" text-anchor="middle" class="arrow-label">启动</text>
+</g>
+<g class="edge-label" data-edge="5">
+<rect x="615" y="469" width="42" height="22" fill="#fff">
+</rect>
+<text x="636" y="484" text-anchor="middle" class="arrow-label">确认</text>
+</g>
+<g class="edge-label" data-edge="6">
+<rect x="433" y="585" width="94" height="22" fill="#fff">
+</rect>
+<text x="480" y="600" text-anchor="middle" class="arrow-label">超时或未确认</text>
+</g>
+<g class="node" data-id="deploy">
+<title>部署生成界面包</title>
+<rect class="node-box" x="48" y="160" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="64" y="182" class="tag">发布</text>
+<text x="64" y="210" class="node-title">部署生成界面包</text>
+<text x="64" y="235" class="node-detail">与服务端同一次发布</text>
+</g>
+<g class="node" data-id="manifest">
+<title>更新清单</title>
+<rect class="node-box" x="360" y="160" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="376" y="182" class="tag">服务端</text>
+<text x="376" y="210" class="node-title">更新清单</text>
+<text x="376" y="235" class="node-detail">版本 · sha256</text>
+<text x="376" y="256" class="node-detail">最低壳版本</text>
+</g>
+<g class="node" data-id="check">
+<title>壳内检查</title>
+<rect class="node-box" x="672" y="160" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="688" y="182" class="tag">安卓壳</text>
+<text x="688" y="210" class="node-title">壳内检查</text>
+<text x="688" y="235" class="node-detail">壳版本满足才下载</text>
+<text x="688" y="256" class="node-detail">跳过已拉黑版本</text>
+</g>
+<g class="node" data-id="verify">
+<title>下载与校验</title>
+<rect class="node-box" x="984" y="160" width="240" height="112" rx="6" fill="#eef6f1" stroke="#357457" stroke-width="1.6">
+</rect>
+<text x="1000" y="182" class="tag">门禁</text>
+<text x="1000" y="210" class="node-title">下载与校验</text>
+<text x="1000" y="235" class="node-detail">sha256 比对</text>
+<text x="1000" y="256" class="node-detail">解压防路径穿越</text>
+</g>
+<g class="node" data-id="staged">
+<title>下次启动切换</title>
+<rect class="node-box" x="984" y="448" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="1000" y="470" class="tag">切换</text>
+<text x="1000" y="498" class="node-title">下次启动切换</text>
+<text x="1000" y="523" class="node-detail">不打断当前使用</text>
+</g>
+<g class="node" data-id="trial">
+<title>试运行</title>
+<rect class="node-box" x="672" y="448" width="240" height="112" rx="6" fill="#eef6f1" stroke="#357457" stroke-width="1.6">
+</rect>
+<text x="688" y="470" class="tag">确认</text>
+<text x="688" y="498" class="node-title">试运行</text>
+<text x="688" y="523" class="node-detail">界面报告可用</text>
+<text x="688" y="544" class="node-detail">20 秒 · 两次启动为限</text>
+</g>
+<g class="node" data-id="ok">
+<title>成为当前版本</title>
+<rect class="node-box" x="360" y="448" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="376" y="470" class="tag">生效</text>
+<text x="376" y="498" class="node-title">成为当前版本</text>
+<text x="376" y="523" class="node-detail">后续从这一版启动</text>
+</g>
+<g class="node" data-id="back">
+<title>回滚并拉黑</title>
+<rect class="node-box" x="48" y="448" width="240" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="64" y="470" class="tag">兜底</text>
+<text x="64" y="498" class="node-title">回滚并拉黑</text>
+<text x="64" y="523" class="node-detail">恢复上一版本</text>
+<text x="64" y="544" class="node-detail">这一版不再下载</text>
+</g>
+<line x1="48" x2="1232" y1="652" y2="652" stroke="#dce5df">
+</line>
+<text x="48" y="676" class="note">实线：正常路径；虚线：未确认时回退。已在 API 34 模拟器上用正式签名包验证，真机尚未系统测试。</text>
+<text x="48" y="700" class="note">安装包更新另校验摘要、包名、版本号与签名证书，再交给系统安装器。</text>
+</svg>

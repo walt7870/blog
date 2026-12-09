@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="personal-note-title personal-note-desc" data-layout="editorial">
+<title id="personal-note-title">四类入口，一套接口，一个写入口</title>
+<desc id="personal-note-desc">浏览器、安卓与 Windows 加载同一份 Web 界面；agent 用个人令牌，权限由令牌范围决定</desc>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;letter-spacing:0;fill:#203c31}.title{font-size:28px;font-weight:600}.subtitle{font-size:14px;fill:#53685f}.zone-title{font-size:14px;font-weight:600}.node-title{font-size:18px;font-weight:600}.node-detail{font-size:14px;fill:#53685f}.tag{font-size:11px;fill:#357457}.arrow-label{font-size:13px;fill:#4b718c}.note{font-size:13px;fill:#53685f}</style>
+<defs>
+<marker id="arrow-blue" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 8 4 L 0 8 Z" fill="#4b718c">
+</path>
+</marker>
+<marker id="arrow-muted" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 8 4 L 0 8 Z" fill="#6c8379">
+</path>
+</marker>
+</defs>
+<rect width="1280" height="720" fill="#fff">
+</rect>
+<text x="48" y="48" class="title">四类入口，一套接口，一个写入口</text>
+<text x="48" y="76" class="subtitle">浏览器、安卓与 Windows 加载同一份 Web 界面；agent 用个人令牌，权限由令牌范围决定</text>
+<g class="edge" data-from="web" data-to="server">
+<path data-points="[[348,168],[448,168]]" d="M 348 168 L 448 168" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="android" data-to="server">
+<path data-points="[[348,304],[448,304]]" d="M 348 304 L 448 304" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="clipper" data-to="server">
+<path data-points="[[348,440],[448,440]]" d="M 348 440 L 448 440" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="agent" data-to="server">
+<path data-points="[[348,576],[448,576]]" d="M 348 576 L 448 576" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="server" data-to="db">
+<path data-points="[[748,168],[848,168]]" d="M 748 168 L 848 168" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="server" data-to="files">
+<path data-points="[[748,304],[848,304]]" d="M 748 304 L 848 304" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="server" data-to="media">
+<path data-points="[[748,440],[848,440]]" d="M 748 440 L 848 440" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge" data-from="server" data-to="release">
+<path data-points="[[748,576],[848,576]]" d="M 748 576 L 848 576" fill="none" stroke="#4b718c" stroke-width="1.6" marker-end="url(#arrow-blue)">
+</path>
+</g>
+<g class="edge-label" data-edge="0">
+<rect x="368.5" y="133" width="59" height="22" fill="#fff">
+</rect>
+<text x="398" y="148" text-anchor="middle" class="arrow-label">HTTPS</text>
+</g>
+<g class="edge-label" data-edge="1">
+<rect x="368.5" y="269" width="59" height="22" fill="#fff">
+</rect>
+<text x="398" y="284" text-anchor="middle" class="arrow-label">HTTPS</text>
+</g>
+<g class="edge-label" data-edge="2">
+<rect x="377" y="405" width="42" height="22" fill="#fff">
+</rect>
+<text x="398" y="420" text-anchor="middle" class="arrow-label">令牌</text>
+</g>
+<g class="edge-label" data-edge="3">
+<rect x="377" y="541" width="42" height="22" fill="#fff">
+</rect>
+<text x="398" y="556" text-anchor="middle" class="arrow-label">令牌</text>
+</g>
+<g class="edge-label" data-edge="4">
+<rect x="777" y="133" width="42" height="22" fill="#fff">
+</rect>
+<text x="798" y="148" text-anchor="middle" class="arrow-label">读写</text>
+</g>
+<g class="edge-label" data-edge="5">
+<rect x="777" y="269" width="42" height="22" fill="#fff">
+</rect>
+<text x="798" y="284" text-anchor="middle" class="arrow-label">附件</text>
+</g>
+<g class="edge-label" data-edge="6">
+<rect x="777" y="405" width="42" height="22" fill="#fff">
+</rect>
+<text x="798" y="420" text-anchor="middle" class="arrow-label">逐张</text>
+</g>
+<g class="edge-label" data-edge="7">
+<rect x="777" y="541" width="42" height="22" fill="#fff">
+</rect>
+<text x="798" y="556" text-anchor="middle" class="arrow-label">托管</text>
+</g>
+<g class="node" data-id="web">
+<title>浏览器与 Windows</title>
+<rect class="node-box" x="48" y="112" width="300" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="64" y="134" class="tag">入口</text>
+<text x="64" y="162" class="node-title">浏览器与 Windows</text>
+<text x="64" y="187" class="node-detail">同一份 Web 界面</text>
+<text x="64" y="208" class="node-detail">Tauri：托盘 · 全局快捷键</text>
+</g>
+<g class="node" data-id="android">
+<title>安卓手机与平板</title>
+<rect class="node-box" x="48" y="248" width="300" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="64" y="270" class="tag">入口</text>
+<text x="64" y="298" class="node-title">安卓手机与平板</text>
+<text x="64" y="323" class="node-detail">分享 · 选中文字 · 拖放</text>
+<text x="64" y="344" class="node-detail">界面热更新</text>
+</g>
+<g class="node" data-id="clipper">
+<title>浏览器扩展</title>
+<rect class="node-box" x="48" y="384" width="300" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="64" y="406" class="tag">入口</text>
+<text x="64" y="434" class="node-title">浏览器扩展</text>
+<text x="64" y="459" class="node-detail">网页剪藏</text>
+<text x="64" y="480" class="node-detail">四个平台的收藏同步</text>
+</g>
+<g class="node" data-id="agent">
+<title>Claude Code / Codex</title>
+<rect class="node-box" x="48" y="520" width="300" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="64" y="542" class="tag">agent</text>
+<text x="64" y="570" class="node-title">Claude Code / Codex</text>
+<text x="64" y="595" class="node-detail">note 命令行 · MCP</text>
+<text x="64" y="616" class="node-detail">检索 · 读取 · 登记用途</text>
+</g>
+<g class="node" data-id="server">
+<title>note-server</title>
+<rect class="node-box" x="448" y="112" width="300" height="520" rx="6" fill="#eef6f1" stroke="#357457" stroke-width="1.6">
+</rect>
+<text x="464" y="134" class="tag">唯一写入口</text>
+<text x="464" y="162" class="node-title">note-server</text>
+<text x="464" y="187" class="node-detail">Rust · axum</text>
+<text x="464" y="208" class="node-detail">单个静态二进制</text>
+<text x="464" y="229" class="node-detail">账号 · 邀请码注册</text>
+<text x="464" y="250" class="node-detail">个人令牌三种范围</text>
+<text x="464" y="271" class="node-detail">数据按用户隔离</text>
+<text x="464" y="292" class="node-detail">网关与服务上限一致</text>
+</g>
+<g class="node" data-id="db">
+<title>SQLite + FTS5</title>
+<rect class="node-box" x="848" y="112" width="384" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="864" y="134" class="tag">数据</text>
+<text x="864" y="162" class="node-title">SQLite + FTS5</text>
+<text x="864" y="187" class="node-detail">笔记 · 标签 · 令牌</text>
+<text x="864" y="208" class="node-detail">中文单字 + 二元组索引</text>
+</g>
+<g class="node" data-id="files">
+<title>附件与图片目录</title>
+<rect class="node-box" x="848" y="248" width="384" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="864" y="270" class="tag">文件</text>
+<text x="864" y="298" class="node-title">附件与图片目录</text>
+<text x="864" y="323" class="node-detail">原图只给作者本人</text>
+<text x="864" y="344" class="node-detail">缩略图 · 预览图</text>
+</g>
+<g class="node" data-id="media">
+<title>图片处理子进程</title>
+<rect class="node-box" x="848" y="384" width="384" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="864" y="406" class="tag">隔离</text>
+<text x="864" y="434" class="node-title">图片处理子进程</text>
+<text x="864" y="459" class="node-detail">去定位 · HEIC 转 JPEG</text>
+<text x="864" y="480" class="node-detail">逐张处理 · 90 秒超时</text>
+</g>
+<g class="node" data-id="release">
+<title>更新清单与安装包</title>
+<rect class="node-box" x="848" y="520" width="384" height="112" rx="6" fill="#fff" stroke="#becdc5" stroke-width="1">
+</rect>
+<text x="864" y="542" class="tag">发布</text>
+<text x="864" y="570" class="node-title">更新清单与安装包</text>
+<text x="864" y="595" class="node-detail">界面包 · APK · Windows 清单</text>
+<text x="864" y="616" class="node-detail">随部署生成</text>
+</g>
+<line x1="48" x2="1232" y1="652" y2="652" stroke="#dce5df">
+</line>
+<text x="48" y="676" class="note">agent 与网页走同一套接口，没有旁路；收藏原文属于私人素材，不写入公开仓库。</text>
+<text x="48" y="700" class="note">Windows 签名更新只独立验证过签名，未在真实 Windows 上跑通。</text>
+</svg>
