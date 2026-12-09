@@ -178,14 +178,15 @@
   {
    "file": "docs/ai/llm-inference/21-production.md",
    "status": "verified",
-   "reviewedHash": "9f5d188c6e0742184b4b06f2cabd97baf9032c9883fc3ef3934c891e9c597b98",
+   "reviewedHash": "9e20199b4c4589bc4e82c24d14a679420a5e6cfe965141e3e1441ef71694dc16",
    "pageType": "实操",
    "findings": [],
    "decision": "按内容基础清单补充缺口或增加入口链接。",
    "validation": [
     "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
     "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
-    "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+    "标注“未实测”的命令与配置没有在对应硬件或环境运行。",
+    "2026-12-08 新增指向 21.1 篇的链接；改动处复读，构建与 check-pages 1440/390 浅深色通过。"
    ],
    "dependencyFiles": [
     "public/ai/llm-inference/gpu-sharing.svg",

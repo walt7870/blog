@@ -146,7 +146,7 @@
     "新图人工查看：feishu-workflow.svg 与 -preview.svg 文字无越框、无重叠，连线方向与正文“消息→Rust 服务→审批/采集/MCP/只读 Agent、采集→机器视图/云财务”一致；1440 与 390 深色下点击放大、切到原始尺寸可平移查看。",
     "feishu-workflow.webp 1440x900 无损，即 feishu-workflow-preview.svg 的渲染图；首屏 contain 显示 1222x620，无拉伸。"
    ],
-   "reviewedHash": "444d2b24a3e35be983d8a7f9b4e587d6d1fcb411f411ac1336d2f91c337af23a"
+   "reviewedHash": "8d78e6b58ec8488360d8b489b6b64192f2ff6c29d7f8e471f912dd745fd6f793"
   },
   {
    "file": "projects/memo-ai.md",
@@ -212,7 +212,7 @@
     "1440 浅色与 390 深色下逐个点击产品界面标签：memo-ai/memo-workspace/memo-search 分别 974x620 与 348x260 显示；放大后“原始尺寸”显示宽度 1440 = 自然宽度。截图中文字清晰，无拉伸、无裁切；侧栏底部“反馈与隐私”被侧栏滚动区截断是原界面状态。",
     "截图像素：作品集仓库 source-assets/screenshots 的 20 张 PNG 与博客 webp 逐像素一致（无损 VP8L），尺寸见各页记录。"
    ],
-   "reviewedHash": "d6f16faeef7fa682eaea3d610f8d0d0cf78e6c33dda524203cb988b1e0d4036f"
+   "reviewedHash": "b62ee164ae7c36cd747401e03e7246e998ed2e64e977b21f6923312a8ab0b4b9"
   },
   {
    "file": "projects/commerce.md",
@@ -272,7 +272,7 @@
     "另用 Playwright 截 1440 浅色与 390 深色全页并人工查看；逐个点击架构视图标签确认 SVG 加载，目录锚点全部存在；页面图片 object-fit 无拉伸。",
     "截图像素：作品集仓库 source-assets/screenshots 的 20 张 PNG 与博客 webp 逐像素一致（无损 VP8L），尺寸见各页记录。"
    ],
-   "reviewedHash": "cd0acc572d90c75e882d52098b3968ac14fdab0262fd22d8c93be6e08f917be8"
+   "reviewedHash": "83d58254a9cb1306eb7f7b02f7b8dcbfec0a2e189c75ef45c15ff27afff46082"
   },
   {
    "file": "projects/delivery-platform.md",
@@ -331,7 +331,7 @@
     "本地 vitepress preview :4185，script/check-pages.mjs 在 1440/390、浅/深色四模式访问本批 17 页：无横向溢出、无失效图片、无运行错误；唯一失败为首个请求的 /favicon.png 404（已知可忽略）。",
     "另用 Playwright 截 1440 浅色与 390 深色全页并人工查看；逐个点击架构视图标签确认 SVG 加载，目录锚点全部存在；页面图片 object-fit 无拉伸。"
    ],
-   "reviewedHash": "4752795ebbb285e64438fd95a9b0a77531522c173b7287f4619aab67f2042627"
+   "reviewedHash": "e5ceb7b24fb4be9dc5500f7c850d06327e90c24c7a6021e9db22280ec63ccb9a"
   },
   {
    "file": "projects/gitlab-platform.md",
@@ -390,7 +390,7 @@
     "本地 vitepress preview :4185，script/check-pages.mjs 在 1440/390、浅/深色四模式访问本批 17 页：无横向溢出、无失效图片、无运行错误；唯一失败为首个请求的 /favicon.png 404（已知可忽略）。",
     "另用 Playwright 截 1440 浅色与 390 深色全页并人工查看；逐个点击架构视图标签确认 SVG 加载，目录锚点全部存在；页面图片 object-fit 无拉伸。"
    ],
-   "reviewedHash": "ebf8b05b157c704fbce483ca4956a37fac5e41186456d2ee1335436e70f687dd"
+   "reviewedHash": "8007c4af137095a00df2eca7e2f6d8b2659606c3d89b947c75d811f7db61b94a"
   },
   {
    "file": "projects/private-asr.md",
@@ -450,7 +450,7 @@
     "另用 Playwright 截 1440 浅色与 390 深色全页并人工查看；逐个点击架构视图标签确认 SVG 加载，目录锚点全部存在；页面图片 object-fit 无拉伸。",
     "截图像素：作品集仓库 source-assets/screenshots 的 20 张 PNG 与博客 webp 逐像素一致（无损 VP8L），尺寸见各页记录。"
    ],
-   "reviewedHash": "29905306d8493590c0f605541512b6202a7158b4e08fd6475ff15275a30e43f6"
+   "reviewedHash": "eeb52006cac1e85dc0b6327c8757da4c98156f660b9d21da3d737cfb0249f849"
   },
   {
    "file": "projects/speech-playground.md",
@@ -510,7 +510,7 @@
     "另用 Playwright 截 1440 浅色与 390 深色全页并人工查看；逐个点击架构视图标签确认 SVG 加载，目录锚点全部存在；页面图片 object-fit 无拉伸。",
     "截图像素：作品集仓库 source-assets/screenshots 的 20 张 PNG 与博客 webp 逐像素一致（无损 VP8L），尺寸见各页记录。"
    ],
-   "reviewedHash": "a2392065f925e55fd5f3ff46546969b1282ab922d9fea96c210e5746f2a87107"
+   "reviewedHash": "c7f5ef8ae4b8da72b15925b6328a388dd7b6fd80db64ab28d9e6ae160ce6248a"
   },
   {
    "file": "projects/sub2api-platform.md",
@@ -569,7 +569,7 @@
     "本地 vitepress preview :4185，script/check-pages.mjs 在 1440/390、浅/深色四模式访问本批 17 页：无横向溢出、无失效图片、无运行错误；唯一失败为首个请求的 /favicon.png 404（已知可忽略）。",
     "另用 Playwright 截 1440 浅色与 390 深色全页并人工查看；逐个点击架构视图标签确认 SVG 加载，目录锚点全部存在；页面图片 object-fit 无拉伸。"
    ],
-   "reviewedHash": "00123ed356017135c14a0d2c38aa57f9a428337c261b048d8aa383c72b417a4b"
+   "reviewedHash": "e2ff7f635505621c002eafb4cad3aa9c16d9414c48f547f68fc75012a25aa381"
   },
   {
    "file": "projects/voice-platform.md",
@@ -629,7 +629,7 @@
     "另用 Playwright 截 1440 浅色与 390 深色全页并人工查看；逐个点击架构视图标签确认 SVG 加载，目录锚点全部存在；页面图片 object-fit 无拉伸。",
     "截图像素：作品集仓库 source-assets/screenshots 的 20 张 PNG 与博客 webp 逐像素一致（无损 VP8L），尺寸见各页记录。"
    ],
-   "reviewedHash": "4082758b19240299b5ce27210eca7c80d14024fee250a95a0473401834b04f0e"
+   "reviewedHash": "872cdae74e866c49f8f7287633ee74d7d49486683635ff5ed090d878cd898658"
   },
   {
    "file": "projects/materials-website.md",
@@ -694,7 +694,7 @@
     "另用 Playwright 截 1440 浅色与 390 深色全页并人工查看；逐个点击架构视图标签确认 SVG 加载，目录锚点全部存在；页面图片 object-fit 无拉伸。",
     "截图像素：作品集仓库 source-assets/screenshots 的 20 张 PNG 与博客 webp 逐像素一致（无损 VP8L），尺寸见各页记录。"
    ],
-   "reviewedHash": "9ecf7efb59f52760cf8c7894eb26cdc879c1fd2e50c691d60c2e8f1f0d3e3bcf"
+   "reviewedHash": "73c6193b8e74376b8fb4e47555e138995b7a2eee37cf1d7c4d9a9eb1faf8563f"
   },
   {
    "file": "projects/speech-sdk.md",
@@ -767,7 +767,7 @@
     "另用 Playwright 截 1440 浅色与 390 深色全页并人工查看；逐个点击架构视图标签确认 SVG 加载，目录锚点全部存在；页面图片 object-fit 无拉伸。",
     "截图像素：作品集仓库 source-assets/screenshots 的 20 张 PNG 与博客 webp 逐像素一致（无损 VP8L），尺寸见各页记录。"
    ],
-   "reviewedHash": "1f9147062ac7368af3ba64104f8510203888ec3cf3109864a12334fa6f648f84"
+   "reviewedHash": "3ceea707faef47d5b54e7b7be84fc395bf35f4accdc80af60b0101a89c25fd97"
   },
   {
    "file": "projects/audio-forensics.md",
@@ -836,7 +836,7 @@
     "另用 Playwright 截 1440 浅色与 390 深色全页并人工查看；逐个点击架构视图标签确认 SVG 加载，目录锚点全部存在；页面图片 object-fit 无拉伸。",
     "截图像素：作品集仓库 source-assets/screenshots 的 20 张 PNG 与博客 webp 逐像素一致（无损 VP8L），尺寸见各页记录。"
    ],
-   "reviewedHash": "bfad5159601576de6d13211e28d14f4ccc82592f48f75d4875ada4b882cb2560"
+   "reviewedHash": "a301fa8f70955797f734591e4f063b823684b1be1cbfcbba3bdef5620c28eb3e"
   },
   {
    "file": "projects/livecode-duplex.md",
@@ -927,7 +927,7 @@
     "截图 livecode/livecode-call/livecode-login 均 780x1688 无损，与源 PNG 逐像素一致；案例页 phone 画框 contain 268x620，无拉伸；画面为测试账号与测试对话。",
     "数字复核：8 人 p50 1.39/p95 2.40 秒、98.8%、2.7→14 路、64 人 p99 154 ms、67 GB、0.58 元/小时、1.04/1.08 秒首包、108 段 49 秒与 FACTS.md 一致；6%/28% 超 4 路概率、12 人 p95 11.7→7.0 秒与 benchmark 一致。13 分钟中断按 FACTS 允许的匿名复盘写法。"
    ],
-   "reviewedHash": "f16c81ba680799eddeba819103e6c01ec87dab728ed26abdb784c7a320f88a89"
+   "reviewedHash": "5600f3789de7065921107afe2d75377616dc1b1242901bb322ff65c1089899c4"
   },
   {
    "file": "projects/marketing-cloud-private.md",
@@ -1014,7 +1014,7 @@
     "图示人工查看：marketing-cloud-private.svg（1371 宽）与 -flow.svg（1700 宽）在 1440 与 390 下点击标签加载，文字无越框；“部署架构”画面为 marketing-cloud-private.webp（预览渲染 1440x900）。",
     "事实核对限于作品集仓库 FACTS.md / MEDIA.md 记录，原项目源码不在本机，未核对端口、探针路径等实现细节。"
    ],
-   "reviewedHash": "68eab2b110cac220d9cd8b1e4f3c43d0abc92becec854dbbfd0ff36c9df7cb75"
+   "reviewedHash": "d66a40cfb5e3e2af2c265e93ef4ad79aa7ca0f5a4b20534c9a736664940ea1bf"
   },
   {
    "file": "projects/siwei-marketing-cloud.md",
@@ -1101,7 +1101,7 @@
     "图示人工查看：两张 SVG 渲染后文字无越框、标签不压节点；“架构总览”画面 siwei-marketing-cloud.webp 1440x900 为预览渲染。390 深色全页截图核对演进阶段、复杂度、服务化演进卡片无溢出。",
     "事实核对限于作品集仓库 FACTS.md 记录；原代码不在本机。"
    ],
-   "reviewedHash": "6f8d005453c7d2b772805c49df3a32a925c33d4e58ec695b5e2558a229b8b451"
+   "reviewedHash": "ff8a12bd0ce27c016f17c30b75efc1067edb75835639fad9073c9657cd414682"
   }
  ]
 }

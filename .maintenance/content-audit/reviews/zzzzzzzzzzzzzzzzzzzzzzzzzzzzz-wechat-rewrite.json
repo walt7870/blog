@@ -310,7 +310,7 @@
   {
    "file": "projects/memo-ai.md",
    "status": "verified",
-   "reviewedHash": "6c291744a7e83928699d4fa4ea8148705b0ebd96b019ff4a72951273c81c5e54",
+   "reviewedHash": "b62ee164ae7c36cd747401e03e7246e998ed2e64e977b21f6923312a8ab0b4b9",
    "pageType": "项目案例",
    "findings": [],
    "decision": "架构图采集节点改为与正文一致的混音描述。",
@@ -392,7 +392,7 @@
   {
    "file": "projects/commerce.md",
    "status": "verified",
-   "reviewedHash": "cf7b3570f1a5064317d5d4bd8eabafdfcf35f53612698e5759f3ba85704f2e6d",
+   "reviewedHash": "83d58254a9cb1306eb7f7b02f7b8dcbfec0a2e189c75ef45c15ff27afff46082",
    "pageType": "项目案例",
    "findings": [],
    "decision": "架构图补已接入生产的单店链路，截图图注按画面内容修改。",
@@ -474,7 +474,7 @@
   {
    "file": "projects/speech-playground.md",
    "status": "verified",
-   "reviewedHash": "397176f7d993703d384a783b801a51114442d7cbd8d8d791367d750a398b63f9",
+   "reviewedHash": "c7f5ef8ae4b8da72b15925b6328a388dd7b6fd80db64ab28d9e6ae160ce6248a",
    "pageType": "项目案例",
    "findings": [],
    "decision": "现有截图与正文规则不同，图注标明为早期版本界面；重截需要原应用。",
@@ -556,7 +556,7 @@
   {
    "file": "projects/livecode-duplex.md",
    "status": "verified",
-   "reviewedHash": "50d1746f68b6a36d3921e6b3a19191cca09deeae644bd12552e912b6d5f67ab7",
+   "reviewedHash": "5600f3789de7065921107afe2d75377616dc1b1242901bb322ff65c1089899c4",
    "pageType": "项目案例",
    "findings": [],
    "decision": "登录截图图注标明为飞书登录接入前版本；重截需要原应用。",

@@ -182,7 +182,7 @@
     "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
     "人工查看项目速览 1440 深色截图（“138 项 Rust 测试”）与首屏；构建产物 <title> 为“飞书助手与 Flow 运维台”。"
    ],
-   "reviewedHash": "b46a42db03fcf2b6721bd5a5df5723c9f85fa45fa4af6dff27735a5a309c268b"
+   "reviewedHash": "8d78e6b58ec8488360d8b489b6b64192f2ff6c29d7f8e471f912dd745fd6f793"
   },
   {
    "file": "projects/memo-ai.md",
@@ -264,7 +264,7 @@
     "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
     "人工查看“会议入口”1440 截图：线上会议“边界”为采集测试与真实线上会议产品未验证的说明，与“实现”的三种入口不再矛盾。"
    ],
-   "reviewedHash": "103e4e9bca53347a9590306bf2094addf27a9596ec88a0d3d79252533ac2ff3d"
+   "reviewedHash": "b62ee164ae7c36cd747401e03e7246e998ed2e64e977b21f6923312a8ab0b4b9"
   },
   {
    "file": "projects/commerce.md",
@@ -340,7 +340,7 @@
     "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
     "页面检查截图已查看首屏，无布局变化。"
    ],
-   "reviewedHash": "67c27d8295e5e52c37c6595ea2c1617a5f413e47eded5e1940af37e3c5de7755"
+   "reviewedHash": "83d58254a9cb1306eb7f7b02f7b8dcbfec0a2e189c75ef45c15ff27afff46082"
   },
   {
    "file": "projects/delivery-platform.md",
@@ -416,7 +416,7 @@
     "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
     "页面检查截图已查看首屏，无布局变化。"
    ],
-   "reviewedHash": "9725fbc3528adf83ec131a3cce314a9647a4c90a0771674fdfe979c92b7003a0"
+   "reviewedHash": "e5ceb7b24fb4be9dc5500f7c850d06327e90c24c7a6021e9db22280ec63ccb9a"
   },
   {
    "file": "projects/gitlab-platform.md",
@@ -492,7 +492,7 @@
     "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
     "页面检查截图已查看首屏，无布局变化。"
    ],
-   "reviewedHash": "184f16ad17daee1428eb8d4fedcb2a7387284daa53a781f2d621c4a01ba4f264"
+   "reviewedHash": "8007c4af137095a00df2eca7e2f6d8b2659606c3d89b947c75d811f7db61b94a"
   },
   {
    "file": "projects/private-asr.md",
@@ -568,7 +568,7 @@
     "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
     "页面检查截图已查看首屏，无布局变化。"
    ],
-   "reviewedHash": "27ac5ae978e634dcd44ed8f92a6dc321ed710c0918febede5478ea90a67316dc"
+   "reviewedHash": "eeb52006cac1e85dc0b6327c8757da4c98156f660b9d21da3d737cfb0249f849"
   },
   {
    "file": "projects/speech-playground.md",
@@ -644,7 +644,7 @@
     "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
     "页面检查截图已查看首屏，无布局变化。"
    ],
-   "reviewedHash": "a3f0e50ed72adbf26c5e5ac2f9db209a7278df061c09ce4fb7620c155e0eb836"
+   "reviewedHash": "c7f5ef8ae4b8da72b15925b6328a388dd7b6fd80db64ab28d9e6ae160ce6248a"
   },
   {
    "file": "projects/sub2api-platform.md",
@@ -720,7 +720,7 @@
     "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
     "页面检查截图已查看首屏，无布局变化。"
    ],
-   "reviewedHash": "5d302230108988e05a9116cc3ad163d100612fc86aa908e0df1686e23a85d7ad"
+   "reviewedHash": "e2ff7f635505621c002eafb4cad3aa9c16d9414c48f547f68fc75012a25aa381"
   },
   {
    "file": "projects/voice-platform.md",
@@ -796,7 +796,7 @@
     "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
     "页面检查截图已查看首屏，无布局变化。"
    ],
-   "reviewedHash": "a55dc9caf89d48e727c10aaa46df95fc984797a5641546f637e332c20b9c7f86"
+   "reviewedHash": "872cdae74e866c49f8f7287633ee74d7d49486683635ff5ed090d878cd898658"
   },
   {
    "file": "projects/materials-website.md",
@@ -878,7 +878,7 @@
     "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
     "复读核心业务第二段，来源旁白已删除。"
    ],
-   "reviewedHash": "26f53719dbf46eab243ebe33ad2043d6056a5d56bef6e232a6650dcefa2b5c38"
+   "reviewedHash": "73c6193b8e74376b8fb4e47555e138995b7a2eee37cf1d7c4d9a9eb1faf8563f"
   },
   {
    "file": "projects/speech-sdk.md",
@@ -970,7 +970,7 @@
     "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
     "人工查看纵向架构图 390 深色（约 338x612）与 1440 浅色截图；<title> 与 description 与 H1 一致。"
    ],
-   "reviewedHash": "ff1638dcb5a619876d11cb4e443784fbae02c3a7e95acd7f91490dae28fd55ba"
+   "reviewedHash": "3ceea707faef47d5b54e7b7be84fc395bf35f4accdc80af60b0101a89c25fd97"
   },
   {
    "file": "projects/audio-forensics.md",
@@ -1057,7 +1057,7 @@
     "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
     "兼容入口渲染同一案例，<title> 为“语音 SDK 与模型服务（音频鉴伪已并入）”。"
    ],
-   "reviewedHash": "4c2dd9d73daa78993dbd5b6158f3df469299c9a7c6ae313743f247743f513685"
+   "reviewedHash": "a301fa8f70955797f734591e4f063b823684b1be1cbfcbba3bdef5620c28eb3e"
   },
   {
    "file": "projects/livecode-duplex.md",
@@ -1154,7 +1154,7 @@
     "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
     "人工查看新架构图 390 浅色与 1440 深色截图（390 宽显示约 338x531，文字可读）、上线与运维章节 390 截图（“当前不单独保存双声道混音”）；AI 协作开发与关键机制均为 88 ms。"
    ],
-   "reviewedHash": "7e0316265ec41bfb854ddcd5995cc17822ee5fe1bd4b934b89a9bda3b1383689"
+   "reviewedHash": "5600f3789de7065921107afe2d75377616dc1b1242901bb322ff65c1089899c4"
   },
   {
    "file": "projects/marketing-cloud-private.md",
@@ -1246,7 +1246,7 @@
     "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
     "人工查看首屏指标 390 截图（8 段 交付链路）与架构图 1440 浅色、390 深色截图（配置挂载、ConfigMap 注入、汇总查询三个标签分开）。"
    ],
-   "reviewedHash": "dda03767bf00985d033a3efd258204290b91cc62b53afc9c6d032865f2467c83"
+   "reviewedHash": "d66a40cfb5e3e2af2c265e93ef4ad79aa7ca0f5a4b20534c9a736664940ea1bf"
   },
   {
    "file": "projects/siwei-marketing-cloud.md",
@@ -1338,7 +1338,7 @@
     "script/check-pages.mjs 对 17 个案例页、个人概览与 04-evidence 在 1440 / 390、浅色 / 深色共 76 次加载：无横向溢出、无失效图片、无页面错误；唯一失败为站点根路径 /favicon.png 的 404，来自 config.mts 中不带 base 的图标地址，线上由域名根目录提供，与本页无关。",
     "人工查看两张纵向架构图 390 截图（约 338 像素宽，文字可读）；页面与构建产物中已无原单位内部表名、字段名和服务代号。"
    ],
-   "reviewedHash": "3bf1853afb441dd4b5d4028a824fb238dfdadc22f074f26497dfac310bf63676"
+   "reviewedHash": "ff8a12bd0ce27c016f17c30b75efc1067edb75835639fad9073c9657cd414682"
   },
   {
    "file": "docs/ai/ai-coding-practice/04-evidence.md",

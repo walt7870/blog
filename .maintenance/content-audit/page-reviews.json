@@ -2787,19 +2787,33 @@
       "file": "docs/ai/llm-inference/21-production.md",
       "batch": "B032",
       "status": "verified",
-      "reviewedHash": "9f5d188c6e0742184b4b06f2cabd97baf9032c9883fc3ef3934c891e9c597b98",
+      "reviewedHash": "9e20199b4c4589bc4e82c24d14a679420a5e6cfe965141e3e1441ef71694dc16",
       "pageType": "实操",
       "findings": [],
       "decision": "按内容基础清单补充缺口或增加入口链接。",
       "validation": [
         "2026-11-30 撰写代理按一手来源补充改动段落；两个独立复核代理对照来源查错，报告的问题已按条修改，修改后未再复审。复核并非逐条覆盖，也没有真实读者试读。",
         "构建与单元测试通过；改动页面 1440 浅色、390 深色操作交互并检查图片加载，无异常；新图与部分画面目视过。",
-        "标注“未实测”的命令与配置没有在对应硬件或环境运行。"
+        "标注“未实测”的命令与配置没有在对应硬件或环境运行。",
+        "2026-12-08 新增指向 21.1 篇的链接；改动处复读，构建与 check-pages 1440/390 浅深色通过。"
       ],
       "dependencyFiles": [
         "public/ai/llm-inference/gpu-sharing.svg",
         "public/ai/llm-inference/production-architecture.svg"
       ]
+    },
+    {
+      "file": "docs/ai/llm-inference/21.1-scale-out-realtime-speech.md",
+      "status": "verified",
+      "pageType": "经验",
+      "decision": "新增 21.1 子号经验篇，紧跟第 21 篇：用一次实时语音服务接入 12 张 A100 的扩容贯穿按会话准入、反向隧道接入、分级压测定位瓶颈、每卡路数取舍、发声线程父进程检查故障、滚动重启与分级验收。",
+      "findings": [],
+      "dependencyFiles": [],
+      "validation": [
+        "2026-12-08 全文复读；数字与扩容当天实测记录逐项核对（经隧道 12 卡每卡 1—4 路、单卡 1/2/4/6 路剖析、网口流量、往返时间、融合 RMSNorm 前后帧耗时），未分开的 GPU 与单线程 CPU 瓶颈、未查清的多进程尝试按未验证写明；不含主机、端口、人员与仓库编号。npm run docs:build 通过；本地 preview check-pages 1440/390 浅深色无溢出、坏图与运行错误；scaleout-topology.svg、silent-talker.svg 由 diagrams-e.mjs 生成，check-svg 通过并人工查看 PNG。"
+      ],
+      "reviewedHash": "af302ae284f7319149d99533760649edb308a4997ab51b4c7beb048aca39b101",
+      "batch": "B033"
     },
     {
       "file": "docs/ai/llm-inference/22-edge.md",
@@ -2823,7 +2837,7 @@
       "file": "docs/ai/llm-inference/index.md",
       "batch": "B033",
       "status": "verified",
-      "reviewedHash": "50b67b9d831b5c5ea27af5f7b6204beaa2dd442c1776625e60329bd0d9ddfefe",
+      "reviewedHash": "c1542d086007b182f36a08c081dccc9e9541fccbc4132a91e685125234d9c97a",
       "pageType": "总览",
       "findings": [],
       "decision": "系列总览：问题背景、贯穿例子与统一配置、五部分路线与每篇要回答的问题、两种读法。",
@@ -2832,7 +2846,8 @@
         "npm run docs:build 通过；本地 preview 在 1440 / 390、浅深色检查 23 页：无整页横向溢出、无失效图片、无运行错误（仅根路径 favicon 404 为本地静态服务现象）。",
         "23 张新 SVG 由 .maintenance/llm-inference/diagrams-{a,b,c}.mjs 生成，check-svg.mjs 实测节点文字不越框，PNG 逐张人工查看；复用的 inference-series 图示与交互组件在页面中实际渲染。",
         "2026-10-27 整合“vLLM 快速入门”：新增实践篇 vllm-quickstart 的入口与导读链接。 npm run docs:build 通过；本地 preview 1440/390、浅深色检查通过（仅根路径 favicon 404 为本地静态服务现象）。",
-        "2026-10-28 第 18 篇一行补充框架系列链接。 改动处复读；隔离 worktree 构建与 check-pages 1440/390 浅深色通过。"
+        "2026-10-28 第 18 篇一行补充框架系列链接。 改动处复读；隔离 worktree 构建与 check-pages 1440/390 浅深色通过。",
+        "2026-12-08 新增指向 21.1 篇的链接/目录行；改动处复读，构建与 check-pages 1440/390 浅深色通过。"
       ],
       "dependencyFiles": []
     },
@@ -2902,7 +2917,7 @@
     },
     {
       "file": "docs/ai/llm/rag-tools.md",
-      "batch": "B033",
+      "batch": "B034",
       "status": "verified",
       "reviewedHash": "fb2604ccd839cfa309235e72190c1e7f90b1296c49f5ded54f40c63732ccad54",
       "pageType": "文档证据与工具职责",
@@ -2915,7 +2930,7 @@
     },
     {
       "file": "docs/ai/llm/sft.md",
-      "batch": "B033",
+      "batch": "B034",
       "status": "verified",
       "reviewedHash": "6d8f5bdd270cde4a662658f279ff8cee3696d4c7a9c3dd4c749d46bedbabbe81",
       "pageType": "监督微调任务合同",
@@ -2929,7 +2944,7 @@
     },
     {
       "file": "docs/ai/llm/training.md",
-      "batch": "B033",
+      "batch": "B034",
       "status": "verified",
       "reviewedHash": "e5e7c54b5b2f57533ccf553c720924b0b5090244a32ba9cb8d3ad4d8ea20ee94",
       "pageType": "训练目标与参数更新",
@@ -3029,7 +3044,7 @@
     },
     {
       "file": "docs/ai/model-training/05-training-curves.md",
-      "batch": "B034",
+      "batch": "B035",
       "status": "verified",
       "reviewedHash": "aa0f7275dc767eba6683ef8e748c99622edceeb80c19942c9e0c537544171f68",
       "pageType": "机制",
@@ -3111,7 +3126,7 @@
     },
     {
       "file": "docs/ai/model-training/10-lora-qlora.md",
-      "batch": "B035",
+      "batch": "B036",
       "status": "verified",
       "reviewedHash": "d925de6d65e76062fcbac1c9cfbde7a72af08490ffa21c4338aa285abeb640c1",
       "pageType": "机制",
@@ -3201,7 +3216,7 @@
     },
     {
       "file": "docs/ai/model-training/16-tts-training.md",
-      "batch": "B036",
+      "batch": "B037",
       "status": "verified",
       "reviewedHash": "bd659a6f3dec946c87f3b39098db2d630815326bdce2fd2ee5dd219e4419b386",
       "pageType": "机制",
@@ -3292,7 +3307,7 @@
     },
     {
       "file": "docs/ai/model-training/22-engineering.md",
-      "batch": "B037",
+      "batch": "B038",
       "status": "verified",
       "reviewedHash": "921c921c186e5750561d0d94b5a79da49d7132f7f4ecc92f8b14651c29b0204d",
       "pageType": "机制",
@@ -3476,7 +3491,7 @@
     },
     {
       "file": "docs/ai/precision/04-mixed-precision.md",
-      "batch": "B038",
+      "batch": "B039",
       "status": "verified",
       "reviewedHash": "0e9888e382bd7319e5152760bf45402a6473a01940207cd4b6b5873505ee8e42",
       "pageType": "机制",
@@ -3493,7 +3508,7 @@
     },
     {
       "file": "docs/ai/precision/05-quantization.md",
-      "batch": "B038",
+      "batch": "B039",
       "status": "verified",
       "reviewedHash": "135a7d607aac59b0771f0ae0e078ce2b514b2d0017223a0a2cfecb2fc4373a67",
       "pageType": "机制与交互实验",
@@ -3702,7 +3717,7 @@
     },
     {
       "file": "docs/ai/speech-engineering/evidence-driven-validation.md",
-      "batch": "B039",
+      "batch": "B040",
       "status": "verified",
       "reviewedHash": "27807624cae79841751d6c83b4c8796e06f1e931706893b790497a87f4378454",
       "pageType": "分层证据与回归方法",
@@ -3715,7 +3730,7 @@
     },
     {
       "file": "docs/ai/speech-engineering/hotword-routing.md",
-      "batch": "B039",
+      "batch": "B040",
       "status": "verified",
       "reviewedHash": "75828df1a7634af42293c43e65efa4c01baed4e802d02e5298bbefe96d392391",
       "pageType": "召回、重解与请求隔离",
@@ -3862,7 +3877,7 @@
     },
     {
       "file": "docs/ai/study-map/basic.md",
-      "batch": "B040",
+      "batch": "B041",
       "status": "verified",
       "reviewedHash": "047d1f46e598cd204675f8c7ee6e8025097058865e00c4e6fcda0919ee197c04",
       "pageType": "跳转页",
@@ -3875,7 +3890,7 @@
     },
     {
       "file": "docs/ai/study-map/cluster.md",
-      "batch": "B040",
+      "batch": "B041",
       "status": "verified",
       "reviewedHash": "94253442f98cc9cd050170de8b81f8e621333471afbd9cada59a4080c63426ae",
       "pageType": "跳转页",
@@ -4018,7 +4033,7 @@
     },
     {
       "file": "docs/ai/vibe-coding/context-engineering.md",
-      "batch": "B041",
+      "batch": "B042",
       "status": "verified",
       "reviewedHash": "3e6b91ab9f8c70143595e9b64d6e2930d5c2c0b4ed3a6a397f73d63f84c420a0",
       "pageType": "上下文与数据流",
@@ -4034,7 +4049,7 @@
     },
     {
       "file": "docs/ai/vibe-coding/harness-engineering.md",
-      "batch": "B041",
+      "batch": "B042",
       "status": "verified",
       "reviewedHash": "bb9c2373a59134b7258b55db3e07e37ce56481ca66d33ab590dd4dee36702e53",
       "pageType": "机制与工程实践",
@@ -12198,13 +12213,14 @@
       "file": "projects/audio-forensics.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "d4e10031d64b9914b8b20e1b7d19aa7c66fff83e41f8b91688b056ec6aabb340",
+      "reviewedHash": "a301fa8f70955797f734591e4f063b823684b1be1cbfcbba3bdef5620c28eb3e",
       "pageType": "项目案例",
       "findings": [],
       "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
         "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12273,13 +12289,14 @@
       "file": "projects/commerce.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "26044c580d67f3f7fb68871b889872f03a6b17c3c1e9373a747192b83370e3e3",
+      "reviewedHash": "83d58254a9cb1306eb7f7b02f7b8dcbfec0a2e189c75ef45c15ff27afff46082",
       "pageType": "项目案例",
       "findings": [],
       "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
         "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12356,13 +12373,14 @@
       "file": "projects/delivery-platform.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "33e9d85ef0491f92cc7fb268dde9a2b0a4dcb7be663e619547364c42bc380f08",
+      "reviewedHash": "e5ceb7b24fb4be9dc5500f7c850d06327e90c24c7a6021e9db22280ec63ccb9a",
       "pageType": "项目案例",
       "findings": [],
       "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
         "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12452,13 +12470,14 @@
       "file": "projects/eval-platform.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "83133374a9b85a923616b4e7c73d232194d2eaaf0a90554ad75433e86438687a",
+      "reviewedHash": "e8329f422ce41e7e1b133aa35f179adf1c6ad572ad7415f45bbdbbf43856611a",
       "pageType": "项目案例",
       "findings": [],
       "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
         "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12535,13 +12554,14 @@
       "file": "projects/feishu-workflow.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "bea8cc0de76aa6215ef2143e22d7a6cfc34352eeddc7fd18268929fcd9e7e8d5",
+      "reviewedHash": "8d78e6b58ec8488360d8b489b6b64192f2ff6c29d7f8e471f912dd745fd6f793",
       "pageType": "项目案例",
       "findings": [],
       "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
         "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12618,13 +12638,14 @@
       "file": "projects/gitlab-platform.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "26570da798221fe799588562455d40123dadf746c42629435a333aa40684fbbe",
+      "reviewedHash": "8007c4af137095a00df2eca7e2f6d8b2659606c3d89b947c75d811f7db61b94a",
       "pageType": "项目案例",
       "findings": [],
       "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
         "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12735,13 +12756,14 @@
       "file": "projects/livecode-duplex.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "ddabc1a8c6f48b7e9dbf3e16af64a9091cda50a30fe56db463f2182287293306",
+      "reviewedHash": "5600f3789de7065921107afe2d75377616dc1b1242901bb322ff65c1089899c4",
       "pageType": "项目案例",
       "findings": [],
       "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
         "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+        "2026-12-08 新增“跨节点扩容”机制与一条成果（12 张 A100 扩容，事实见作品集 FACTS.md 12-08 补充）；逐句复读，scan-public 通过，check-pages 1440/390 浅深色无溢出、坏图与运行错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12818,13 +12840,14 @@
       "file": "projects/marketing-cloud-private.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "ee36345fbfaa6c2296b5b3c1cca08fbe748fb33191479ae8eb1803f7440cea81",
+      "reviewedHash": "d66a40cfb5e3e2af2c265e93ef4ad79aa7ca0f5a4b20534c9a736664940ea1bf",
       "pageType": "项目案例",
       "findings": [],
       "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
         "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12901,13 +12924,14 @@
       "file": "projects/materials-website.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "e9a9c6ae989cc31c7dd3863523f199fe9dc327efe9a2e2a24b531ccc57996114",
+      "reviewedHash": "73c6193b8e74376b8fb4e47555e138995b7a2eee37cf1d7c4d9a9eb1faf8563f",
       "pageType": "项目案例",
       "findings": [],
       "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
         "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12984,13 +13008,14 @@
       "file": "projects/memo-ai.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "e6f1c8d8d062828946d7ae899c0e64c7b17f04b5e0da0032926c80770efb37e9",
+      "reviewedHash": "b62ee164ae7c36cd747401e03e7246e998ed2e64e977b21f6923312a8ab0b4b9",
       "pageType": "项目案例",
       "findings": [],
       "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
         "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13067,13 +13092,14 @@
       "file": "projects/private-asr.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "d943b9ff6c5099ce86e5b2fe58f4aaaa3655bc4cfdb2904b338a8bffdb843e6c",
+      "reviewedHash": "eeb52006cac1e85dc0b6327c8757da4c98156f660b9d21da3d737cfb0249f849",
       "pageType": "项目案例",
       "findings": [],
       "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
         "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13163,13 +13189,14 @@
       "file": "projects/siwei-marketing-cloud.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "2a6448b2882c87d94087241e043e52637957cdfb2436a2637379570a9db655c4",
+      "reviewedHash": "ff8a12bd0ce27c016f17c30b75efc1067edb75835639fad9073c9657cd414682",
       "pageType": "项目案例",
       "findings": [],
       "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
         "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13246,13 +13273,14 @@
       "file": "projects/speech-playground.md",
       "batch": "B003",
       "status": "verified",
-      "reviewedHash": "6be8b077b564f78772aca52ee87802632bfaaa30699a628af91ca82c2e03ded0",
+      "reviewedHash": "c7f5ef8ae4b8da72b15925b6328a388dd7b6fd80db64ab28d9e6ae160ce6248a",
       "pageType": "项目案例",
       "findings": [],
       "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
         "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13329,13 +13357,14 @@
       "file": "projects/speech-sdk.md",
       "batch": "B003",
       "status": "verified",
-      "reviewedHash": "6e5bd391d486a31489f304e0307045eec8d67bc0da9a5ff1c444ab25b8144745",
+      "reviewedHash": "3ceea707faef47d5b54e7b7be84fc395bf35f4accdc80af60b0101a89c25fd97",
       "pageType": "项目案例",
       "findings": [],
       "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
         "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13404,13 +13433,14 @@
       "file": "projects/sub2api-platform.md",
       "batch": "B003",
       "status": "verified",
-      "reviewedHash": "12ab91d135d9a349a5ff9c63f86e3ace50ae0575d9553a8f5a197721f431f3f6",
+      "reviewedHash": "e2ff7f635505621c002eafb4cad3aa9c16d9414c48f547f68fc75012a25aa381",
       "pageType": "项目案例",
       "findings": [],
       "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
         "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13487,13 +13517,14 @@
       "file": "projects/voice-platform.md",
       "batch": "B003",
       "status": "verified",
-      "reviewedHash": "fe720b7fd15359ced6761315197efda3779c5a6a2f9c746fb11afbf820817f13",
+      "reviewedHash": "872cdae74e866c49f8f7287633ee74d7d49486683635ff5ed090d878cd898658",
       "pageType": "项目案例",
       "findings": [],
       "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
       "validation": [
         "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",

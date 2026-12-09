@@ -1,8 +1,8 @@
 {
- "reviewedSharedHash": "39146c1cee517e7f53e3c0be69d332823b774542a6f2f4d45414338adb7b6a3e",
- "reviewedAt": "2026-12-07",
- "decision": "侧边栏“最新技术”下新增“让模型输出可编辑的图形”分组（导读、01、02），未改组件和样式。",
+ "reviewedSharedHash": "f394aa03c13b5b138eeee94636b3829faf581ce3a20f09ce91d8c3a55c7d4fba",
+ "reviewedAt": "2026-12-08",
+ "decision": "侧边栏“大模型推理优化 / 五、规模化与工程”在第 21 篇后新增 21.1 子号条目，未改组件和样式。 同批：作品集 caseStudies.ts 全双工案例新增一条机制和成果，组件与样式未改。",
  "validation": [
-  "npm run check:nav 通过；最新技术栏目与新系列三页在 1440/390 浅深色下检查通过。本次未重跑全站逐页加载。"
+  "npm run docs:build（含 check:nav）通过；推理系列导读、第 21 篇与 21.1 篇在 1440/390 浅深色下检查通过。本次未重跑全站逐页加载。"
  ]
 }

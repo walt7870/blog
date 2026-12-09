@@ -3,73 +3,79 @@
   {
    "file": "projects/audio-forensics.md",
    "status": "verified",
-   "reviewedHash": "d4e10031d64b9914b8b20e1b7d19aa7c66fff83e41f8b91688b056ec6aabb340",
+   "reviewedHash": "a301fa8f70955797f734591e4f063b823684b1be1cbfcbba3bdef5620c28eb3e",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
    "validation": [
     "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+    "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
    ]
   },
   {
    "file": "projects/commerce.md",
    "status": "verified",
-   "reviewedHash": "26044c580d67f3f7fb68871b889872f03a6b17c3c1e9373a747192b83370e3e3",
+   "reviewedHash": "83d58254a9cb1306eb7f7b02f7b8dcbfec0a2e189c75ef45c15ff27afff46082",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
    "validation": [
     "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+    "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
    ]
   },
   {
    "file": "projects/delivery-platform.md",
    "status": "verified",
-   "reviewedHash": "33e9d85ef0491f92cc7fb268dde9a2b0a4dcb7be663e619547364c42bc380f08",
+   "reviewedHash": "e5ceb7b24fb4be9dc5500f7c850d06327e90c24c7a6021e9db22280ec63ccb9a",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
    "validation": [
     "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+    "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
    ]
   },
   {
    "file": "projects/eval-platform.md",
    "status": "verified",
-   "reviewedHash": "83133374a9b85a923616b4e7c73d232194d2eaaf0a90554ad75433e86438687a",
+   "reviewedHash": "e8329f422ce41e7e1b133aa35f179adf1c6ad572ad7415f45bbdbbf43856611a",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
    "validation": [
     "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+    "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
    ]
   },
   {
    "file": "projects/feishu-workflow.md",
    "status": "verified",
-   "reviewedHash": "bea8cc0de76aa6215ef2143e22d7a6cfc34352eeddc7fd18268929fcd9e7e8d5",
+   "reviewedHash": "8d78e6b58ec8488360d8b489b6b64192f2ff6c29d7f8e471f912dd745fd6f793",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
    "validation": [
     "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+    "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
    ]
   },
   {
    "file": "projects/gitlab-platform.md",
    "status": "verified",
-   "reviewedHash": "26570da798221fe799588562455d40123dadf746c42629435a333aa40684fbbe",
+   "reviewedHash": "8007c4af137095a00df2eca7e2f6d8b2659606c3d89b947c75d811f7db61b94a",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
    "validation": [
     "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+    "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
    ]
   },
   {
@@ -87,121 +93,131 @@
   {
    "file": "projects/livecode-duplex.md",
    "status": "verified",
-   "reviewedHash": "ddabc1a8c6f48b7e9dbf3e16af64a9091cda50a30fe56db463f2182287293306",
+   "reviewedHash": "5600f3789de7065921107afe2d75377616dc1b1242901bb322ff65c1089899c4",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
    "validation": [
     "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+    "2026-12-08 新增“跨节点扩容”机制与一条成果（12 张 A100 扩容，事实见作品集 FACTS.md 12-08 补充）；逐句复读，scan-public 通过，check-pages 1440/390 浅深色无溢出、坏图与运行错误。"
    ]
   },
   {
    "file": "projects/marketing-cloud-private.md",
    "status": "verified",
-   "reviewedHash": "ee36345fbfaa6c2296b5b3c1cca08fbe748fb33191479ae8eb1803f7440cea81",
+   "reviewedHash": "d66a40cfb5e3e2af2c265e93ef4ad79aa7ca0f5a4b20534c9a736664940ea1bf",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
    "validation": [
     "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+    "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
    ]
   },
   {
    "file": "projects/materials-website.md",
    "status": "verified",
-   "reviewedHash": "e9a9c6ae989cc31c7dd3863523f199fe9dc327efe9a2e2a24b531ccc57996114",
+   "reviewedHash": "73c6193b8e74376b8fb4e47555e138995b7a2eee37cf1d7c4d9a9eb1faf8563f",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
    "validation": [
     "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+    "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
    ]
   },
   {
    "file": "projects/memo-ai.md",
    "status": "verified",
-   "reviewedHash": "e6f1c8d8d062828946d7ae899c0e64c7b17f04b5e0da0032926c80770efb37e9",
+   "reviewedHash": "b62ee164ae7c36cd747401e03e7246e998ed2e64e977b21f6923312a8ab0b4b9",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
    "validation": [
     "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+    "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
    ]
   },
   {
    "file": "projects/private-asr.md",
    "status": "verified",
-   "reviewedHash": "d943b9ff6c5099ce86e5b2fe58f4aaaa3655bc4cfdb2904b338a8bffdb843e6c",
+   "reviewedHash": "eeb52006cac1e85dc0b6327c8757da4c98156f660b9d21da3d737cfb0249f849",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
    "validation": [
     "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+    "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
    ]
   },
   {
    "file": "projects/siwei-marketing-cloud.md",
    "status": "verified",
-   "reviewedHash": "2a6448b2882c87d94087241e043e52637957cdfb2436a2637379570a9db655c4",
+   "reviewedHash": "ff8a12bd0ce27c016f17c30b75efc1067edb75835639fad9073c9657cd414682",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
    "validation": [
     "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+    "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
    ]
   },
   {
    "file": "projects/speech-playground.md",
    "status": "verified",
-   "reviewedHash": "6be8b077b564f78772aca52ee87802632bfaaa30699a628af91ca82c2e03ded0",
+   "reviewedHash": "c7f5ef8ae4b8da72b15925b6328a388dd7b6fd80db64ab28d9e6ae160ce6248a",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
    "validation": [
     "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+    "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
    ]
   },
   {
    "file": "projects/speech-sdk.md",
    "status": "verified",
-   "reviewedHash": "6e5bd391d486a31489f304e0307045eec8d67bc0da9a5ff1c444ab25b8144745",
+   "reviewedHash": "3ceea707faef47d5b54e7b7be84fc395bf35f4accdc80af60b0101a89c25fd97",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
    "validation": [
     "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+    "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
    ]
   },
   {
    "file": "projects/sub2api-platform.md",
    "status": "verified",
-   "reviewedHash": "12ab91d135d9a349a5ff9c63f86e3ace50ae0575d9553a8f5a197721f431f3f6",
+   "reviewedHash": "e2ff7f635505621c002eafb4cad3aa9c16d9414c48f547f68fc75012a25aa381",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
    "validation": [
     "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+    "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
    ]
   },
   {
    "file": "projects/voice-platform.md",
    "status": "verified",
-   "reviewedHash": "fe720b7fd15359ced6761315197efda3779c5a6a2f9c746fb11afbf820817f13",
+   "reviewedHash": "872cdae74e866c49f8f7287633ee74d7d49486683635ff5ed090d878cd898658",
    "pageType": "项目案例",
    "findings": [],
    "decision": "复核修订：能力数据与个别案例表述按事实收窄，其余页面仅随共享作品集数据变化。",
    "validation": [
     "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+    "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
+    "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。"
    ]
   },
   {

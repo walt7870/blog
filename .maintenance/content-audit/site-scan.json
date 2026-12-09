@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
   "summary": {
-    "pages": 842,
-    "bytes": 6159135,
+    "pages": 843,
+    "bytes": 6173142,
     "batches": 98,
-    "scanned": 842,
-    "reviewed": 842,
+    "scanned": 843,
+    "reviewed": 843,
     "pending": 0,
     "changesRequired": 0,
     "stale": [],
@@ -15,7 +15,7 @@
     "themeReviewed": true,
     "releaseReady": true
   },
-  "sharedHash": "39146c1cee517e7f53e3c0be69d332823b774542a6f2f4d45414338adb7b6a3e",
+  "sharedHash": "f394aa03c13b5b138eeee94636b3829faf581ce3a20f09ce91d8c3a55c7d4fba",
   "sharedInputs": [
     [
       ".vitepress/config.mts",
@@ -31,7 +31,7 @@
     ],
     [
       ".vitepress/sidebar.ts",
-      "4085bdb739d3446fbc7b958b7f6304b5243c8b681085a71496bd7503c7ec3a0b"
+      "5f2f6b076a4da79f5f1f82a65b447c87c8749dc3f149658ee19f20022a6bec80"
     ],
     [
       ".vitepress/theme/components/AccumulationLab.vue",
@@ -151,7 +151,7 @@
     ],
     [
       ".vitepress/theme/components/portfolio/caseStudies.ts",
-      "3bee375c012da725f6df90db7fbadb391515f68d0eca16a798620d7cfcdee021"
+      "bb044ead5086d0b61c7602f48167208ed9c76ec4e4710f4b37835585f2ac9165"
     ],
     [
       ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -908,80 +908,81 @@
         "docs/ai/llm-inference/20-benchmark.md",
         "docs/ai/llm-inference/21-production.md"
       ],
-      "bytes": 94382
+      "bytes": 94693
     },
     {
       "id": "B033",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/llm-inference/21.1-scale-out-realtime-speech.md",
         "docs/ai/llm-inference/22-edge.md",
         "docs/ai/llm-inference/index.md",
         "docs/ai/llm-inference/vllm-quickstart.md",
         "docs/ai/llm/concepts.md",
         "docs/ai/llm/index.md",
-        "docs/ai/llm/inference.md",
-        "docs/ai/llm/rag-tools.md",
-        "docs/ai/llm/sft.md",
-        "docs/ai/llm/training.md"
+        "docs/ai/llm/inference.md"
       ],
-      "bytes": 99614
+      "bytes": 93077
     },
     {
       "id": "B034",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/llm/rag-tools.md",
+        "docs/ai/llm/sft.md",
+        "docs/ai/llm/training.md",
         "docs/ai/mcp.md",
         "docs/ai/ml.md",
         "docs/ai/model-training/01-training-map.md",
         "docs/ai/model-training/02-one-step.md",
         "docs/ai/model-training/03-memory.md",
-        "docs/ai/model-training/04-compute-scaling.md",
-        "docs/ai/model-training/05-training-curves.md"
+        "docs/ai/model-training/04-compute-scaling.md"
       ],
-      "bytes": 88808
+      "bytes": 93461
     },
     {
       "id": "B035",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/model-training/05-training-curves.md",
         "docs/ai/model-training/06-llm-data.md",
         "docs/ai/model-training/07-pretraining.md",
         "docs/ai/model-training/08-distributed.md",
-        "docs/ai/model-training/09-sft.md",
-        "docs/ai/model-training/10-lora-qlora.md"
+        "docs/ai/model-training/09-sft.md"
       ],
-      "bytes": 89004
+      "bytes": 90453
     },
     {
       "id": "B036",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/model-training/10-lora-qlora.md",
         "docs/ai/model-training/11-preference.md",
         "docs/ai/model-training/12-rl-reasoning.md",
         "docs/ai/model-training/13-distill-merge.md",
         "docs/ai/model-training/14-asr-training.md",
-        "docs/ai/model-training/15-asr-finetune.md",
-        "docs/ai/model-training/16-tts-training.md"
+        "docs/ai/model-training/15-asr-finetune.md"
       ],
-      "bytes": 89398
+      "bytes": 89089
     },
     {
       "id": "B037",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/model-training/16-tts-training.md",
         "docs/ai/model-training/17-vision.md",
         "docs/ai/model-training/18-multimodal.md",
         "docs/ai/model-training/19-diffusion.md",
         "docs/ai/model-training/20-embedding.md",
-        "docs/ai/model-training/21-evaluation.md",
-        "docs/ai/model-training/22-engineering.md"
+        "docs/ai/model-training/21-evaluation.md"
       ],
-      "bytes": 99803
+      "bytes": 92531
     },
     {
       "id": "B038",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/model-training/22-engineering.md",
         "docs/ai/model-training/index.md",
         "docs/ai/model-training/lora-practice.md",
         "docs/ai/practice/agent-project.md",
@@ -991,16 +992,16 @@
         "docs/ai/practice/vision-project.md",
         "docs/ai/precision/01-number-storage.md",
         "docs/ai/precision/02-floating-formats.md",
-        "docs/ai/precision/03-rounding-errors.md",
-        "docs/ai/precision/04-mixed-precision.md",
-        "docs/ai/precision/05-quantization.md"
+        "docs/ai/precision/03-rounding-errors.md"
       ],
-      "bytes": 85145
+      "bytes": 95579
     },
     {
       "id": "B039",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/precision/04-mixed-precision.md",
+        "docs/ai/precision/05-quantization.md",
         "docs/ai/precision/06-choosing-precision.md",
         "docs/ai/precision/index.md",
         "docs/ai/precision/storage-atlas.md",
@@ -1010,16 +1011,16 @@
         "docs/ai/skill/index.md",
         "docs/ai/skill/recommendations.md",
         "docs/ai/speech-engineering/architecture-and-workflow.md",
-        "docs/ai/speech-engineering/delivery-and-handoff.md",
-        "docs/ai/speech-engineering/evidence-driven-validation.md",
-        "docs/ai/speech-engineering/hotword-routing.md"
+        "docs/ai/speech-engineering/delivery-and-handoff.md"
       ],
-      "bytes": 98621
+      "bytes": 92271
     },
     {
       "id": "B040",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/speech-engineering/evidence-driven-validation.md",
+        "docs/ai/speech-engineering/hotword-routing.md",
         "docs/ai/speech-engineering/incident-playbook.md",
         "docs/ai/speech-engineering/index.md",
         "docs/ai/speech-engineering/inference-contracts-and-lifecycle.md",
@@ -1029,16 +1030,16 @@
         "docs/ai/speech-engineering/release-and-collaboration.md",
         "docs/ai/study-map/asr.md",
         "docs/ai/study-map/attention.md",
-        "docs/ai/study-map/backbone.md",
-        "docs/ai/study-map/basic.md",
-        "docs/ai/study-map/cluster.md"
+        "docs/ai/study-map/backbone.md"
       ],
-      "bytes": 36413
+      "bytes": 53233
     },
     {
       "id": "B041",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/study-map/basic.md",
+        "docs/ai/study-map/cluster.md",
         "docs/ai/study-map/engine.md",
         "docs/ai/study-map/front.md",
         "docs/ai/study-map/index.md",
@@ -1048,16 +1049,16 @@
         "docs/ai/study-map/pd.md",
         "docs/ai/study-map/sched.md",
         "docs/ai/study-map/talk.md",
-        "docs/ai/study-map/tts.md",
-        "docs/ai/vibe-coding/context-engineering.md",
-        "docs/ai/vibe-coding/harness-engineering.md"
+        "docs/ai/study-map/tts.md"
       ],
-      "bytes": 19608
+      "bytes": 4659
     },
     {
       "id": "B042",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/vibe-coding/context-engineering.md",
+        "docs/ai/vibe-coding/harness-engineering.md",
         "docs/ai/vibe-coding/index.md",
         "docs/ai/vibe-coding/organizational-engineering.md",
         "docs/ai/vibe-coding/project-practice.md",
@@ -1066,7 +1067,7 @@
         "docs/ai/vibe-coding/tool-agent-engineering.md",
         "docs/ai/vibe-coding/vibe-coding.md"
       ],
-      "bytes": 48671
+      "bytes": 64428
     },
     {
       "id": "B043",
@@ -5546,20 +5547,38 @@
     },
     {
       "file": "docs/ai/llm-inference/21-production.md",
-      "contentHash": "943e7b26765614b142034a050af405bae9c261076b21180751e9cfd2ba843f32",
-      "reviewHash": "9f5d188c6e0742184b4b06f2cabd97baf9032c9883fc3ef3934c891e9c597b98",
+      "contentHash": "de4c71486fe4ce2faa531bddbb6a56d3d4a9952c321c67b43642b608f3d39cce",
+      "reviewHash": "9e20199b4c4589bc4e82c24d14a679420a5e6cfe965141e3e1441ef71694dc16",
       "dependencies": [
         "public/ai/llm-inference/gpu-sharing.svg",
         "public/ai/llm-inference/production-architecture.svg"
       ],
-      "bytes": 18224,
-      "lines": 192,
-      "proseChars": 6285,
+      "bytes": 18535,
+      "lines": 194,
+      "proseChars": 6385,
       "headings": 11,
       "codeLines": 24,
       "visualCount": 2,
       "htmlComponents": false,
-      "localReferences": 4,
+      "localReferences": 5,
+      "findings": []
+    },
+    {
+      "file": "docs/ai/llm-inference/21.1-scale-out-realtime-speech.md",
+      "contentHash": "ce0baaf16923c304cb30093e91afccc961abd4ec2b2a84d5c4d829fe2d269713",
+      "reviewHash": "af302ae284f7319149d99533760649edb308a4997ab51b4c7beb048aca39b101",
+      "dependencies": [
+        "public/ai/llm-inference/scaleout-topology.svg",
+        "public/ai/llm-inference/silent-talker.svg"
+      ],
+      "bytes": 13501,
+      "lines": 102,
+      "proseChars": 4804,
+      "headings": 9,
+      "codeLines": 0,
+      "visualCount": 2,
+      "htmlComponents": false,
+      "localReferences": 5,
       "findings": []
     },
     {
@@ -5582,19 +5601,19 @@
     },
     {
       "file": "docs/ai/llm-inference/index.md",
-      "contentHash": "34fafd110dde9c867e8e19291026a3208c6ac8d91ecd462758c55ccb04912f9c",
-      "reviewHash": "50b67b9d831b5c5ea27af5f7b6204beaa2dd442c1776625e60329bd0d9ddfefe",
+      "contentHash": "f24038e33ba4f25dcd15faa928d46f811cdb32c8c705750122e87202ca0cba39",
+      "reviewHash": "c1542d086007b182f36a08c081dccc9e9541fccbc4132a91e685125234d9c97a",
       "dependencies": [
         "public/ai/llm-inference/series-map.svg"
       ],
-      "bytes": 7214,
-      "lines": 76,
-      "proseChars": 2347,
+      "bytes": 7409,
+      "lines": 77,
+      "proseChars": 2403,
       "headings": 4,
       "codeLines": 0,
       "visualCount": 1,
       "htmlComponents": false,
-      "localReferences": 29,
+      "localReferences": 30,
       "findings": []
     },
     {
@@ -17353,7 +17372,7 @@
     {
       "file": "projects/audio-forensics.md",
       "contentHash": "fa70eec053bc28388b3121e9726fac4eedf2a2e714e02814e5e34882284824dd",
-      "reviewHash": "d4e10031d64b9914b8b20e1b7d19aa7c66fff83e41f8b91688b056ec6aabb340",
+      "reviewHash": "a301fa8f70955797f734591e4f063b823684b1be1cbfcbba3bdef5620c28eb3e",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17435,7 +17454,7 @@
     {
       "file": "projects/commerce.md",
       "contentHash": "d8b7ac95fddc50ca9ba499045cae7ea3d7b75cb3d17f01c4c09e5dbc3791b812",
-      "reviewHash": "26044c580d67f3f7fb68871b889872f03a6b17c3c1e9373a747192b83370e3e3",
+      "reviewHash": "83d58254a9cb1306eb7f7b02f7b8dcbfec0a2e189c75ef45c15ff27afff46082",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17525,7 +17544,7 @@
     {
       "file": "projects/delivery-platform.md",
       "contentHash": "3a38f567db4ea0662344c342acf2614c202e85c33e862dcb7dc0685b629330d2",
-      "reviewHash": "33e9d85ef0491f92cc7fb268dde9a2b0a4dcb7be663e619547364c42bc380f08",
+      "reviewHash": "e5ceb7b24fb4be9dc5500f7c850d06327e90c24c7a6021e9db22280ec63ccb9a",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17636,7 +17655,7 @@
     {
       "file": "projects/eval-platform.md",
       "contentHash": "511a801bf61e1f0427a078f3769970425411ec4201bb2002e627c0546128486e",
-      "reviewHash": "83133374a9b85a923616b4e7c73d232194d2eaaf0a90554ad75433e86438687a",
+      "reviewHash": "e8329f422ce41e7e1b133aa35f179adf1c6ad572ad7415f45bbdbbf43856611a",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17726,7 +17745,7 @@
     {
       "file": "projects/feishu-workflow.md",
       "contentHash": "7e420aadef5b1ccac7880c06f9c9e9426e842eea13b0395037a6f6182dbb4d9b",
-      "reviewHash": "bea8cc0de76aa6215ef2143e22d7a6cfc34352eeddc7fd18268929fcd9e7e8d5",
+      "reviewHash": "8d78e6b58ec8488360d8b489b6b64192f2ff6c29d7f8e471f912dd745fd6f793",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17816,7 +17835,7 @@
     {
       "file": "projects/gitlab-platform.md",
       "contentHash": "a9b243107876e1770cc7c3721a8711cd6caf1e384e982d7696040d4ccbd82769",
-      "reviewHash": "26570da798221fe799588562455d40123dadf746c42629435a333aa40684fbbe",
+      "reviewHash": "8007c4af137095a00df2eca7e2f6d8b2659606c3d89b947c75d811f7db61b94a",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -17955,7 +17974,7 @@
     {
       "file": "projects/livecode-duplex.md",
       "contentHash": "cb152a0c58643392e3eba8e74aadb8248be95b437486a1e68341cd90a9592e68",
-      "reviewHash": "ddabc1a8c6f48b7e9dbf3e16af64a9091cda50a30fe56db463f2182287293306",
+      "reviewHash": "5600f3789de7065921107afe2d75377616dc1b1242901bb322ff65c1089899c4",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18045,7 +18064,7 @@
     {
       "file": "projects/marketing-cloud-private.md",
       "contentHash": "2b4da3fd4fb02fb677f2959abc4f4459c662faef86fc3ba26d5bbd277d849007",
-      "reviewHash": "ee36345fbfaa6c2296b5b3c1cca08fbe748fb33191479ae8eb1803f7440cea81",
+      "reviewHash": "d66a40cfb5e3e2af2c265e93ef4ad79aa7ca0f5a4b20534c9a736664940ea1bf",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18135,7 +18154,7 @@
     {
       "file": "projects/materials-website.md",
       "contentHash": "4652aa727af12c408134dbd40890c10472823833764345aafdfe4330652da8d6",
-      "reviewHash": "e9a9c6ae989cc31c7dd3863523f199fe9dc327efe9a2e2a24b531ccc57996114",
+      "reviewHash": "73c6193b8e74376b8fb4e47555e138995b7a2eee37cf1d7c4d9a9eb1faf8563f",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18225,7 +18244,7 @@
     {
       "file": "projects/memo-ai.md",
       "contentHash": "b5a0d0a0f01c8c54572f8252b960a8d1d21e4053744c612cb463b4017a5bf4a5",
-      "reviewHash": "e6f1c8d8d062828946d7ae899c0e64c7b17f04b5e0da0032926c80770efb37e9",
+      "reviewHash": "b62ee164ae7c36cd747401e03e7246e998ed2e64e977b21f6923312a8ab0b4b9",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18315,7 +18334,7 @@
     {
       "file": "projects/private-asr.md",
       "contentHash": "64ce119eb1d6fca138426ef871c7e76132738e2ab8ad52618a91b9cd12d10d1a",
-      "reviewHash": "d943b9ff6c5099ce86e5b2fe58f4aaaa3655bc4cfdb2904b338a8bffdb843e6c",
+      "reviewHash": "eeb52006cac1e85dc0b6327c8757da4c98156f660b9d21da3d737cfb0249f849",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18426,7 +18445,7 @@
     {
       "file": "projects/siwei-marketing-cloud.md",
       "contentHash": "5bf4f3fc85d0c25a9b8302a395a1dda7d0eb1c90c277f5f88c72017b1238123f",
-      "reviewHash": "2a6448b2882c87d94087241e043e52637957cdfb2436a2637379570a9db655c4",
+      "reviewHash": "ff8a12bd0ce27c016f17c30b75efc1067edb75835639fad9073c9657cd414682",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18516,7 +18535,7 @@
     {
       "file": "projects/speech-playground.md",
       "contentHash": "4040bb84e313bb82e5b09356bf4e72821f45a568eb2e79074c3dad01414a3dfd",
-      "reviewHash": "6be8b077b564f78772aca52ee87802632bfaaa30699a628af91ca82c2e03ded0",
+      "reviewHash": "c7f5ef8ae4b8da72b15925b6328a388dd7b6fd80db64ab28d9e6ae160ce6248a",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18606,7 +18625,7 @@
     {
       "file": "projects/speech-sdk.md",
       "contentHash": "db5489a79ad711ad403cff053fa6e2c036d896407d2aa08a78325ede286241fe",
-      "reviewHash": "6e5bd391d486a31489f304e0307045eec8d67bc0da9a5ff1c444ab25b8144745",
+      "reviewHash": "3ceea707faef47d5b54e7b7be84fc395bf35f4accdc80af60b0101a89c25fd97",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18688,7 +18707,7 @@
     {
       "file": "projects/sub2api-platform.md",
       "contentHash": "abfd6674c8c64d09385b0b483d06bad9e9df184330ef4abc99f3eba69702deb6",
-      "reviewHash": "12ab91d135d9a349a5ff9c63f86e3ace50ae0575d9553a8f5a197721f431f3f6",
+      "reviewHash": "e2ff7f635505621c002eafb4cad3aa9c16d9414c48f547f68fc75012a25aa381",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",
@@ -18778,7 +18797,7 @@
     {
       "file": "projects/voice-platform.md",
       "contentHash": "4ea5cea2c63f458439b82b9de31730c8288f6a35f85565e679c094fedf7a4ef2",
-      "reviewHash": "fe720b7fd15359ced6761315197efda3779c5a6a2f9c746fb11afbf820817f13",
+      "reviewHash": "872cdae74e866c49f8f7287633ee74d7d49486683635ff5ed090d878cd898658",
       "dependencies": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
         ".vitepress/theme/components/portfolio/infrastructureCases.ts",

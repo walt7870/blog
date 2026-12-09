@@ -3,7 +3,7 @@
   {
    "file": "projects/delivery-platform.md",
    "status": "verified",
-   "reviewedHash": "05564cb3ea38038f15c1a055fee7357dbd265217485a4a8d20eab7bcf2cefb46",
+   "reviewedHash": "e5ceb7b24fb4be9dc5500f7c850d06327e90c24c7a6021e9db22280ec63ccb9a",
    "pageType": "作品集",
    "findings": [],
    "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
@@ -86,7 +86,7 @@
   {
    "file": "projects/eval-platform.md",
    "status": "verified",
-   "reviewedHash": "6ab8d85a99155d875a40faaeac55312ac783a798212a1e9be81a6cd85089f8a5",
+   "reviewedHash": "e8329f422ce41e7e1b133aa35f179adf1c6ad572ad7415f45bbdbbf43856611a",
    "pageType": "作品集",
    "findings": [],
    "decision": "首次审查：全文读 projects.ts 与 infrastructureCases.ts 中本案例。197+3=200 与 99+98=197、两类各 30/30 页内自洽；197 成功/3 失败、14 MB 到约 32 KB、1 QPS 30 秒和未验证范围与作品集 FACTS.md 一致。中英分语种覆盖数、同步屏障参数等实现细节 FACTS.md 未列，未回到压测平台仓库复核。",
@@ -169,7 +169,7 @@
   {
    "file": "projects/feishu-workflow.md",
    "status": "verified",
-   "reviewedHash": "2cfb67cfcfb905c90b89bff416e0ffcdfc01330f40d42d2aadef8647e2d2361b",
+   "reviewedHash": "8d78e6b58ec8488360d8b489b6b64192f2ff6c29d7f8e471f912dd745fd6f793",
    "pageType": "作品集",
    "findings": [],
    "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
@@ -252,7 +252,7 @@
   {
    "file": "projects/gitlab-platform.md",
    "status": "verified",
-   "reviewedHash": "ea8ba87f79023c5b9eb6c708a69e707b2b2528cac6b6666f05fcc598e5a2e319",
+   "reviewedHash": "8007c4af137095a00df2eca7e2f6d8b2659606c3d89b947c75d811f7db61b94a",
    "pageType": "作品集",
    "findings": [],
    "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。架构图呈现迁移期的镜像链路，停用日期由正文说明。",
@@ -372,7 +372,7 @@
   {
    "file": "projects/marketing-cloud-private.md",
    "status": "verified",
-   "reviewedHash": "54c8ae3c6974e348df27ebf19939b7ea2735533146bdff051bb7e988a12b85da",
+   "reviewedHash": "d66a40cfb5e3e2af2c265e93ef4ad79aa7ca0f5a4b20534c9a736664940ea1bf",
    "pageType": "作品集",
    "findings": [],
    "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
@@ -455,7 +455,7 @@
   {
    "file": "projects/materials-website.md",
    "status": "verified",
-   "reviewedHash": "58173c993f60216c2183eb13fba752768de61dc6558f342b5cab13faeab542d9",
+   "reviewedHash": "73c6193b8e74376b8fb4e47555e138995b7a2eee37cf1d7c4d9a9eb1faf8563f",
    "pageType": "作品集",
    "findings": [],
    "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
@@ -538,7 +538,7 @@
   {
    "file": "projects/private-asr.md",
    "status": "verified",
-   "reviewedHash": "467919bb6a005eaeffc8a54a51f53fd600f1b2025f234080d0a11a191f553fd3",
+   "reviewedHash": "eeb52006cac1e85dc0b6327c8757da4c98156f660b9d21da3d737cfb0249f849",
    "pageType": "作品集",
    "findings": [],
    "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
@@ -621,7 +621,7 @@
   {
    "file": "projects/siwei-marketing-cloud.md",
    "status": "verified",
-   "reviewedHash": "2028a26d21e4f1fc570db7fcce0cd3c8317fe9cdbbde783421c6cf279a581c5e",
+   "reviewedHash": "ff8a12bd0ce27c016f17c30b75efc1067edb75835639fad9073c9657cd414682",
    "pageType": "作品集",
    "findings": [],
    "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
@@ -704,7 +704,7 @@
   {
    "file": "projects/sub2api-platform.md",
    "status": "verified",
-   "reviewedHash": "b4cd52327c55036de37703b8e1620dc86904832ee3efedc3126d9f201cf4b954",
+   "reviewedHash": "e2ff7f635505621c002eafb4cad3aa9c16d9414c48f547f68fc75012a25aa381",
    "pageType": "作品集",
    "findings": [],
    "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",
@@ -787,7 +787,7 @@
   {
    "file": "projects/voice-platform.md",
    "status": "verified",
-   "reviewedHash": "c86c7b4d8ba6ded3e78766b19990f2d2e199f307cb0389c1812410b2a5d8a8f4",
+   "reviewedHash": "872cdae74e866c49f8f7287633ee74d7d49486683635ff5ed090d878cd898658",
    "pageType": "作品集",
    "findings": [],
    "decision": "对照 806c684 之后的改动：本页案例数据、首屏画面和原有图片未变化；数据文件只新增 vpn-console、eval-platform 两个案例及其图片，影响项目总数和基础设施类的“继续浏览”。全文复读当前渲染所用的项目数据与案例字段，未发现页内矛盾；数字只做页内及与可检索到的 FACTS.md 条目的核对，未回到各项目原仓库逐项复核。",

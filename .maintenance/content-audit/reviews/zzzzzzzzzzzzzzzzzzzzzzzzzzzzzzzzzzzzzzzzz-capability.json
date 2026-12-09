@@ -3,7 +3,7 @@
   {
    "file": "projects/feishu-workflow.md",
    "status": "verified",
-   "reviewedHash": "1e894f5405188ef98948e2039870baa0417709e3612711ceface80ad40db997a",
+   "reviewedHash": "8d78e6b58ec8488360d8b489b6b64192f2ff6c29d7f8e471f912dd745fd6f793",
    "pageType": "项目案例",
    "findings": [],
    "decision": "按 2026-12-05 盘点重写为授权平台案例，团队协作部分单独标明。",
@@ -27,7 +27,7 @@
   {
    "file": "projects/memo-ai.md",
    "status": "verified",
-   "reviewedHash": "898ec0cec518b6d907e49b2c45319710fe1a29856ed065b5317cda8a346ee3e9",
+   "reviewedHash": "b62ee164ae7c36cd747401e03e7246e998ed2e64e977b21f6923312a8ab0b4b9",
    "pageType": "项目案例",
    "findings": [],
    "decision": "产品名与进展按 11 月记录更新，保留未验收项。",
@@ -63,7 +63,7 @@
   {
    "file": "projects/audio-forensics.md",
    "status": "verified",
-   "reviewedHash": "fa1acd1dd6e8a335f22139421305cdfee062ab04a8d232e6981ca4e32f15be56",
+   "reviewedHash": "a301fa8f70955797f734591e4f063b823684b1be1cbfcbba3bdef5620c28eb3e",
    "pageType": "项目案例",
    "findings": [],
    "decision": "共享作品集数据更新后复核本页加载与内容。",
@@ -75,7 +75,7 @@
   {
    "file": "projects/commerce.md",
    "status": "verified",
-   "reviewedHash": "e6932cd58d54b733fccdc6c302ca18851c6447fbe996331eba87f6587bda6ef0",
+   "reviewedHash": "83d58254a9cb1306eb7f7b02f7b8dcbfec0a2e189c75ef45c15ff27afff46082",
    "pageType": "项目案例",
    "findings": [],
    "decision": "共享作品集数据更新后复核本页加载与内容。",
@@ -87,7 +87,7 @@
   {
    "file": "projects/delivery-platform.md",
    "status": "verified",
-   "reviewedHash": "13e72f15db8f1b3099ae9a7f2666c742b2dab0eb07396a9de83dd5caad1cb5d4",
+   "reviewedHash": "e5ceb7b24fb4be9dc5500f7c850d06327e90c24c7a6021e9db22280ec63ccb9a",
    "pageType": "项目案例",
    "findings": [],
    "decision": "共享作品集数据更新后复核本页加载与内容。",
@@ -99,7 +99,7 @@
   {
    "file": "projects/eval-platform.md",
    "status": "verified",
-   "reviewedHash": "4af1a22587f94c47c54839c20d29a97a4203d867acf9940d20fc0c351f47ec82",
+   "reviewedHash": "e8329f422ce41e7e1b133aa35f179adf1c6ad572ad7415f45bbdbbf43856611a",
    "pageType": "项目案例",
    "findings": [],
    "decision": "共享作品集数据更新后复核本页加载与内容。",
@@ -111,7 +111,7 @@
   {
    "file": "projects/gitlab-platform.md",
    "status": "verified",
-   "reviewedHash": "d60471006a0a16d667fa5ea519e88d0dc877244d3c2ab5b9767514c416b5c027",
+   "reviewedHash": "8007c4af137095a00df2eca7e2f6d8b2659606c3d89b947c75d811f7db61b94a",
    "pageType": "项目案例",
    "findings": [],
    "decision": "共享作品集数据更新后复核本页加载与内容。",
@@ -135,7 +135,7 @@
   {
    "file": "projects/livecode-duplex.md",
    "status": "verified",
-   "reviewedHash": "ce5d93399a5c965d608023d01cc771f0c55351d9ed54c39acce3a2ad2a7f91ce",
+   "reviewedHash": "5600f3789de7065921107afe2d75377616dc1b1242901bb322ff65c1089899c4",
    "pageType": "项目案例",
    "findings": [],
    "decision": "共享作品集数据更新后复核本页加载与内容。",
@@ -147,7 +147,7 @@
   {
    "file": "projects/marketing-cloud-private.md",
    "status": "verified",
-   "reviewedHash": "e55e7b9b4485abfec73a9db3a0ded06a594e799e31d5c10e20209238c1dfdf9d",
+   "reviewedHash": "d66a40cfb5e3e2af2c265e93ef4ad79aa7ca0f5a4b20534c9a736664940ea1bf",
    "pageType": "项目案例",
    "findings": [],
    "decision": "共享作品集数据更新后复核本页加载与内容。",
@@ -159,7 +159,7 @@
   {
    "file": "projects/materials-website.md",
    "status": "verified",
-   "reviewedHash": "d826100ef618b2a1ced1ca342ffa1d4f6a1b76ef79365438e0188afc664bd44a",
+   "reviewedHash": "73c6193b8e74376b8fb4e47555e138995b7a2eee37cf1d7c4d9a9eb1faf8563f",
    "pageType": "项目案例",
    "findings": [],
    "decision": "共享作品集数据更新后复核本页加载与内容。",
@@ -171,7 +171,7 @@
   {
    "file": "projects/private-asr.md",
    "status": "verified",
-   "reviewedHash": "678b9d1f20645e831c88d4bc71e5d2ccd6850e740d093c477eb7d3f9b143fcbd",
+   "reviewedHash": "eeb52006cac1e85dc0b6327c8757da4c98156f660b9d21da3d737cfb0249f849",
    "pageType": "项目案例",
    "findings": [],
    "decision": "共享作品集数据更新后复核本页加载与内容。",
@@ -183,7 +183,7 @@
   {
    "file": "projects/siwei-marketing-cloud.md",
    "status": "verified",
-   "reviewedHash": "335ded12e37d701d4ea5bc1cb5827216bd65d2b2cb34db33702058ae5d25f997",
+   "reviewedHash": "ff8a12bd0ce27c016f17c30b75efc1067edb75835639fad9073c9657cd414682",
    "pageType": "项目案例",
    "findings": [],
    "decision": "共享作品集数据更新后复核本页加载与内容。",
@@ -195,7 +195,7 @@
   {
    "file": "projects/speech-playground.md",
    "status": "verified",
-   "reviewedHash": "fc80c7c591be2ff35668d7f612bc3a64683a5024df585a800965388932ea9545",
+   "reviewedHash": "c7f5ef8ae4b8da72b15925b6328a388dd7b6fd80db64ab28d9e6ae160ce6248a",
    "pageType": "项目案例",
    "findings": [],
    "decision": "共享作品集数据更新后复核本页加载与内容。",
@@ -207,7 +207,7 @@
   {
    "file": "projects/speech-sdk.md",
    "status": "verified",
-   "reviewedHash": "fbf9152d862231a560032119868e7ed99992e4547e52d59db87053eff0ef52bd",
+   "reviewedHash": "3ceea707faef47d5b54e7b7be84fc395bf35f4accdc80af60b0101a89c25fd97",
    "pageType": "项目案例",
    "findings": [],
    "decision": "共享作品集数据更新后复核本页加载与内容。",
@@ -219,7 +219,7 @@
   {
    "file": "projects/sub2api-platform.md",
    "status": "verified",
-   "reviewedHash": "fbf888468f685b7b1ff96bc8ce5a2caf00f994f789d724b8796c99a4ac99d74f",
+   "reviewedHash": "e2ff7f635505621c002eafb4cad3aa9c16d9414c48f547f68fc75012a25aa381",
    "pageType": "项目案例",
    "findings": [],
    "decision": "共享作品集数据更新后复核本页加载与内容。",
@@ -231,7 +231,7 @@
   {
    "file": "projects/voice-platform.md",
    "status": "verified",
-   "reviewedHash": "8528eca283438b4d80fd81d10165bd1daa4db161df48d437dea00cd1f2b87c50",
+   "reviewedHash": "872cdae74e866c49f8f7287633ee74d7d49486683635ff5ed090d878cd898658",
    "pageType": "项目案例",
    "findings": [],
    "decision": "共享作品集数据更新后复核本页加载与内容。",

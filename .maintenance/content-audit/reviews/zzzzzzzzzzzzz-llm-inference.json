@@ -12,9 +12,10 @@
     "npm run docs:build 通过；本地 preview 在 1440 / 390、浅深色检查 23 页：无整页横向溢出、无失效图片、无运行错误（仅根路径 favicon 404 为本地静态服务现象）。",
     "23 张新 SVG 由 .maintenance/llm-inference/diagrams-{a,b,c}.mjs 生成，check-svg.mjs 实测节点文字不越框，PNG 逐张人工查看；复用的 inference-series 图示与交互组件在页面中实际渲染。",
     "2026-10-27 整合“vLLM 快速入门”：新增实践篇 vllm-quickstart 的入口与导读链接。 npm run docs:build 通过；本地 preview 1440/390、浅深色检查通过（仅根路径 favicon 404 为本地静态服务现象）。",
-    "2026-10-28 第 18 篇一行补充框架系列链接。 改动处复读；隔离 worktree 构建与 check-pages 1440/390 浅深色通过。"
+    "2026-10-28 第 18 篇一行补充框架系列链接。 改动处复读；隔离 worktree 构建与 check-pages 1440/390 浅深色通过。",
+    "2026-12-08 新增指向 21.1 篇的链接/目录行；改动处复读，构建与 check-pages 1440/390 浅深色通过。"
    ],
-   "reviewedHash": "50b67b9d831b5c5ea27af5f7b6204beaa2dd442c1776625e60329bd0d9ddfefe"
+   "reviewedHash": "c1542d086007b182f36a08c081dccc9e9541fccbc4132a91e685125234d9c97a"
   },
   {
    "file": "docs/ai/llm-inference/01-inference-system.md",
@@ -311,9 +312,10 @@
    "validation": [
     "全文阅读；数字逐项复算（KV 字节、显存账本、Roofline 下界、延迟公式、投机解码期望、传输时间），事实对照 .maintenance/llm-inference/research/facts.md、nano-vllm.md、aiinfraguide-digest.md 与 vLLM 0.32.0 / SGLang 0.5.22 发布说明；无历史上下文的模拟读者审查后修正 2 处错误与 20 余处表述（模拟审查不代替真实读者试读）。",
     "npm run docs:build 通过；本地 preview 在 1440 / 390、浅深色检查 23 页：无整页横向溢出、无失效图片、无运行错误（仅根路径 favicon 404 为本地静态服务现象）。",
-    "23 张新 SVG 由 .maintenance/llm-inference/diagrams-{a,b,c}.mjs 生成，check-svg.mjs 实测节点文字不越框，PNG 逐张人工查看；复用的 inference-series 图示与交互组件在页面中实际渲染。"
+    "23 张新 SVG 由 .maintenance/llm-inference/diagrams-{a,b,c}.mjs 生成，check-svg.mjs 实测节点文字不越框，PNG 逐张人工查看；复用的 inference-series 图示与交互组件在页面中实际渲染。",
+    "2026-12-08 新增指向 21.1 篇的链接/目录行；改动处复读，构建与 check-pages 1440/390 浅深色通过。"
    ],
-   "reviewedHash": "2c96d067e59e47bd58be25aa62dc3785724aa3f2951861af4fced9a846b60cbc"
+   "reviewedHash": "9e20199b4c4589bc4e82c24d14a679420a5e6cfe965141e3e1441ef71694dc16"
   },
   {
    "file": "docs/ai/llm-inference/22-edge.md",
@@ -618,6 +620,18 @@
     "2026-10-28 小结补充 vLLM 详解篇链接。 改动处复读；隔离 worktree 构建与 check-pages 1440/390 浅深色通过。"
    ],
    "reviewedHash": "0b89875ce872ecf7953565b7c60b6c5238c9a7b290df1d85f0ee355d76c25fc0"
+  },
+  {
+   "file": "docs/ai/llm-inference/21.1-scale-out-realtime-speech.md",
+   "status": "verified",
+   "pageType": "经验",
+   "decision": "新增 21.1 子号经验篇，紧跟第 21 篇：用一次实时语音服务接入 12 张 A100 的扩容贯穿按会话准入、反向隧道接入、分级压测定位瓶颈、每卡路数取舍、发声线程父进程检查故障、滚动重启与分级验收。",
+   "findings": [],
+   "dependencyFiles": [],
+   "validation": [
+    "2026-12-08 全文复读；数字与扩容当天实测记录逐项核对（经隧道 12 卡每卡 1—4 路、单卡 1/2/4/6 路剖析、网口流量、往返时间、融合 RMSNorm 前后帧耗时），未分开的 GPU 与单线程 CPU 瓶颈、未查清的多进程尝试按未验证写明；不含主机、端口、人员与仓库编号。npm run docs:build 通过；本地 preview check-pages 1440/390 浅深色无溢出、坏图与运行错误；scaleout-topology.svg、silent-talker.svg 由 diagrams-e.mjs 生成，check-svg 通过并人工查看 PNG。"
+   ],
+   "reviewedHash": "af302ae284f7319149d99533760649edb308a4997ab51b4c7beb048aca39b101"
   }
  ]
 }
