@@ -19,7 +19,8 @@
 | --- | --- | --- | --- |
 | 生成主流程 | 03-overview | 交互 | — |
 | 注意力与因果掩码 | 05-attention | 交互 | — |
-| MHA、GQA、MLA 演进 | 06-multi-head | 静图（含缓存大小对比） | — |
+| MHA、MQA、GQA、MLA | 06-multi-head | 静图、共享 K 下两个查询头的点积算例 | 从架构导读的百万 token 路线进入 |
+| 长上下文的存储、筛选和压缩 | 12-efficient-attention、deepseek/08-v4-memory | 成本图、掩码图、单层候选数实验、CSA/HCA 缓存图 | 精确引用和跨条款问题的模型表现需实测 |
 | 混合专家 | 11-moe | 交互 | — |
 | 线性注意力与混合架构 | 13-linear-hybrid | 交互 | — |
 | 多模态结构 | 14-multimodal | 交互（切块）+ 静图（拼接） | — |
@@ -41,6 +42,7 @@
 | 量化 | 14-quantization | 静图（两条路线对比） | — |
 | 性能分析工具 | 20-benchmark | 静图 + CPU 示例 | GPU、多卡与推理服务的分析步骤待实机验证 |
 | K8s 部署、GPU 切分与调度 | 21-production、inference-engines/08 | 静图 | 在 GPU 集群上验证配置；跟进 DRA 状态 |
+| 实时服务多节点扩容（反向隧道接入、按会话准入、分级压测、滚动重启） | 21.1-scale-out-realtime-speech | 静图（接入结构、发声线程故障） | 发声部分多进程的尝试未通过启动检查，查清后补 GPU 与单线程 CPU 谁先到顶 |
 | 卡间互联与存储网络 | model-training/08（16-distributed 链入） | 静图 | — |
 | 端侧部署与模型格式 | 22-edge | 静图（转换链路） | 各链路待实机验证 |
 
@@ -73,6 +75,8 @@
 | 异地组网 | network-proxy/mesh-networking | 静图 | 配置与命令待实测 |
 | 支付链路 | design/architecture/payment-flow（wechat/wechat-pay 链入） | 静图 | 清算与结算定义待补权威出处 |
 | 项目经验：AI 代人操作的权限设计 | design/architecture/agent-permissions | 静图 | 重新授权、代码仓库真实账号、对话防护的线上验证有结果后更新 |
+| 项目经验：AI 原生统一授权与协作平台（架构、演进、反馈闭环、弯路） | design/architecture/ai-collaboration-platform | 静图 | 反馈闭环端到端指标、事件合并与订阅页有结果后更新 |
+| AI 原生协作平台的设计方法（身份委托、能力目录、确认、规则检查） | ai/engineering/ai-native-platform | 静图 | 与项目经验页同步；新的设计调整先改项目页再提炼到这里 |
 | Java 在线诊断（Arthas） | devlanguage/java/jvm/arthas | 静图（macOS 实跑） | Linux、容器与 redefine 待实测 |
 | 容器工具 | container | 已有基础内容 | 按需补 |
 | 模型生成可编辑图形（Forma、Unlimited SVG） | latest-tech/editable-graphics | 静图 + 实测对比图 | 齿轮渲染图待额度恢复后续写；Mac 本地推理未跑通；Forma 配套引擎未测 |

@@ -1,0 +1,15 @@
+{
+  "name": "party-relay",
+  "private": true,
+  "version": "0.1.0",
+  "description": "休闲一下 · 派对游戏的房间中继：只按房间码转发大屏与手机手柄的消息，不含玩法逻辑",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "DEV_STATIC=../games PORT=18962 HOST=0.0.0.0 node server.mjs"
+  },
+  "dependencies": {
+    "ws": "8.23.1"
+  }
+}

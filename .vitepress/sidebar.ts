@@ -541,6 +541,7 @@ export const sidebar: DefaultTheme.Sidebar = {
                 { text: '19. 语音与多模态推理', link: '/docs/ai/llm-inference/19-speech-multimodal' },
                 { text: '20. 性能测试与分析', link: '/docs/ai/llm-inference/20-benchmark' },
                 { text: '21. 生产部署与运维', link: '/docs/ai/llm-inference/21-production' },
+                { text: '21.1 多节点扩容一套实时语音服务', link: '/docs/ai/llm-inference/21.1-scale-out-realtime-speech' },
                 { text: '22. 端侧推理', link: '/docs/ai/llm-inference/22-edge' },
               ],
             },
