@@ -3,16 +3,17 @@
   {
    "file": "projects/personal-note.md",
    "status": "verified",
-   "reviewedHash": "62f8ee06e0281bac3a7c1b48a3c17688ca60a889d9bf306302d143961a01e4bd",
+   "reviewedHash": "27857f3c55226ce2df3f64d10dfd1f0115a4504b0191d297c3c3540e3fa259f1",
    "pageType": "作品集",
-   "decision": "新增个人笔记案例。正文只写已实现并有记录的能力；未在真机 / 真实 Windows 上验证的更新能力在机制、指标和 AI 协作段落中分别标明。不写线上地址、域名、服务器、账号与真实收藏内容，不写厂商名。",
+   "decision": "新增个人笔记案例。正文只写已实现并有记录的能力；未在真机 / 真实 Windows 上验证的更新能力在机制、指标和 AI 协作段落中分别标明。不写线上地址、域名、服务器、账号与真实收藏内容，不写厂商名。 2026-12-09：按用户确认状态改为“个人使用”，首屏加公开源码链接（GitHub，AGPL-3.0），检索截图在模拟接口修正后重截。",
    "findings": [],
    "validation": [
     "源头修改：作品集仓库提交 4176f5f；同步时只复制本案例文件并把案例块单独插入 caseStudies.ts，保留工作区中另一会话的全双工案例改动。",
     "作品集仓库 npm run build、verify:diagrams（54 张 0 违规）；对博客开发服务运行 verify-portfolio 234 项、verify-media-views 40 项通过。",
     "博客 npx vitepress build 到会话临时目录（未写 .vitepress/dist），作品集仓库 npm run scan:public 扫描 96 个文件无命中。",
     "script/check-pages.mjs 对 projects/personal-note、projects/、profile/ 在 1440 / 390、浅色 / 深色共 12 次加载：无横向溢出、无失效图片、无页面错误；目视新案例 1440 浅色全页、1440 深色架构段与 390 深色首屏，以及安卓热更新架构图。",
-    "截图为笔记仓库 Web 端开发服务器 + 模拟接口展示数据（虚构内容、演示账号），1440×900 无损 WebP，像素与 PNG 原图一致。"
+    "截图为笔记仓库 Web 端开发服务器 + 模拟接口展示数据（虚构内容、演示账号），1440×900 无损 WebP，像素与 PNG 原图一致。",
+    "2026-12-09：作品集仓库 ec14c72 / 博客 cb7bd43；verify-portfolio 257 项（含只有本案例显示源码链接的断言）、verify-media-views 40 项、verify:diagrams 54 张 0 违规；check-pages 1440 / 390 浅深色通过，已看首屏源码按钮在 1440 与 390 下的截图和新检索截图。"
    ],
    "dependencyFiles": [
     ".vitepress/theme/components/portfolio/caseStudies.ts",

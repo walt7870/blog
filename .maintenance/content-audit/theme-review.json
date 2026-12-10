@@ -1,8 +1,9 @@
 {
- "reviewedSharedHash": "f394aa03c13b5b138eeee94636b3829faf581ce3a20f09ce91d8c3a55c7d4fba",
- "reviewedAt": "2026-12-08",
- "decision": "侧边栏“大模型推理优化 / 五、规模化与工程”在第 21 篇后新增 21.1 子号条目，未改组件和样式。 同批：作品集 caseStudies.ts 全双工案例新增一条机制和成果，组件与样式未改。",
+ "reviewedSharedHash": "abae45ee63a73167996347b07f92260942606d1b271a4fcca051202493bcd52c",
+ "reviewedAt": "2026-12-09",
+ "decision": "侧边栏“大模型推理优化 / 五、规模化与工程”在第 21 篇后新增 21.1 子号条目，未改组件和样式。 同批：作品集 caseStudies.ts 全双工案例新增一条机制和成果，组件与样式未改。 2026-12-09：作品集组件 ProjectPortfolio.vue 首屏把“分享项目”放进 pf-case-actions 容器，并可在其左侧显示公开源码链接（CaseStudy.repo，仅个人笔记案例使用）；portfolio-refresh.css 增加该容器样式。其他页面与组件未改。",
  "validation": [
-  "npm run docs:build（含 check:nav）通过；推理系列导读、第 21 篇与 21.1 篇在 1440/390 浅深色下检查通过。本次未重跑全站逐页加载。"
+  "npm run docs:build（含 check:nav）通过；推理系列导读、第 21 篇与 21.1 篇在 1440/390 浅深色下检查通过。本次未重跑全站逐页加载。",
+  "2026-12-09：对比 65920e2 与 cb7bd43 构建产物，其余 23 个案例页只多出空的 pf-case-actions 容器，项目列表只有新卡片与计数变化；作品集 verify-portfolio 257 项、verify-media-views 40 项通过；check-pages 对 25 个作品集页面与个人概览在 1440 / 390 浅深色 104 次加载通过并目视截图。组件只被作品集页面使用，未重跑全站逐页加载。"
  ]
 }
