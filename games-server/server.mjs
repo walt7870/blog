@@ -1,11 +1,25 @@
-// 派对游戏房间中继。
-// 大屏页面（host）运行全部玩法，手机页面（pad）只发送摇杆与按键状态。
-// 本服务只按房间码在两者之间转发消息，房间只存在内存里，不保存任何账号或成绩。
+// 派对游戏房间服务。两种房间：
+// - 大屏房间（screen）：大屏页面在浏览器里运行玩法，本服务只按房间码转发大屏与手机的消息。
+// - 手机房间（phone）：好友各自用手机玩，没有大屏。玩法由本服务运行 games/js/arena-core.js，
+//   以 20 Hz 把快照推给每部手机。开房人去微信转发时页面会进后台，模拟放在服务端才不会停。
+// 房间只存在内存里，不保存任何账号或成绩。
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { existsSync, readFileSync } from 'node:fs';
 import { randomBytes, randomInt } from 'node:crypto';
-import { extname, join, normalize, resolve } from 'node:path';
+import { dirname, extname, join, normalize, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 import { WebSocketServer } from 'ws';
+
+// 与页面共用同一份模拟核心：发布目录里与本文件同级，仓库里在 ../games/js/
+const HERE = dirname(fileURLToPath(import.meta.url));
+const CORE_PATH = [process.env.ARENA_CORE, join(HERE, 'arena-core.js'), join(HERE, '../games/js/arena-core.js')]
+  .find((p) => p && existsSync(p));
+vm.runInThisContext(readFileSync(CORE_PATH, 'utf8'), { filename: CORE_PATH });
+const { createArena } = globalThis.ArenaCore;
+// 仅本机开发模式可用：缩短对局，方便自动化检查跑完整场
+const DEV_ARENA_CFG = process.env.DEV_STATIC && process.env.ARENA_CFG ? JSON.parse(process.env.ARENA_CFG) : undefined;
 
 const PORT = Number(process.env.PORT || 18962);
 const HOST = process.env.HOST || '127.0.0.1';
@@ -23,6 +37,12 @@ const HOST_RATE_PER_SEC = 400;       // 大屏要给 8 部手机发状态和振�
 const HOST_GRACE_MS = 2 * 60_000;    // 大屏断线后保留房间，等待刷新重连
 const ROOM_IDLE_MS = 30 * 60_000;    // 无任何消息的房间回收
 const HEARTBEAT_MS = 20_000;
+const MAX_PHONE_ROOMS = 60;          // 同时运行模拟的手机房间上限
+const TICK_MS = 1000 / 60;
+const SNAP_EVERY = 3;                // 60 Hz 模拟，每 3 步推一次快照（20 Hz）
+const PHONE_EMPTY_PAUSE_MS = 30_000; // 对局中所有手机都断开这么久，回到大厅停止模拟
+const PHONE_IDLE_PAUSE_MS = 90_000;  // 对局中这么久没有任何真人操作，回到大厅
+const PHONE_EMPTY_CLOSE_MS = 10 * 60_000; // 所有手机断开这么久，关闭房间
 const CODE_ALPHABET = 'ACDEFHJKMNPRTUVWXY';   // 去掉容易认错的 B/8、O/0、I/1、S/5、G/6
 
 /** @type {Map<string, Room>} */
@@ -60,6 +80,80 @@ function closeRoom(room, reason) {
   }
   rooms.delete(room.code);
 }
+
+/* ---------------- 手机房间：服务端运行玩法 ---------------- */
+function phoneRoster(room) {
+  const A = room.arena;
+  return {
+    t: 'roster', code: room.code, mode: 'phone', phase: A.phase, round: A.round, owner: room.owner,
+    bots: room.bots, canStart: A.canStart() ? 1 : 0, champion: A.championId, winPoints: A.cfg.WIN_POINTS,
+    players: A.roster().map((p) => ({ ...p, seat: room.players.has(p.id) })),
+  };
+}
+function broadcast(room, msg) {
+  const data = JSON.stringify(msg);
+  for (const p of room.players.values()) if (p.ws && p.ws.readyState === 1) p.ws.send(data);
+}
+function pushRoster(room) { broadcast(room, phoneRoster(room)); }
+function phoneCommand(room, id, msg) {
+  const A = room.arena;
+  if (msg.c === 'start' && (A.phase === 'lobby' || A.phase === 'champion')) {
+    A.bots = room.bots;
+    if (A.phase === 'champion') A.backToLobby();
+    if (A.startMatch()) { room.lastHumanInput = Date.now(); room.pending = []; }
+  } else if (msg.c === 'lobby' && id === room.owner && A.phase !== 'lobby') {
+    A.backToLobby();
+  } else if (msg.c === 'bots' && id === room.owner) {
+    room.bots = !!msg.on;
+  } else return;
+  pushRoster(room);
+}
+function createPhoneRoom(ws, msg) {
+  const active = [...rooms.values()].filter((r) => r.mode === 'phone').length;
+  if (rooms.size >= MAX_ROOMS || active >= MAX_PHONE_ROOMS) return send(ws, { t: 'error', reason: 'busy' });
+  const code = newCode();
+  if (!code) return send(ws, { t: 'error', reason: 'busy' });
+  const room = { mode: 'phone', code, hostKey: '', host: null, players: new Map(), lastActive: Date.now(), hostGoneAt: 0,
+    arena: createArena({ cfg: DEV_ARENA_CFG }), owner: '', bots: true, pending: [], ticks: 0, lastHumanInput: Date.now(), emptySince: 0 };
+  rooms.set(code, room);
+  joinRoom(ws, room, msg);
+}
+function leavePhone(room, id) {
+  room.players.delete(id);
+  const p = room.arena.players.get(id);
+  if (p) { if (room.arena.phase === 'lobby') room.arena.removePlayer(id); else { p.left = true; p.online = false; } }
+  if (room.owner === id) room.owner = room.players.keys().next().value || '';
+  if (!room.players.size) { rooms.delete(room.code); return; }
+  pushRoster(room);
+}
+
+let lastTick = Date.now();
+const ticker = setInterval(() => {
+  const now = Date.now();
+  const dt = Math.min(0.1, (now - lastTick) / 1000);
+  lastTick = now;
+  for (const room of rooms.values()) {
+    if (room.mode !== 'phone') continue;
+    const A = room.arena;
+    const online = [...room.players.values()].some((p) => p.ws);
+    room.emptySince = online ? 0 : room.emptySince || now;
+    if (A.phase === 'lobby' || A.phase === 'champion') continue;
+    // 没人在线或长时间没人操作就停止模拟，避免空转
+    if ((room.emptySince && now - room.emptySince > PHONE_EMPTY_PAUSE_MS) || now - room.lastHumanInput > PHONE_IDLE_PAUSE_MS) {
+      A.backToLobby();
+      pushRoster(room);
+      continue;
+    }
+    const before = A.phase;
+    const ev = A.update(dt);
+    if (ev.length) room.pending.push(...ev);
+    if (++room.ticks % SNAP_EVERY === 0 || before !== A.phase) {
+      broadcast(room, { t: 'snap', s: A.snapshot(), ev: room.pending });
+      room.pending = [];
+    }
+    if (before !== A.phase || ev.some((e) => e.e === 'round' || e.e === 'champion' || e.e === 'roundEnd')) pushRoster(room);
+  }
+}, TICK_MS);
 
 function rateLimited(ws) {
   const now = Date.now();
@@ -113,31 +207,44 @@ function onHostMessage(ws, msg) {
   }
 }
 
+function joinRoom(ws, room, msg) {
+  const token = typeof msg.token === 'string' && /^[a-f0-9]{24}$/.test(msg.token) ? msg.token : '';
+  // 同一部手机（同一 token）重连时回到原座位。
+  let id = '';
+  for (const [pid, p] of room.players) if (token && p.token === token) id = pid;
+  const name = cleanName(msg.name);
+  if (!id) {
+    if (room.players.size >= MAX_PLAYERS) return send(ws, { t: 'error', reason: 'full' });
+    id = randomBytes(4).toString('hex');
+    room.players.set(id, { ws, name, token: token || randomBytes(12).toString('hex') });
+    if (room.mode === 'phone') room.arena.addPlayer(id, name, 'pad');
+  } else {
+    const p = room.players.get(id);
+    if (p.ws && p.ws !== ws) p.ws.close(4001, 'replaced');
+    p.ws = ws;
+    p.name = name;
+  }
+  ws.room = room;
+  ws.role = 'pad';
+  ws.playerId = id;
+  if (room.mode === 'phone') {
+    if (!room.owner) room.owner = id;
+    const ap = room.arena.players.get(id);
+    if (ap) { ap.online = true; ap.name = name; }
+    send(ws, { t: 'joined', id, token: room.players.get(id).token, code: room.code, mode: 'phone', hostOnline: true });
+    pushRoster(room);
+    return;
+  }
+  send(ws, { t: 'joined', id, token: room.players.get(id).token, code: room.code, mode: 'screen', hostOnline: !!room.host });
+  send(room.host, { t: 'join', id, name });
+}
+
 function onPadMessage(ws, msg) {
+  if (msg.t === 'create' && !ws.room) return createPhoneRoom(ws, msg);
   if (msg.t === 'join') {
     const room = typeof msg.code === 'string' ? rooms.get(msg.code.trim().toUpperCase()) : null;
     if (!room) return send(ws, { t: 'error', reason: 'no-room' });
-    const token = typeof msg.token === 'string' && /^[a-f0-9]{24}$/.test(msg.token) ? msg.token : '';
-    // 同一部手机（同一 token）重连时回到原座位。
-    let id = '';
-    for (const [pid, p] of room.players) if (token && p.token === token) id = pid;
-    const name = cleanName(msg.name);
-    if (!id) {
-      if (room.players.size >= MAX_PLAYERS) return send(ws, { t: 'error', reason: 'full' });
-      id = randomBytes(4).toString('hex');
-      room.players.set(id, { ws, name, token: token || randomBytes(12).toString('hex') });
-    } else {
-      const p = room.players.get(id);
-      if (p.ws && p.ws !== ws) p.ws.close(4001, 'replaced');
-      p.ws = ws;
-      p.name = name;
-    }
-    ws.room = room;
-    ws.role = 'pad';
-    ws.playerId = id;
-    send(ws, { t: 'joined', id, token: room.players.get(id).token, code: room.code, hostOnline: !!room.host });
-    send(room.host, { t: 'join', id, name });
-    return;
+    return joinRoom(ws, room, msg);
   }
   const room = ws.room;
   if (!room || ws.role !== 'pad') return;
@@ -145,12 +252,20 @@ function onPadMessage(ws, msg) {
     // 只转发数值，不透传任意字段。
     const x = Math.max(-100, Math.min(100, Math.round(Number(msg.x) || 0)));
     const y = Math.max(-100, Math.min(100, Math.round(Number(msg.y) || 0)));
-    send(room.host, { t: 'in', id: ws.playerId, x, y, b: msg.b ? 1 : 0 });
-  } else if (msg.t === 'cmd' && ['start', 'ready'].includes(msg.c)) {
-    send(room.host, { t: 'cmd', id: ws.playerId, c: msg.c });
+    const b = msg.b ? 1 : 0;
+    if (room.mode === 'phone') {
+      room.arena.setInput(ws.playerId, x / 100, y / 100, b);
+      if (x || y || b) room.lastHumanInput = Date.now();
+    } else send(room.host, { t: 'in', id: ws.playerId, x, y, b });
+  } else if (msg.t === 'cmd' && typeof msg.c === 'string') {
+    if (room.mode === 'phone') phoneCommand(room, ws.playerId, msg);
+    else if (['start', 'ready'].includes(msg.c)) send(room.host, { t: 'cmd', id: ws.playerId, c: msg.c });
   } else if (msg.t === 'leave') {
-    room.players.delete(ws.playerId);
-    send(room.host, { t: 'leave', id: ws.playerId });
+    if (room.mode === 'phone') leavePhone(room, ws.playerId);
+    else {
+      room.players.delete(ws.playerId);
+      send(room.host, { t: 'leave', id: ws.playerId });
+    }
     ws.room = null;
     ws.close(1000, 'left');
   }
@@ -177,7 +292,7 @@ async function serveStatic(req, res) {
 const server = createServer((req, res) => {
   if (req.url === '/party-health') {
     return res.writeHead(200, { 'content-type': 'application/json' })
-      .end(JSON.stringify({ ok: true, rooms: rooms.size, connections }));
+      .end(JSON.stringify({ ok: true, rooms: rooms.size, phoneRooms: [...rooms.values()].filter((r) => r.mode === 'phone').length, connections }));
   }
   if (DEV_STATIC) return serveStatic(req, res);
   res.writeHead(404).end();
@@ -208,7 +323,7 @@ wss.on('connection', (ws) => {
     if (!msg || typeof msg !== 'object' || typeof msg.t !== 'string') return;
     if (ws.room) ws.room.lastActive = Date.now();
     if (msg.t === 'ping') return send(ws, { t: 'pong', n: msg.n });
-    if (msg.t === 'host' || ws.role === 'host') onHostMessage(ws, msg);
+    if (msg.t === 'host' || ws.role === 'host') { if (ws.role !== 'pad') onHostMessage(ws, msg); }
     else onPadMessage(ws, msg);
   });
   ws.on('close', () => {
@@ -223,7 +338,11 @@ wss.on('connection', (ws) => {
       const p = room.players.get(ws.playerId);
       if (p && p.ws === ws) {
         p.ws = null;
-        send(room.host, { t: 'offline', id: ws.playerId });
+        if (room.mode === 'phone') {
+          const ap = room.arena.players.get(ws.playerId);
+          if (ap) ap.online = false;
+          pushRoster(room);
+        } else send(room.host, { t: 'offline', id: ws.playerId });
       }
     }
   });
@@ -237,6 +356,10 @@ const sweep = setInterval(() => {
   }
   const now = Date.now();
   for (const room of rooms.values()) {
+    if (room.mode === 'phone') {
+      if (room.emptySince && now - room.emptySince > PHONE_EMPTY_CLOSE_MS) closeRoom(room, 'idle');
+      continue;
+    }
     if (room.hostGoneAt && now - room.hostGoneAt > HOST_GRACE_MS) closeRoom(room, 'host-gone');
     else if (now - room.lastActive > ROOM_IDLE_MS) {
       room.host?.close(4003, 'idle');
@@ -247,6 +370,7 @@ const sweep = setInterval(() => {
 
 function shutdown() {
   clearInterval(sweep);
+  clearInterval(ticker);
   for (const ws of wss.clients) ws.close(1001, 'server restart');
   server.close(() => process.exit(0));
   setTimeout(() => process.exit(0), 2000).unref();

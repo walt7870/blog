@@ -407,3 +407,97 @@ body.pad {
 .pad-wait h2 { font-size: 26px; word-break: break-all; }
 .pad-wait p { color: var(--muted); }
 .pad-wait .btn { width: 100%; }
+
+/* ---------- 手机首页：开房或加入 ---------- */
+.form-lead { color: var(--muted); font-size: 15px; }
+.form-block { display: grid; gap: 10px; }
+.form-block .btn { width: 100%; min-height: 52px; font-size: 17px; }
+.divider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.join-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.join-row input {
+  min-height: 52px; border-radius: 12px; border: 1px solid #ffffff33; background: #0b1026; color: var(--ink);
+  padding: 0 14px; font: 800 22px ui-monospace, monospace; letter-spacing: 0.3em; text-transform: uppercase; min-width: 0;
+}
+.join-row input::placeholder { letter-spacing: 0; font: 400 15px "PingFang SC", sans-serif; color: #6f78a0; }
+.join-row .btn { min-height: 52px; min-width: 88px; }
+.form-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.form-foot a { color: var(--muted); }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.btn.ghost:hover:not(:disabled) { background: #ffffff10; }
+
+/* ---------- 手机房间大厅 ---------- */
+.pad-room {
+  position: fixed; inset: 0; overflow: auto; touch-action: auto;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 16px; max-width: 480px; margin: 0 auto;
+}
+.room-head { text-align: center; display: grid; gap: 4px; padding: 18px 16px; border-radius: 20px;
+  background: radial-gradient(120% 140% at 50% 0%, #3b2a8a88, #121a3a 70%); border: 1px solid var(--line); }
+.room-head .eyebrow { margin: 0; }
+.room-code { font: 900 64px/1.05 ui-monospace, monospace; letter-spacing: 0.16em; padding-left: 0.16em; color: var(--accent);
+  text-shadow: 0 0 24px #ffd23f66; }
+.room-hint { color: var(--muted); font-size: 14px; }
+.invite { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.invite .btn { min-height: 52px; }
+.invite-btn { font-size: 17px; }
+.copy-status { grid-column: 1 / -1; font-size: 13px; color: var(--ok); min-height: 1.2em; }
+.invite-text { grid-column: 1 / -1; display: none; width: 100%; border-radius: 12px; border: 1px solid #ffffff33; background: #0b1026;
+  color: var(--ink); padding: 10px 12px; font: 14px/1.5 "PingFang SC", sans-serif; resize: none; -webkit-user-select: text; user-select: text; }
+.invite-text.show { display: block; }
+.room-sub { font-size: 16px; }
+.room-sub span { font-family: ui-monospace, monospace; color: var(--muted); }
+.room-actions { display: grid; gap: 10px; margin-top: auto; }
+.room-actions .btn.primary { min-height: 54px; font-size: 18px; }
+.toggle-row { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 14px; }
+.toggle-row input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+/* 微信内分享引导 */
+.wx-guide {
+  position: fixed; inset: 0; z-index: 10; background: #03050ee6; touch-action: auto;
+  display: grid; align-content: start; justify-items: center; gap: 12px; padding: 120px 28px 24px; text-align: center;
+}
+.wx-arrow { position: absolute; top: 10px; right: 22px; width: 90px; height: 110px;
+  border-right: 4px dashed var(--accent); border-top: 4px dashed var(--accent); border-top-right-radius: 70px; }
+.wx-arrow::after { content: ""; position: absolute; top: -14px; right: -13px; border: 11px solid transparent; border-bottom-color: var(--accent); }
+.wx-title { font-size: 28px; font-weight: 900; }
+.wx-title b { color: var(--accent); letter-spacing: 0.1em; }
+.wx-text { color: #d4daf5; font-size: 16px; max-width: 320px; }
+.wx-text b { color: var(--accent); font-family: ui-monospace, monospace; }
+.wx-text.small { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.wx-guide .btn { width: min(320px, 100%); }
+
+.mini-board { list-style: none; padding: 0; width: 100%; display: grid; gap: 6px; text-align: left; }
+.mini-board li { display: grid; grid-template-columns: 20px 1fr auto; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 12px; background: #ffffff0d; }
+.mini-board .dot { width: 20px; height: 20px; border-radius: 50%; }
+.mini-board b { font: 700 16px ui-monospace, monospace; }
+
+.icon-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: #ffffff10; color: var(--ink); font-size: 17px; flex: none; }
+.icon-btn.off { opacity: 0.45; text-decoration: line-through; }
+.dash-btn.full { box-shadow: 0 4px 0 #9a6f00, 0 0 0 6px #ffd23f55, 0 0 40px #ffd23f88; }
+
+/* ---------- 手机房间：同屏显示擂台 ---------- */
+.arena-wrap { position: relative; min-height: 0; }
+.arena-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+body.mode-phone .pad-screen { grid-template-rows: auto minmax(0, 1fr) minmax(190px, 34vh); }
+body.mode-phone .controls { border-top: 1px solid var(--line); background: linear-gradient(#0b1026, #070a16); }
+body.mode-phone .pad-banner { top: auto; bottom: calc(100% + 10px); }
+body.mode-phone .dash-zone { place-items: center; padding-bottom: 0; }
+body.mode-phone .dash-btn { width: min(calc(50vw - 28px), 26vh, 170px); font-size: clamp(28px, 8vw, 42px); }
+body.mode-phone .zone-hint { bottom: 8px; }
+@media (orientation: landscape) {
+  body.mode-phone .pad-screen {
+    grid-template-columns: minmax(150px, 1fr) minmax(0, 2.2fr) minmax(150px, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  body.mode-phone .pad-top { grid-column: 1 / -1; }
+  body.mode-phone .controls { display: contents; }
+  body.mode-phone .stick-zone { grid-column: 1; grid-row: 2; border-right: 1px dashed var(--line); }
+  body.mode-phone .arena-wrap { grid-column: 2; grid-row: 2; }
+  body.mode-phone .dash-zone { grid-column: 3; grid-row: 2; }
+  body.mode-phone .dash-btn { width: min(24vw, 52vh, 170px); }
+  body.mode-phone .pad-banner { position: fixed; top: 64px; bottom: auto; }
+}
+
+.remote-tip { margin-top: 18px; padding: 10px 14px; border-radius: 12px; background: #ffd23f14; border: 1px solid #ffd23f40; font-size: 15px; }
+.remote-tip a { color: var(--accent); font-weight: 700; }

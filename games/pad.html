@@ -5,31 +5,80 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0b1026" />
-    <title>弹弹擂台 · 手柄</title>
+    <meta name="description" content="冰面相扑派对游戏：开个房间发给微信好友，各自用手机把对方撞下冰台。" />
+    <meta property="og:title" content="弹弹擂台 · 来把我撞下去" />
+    <meta property="og:description" content="开个房间发给好友，手机就是手柄，2–8 人同场对撞。" />
+    <meta property="og:image" content="https://www.niuwancheng.cn/blog/games/previews/party-share.png" />
+    <title>弹弹擂台 · 手机对战</title>
     <link rel="stylesheet" href="party.css" />
+    <script defer src="js/arena-core.js"></script>
+    <script defer src="js/arena-render.js"></script>
     <script defer src="js/pad.js"></script>
   </head>
   <body class="pad">
     <form id="joinForm" class="pad-form" novalidate>
       <div class="card">
-        <p class="eyebrow">弹弹擂台 · 手机手柄</p>
-        <h1>加入对战</h1>
-        <label>房间码（大屏上的 4 个字母）
-          <input id="codeInput" name="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="latin" required />
-        </label>
+        <p class="eyebrow">弹弹擂台 · 冰面相扑</p>
+        <h1 id="formTitle">一起来撞</h1>
+        <p id="formLead" class="form-lead">开个房间发给微信好友，每人一部手机就能对战；身边有电视或电脑，也可以用大屏开房。</p>
         <label>你的昵称（最多 8 个字）
           <input id="nameInput" name="name" maxlength="8" autocomplete="nickname" required />
         </label>
+        <div id="createBlock" class="form-block">
+          <button type="button" id="createBtn" class="btn primary">开房间 · 邀请好友</button>
+        </div>
+        <div id="joinBlock" class="form-block">
+          <p class="divider"><span id="joinDivider">已有房间码</span></p>
+          <div class="join-row">
+            <input id="codeInput" name="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="4 个字母" aria-label="房间码" />
+            <button type="submit" id="joinBtn" class="btn">加入</button>
+          </div>
+        </div>
         <p id="formError" class="form-error" role="alert"></p>
-        <button type="submit" id="joinBtn" class="btn primary">加入</button>
+        <p class="form-foot"><a id="switchLink" href="pad.html" hidden>不加入这个房间，自己开一个</a><a id="screenLink" href="party.html">用电脑或电视开大屏房间 ↗</a><a href="index.html">‹ 休闲一下</a></p>
       </div>
     </form>
 
+    <!-- 手机房间大厅：邀请好友、等待开局 -->
+    <section id="roomView" class="pad-room" hidden>
+      <div class="room-head">
+        <p class="eyebrow">房间码</p>
+        <p id="roomCode" class="room-code">····</p>
+        <p id="roomHint" class="room-hint" role="status"></p>
+      </div>
+      <div class="invite">
+        <button type="button" id="inviteBtn" class="btn primary invite-btn">邀请微信好友</button>
+        <button type="button" id="copyBtn" class="btn">复制邀请</button>
+        <p id="copyStatus" class="copy-status" role="status"></p>
+        <textarea id="inviteText" class="invite-text" readonly rows="3" aria-label="邀请文案，可长按复制"></textarea>
+      </div>
+      <h2 class="room-sub">已加入 <span id="roomCount">0</span>/8</h2>
+      <ul id="roomRoster" class="roster"></ul>
+      <div class="room-actions">
+        <label id="botsRow" class="toggle-row"><input type="checkbox" id="botsToggle" checked /> 人少时补电脑玩家</label>
+        <button type="button" id="roomStart" class="btn primary">开始对战</button>
+        <p id="roomStartHint" class="start-hint"></p>
+        <button type="button" id="roomLeave" class="btn ghost">退出房间</button>
+      </div>
+    </section>
+
+    <!-- 微信内的分享引导：指向右上角菜单 -->
+    <div id="wxGuide" class="wx-guide" hidden>
+      <div class="wx-arrow" aria-hidden="true"></div>
+      <p class="wx-title">点右上角 <b>···</b></p>
+      <p class="wx-text">选「发送给朋友」或「分享到朋友圈」，好友点开就能直接加入房间 <b id="wxCode"></b>。</p>
+      <p class="wx-text small">也可以复制下面的邀请，粘贴到聊天里：</p>
+      <button type="button" id="wxCopy" class="btn primary">复制邀请</button>
+      <button type="button" id="wxClose" class="btn ghost">知道了</button>
+    </div>
+
+    <!-- 大屏房间的等待页 / 冠军页 -->
     <section id="waitView" class="pad-wait" hidden>
       <div class="card">
         <div id="waitDot" class="big-dot"></div>
         <h2 id="waitTitle"></h2>
         <p id="waitText"></p>
+        <ol id="waitBoard" class="mini-board" hidden></ol>
         <button type="button" id="startBtn" class="btn primary" hidden>开始对战</button>
         <button type="button" id="leaveBtn2" class="btn">退出房间</button>
       </div>
@@ -42,8 +91,12 @@
           <p id="meName" class="me-name"></p>
           <p id="meSub" class="me-sub" role="status"></p>
         </div>
+        <button type="button" id="soundBtn" class="icon-btn" aria-label="关闭音效">♪</button>
         <span id="meScore" class="me-score" aria-label="积分">0</span>
       </header>
+      <div id="arenaWrap" class="arena-wrap" hidden>
+        <canvas id="arenaCanvas" class="arena-canvas" aria-label="擂台画面"></canvas>
+      </div>
       <div id="controls" class="controls">
         <p id="banner" class="pad-banner" hidden></p>
         <div id="stickZone" class="stick-zone idle" aria-label="方向摇杆：按住拖动">

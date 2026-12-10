@@ -8,6 +8,8 @@ REL="$(date '+%Y%m%d%H%M%S')"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 cp server.mjs package.json package-lock.json "$TMP/"
+# 手机房间由服务器运行玩法，和页面共用同一份 arena-core.js
+cp ../games/js/arena-core.js "$TMP/"
 (cd "$TMP" && npm ci --omit=dev --no-fund --no-audit >/dev/null)
 COPYFILE_DISABLE=1 tar -C "$TMP" -czf "$TMP.tgz" .
 scp -q "$TMP.tgz" "$REMOTE_HOST:/tmp/party-relay-$REL.tgz"
@@ -24,7 +26,7 @@ chmod -R u=rwX,go=rX "$D/releases/$REL"
 ln -sfn "$D/releases/$REL" "$D/current"
 docker rm -f party-relay >/dev/null 2>&1 || true
 docker run -d --name party-relay --restart unless-stopped \
-  --user node --read-only --tmpfs /tmp:size=8m --memory 128m --pids-limit 64 \
+  --user node --read-only --tmpfs /tmp:size=8m --memory 128m --cpus 0.5 --pids-limit 64 \
   --cap-drop ALL --security-opt no-new-privileges \
   -e PORT=18962 -e HOST=0.0.0.0 -e ALLOWED_ORIGINS=https://www.niuwancheng.cn \
   -p 127.0.0.1:18962:18962 -v "$D/current:/app:ro" -w /app \
