@@ -15,7 +15,7 @@
     "themeReviewed": true,
     "releaseReady": true
   },
-  "sharedHash": "3bcbcb0b914dcfef76a07a622940f563ea324d3aab9b59ea67a0dbdc0e549383",
+  "sharedHash": "8c24428aa52443a52f74a4e3d486cdd142f718a5b9ea5795fca7aabad0ed0a9f",
   "sharedInputs": [
     [
       ".vitepress/config.mts",
@@ -99,7 +99,7 @@
     ],
     [
       ".vitepress/theme/components/home/HomePage.vue",
-      "c9e4ad7ef88f88c97f040af73de46b04d6b69b1e63fe5a0d2b66609f006fd7ba"
+      "2719469aacaec2d218aae79fee4b076b7a09f0cbd2828c66caed950df7cdae8e"
     ],
     [
       ".vitepress/theme/components/ImageLightbox.vue",

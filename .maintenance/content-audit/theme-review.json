@@ -1,5 +1,5 @@
 {
- "reviewedSharedHash": "3bcbcb0b914dcfef76a07a622940f563ea324d3aab9b59ea67a0dbdc0e549383",
+ "reviewedSharedHash": "8c24428aa52443a52f74a4e3d486cdd142f718a5b9ea5795fca7aabad0ed0a9f",
  "reviewedAt": "2026-12-09",
  "decision": "侧边栏“大模型推理优化 / 五、规模化与工程”在第 21 篇后新增 21.1 子号条目，未改组件和样式。 同批：作品集 caseStudies.ts 全双工案例新增一条机制和成果，组件与样式未改。 合并显卡与 AI 加速卡专题入口及侧栏。 2026-12-09：作品集组件 ProjectPortfolio.vue 首屏把“分享项目”放进 pf-case-actions 容器，并可在其左侧显示公开源码链接（CaseStudy.repo，仅个人笔记案例使用）；portfolio-refresh.css 增加该容器样式。其他页面与组件未改。",
  "validation": [
