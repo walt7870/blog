@@ -81,7 +81,9 @@ if (process.env.OFFLINE_BASE) {
   await o.waitForFunction(() => window.__party.game.phase === 'play', null, { timeout: 8000 });
   await o.keyboard.down('KeyD'); await o.waitForTimeout(300);
   await o.keyboard.down('Space'); await o.waitForTimeout(350); await o.keyboard.up('Space');
-  await o.waitForTimeout(40); await o.keyboard.up('KeyD');
+  // 冲撞在松开后的下一帧才结算；无头浏览器帧率低时多等一会
+  await o.waitForFunction(() => window.__party.players.get('k1').cd > 0, null, { timeout: 3000 }).catch(() => {});
+  await o.keyboard.up('KeyD');
   const k = await o.evaluate(() => { const p = window.__party.players.get('k1'); return { x: Math.round(p.x), cd: +p.cd.toFixed(2) }; });
   check('中继不通时键盘本机对战', k.cd > 0, JSON.stringify(k));
   await o.waitForTimeout(900);

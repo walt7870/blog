@@ -37,12 +37,15 @@ const HOST_RATE_PER_SEC = 400;       // 大屏要给 8 部手机发状态和振�
 const HOST_GRACE_MS = 2 * 60_000;    // 大屏断线后保留房间，等待刷新重连
 const ROOM_IDLE_MS = 30 * 60_000;    // 无任何消息的房间回收
 const HEARTBEAT_MS = 20_000;
-const MAX_PHONE_ROOMS = 60;          // 同时运行模拟的手机房间上限
+const MAX_PHONE_ROOMS = 30;          // 同时运行模拟的手机房间上限
 const TICK_MS = 1000 / 60;
 const SNAP_EVERY = 3;                // 60 Hz 模拟，每 3 步推一次快照（20 Hz）
 const PHONE_EMPTY_PAUSE_MS = 30_000; // 对局中所有手机都断开这么久，回到大厅停止模拟
 const PHONE_IDLE_PAUSE_MS = 90_000;  // 对局中这么久没有任何真人操作，回到大厅
 const PHONE_EMPTY_CLOSE_MS = 10 * 60_000; // 所有手机断开这么久，关闭房间
+const CREATE_PER_IP = 6;                // 每个来源 10 分钟内最多开 6 个手机房间，防脚本占满房间
+const CREATE_WINDOW_MS = 10 * 60_000;
+const PHONE_LOBBY_EMPTY_CLOSE_MS = 2 * 60_000; // 还没开过局、人全走了的房间，2 分钟就关
 const CODE_ALPHABET = 'ACDEFHJKMNPRTUVWXY';   // 去掉容易认错的 B/8、O/0、I/1、S/5、G/6
 
 /** @type {Map<string, Room>} */
@@ -100,7 +103,7 @@ function phoneCommand(room, id, msg) {
   if (msg.c === 'start' && (A.phase === 'lobby' || A.phase === 'champion')) {
     A.bots = room.bots;
     if (A.phase === 'champion') A.backToLobby();
-    if (A.startMatch()) { room.lastHumanInput = Date.now(); room.pending = []; }
+    if (A.startMatch()) { room.started = true; room.lastHumanInput = Date.now(); room.pending = []; }
   } else if (msg.c === 'lobby' && id === room.owner && A.phase !== 'lobby') {
     A.backToLobby();
   } else if (msg.c === 'bots' && id === room.owner) {
@@ -108,13 +111,24 @@ function phoneCommand(room, id, msg) {
   } else return;
   pushRoster(room);
 }
+const createLog = new Map();   // ip -> 最近开房时间
+function createAllowed(ip) {
+  if (DEV_STATIC) return true;   // 本机自动化检查会连续开很多房间
+  const now = Date.now();
+  const list = (createLog.get(ip) || []).filter((t) => now - t < CREATE_WINDOW_MS);
+  if (list.length >= CREATE_PER_IP) { createLog.set(ip, list); return false; }
+  list.push(now);
+  createLog.set(ip, list);
+  return true;
+}
 function createPhoneRoom(ws, msg) {
+  if (!createAllowed(ws.ip)) return send(ws, { t: 'error', reason: 'too-many' });
   const active = [...rooms.values()].filter((r) => r.mode === 'phone').length;
   if (rooms.size >= MAX_ROOMS || active >= MAX_PHONE_ROOMS) return send(ws, { t: 'error', reason: 'busy' });
   const code = newCode();
   if (!code) return send(ws, { t: 'error', reason: 'busy' });
   const room = { mode: 'phone', code, hostKey: '', host: null, players: new Map(), lastActive: Date.now(), hostGoneAt: 0,
-    arena: createArena({ cfg: DEV_ARENA_CFG }), owner: '', bots: true, pending: [], ticks: 0, lastHumanInput: Date.now(), emptySince: 0 };
+    arena: createArena({ cfg: DEV_ARENA_CFG }), owner: '', bots: true, started: false, pending: [], ticks: 0, lastHumanInput: Date.now(), emptySince: 0 };
   rooms.set(code, room);
   joinRoom(ws, room, msg);
 }
@@ -310,8 +324,10 @@ const wss = new WebSocketServer({
   },
 });
 
-wss.on('connection', (ws) => {
+wss.on('connection', (ws, req) => {
   connections++;
+  // 线上只经本机 nginx 访问（容器只映射 127.0.0.1），X-Real-IP 由 nginx 写入
+  ws.ip = String(req.headers['x-real-ip'] || req.socket.remoteAddress || '');
   ws.isAlive = true;
   ws.rateStart = Date.now();
   ws.rateCount = 0;
@@ -355,9 +371,11 @@ const sweep = setInterval(() => {
     ws.ping();
   }
   const now = Date.now();
+  for (const [ip, list] of createLog) if (!list.some((t) => now - t < CREATE_WINDOW_MS)) createLog.delete(ip);
   for (const room of rooms.values()) {
     if (room.mode === 'phone') {
-      if (room.emptySince && now - room.emptySince > PHONE_EMPTY_CLOSE_MS) closeRoom(room, 'idle');
+      const limit = room.started ? PHONE_EMPTY_CLOSE_MS : PHONE_LOBBY_EMPTY_CLOSE_MS;
+      if (room.emptySince && now - room.emptySince > limit) closeRoom(room, 'idle');
       continue;
     }
     if (room.hostGoneAt && now - room.hostGoneAt > HOST_GRACE_MS) closeRoom(room, 'host-gone');

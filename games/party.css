@@ -501,3 +501,6 @@ body.mode-phone .zone-hint { bottom: 8px; }
 
 .remote-tip { margin-top: 18px; padding: 10px 14px; border-radius: 12px; background: #ffd23f14; border: 1px solid #ffd23f40; font-size: 15px; }
 .remote-tip a { color: var(--accent); font-weight: 700; }
+/* 名单很长时整页滚动，不让各块被压缩后重叠 */
+.pad-room > * { flex-shrink: 0; }
+.invite.single { grid-template-columns: 1fr; }

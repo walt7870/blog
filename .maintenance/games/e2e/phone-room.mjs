@@ -85,5 +85,19 @@ await a.click('#startBtn');
 await b.waitForSelector('#padView:not([hidden])', { timeout: 8000 });
 check('冠军页点再来一场重新开局', true);
 
+// 好友退出，自己开个新房间：画面里的「你」要指向新座位，不残留上个房间的画面
+await b.waitForTimeout(500);
+await b.evaluate(() => { document.getElementById('padView').hidden = true; document.getElementById('roomLeave').click(); });
+await b.waitForSelector('#joinForm:not([hidden])');
+check('退出后地址去掉房间码', !new URL(b.url()).searchParams.get('room'));
+await b.click('#createBtn');
+await b.waitForSelector('#roomView:not([hidden])', { timeout: 8000 });
+const code2 = await b.textContent('#roomCode');
+await b.click('#roomStart');
+await b.waitForSelector('#padView:not([hidden])', { timeout: 8000 });
+await b.waitForTimeout(1500);
+const me2 = await b.evaluate(() => ({ id: state.id, view: meView && meView.id, n: interpolated(performance.now()).players.length }));
+check('换房后「你」指向新座位', code2 !== code && me2.view === me2.id && me2.n === 3, JSON.stringify(me2));
+
 check('页面无脚本错误', errors.length === 0, errors.join(' | '));
 await browser.close();

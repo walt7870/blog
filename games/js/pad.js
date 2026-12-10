@@ -37,17 +37,17 @@ const settings = {
 /* ---------- 首页：开房或加入 ---------- */
 function setupForm() {
   $("nameInput").value = state.name;
-  if (state.code) {
-    $("formTitle").textContent = `加入房间 ${state.code}`;
-    $("formLead").textContent = "好友邀你来冰面相扑：起个昵称就能加入，左手控制方向，右手按住蓄力撞人。";
-    $("createBlock").hidden = true;
-    $("codeInput").value = state.code;
-    $("joinDivider").textContent = "房间码";
-    $("joinBtn").classList.add("primary");
-    $("switchLink").hidden = false;
-    $("screenLink").hidden = true;
-  }
-  (state.name ? (state.code ? $("joinBtn") : $("createBtn")) : $("nameInput")).focus();
+  const invited = !!state.code;
+  $("formTitle").textContent = invited ? `加入房间 ${state.code}` : "一起来撞";
+  $("formLead").textContent = invited ? "好友邀你来冰面相扑：起个昵称就能加入，左手控制方向，右手按住蓄力撞人。"
+    : "开个房间发给微信好友，每人一部手机就能对战；身边有电视或电脑，也可以用大屏开房。";
+  $("createBlock").hidden = invited;
+  $("codeInput").value = state.code;
+  $("joinDivider").textContent = invited ? "房间码" : "已有房间码";
+  $("joinBtn").classList.toggle("primary", invited);
+  $("switchLink").hidden = !invited;
+  $("screenLink").hidden = invited;
+  (state.name ? (invited ? $("joinBtn") : $("createBtn")) : $("nameInput")).focus();
 }
 setupForm();
 $("codeInput").addEventListener("input", (e) => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, ""); });
@@ -133,13 +133,16 @@ function onMsg(m) {
     $("joinForm").hidden = true;
     busy(false);
     requestWakeLock();
+    // 换了房间：清掉上一个房间的快照和特效，画面里的「你」改指新座位
+    snaps = []; evq = [];
+    if (R) { R.setMe(state.id); R.reset(); }
     if (state.mode === "phone") setupArena();
     if (!state.st) state.st = { status: "lobby", name: state.name, color: "#3ec7ff", colorName: "", score: 0, count: 0 };
     render();
   } else if (m.t === "error") {
     state.joining = false; state.creating = false;
     busy(false);
-    const text = { "no-room": "没找到这个房间：可能已经关闭，或房间码有误", full: "房间已满 8 人", busy: "服务器上房间太多了，请稍后再试" }[m.reason] || "加入失败，请稍后再试";
+    const text = { "no-room": "没找到这个房间：可能已经关闭，或房间码有误", full: "房间已满 8 人", busy: "服务器上房间太多了，请稍后再试", "too-many": "开房太频繁了，请过几分钟再开，或加入好友的房间" }[m.reason] || "加入失败，请稍后再试";
     if (state.joined) { state.joined = false; showForm(); }
     formError(text);
     ws?.close();
@@ -373,9 +376,11 @@ $("botsToggle").addEventListener("change", (e) => send({ t: "cmd", c: "bots", on
 function leave() {
   send({ t: "leave" });
   state.joined = false; state.roster = null; state.st = null;
+  snaps = []; evq = []; roster = new Map();
   const u = new URL(location.href); u.searchParams.delete("room"); history.replaceState(null, "", u);
   state.code = "";
   showForm();
+  setupForm();
   formError("");
 }
 $("leaveBtn2").addEventListener("click", leave);
@@ -427,6 +432,8 @@ $("inviteBtn").addEventListener("click", async () => {
   copyInvite();
 });
 $("inviteBtn").textContent = inWeChat ? "发给微信好友" : navigator.share ? "邀请好友" : "复制邀请链接";
+// 没有系统分享、也不在微信里时，主按钮本身就是复制，不再重复一个「复制邀请」
+if (!inWeChat && !navigator.share) { $("copyBtn").hidden = true; $("copyBtn").parentElement.classList.add("single"); }
 
 /* ---------- 摇杆（左侧任意位置按下即为圆心） ---------- */
 const zone = $("stickZone"), base = $("stickBase"), knob = $("stickKnob");

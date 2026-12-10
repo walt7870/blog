@@ -13,7 +13,7 @@ await page.evaluate(() => { document.getElementById('bots').checked = true; docu
 await page.click('#keyP1');
 await page.click('#keyP2');
 await page.click('#startBtn');
-await page.waitForFunction(() => window.__party.game.phase === 'play', null, { timeout: 8000 });
+await page.waitForFunction(() => window.__party.game.phase === 'play', null, { timeout: 30000 });
 await page.waitForTimeout(900);
 await page.evaluate(() => {
   const P = window.__party;
@@ -37,7 +37,8 @@ await page.evaluate(() => {
   const ps = [...P.players.values()];
   P.render.handle([{ e: 'hit', tier: 'large', a: ps[0].id, b: ps[1].id, x: ps[0].x + 26, y: ps[0].y - 2, nx: 1, ny: -0.1, impact: 900 }], P.game.view());
 });
-await page.waitForTimeout(70);
+// 白闪按帧衰减（每帧最多 0.05 秒），无头浏览器帧率低，按帧数等它退掉，火花和冲击环还在
+await page.evaluate(() => new Promise((ok) => { let n = 0; const f = () => (++n >= 4 ? ok() : requestAnimationFrame(f)); requestAnimationFrame(f); }));
 async function grab(w, h, cropFrac, cy) {
   const data = await page.evaluate(({ w, h, cropFrac, cy }) => {
     const src = document.getElementById('stage');
