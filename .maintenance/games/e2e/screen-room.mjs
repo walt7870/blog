@@ -45,7 +45,8 @@ await t('touchStart', [{ x: d.x + d.width / 2, y: d.y + d.height / 2, id: 2 }]);
 await a.waitForTimeout(300);
 const held = await me();
 await t('touchEnd', []);
-await a.waitForTimeout(60);
+// 松开要经过中继传到大屏；公网上往返可能超过 100 ms，最多等 2 秒
+await host.waitForFunction(() => { const p = [...window.__party.players.values()].find((q) => q.kind === 'pad'); return !p || p.cd > 0; }, null, { timeout: 2000 }).catch(() => {});
 const after = await me();
 check('按住蓄力、松开冲撞', !held.alive || (held.charging && after.dashT > 0 && after.cd > 0), JSON.stringify({ held, after }));
 await host.screenshot({ path: OUT + 'screen-play.png' });
