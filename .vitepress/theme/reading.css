@@ -14,11 +14,11 @@
 }
 
 .VPDoc .vp-doc { font-size: 16px; line-height: 1.9; letter-spacing: 0; overflow-wrap: break-word; }
-.VPDoc .vp-doc h1 { font-size: 30px; line-height: 1.45; letter-spacing: 0; margin-bottom: 24px; }
-.VPDoc .vp-doc h2 { font-size: 23px; line-height: 1.5; letter-spacing: 0; margin-top: 44px; padding-top: 24px; }
+.VPDoc .vp-doc h1 { font-size: 36px; font-weight: 700; line-height: 1.35; letter-spacing: 0; margin-bottom: 20px; }
+.VPDoc .vp-doc h2 { font-size: 24px; font-weight: 700; line-height: 1.45; letter-spacing: 0; margin-top: 56px; padding-top: 0; border-top: 0; }
 .VPDoc .vp-doc h3 { font-size: 19px; line-height: 1.6; letter-spacing: 0; margin-top: 28px; }
 .VPDoc .vp-doc p { margin: 18px 0; }
-.VPDoc .vp-doc > h1 + p { color: var(--vp-c-text-2); font-size: 17px; }
+.VPDoc .vp-doc > div > h1 + p { margin-bottom: 32px; color: var(--vp-c-text-2); font-size: 17px; }
 .VPDoc .vp-doc a { text-underline-offset: 4px; }
 .VPDoc .vp-doc a:focus-visible,
 .VPSidebar a:focus-visible,
@@ -43,8 +43,8 @@
 .dark .VPDoc .vp-doc :is(p, li, td) { color: inherit; }
 .dark .VPDoc .vp-doc a { color: var(--vp-c-brand-1); }
 .dark .VPDoc .vp-doc img[src$=".svg"] { background: #f2f6f3; filter: none; }
-.VPSidebarItem.is-active > .item > .link { background: var(--vp-c-brand-soft); border-radius: 4px; }
-.VPSidebarItem .link { padding-left: 8px; padding-right: 8px; margin-left: -8px; transition: background-color .15s ease; }
+.VPSidebarItem.is-active > .item > .link { box-shadow: inset 2px 0 0 var(--vp-c-brand-1); }
+.VPSidebarItem .link { padding-left: 10px; padding-right: 8px; margin-left: -10px; transition: background-color .15s ease; }
 .VPSidebarItem .link:hover { background: var(--vp-c-bg-soft); border-radius: 4px; }
 .VPDocFooter .pager-link { border-radius: 6px; }
 @media (min-width: 1440px) {
@@ -52,8 +52,8 @@
 }
 @media (max-width: 639px) {
   .VPDoc .vp-doc h1 { font-size: 27px; }
-  .VPDoc .vp-doc h2 { font-size: 22px; margin-top: 36px; }
-  .VPDoc .vp-doc > h1 + p { font-size: 16px; }
+  .VPDoc .vp-doc h2 { font-size: 21px; margin-top: 40px; }
+  .VPDoc .vp-doc > div > h1 + p { font-size: 16px; }
   .VPDoc .vp-doc th, .VPDoc .vp-doc td { padding: 10px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -62,3 +62,11 @@
 /* The doc header already shows the update date; keep the footer for pagination only. */
 .VPDocFooter .edit-info:not(:has(.edit-link)) { display: none; }
 .VPDoc .vp-doc > div > h1:first-child { margin-top: 0; }
+
+/* Airy article layout: sidebar shares the page background and is separated by a hairline; figures lose their frame and shadow. */
+:root { --vp-sidebar-bg-color: var(--vp-c-bg); }
+@media (min-width: 960px) {
+  .VPSidebar { border-right: 1px solid var(--vp-c-divider); }
+}
+.VPDoc .vp-doc img[src$=".svg"],
+.VPDoc .vp-doc .mermaid-diagram { margin-top: 32px; margin-bottom: 32px; border: 0; border-radius: 10px; }
