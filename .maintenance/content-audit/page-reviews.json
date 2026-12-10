@@ -12356,15 +12356,13 @@
       "file": "projects/audio-forensics.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "04034da1a5612dea3aaf0b62208cdd9caea86098ff170524a09a604b1a5e9137",
+      "reviewedHash": "cad942ba745bbc3407d1877cc5d9bf406a1fe10f7b21b1d51bba11e4d31058ff",
       "pageType": "项目案例",
       "findings": [],
       "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
       "validation": [
-        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
-        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。",
-        "2026-12-09 复核（作品集共享数据文件变更）：本页依赖的 caseStudies.ts / media.ts / projects.ts 因新增个人笔记案例、其状态与源码链接字段而变化。对比 65920e2 与 cb7bd43 两次构建产物（忽略资源哈希与 scoped id），本页渲染差异只有首屏多出一个空的 pf-case-actions 包裹元素，文字、图片与结构不变；作品集 verify-portfolio 257 项、verify-media-views 40 项通过；check-pages 对全部 25 个作品集页面与个人概览在 1440 / 390、浅深色共 104 次加载通过，已看 1440 浅色与 390 深色截图。原有结论与未关闭项保留。"
+        "作品集构建、图示几何检查与公开内容扫描通过。",
+        "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12433,15 +12431,13 @@
       "file": "projects/commerce.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "8a183a066c90f70515702bb9ce696e8a10833b066d34688c9b409129dd4b576c",
+      "reviewedHash": "b92c5f0904ed979a10ca8ec08066dba89b6b96a2c143e16598f9791d1b735a37",
       "pageType": "项目案例",
       "findings": [],
       "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
       "validation": [
-        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
-        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。",
-        "2026-12-09 复核（作品集共享数据文件变更）：本页依赖的 caseStudies.ts / media.ts / projects.ts 因新增个人笔记案例、其状态与源码链接字段而变化。对比 65920e2 与 cb7bd43 两次构建产物（忽略资源哈希与 scoped id），本页渲染差异只有首屏多出一个空的 pf-case-actions 包裹元素，文字、图片与结构不变；作品集 verify-portfolio 257 项、verify-media-views 40 项通过；check-pages 对全部 25 个作品集页面与个人概览在 1440 / 390、浅深色共 104 次加载通过，已看 1440 浅色与 390 深色截图。原有结论与未关闭项保留。"
+        "作品集构建、图示几何检查与公开内容扫描通过。",
+        "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12518,15 +12514,13 @@
       "file": "projects/delivery-platform.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "c69772b0c8133103cace1cd33bdab26f74bf10ed06cee074744e4ad10f877cd2",
+      "reviewedHash": "89e87e3f8ecdd00fe097763ab4e83fbca3e1df584c04051b765b441aa005ba91",
       "pageType": "项目案例",
       "findings": [],
       "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
       "validation": [
-        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
-        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。",
-        "2026-12-09 复核（作品集共享数据文件变更）：本页依赖的 caseStudies.ts / media.ts / projects.ts 因新增个人笔记案例、其状态与源码链接字段而变化。对比 65920e2 与 cb7bd43 两次构建产物（忽略资源哈希与 scoped id），本页渲染差异只有首屏多出一个空的 pf-case-actions 包裹元素，文字、图片与结构不变；作品集 verify-portfolio 257 项、verify-media-views 40 项通过；check-pages 对全部 25 个作品集页面与个人概览在 1440 / 390、浅深色共 104 次加载通过，已看 1440 浅色与 390 深色截图。原有结论与未关闭项保留。"
+        "作品集构建、图示几何检查与公开内容扫描通过。",
+        "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12616,15 +12610,13 @@
       "file": "projects/eval-platform.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "cc654dca42ea38843d22b686e517683de845c15363cf669b8098913d05cde00a",
+      "reviewedHash": "92240c62b8f2a352e8716be0e543b2ba0b58125bb9aa1ae7868c2b66a218154f",
       "pageType": "项目案例",
       "findings": [],
       "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
       "validation": [
-        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
-        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。",
-        "2026-12-09 复核（作品集共享数据文件变更）：本页依赖的 caseStudies.ts / media.ts / projects.ts 因新增个人笔记案例、其状态与源码链接字段而变化。对比 65920e2 与 cb7bd43 两次构建产物（忽略资源哈希与 scoped id），本页渲染差异只有首屏多出一个空的 pf-case-actions 包裹元素，文字、图片与结构不变；作品集 verify-portfolio 257 项、verify-media-views 40 项通过；check-pages 对全部 25 个作品集页面与个人概览在 1440 / 390、浅深色共 104 次加载通过，已看 1440 浅色与 390 深色截图。原有结论与未关闭项保留。"
+        "作品集构建、图示几何检查与公开内容扫描通过。",
+        "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12701,15 +12693,13 @@
       "file": "projects/feishu-workflow.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "d4b524370e456832c32b250e073440b346a9c399d1a2748a20c9a5d0f0fa3455",
+      "reviewedHash": "17e0f704e791dce7f79bc54596d15c9313b1e4b5f81497a1729552f3a262a319",
       "pageType": "项目案例",
       "findings": [],
       "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
       "validation": [
-        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
-        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。",
-        "2026-12-09 复核（作品集共享数据文件变更）：本页依赖的 caseStudies.ts / media.ts / projects.ts 因新增个人笔记案例、其状态与源码链接字段而变化。对比 65920e2 与 cb7bd43 两次构建产物（忽略资源哈希与 scoped id），本页渲染差异只有首屏多出一个空的 pf-case-actions 包裹元素，文字、图片与结构不变；作品集 verify-portfolio 257 项、verify-media-views 40 项通过；check-pages 对全部 25 个作品集页面与个人概览在 1440 / 390、浅深色共 104 次加载通过，已看 1440 浅色与 390 深色截图。原有结论与未关闭项保留。"
+        "作品集构建、图示几何检查与公开内容扫描通过。",
+        "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12786,15 +12776,13 @@
       "file": "projects/gitlab-platform.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "d62755e5a9e3d69808fd1dff80ce88935c9ea08318c38401c83ff24a056ab9f3",
+      "reviewedHash": "404a947a657953cc6a16217f7d4e4bdf4c0df08f6cf15066a87af186feff52f6",
       "pageType": "项目案例",
       "findings": [],
       "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
       "validation": [
-        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
-        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。",
-        "2026-12-09 复核（作品集共享数据文件变更）：本页依赖的 caseStudies.ts / media.ts / projects.ts 因新增个人笔记案例、其状态与源码链接字段而变化。对比 65920e2 与 cb7bd43 两次构建产物（忽略资源哈希与 scoped id），本页渲染差异只有首屏多出一个空的 pf-case-actions 包裹元素，文字、图片与结构不变；作品集 verify-portfolio 257 项、verify-media-views 40 项通过；check-pages 对全部 25 个作品集页面与个人概览在 1440 / 390、浅深色共 104 次加载通过，已看 1440 浅色与 390 深色截图。原有结论与未关闭项保留。"
+        "作品集构建、图示几何检查与公开内容扫描通过。",
+        "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12906,15 +12894,13 @@
       "file": "projects/livecode-duplex.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "db99409cbc586d47ec1a419690a806214e15b91322525968106f7177cc1f9c16",
+      "reviewedHash": "d94f76f7064aa670b81f4803e15cd282e43f661568bb25fc1e03819c63f93c24",
       "pageType": "项目案例",
       "findings": [],
       "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
       "validation": [
-        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
-        "2026-12-08 新增“跨节点扩容”机制与一条成果（12 张 A100 扩容，事实见作品集 FACTS.md 12-08 补充）；逐句复读，scan-public 通过，check-pages 1440/390 浅深色无溢出、坏图与运行错误。",
-        "2026-12-09 复核（作品集共享数据文件变更）：本页依赖的 caseStudies.ts / media.ts / projects.ts 因新增个人笔记案例、其状态与源码链接字段而变化。对比 65920e2 与 cb7bd43 两次构建产物（忽略资源哈希与 scoped id），本页渲染差异只有首屏多出一个空的 pf-case-actions 包裹元素，文字、图片与结构不变；作品集 verify-portfolio 257 项、verify-media-views 40 项通过；check-pages 对全部 25 个作品集页面与个人概览在 1440 / 390、浅深色共 104 次加载通过，已看 1440 浅色与 390 深色截图。原有结论与未关闭项保留。"
+        "作品集构建、图示几何检查与公开内容扫描通过。",
+        "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -12991,15 +12977,13 @@
       "file": "projects/marketing-cloud-private.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "fe45ffb8a77af62f826fbdfffae6d4e36bc1bbc5c2b05cf6c48d63feb87c3068",
+      "reviewedHash": "19feb37cba00acdd072e80806ca35a9c62661129b0962e19f34e8faa96eafa69",
       "pageType": "项目案例",
       "findings": [],
       "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
       "validation": [
-        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
-        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。",
-        "2026-12-09 复核（作品集共享数据文件变更）：本页依赖的 caseStudies.ts / media.ts / projects.ts 因新增个人笔记案例、其状态与源码链接字段而变化。对比 65920e2 与 cb7bd43 两次构建产物（忽略资源哈希与 scoped id），本页渲染差异只有首屏多出一个空的 pf-case-actions 包裹元素，文字、图片与结构不变；作品集 verify-portfolio 257 项、verify-media-views 40 项通过；check-pages 对全部 25 个作品集页面与个人概览在 1440 / 390、浅深色共 104 次加载通过，已看 1440 浅色与 390 深色截图。原有结论与未关闭项保留。"
+        "作品集构建、图示几何检查与公开内容扫描通过。",
+        "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13076,15 +13060,13 @@
       "file": "projects/materials-website.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "0e09ea9e22a291ec47b9b8110b6cac31d2369b25696d924c19fa04360a876d08",
+      "reviewedHash": "4250ff79c6eb491096ece7572571c323bb926409c5a26d63a30946b5eafb8245",
       "pageType": "项目案例",
       "findings": [],
       "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
       "validation": [
-        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
-        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。",
-        "2026-12-09 复核（作品集共享数据文件变更）：本页依赖的 caseStudies.ts / media.ts / projects.ts 因新增个人笔记案例、其状态与源码链接字段而变化。对比 65920e2 与 cb7bd43 两次构建产物（忽略资源哈希与 scoped id），本页渲染差异只有首屏多出一个空的 pf-case-actions 包裹元素，文字、图片与结构不变；作品集 verify-portfolio 257 项、verify-media-views 40 项通过；check-pages 对全部 25 个作品集页面与个人概览在 1440 / 390、浅深色共 104 次加载通过，已看 1440 浅色与 390 深色截图。原有结论与未关闭项保留。"
+        "作品集构建、图示几何检查与公开内容扫描通过。",
+        "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13161,15 +13143,13 @@
       "file": "projects/memo-ai.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "b9d188d64fe94c6ced4a4d4f060c56f33a50d9a5733d3f49f80f76ac3cfa174e",
+      "reviewedHash": "9a9d819cca046f24a17384e385968b1e39b0849d9189c81b4585df0173253f6c",
       "pageType": "项目案例",
       "findings": [],
       "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
       "validation": [
-        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
-        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。",
-        "2026-12-09 复核（作品集共享数据文件变更）：本页依赖的 caseStudies.ts / media.ts / projects.ts 因新增个人笔记案例、其状态与源码链接字段而变化。对比 65920e2 与 cb7bd43 两次构建产物（忽略资源哈希与 scoped id），本页渲染差异只有首屏多出一个空的 pf-case-actions 包裹元素，文字、图片与结构不变；作品集 verify-portfolio 257 项、verify-media-views 40 项通过；check-pages 对全部 25 个作品集页面与个人概览在 1440 / 390、浅深色共 104 次加载通过，已看 1440 浅色与 390 深色截图。原有结论与未关闭项保留。"
+        "作品集构建、图示几何检查与公开内容扫描通过。",
+        "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13274,15 +13254,13 @@
       "file": "projects/private-asr.md",
       "batch": "B002",
       "status": "verified",
-      "reviewedHash": "7c36bb0b6752ed05c9ca59669e2d56b5eb9c6d11b6978706f09181fa37017971",
+      "reviewedHash": "188659d4bd1ff0aa268319696b21435b5601691597345d61922c48b9f09b3855",
       "pageType": "项目案例",
       "findings": [],
       "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
       "validation": [
-        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
-        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。",
-        "2026-12-09 复核（作品集共享数据文件变更）：本页依赖的 caseStudies.ts / media.ts / projects.ts 因新增个人笔记案例、其状态与源码链接字段而变化。对比 65920e2 与 cb7bd43 两次构建产物（忽略资源哈希与 scoped id），本页渲染差异只有首屏多出一个空的 pf-case-actions 包裹元素，文字、图片与结构不变；作品集 verify-portfolio 257 项、verify-media-views 40 项通过；check-pages 对全部 25 个作品集页面与个人概览在 1440 / 390、浅深色共 104 次加载通过，已看 1440 浅色与 390 深色截图。原有结论与未关闭项保留。"
+        "作品集构建、图示几何检查与公开内容扫描通过。",
+        "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13372,15 +13350,13 @@
       "file": "projects/siwei-marketing-cloud.md",
       "batch": "B003",
       "status": "verified",
-      "reviewedHash": "82927136d0f7b38a6482f883d0db80370f4a0e0f947e2cf8e91981f77ead85bc",
+      "reviewedHash": "a220e3c9dc5ced74002cfdba188f42fedb3af6b6c1dbb903464e086aeb0fbd72",
       "pageType": "项目案例",
       "findings": [],
       "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
       "validation": [
-        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
-        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。",
-        "2026-12-09 复核（作品集共享数据文件变更）：本页依赖的 caseStudies.ts / media.ts / projects.ts 因新增个人笔记案例、其状态与源码链接字段而变化。对比 65920e2 与 cb7bd43 两次构建产物（忽略资源哈希与 scoped id），本页渲染差异只有首屏多出一个空的 pf-case-actions 包裹元素，文字、图片与结构不变；作品集 verify-portfolio 257 项、verify-media-views 40 项通过；check-pages 对全部 25 个作品集页面与个人概览在 1440 / 390、浅深色共 104 次加载通过，已看 1440 浅色与 390 深色截图。原有结论与未关闭项保留。"
+        "作品集构建、图示几何检查与公开内容扫描通过。",
+        "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13457,15 +13433,13 @@
       "file": "projects/speech-playground.md",
       "batch": "B003",
       "status": "verified",
-      "reviewedHash": "3dc97fd78264cf17edb553988fe4fd1a8edc0f478aeecf2c81ea2214839cc89e",
+      "reviewedHash": "eea5862750db0d1f61ac29c74861070aeec06a1deed07e25e0200afd5f79b072",
       "pageType": "项目案例",
       "findings": [],
       "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
       "validation": [
-        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
-        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。",
-        "2026-12-09 复核（作品集共享数据文件变更）：本页依赖的 caseStudies.ts / media.ts / projects.ts 因新增个人笔记案例、其状态与源码链接字段而变化。对比 65920e2 与 cb7bd43 两次构建产物（忽略资源哈希与 scoped id），本页渲染差异只有首屏多出一个空的 pf-case-actions 包裹元素，文字、图片与结构不变；作品集 verify-portfolio 257 项、verify-media-views 40 项通过；check-pages 对全部 25 个作品集页面与个人概览在 1440 / 390、浅深色共 104 次加载通过，已看 1440 浅色与 390 深色截图。原有结论与未关闭项保留。"
+        "作品集构建、图示几何检查与公开内容扫描通过。",
+        "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13542,15 +13516,13 @@
       "file": "projects/speech-sdk.md",
       "batch": "B003",
       "status": "verified",
-      "reviewedHash": "a90a18393b3115b684615ccb420117b42ecba00f45dd10b7d1f77d58415ad576",
+      "reviewedHash": "322036bfc24e6bf23d609272e26f524cde229312ac02093f1d71499e2b92ed2a",
       "pageType": "项目案例",
       "findings": [],
       "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
       "validation": [
-        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
-        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。",
-        "2026-12-09 复核（作品集共享数据文件变更）：本页依赖的 caseStudies.ts / media.ts / projects.ts 因新增个人笔记案例、其状态与源码链接字段而变化。对比 65920e2 与 cb7bd43 两次构建产物（忽略资源哈希与 scoped id），本页渲染差异只有首屏多出一个空的 pf-case-actions 包裹元素，文字、图片与结构不变；作品集 verify-portfolio 257 项、verify-media-views 40 项通过；check-pages 对全部 25 个作品集页面与个人概览在 1440 / 390、浅深色共 104 次加载通过，已看 1440 浅色与 390 深色截图。原有结论与未关闭项保留。"
+        "作品集构建、图示几何检查与公开内容扫描通过。",
+        "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13619,15 +13591,13 @@
       "file": "projects/sub2api-platform.md",
       "batch": "B003",
       "status": "verified",
-      "reviewedHash": "47f6480d6b64aba0d12b5dae2af71b2069670dea1288b7db96bc2b254ca9255e",
+      "reviewedHash": "0f69fabeacfe1fe4f522fc911579c650db73f1647a6c0957880e2e04ea33b183",
       "pageType": "项目案例",
       "findings": [],
       "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
       "validation": [
-        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
-        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。",
-        "2026-12-09 复核（作品集共享数据文件变更）：本页依赖的 caseStudies.ts / media.ts / projects.ts 因新增个人笔记案例、其状态与源码链接字段而变化。对比 65920e2 与 cb7bd43 两次构建产物（忽略资源哈希与 scoped id），本页渲染差异只有首屏多出一个空的 pf-case-actions 包裹元素，文字、图片与结构不变；作品集 verify-portfolio 257 项、verify-media-views 40 项通过；check-pages 对全部 25 个作品集页面与个人概览在 1440 / 390、浅深色共 104 次加载通过，已看 1440 浅色与 390 深色截图。原有结论与未关闭项保留。"
+        "作品集构建、图示几何检查与公开内容扫描通过。",
+        "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
@@ -13704,15 +13674,13 @@
       "file": "projects/voice-platform.md",
       "batch": "B003",
       "status": "verified",
-      "reviewedHash": "749000abeae9b7530cbb0874512976005f9e6e8f1e816246de3b0c22ac16a16b",
+      "reviewedHash": "bc8090edca3a6cdf8b2bbe654b7efeb2f5ce1bec9887d116aee2ccd1a4ac9808",
       "pageType": "项目案例",
       "findings": [],
       "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
       "validation": [
-        "2026-12-05 作品集构建、公开内容扫描、页面脚本与案例图库脚本通过。",
-        "本页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。",
-        "2026-12-08 共享依赖 caseStudies.ts 只改全双工案例（新增“跨节点扩容”机制与一条成果）；本页内容未变。",
-        "2026-12-09 复核（作品集共享数据文件变更）：本页依赖的 caseStudies.ts / media.ts / projects.ts 因新增个人笔记案例、其状态与源码链接字段而变化。对比 65920e2 与 cb7bd43 两次构建产物（忽略资源哈希与 scoped id），本页渲染差异只有首屏多出一个空的 pf-case-actions 包裹元素，文字、图片与结构不变；作品集 verify-portfolio 257 项、verify-media-views 40 项通过；check-pages 对全部 25 个作品集页面与个人概览在 1440 / 390、浅深色共 104 次加载通过，已看 1440 浅色与 390 深色截图。原有结论与未关闭项保留。"
+        "作品集构建、图示几何检查与公开内容扫描通过。",
+        "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
       ],
       "dependencyFiles": [
         ".vitepress/theme/components/portfolio/caseStudies.ts",
