@@ -80,6 +80,7 @@
 | Java 在线诊断（Arthas） | devlanguage/java/jvm/arthas | 静图（macOS 实跑） | Linux、容器与 redefine 待实测 |
 | 容器工具 | container | 已有基础内容 | 按需补 |
 | 模型生成可编辑图形（Forma、Unlimited SVG） | latest-tech/editable-graphics | 静图 + 实测对比图 | 齿轮渲染图待额度恢复后续写；Mac 本地推理未跑通；Forma 配套引擎未测 |
+| 显卡与 AI 加速卡 | gpu/ | 静图 + 型号和规格对比 | 按公开产品目录更新代际与型号状态；实际采购、兼容性和性能需实测 |
 
 ## 当前待办
 

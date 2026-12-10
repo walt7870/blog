@@ -14,10 +14,11 @@ export const topicGroups = [
   },
   {
     id: 'ai-audio', title: 'AI 与音频',
-    activeMatch: '^/docs/(ai(/|$)|latest-tech(/|$)|basic/acoustics(/|$))',
+    activeMatch: '^/docs/(ai(/|$)|gpu(/|$)|latest-tech(/|$)|basic/acoustics(/|$))',
     topics: [
       { text: '人工智能与语音工程', description: '大模型、Agent、RAG 与流式语音系统', link: '/docs/ai/' },
       { text: 'DeepSeek 技术解析', description: 'MLA、MoE、MTP、R1、稀疏注意力与推理工具', link: '/docs/ai/deepseek/' },
+      { text: '显卡与 AI 加速卡', description: 'GPU 原理、各厂商产品代际、算力平台与硬件选型', link: '/docs/gpu/' },
       { text: '最新技术', description: '新项目的工作原理、适用场景与使用边界', link: '/docs/latest-tech/' },
       { text: '声学与语音', description: '声音与设备、前处理、识别与合成、说话人、端侧部署与 NPU 加速', link: '/docs/basic/acoustics/' },
     ],

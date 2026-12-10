@@ -10592,8 +10592,151 @@
       ]
     },
     {
-      "file": "docs/latest-tech/deepinfer.md",
+      "file": "docs/gpu/01-foundations.md",
       "batch": "B082",
+      "status": "verified",
+      "reviewedHash": "498631a50ade6174a6e5d7244ed2554a436faf9bcb52f172355bfd75617520c2",
+      "pageType": "机制",
+      "findings": [],
+      "decision": "GPU/NPU 主机链路示意、核心、GDDR/HBM，16 Gbit/s × 256 ÷ 8 = 512 GB/s、8B 权重和访存估算复算。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/gpu/02-nvidia-geforce.md",
+      "batch": "B082",
+      "status": "verified",
+      "reviewedHash": "f76677a7f051862c8bacdf7a4fddbf7043be39c186cacddbd6f3c9ba2c392161",
+      "pageType": "产品科普",
+      "findings": [],
+      "decision": "梳理 GeForce、Quadro 与工作站 GPU 代际及典型型号；型号表表达规格，比较表承担分类功能。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/gpu/03-nvidia-datacenter.md",
+      "batch": "B082",
+      "status": "verified",
+      "reviewedHash": "f4b7d613cafb7f31ea0b88415b9545b3ce5cc0103ed5a98567563b0a4dfdfef4",
+      "pageType": "产品科普",
+      "findings": [],
+      "decision": "按 Tesla、Ampere、Ada、Hopper、Blackwell、Rubin 代际和单卡、整机、机柜层级讲解，附系统形态图。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/gpu/04-amd.md",
+      "batch": "B082",
+      "status": "verified",
+      "reviewedHash": "25498fb894a9eef503f01c8b2575521d4ee67d8ab6497a0257c83e29fb594232",
+      "pageType": "产品科普",
+      "findings": [],
+      "decision": "核对 Radeon、Instinct MI300/MI350/MI400 产品系列和公开内存规格，产品映射用表格呈现。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/gpu/05-intel-apple.md",
+      "batch": "B082",
+      "status": "verified",
+      "reviewedHash": "871f0c5ce2ebe59c4246bde6efb6a8345fa5ec31a0a3df6421fec5a90893f2e9",
+      "pageType": "产品科普",
+      "findings": [],
+      "decision": "区分 Arc、Gaudi 和 Apple 统一内存；Intel 官网 403 的限制记入资料记录，型号表为公开代表。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/gpu/06-huawei.md",
+      "batch": "B082",
+      "status": "verified",
+      "reviewedHash": "42d59af81fe1e65a10013a15e25e2d1a809ea8c0d7d9853afe0569463cdc3079",
+      "pageType": "产品科普",
+      "findings": [],
+      "decision": "核对昇腾官网 Atlas 350、650E、950 SuperPoD、200I A2 规格及 CANN 适配链路图。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/gpu/07-mthreads.md",
+      "batch": "B082",
+      "status": "verified",
+      "reviewedHash": "1308368cc544bb46caca0ffc69ca8a1c524b6be480400bfd18e6b3a5c47590e3",
+      "pageType": "产品科普",
+      "findings": [],
+      "decision": "核对 S80、S3000、S4000、S5000 及官方产品中心，产品表按常见形态组织。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/gpu/08-china-accelerators.md",
+      "batch": "B082",
+      "status": "verified",
+      "reviewedHash": "c57b915696a9a33e7e2560664fda92bf99d4591aee2527a47947c0811ee982ca",
+      "pageType": "产品科普",
+      "findings": [],
+      "decision": "核对国产厂商公开产品目录及沐曦、寒武纪、昆仑芯规格，区分单芯片、双芯板卡、模组。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/gpu/09-specialized.md",
+      "batch": "B082",
+      "status": "verified",
+      "reviewedHash": "e3449f4b4a192b8515dbd1fd5237ba8d496370df0295590ae799fa2e688f9a76",
+      "pageType": "产品科普",
+      "findings": [],
+      "decision": "按 TPU、Trainium 等云服务和终端处理器产品类别比较，表格说明获取方式与软件。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/gpu/10-comparison.md",
+      "batch": "B082",
+      "status": "verified",
+      "reviewedHash": "aefb0f11d4a2e5053ab8c8fd7cf7ad4ec4cd5ec3a0bd3d1b80792efba94e9f0b",
+      "pageType": "对比选型",
+      "findings": [],
+      "decision": "按用途、显存、带宽、软件和实测指标比较，附筛选流程，复算 8B 和 70B 权重容量。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/gpu/index.md",
+      "batch": "B082",
+      "status": "verified",
+      "reviewedHash": "437f1149aca6c3aeed888883cfdc6e04b3410e45422902e9873e063472683744",
+      "pageType": "专题导读",
+      "findings": [],
+      "decision": "新增独立专题地图、范围与分篇阅读入口，区分公开型号与实际采购。",
+      "validation": [
+        "2026-12-08 全文核对，资料与边界记录在 .maintenance/gpu-series/research.md；npm run docs:build 通过且本地引用扫描无错误。",
+        "check-pages.mjs 桌面 1440 与手机 390、浅色与深色均通过，并复核截图；含图页面的 SVG 原尺寸与文字边界已检查。"
+      ]
+    },
+    {
+      "file": "docs/latest-tech/deepinfer.md",
+      "batch": "B083",
       "status": "verified",
       "reviewedHash": "cca7f3bf1392c63871ebf96519f30893ffc6f173322d31b2dae32d4f0408688d",
       "pageType": "navigation-or-existing",
@@ -10610,7 +10753,7 @@
     },
     {
       "file": "docs/latest-tech/editable-graphics/01-forma.md",
-      "batch": "B082",
+      "batch": "B083",
       "status": "verified",
       "reviewedHash": "d0873939e6611a138dffb333cd17cfacb7d727370dcf0b80786ea912222731a7",
       "pageType": "经验",
@@ -10623,7 +10766,7 @@
     },
     {
       "file": "docs/latest-tech/editable-graphics/02-unlimited-svg.md",
-      "batch": "B082",
+      "batch": "B083",
       "status": "verified",
       "reviewedHash": "34d5a121e6040a696ac7a740fffd41eac3cb7ee20b80584595ef14d3fa735bc3",
       "pageType": "经验",
@@ -10636,7 +10779,7 @@
     },
     {
       "file": "docs/latest-tech/editable-graphics/index.md",
-      "batch": "B082",
+      "batch": "B083",
       "status": "verified",
       "reviewedHash": "0084fbe7a756ab8057c2bc1a3eb28753658892a5152fad91a91587fd035dcfd0",
       "pageType": "专题导读",
@@ -10649,7 +10792,7 @@
     },
     {
       "file": "docs/latest-tech/harness2.md",
-      "batch": "B082",
+      "batch": "B083",
       "status": "verified",
       "reviewedHash": "ee6843cfa39b430c16b891591c6810ca07bbb6c998037c56388e2f9609c5f585",
       "pageType": "科普",
@@ -10666,7 +10809,7 @@
     },
     {
       "file": "docs/latest-tech/index.md",
-      "batch": "B082",
+      "batch": "B083",
       "status": "verified",
       "reviewedHash": "f2c12766ccbd25e39593f85924ff5ab89b3366db36379404c1d6984ba25bc5ee",
       "pageType": "栏目导读",
@@ -10680,7 +10823,7 @@
     },
     {
       "file": "docs/linux/command/archive-compress.md",
-      "batch": "B083",
+      "batch": "B084",
       "status": "verified",
       "reviewedHash": "b44e6b50eb72dac730ec550a46ad31a293590529c9423c9c46fee51b5fc07980",
       "pageType": "压缩归档任务速查",
@@ -10693,7 +10836,7 @@
     },
     {
       "file": "docs/linux/command/archive.md",
-      "batch": "B083",
+      "batch": "B084",
       "status": "verified",
       "reviewedHash": "e814711ed29681671b220a3855b700b8e194d3a8b4f45582ef9acb68e3bf24c5",
       "pageType": "归档机制与恢复实验",
@@ -10706,7 +10849,7 @@
     },
     {
       "file": "docs/linux/command/environment.md",
-      "batch": "B083",
+      "batch": "B084",
       "status": "verified",
       "reviewedHash": "e98caa3d910433808cfbc5dfff510709ccf8f999976c0feeb9e53ee93388d67e",
       "pageType": "环境继承机制与启动排查",
@@ -10719,7 +10862,7 @@
     },
     {
       "file": "docs/linux/command/file-basic.md",
-      "batch": "B083",
+      "batch": "B084",
       "status": "verified",
       "reviewedHash": "ae04e4dcbf56b1f94e03b2d80b9c24fb2ff0b7c668b707d2c6b1cf7f6b27c2f1",
       "pageType": "文件机制与操作实验",
@@ -10732,7 +10875,7 @@
     },
     {
       "file": "docs/linux/command/file-permissions.md",
-      "batch": "B083",
+      "batch": "B084",
       "status": "verified",
       "reviewedHash": "2cf48440d556db0332f205b765b60f56350742c6931d7dd6756bae6a91adb63d",
       "pageType": "DAC与创建权限机制",
@@ -10745,7 +10888,7 @@
     },
     {
       "file": "docs/linux/command/file-search.md",
-      "batch": "B083",
+      "batch": "B084",
       "status": "verified",
       "reviewedHash": "4557c729205aad27799284b7728ab6ad4561b4a1b86303b67cbec83752b3501e",
       "pageType": "查找语义与有限实验",
@@ -10758,7 +10901,7 @@
     },
     {
       "file": "docs/linux/command/file-view-edit.md",
-      "batch": "B083",
+      "batch": "B084",
       "status": "retained",
       "reviewedHash": "a587efef78181b38fcc49a329c0d6a2a99903791606cf6961fe9fa9548cfe24a",
       "pageType": "日志读取与配置修改闭环",
@@ -10771,7 +10914,7 @@
     },
     {
       "file": "docs/linux/command/index.md",
-      "batch": "B083",
+      "batch": "B084",
       "status": "verified",
       "reviewedHash": "52a2d764239c4cdeacd69496752f276c089d56b6ab396d3300a2c211f22a4dec",
       "pageType": "命令专题阅读地图",
@@ -10784,7 +10927,7 @@
     },
     {
       "file": "docs/linux/command/network-basic.md",
-      "batch": "B083",
+      "batch": "B084",
       "status": "verified",
       "reviewedHash": "9aff2995a6a43496541dda6bea0040d309f041e2e54d045983b5ffd58d2bd63a",
       "pageType": "网络工具选择与速查",
@@ -10797,7 +10940,7 @@
     },
     {
       "file": "docs/linux/command/network-config.md",
-      "batch": "B083",
+      "batch": "B084",
       "status": "verified",
       "reviewedHash": "90c78f71af017ed9f31c19279e53ac2df8c685531ca84371846e7d3ba6cf150d",
       "pageType": "配置所有权、作用期与回退",
@@ -10810,7 +10953,7 @@
     },
     {
       "file": "docs/linux/command/network.md",
-      "batch": "B083",
+      "batch": "B084",
       "status": "verified",
       "reviewedHash": "e949fc63a528f15b4022130972c12ab94d7f8c8321633091cc5d1ebef4287efe",
       "pageType": "网络请求证据链与诊断实验",
@@ -10823,7 +10966,7 @@
     },
     {
       "file": "docs/linux/command/package.md",
-      "batch": "B083",
+      "batch": "B084",
       "status": "verified",
       "reviewedHash": "e6eade08916dc91449fa1b14bb707cb6353abaa2ab119ed55a8afd9928d42f6b",
       "pageType": "软件包来源与升级生命周期",
@@ -10836,7 +10979,7 @@
     },
     {
       "file": "docs/linux/command/permissions.md",
-      "batch": "B084",
+      "batch": "B085",
       "status": "verified",
       "reviewedHash": "b8157b49b63a7625b2985e838cb833fbc5eadb9f0ff4f94d249c512eba4ab0f2",
       "pageType": "访问诊断与ACL实验",
@@ -10849,7 +10992,7 @@
     },
     {
       "file": "docs/linux/command/process-management.md",
-      "batch": "B084",
+      "batch": "B085",
       "status": "verified",
       "reviewedHash": "b25f88dc7d72fd9e82b2c0041333001c89ed91a3151bc3edcb7cd89f43917ce7",
       "pageType": "进程工具速查",
@@ -10862,7 +11005,7 @@
     },
     {
       "file": "docs/linux/command/process.md",
-      "batch": "B084",
+      "batch": "B085",
       "status": "verified",
       "reviewedHash": "3e4d3f817f67f6854fd4d0f39f0b656a87e1a35459838e6274de84ce40b8801b",
       "pageType": "进程操作范围与退出验证",
@@ -10875,7 +11018,7 @@
     },
     {
       "file": "docs/linux/command/system-info.md",
-      "batch": "B084",
+      "batch": "B085",
       "status": "verified",
       "reviewedHash": "c21a617845090ae2cf88ebde976d00e57e6bf4a0cbb52f5a9d1968c87510574d",
       "pageType": "系统观察范围与容量排查",
@@ -10888,7 +11031,7 @@
     },
     {
       "file": "docs/linux/command/system-monitoring.md",
-      "batch": "B084",
+      "batch": "B085",
       "status": "verified",
       "reviewedHash": "427737032ebc404ce25ba7e9b1afc80ddd9d8e276695ae9e7ed8ef1d742b30f6",
       "pageType": "同窗采样与假设复验",
@@ -10901,7 +11044,7 @@
     },
     {
       "file": "docs/linux/command/text-compare.md",
-      "batch": "B084",
+      "batch": "B085",
       "status": "verified",
       "reviewedHash": "8cb88d96f6a4724d3b0e3282e8eb55e86d8f85f114d03c553fdd11d14d0d8356",
       "pageType": "比较合同与合并实验",
@@ -10914,7 +11057,7 @@
     },
     {
       "file": "docs/linux/command/text-processing.md",
-      "batch": "B084",
+      "batch": "B085",
       "status": "verified",
       "reviewedHash": "540699df3ede071132260023b2bce1bdc4ab75a422a51a2b5329a152a21f44ac",
       "pageType": "记录处理机制与有限实验",
@@ -10927,7 +11070,7 @@
     },
     {
       "file": "docs/linux/command/user-management.md",
-      "batch": "B084",
+      "batch": "B085",
       "status": "verified",
       "reviewedHash": "37ed6704af820cf19da29ed9edc76092f36f0f96f9639fe0252f200e841b7246",
       "pageType": "数值身份、账号生命周期与权限验证",
@@ -10951,7 +11094,7 @@
         "整站 vitepress build 通过（本机 Node v26.9.0，非项目指定的 Node 24）。"
       ],
       "reviewedHash": "9184a549f875ce3fddc4c4ef4e6940ebe936d7517d6042b4121fc36329bbf9b1",
-      "batch": "B084"
+      "batch": "B085"
     },
     {
       "file": "docs/linux/concurrency/02-concurrency-vs-parallelism.md",
@@ -10966,7 +11109,7 @@
         "整站 vitepress build 通过（本机 Node v26.9.0，非项目指定的 Node 24）。"
       ],
       "reviewedHash": "711ed1eeba2b3ba7a963245080e3007ef5d0902d05523db49826d19e605d9368",
-      "batch": "B084"
+      "batch": "B085"
     },
     {
       "file": "docs/linux/concurrency/03-context-switch.md",
@@ -10981,7 +11124,7 @@
         "整站 vitepress build 通过（本机 Node v26.9.0，非项目指定的 Node 24）。"
       ],
       "reviewedHash": "83489b39152d9addb2dee445ae0240e8c8e8ba0e64013a97a7fb8da07648cf85",
-      "batch": "B084"
+      "batch": "B085"
     },
     {
       "file": "docs/linux/concurrency/04-race-lock-deadlock.md",
@@ -10996,7 +11139,7 @@
         "整站 vitepress build 通过（本机 Node v26.9.0，非项目指定的 Node 24）。"
       ],
       "reviewedHash": "76a76e3e3d91e1abf940915f711bed6d3969e265caa828cb2d61b798e6d6d2ee",
-      "batch": "B084"
+      "batch": "B085"
     },
     {
       "file": "docs/linux/concurrency/05-pool-size-and-queueing.md",
@@ -11012,7 +11155,7 @@
         "利用率曲线中“99% → 1518 ms”标签原与曲线重叠，左移后重新生成并在浏览器中查看确认。"
       ],
       "reviewedHash": "ec037abb05dbd2f0c4b0aaa46ad36b010db6c784d4837fbe37c8c1c4d0a93e32",
-      "batch": "B085"
+      "batch": "B086"
     },
     {
       "file": "docs/linux/concurrency/06-percentiles-and-tail.md",
@@ -11027,7 +11170,7 @@
         "整站 vitepress build 通过（本机 Node v26.9.0，非项目指定的 Node 24）。"
       ],
       "reviewedHash": "068dd4a4b2cbc73c45e6c79111cd42c2bb2fc8de45bb3fe5dc58a40d11199b0a",
-      "batch": "B085"
+      "batch": "B086"
     },
     {
       "file": "docs/linux/concurrency/index.md",
@@ -11042,11 +11185,11 @@
         "整站 vitepress build 通过（本机 Node v26.9.0，非项目指定的 Node 24）。"
       ],
       "reviewedHash": "936d0e6db0bc5a7db826fbc37cc348c2f5a678f584f86936ece3d888d579a361",
-      "batch": "B085"
+      "batch": "B086"
     },
     {
       "file": "docs/linux/index.md",
-      "batch": "B085",
+      "batch": "B086",
       "status": "verified",
       "reviewedHash": "78fbf9cd4148c88fe05d025103e529fbdc29344744b224eeccf70bc94feb4d65",
       "pageType": "专题总览",
@@ -11061,7 +11204,7 @@
     },
     {
       "file": "docs/linux/nginx/auto-renew-cert.md",
-      "batch": "B085",
+      "batch": "B086",
       "status": "verified",
       "reviewedHash": "18c1babdb4957dd560c23842a8a597360ae3318f551ee0827b952c0a15e4be6a",
       "pageType": "证书签发部署与运行生效",
@@ -11074,7 +11217,7 @@
     },
     {
       "file": "docs/linux/nginx/location.md",
-      "batch": "B085",
+      "batch": "B086",
       "status": "verified",
       "reviewedHash": "3bf3a678c7f3995dc12bf6f24514251dc228878b1293c3187eed6e15f06d38df",
       "pageType": "同层location决策与路径合同",
@@ -11087,7 +11230,7 @@
     },
     {
       "file": "docs/linux/nginx/nginx.md",
-      "batch": "B085",
+      "batch": "B086",
       "status": "verified",
       "reviewedHash": "a71ddd03521332c67eb87c4023076424a5a435a6d6ccc7624f191d412f599181",
       "pageType": "Nginx请求与配置总览",
@@ -11100,7 +11243,7 @@
     },
     {
       "file": "docs/linux/process/index.md",
-      "batch": "B085",
+      "batch": "B086",
       "status": "verified",
       "reviewedHash": "14b4503e4b0bc3f117fb25a59fa86f482e4a215b658ad51b732e0529fb4d32c5",
       "pageType": "进程机制总览",
@@ -11116,7 +11259,7 @@
     },
     {
       "file": "docs/linux/process/init-process.md",
-      "batch": "B085",
+      "batch": "B086",
       "status": "verified",
       "reviewedHash": "54293d3bd2aff79209179ef43d41968aa9a45b2372f3db11569e6d255c777846",
       "pageType": "启动与子进程回收机制",
@@ -11132,7 +11275,7 @@
     },
     {
       "file": "docs/linux/process/kernel-threads.md",
-      "batch": "B085",
+      "batch": "B086",
       "status": "verified",
       "reviewedHash": "d10b578691a71472ddf724f0fe2fc6dd4d7d8ac25ad4e7fdc3da601717be9d6b",
       "pageType": "内核后台机制与排障",
@@ -11148,7 +11291,7 @@
     },
     {
       "file": "docs/linux/process/systemd.md",
-      "batch": "B085",
+      "batch": "B086",
       "status": "verified",
       "reviewedHash": "4cbcdc22709562d75df22c453bc94028784fc0bd8064e5487a86324d6f65e51a",
       "pageType": "服务配置与排障",
@@ -11164,7 +11307,7 @@
     },
     {
       "file": "docs/linux/process/user-processes.md",
-      "batch": "B085",
+      "batch": "B086",
       "status": "verified",
       "reviewedHash": "50b98735cf60d6c22ee8a0ea008fbb5387007e50857e563f9b782f5a6b0c5739",
       "pageType": "用户进程机制与有限实验",
@@ -11180,7 +11323,7 @@
     },
     {
       "file": "docs/network-proxy/certificate.md",
-      "batch": "B086",
+      "batch": "B087",
       "status": "verified",
       "reviewedHash": "3849db2aead246c23720cd7b6a6dd7c8c11361f3de28995e43beacf709bce7c1",
       "pageType": "证书签发安装与续期实操",
@@ -11193,7 +11336,7 @@
     },
     {
       "file": "docs/network-proxy/clash-verge.md",
-      "batch": "B086",
+      "batch": "B087",
       "status": "verified",
       "reviewedHash": "7628e2d223295c626c1895e42882d57a49ffb7a3188f73311b1e192c55245600",
       "pageType": "客户端接入与验证实操",
@@ -11206,7 +11349,7 @@
     },
     {
       "file": "docs/network-proxy/components.md",
-      "batch": "B086",
+      "batch": "B087",
       "status": "verified",
       "reviewedHash": "3f6452fcd3f82b922e5648b98a657021974b609ad7104ee8c9f8f120682f4951",
       "pageType": "代理组件与控制数据面关系",
@@ -11219,7 +11362,7 @@
     },
     {
       "file": "docs/network-proxy/cross-border-diagnosis.md",
-      "batch": "B086",
+      "batch": "B087",
       "status": "verified",
       "reviewedHash": "6ec3767dbb85e42ae0afd498a1f1c001ea0935a24b6495e823a3e520a243d1af",
       "pageType": "上传停顿诊断与对照实验",
@@ -11232,7 +11375,7 @@
     },
     {
       "file": "docs/network-proxy/fundamentals.md",
-      "batch": "B086",
+      "batch": "B087",
       "status": "verified",
       "reviewedHash": "775c4687c66bb684386999efc130ac803bae437bd8e5fa370a515ac9aa3411a7",
       "pageType": "本机接入与规则决策机制",
@@ -11245,7 +11388,7 @@
     },
     {
       "file": "docs/network-proxy/hysteria2-practice.md",
-      "batch": "B086",
+      "batch": "B087",
       "status": "verified",
       "reviewedHash": "0081ce9ebd4053e4bcf7d876108f525cb5f3779cd6b7aebcbf232c25608251cd",
       "pageType": "经验",
@@ -11257,7 +11400,7 @@
     },
     {
       "file": "docs/network-proxy/implementation.md",
-      "batch": "B086",
+      "batch": "B087",
       "status": "verified",
       "reviewedHash": "0906875a2a43dbb3266405bac9294c0b2f91479bd58e6496d7c44d64d72629c0",
       "pageType": "部署路径与验收导读",
@@ -11270,7 +11413,7 @@
     },
     {
       "file": "docs/network-proxy/index.md",
-      "batch": "B086",
+      "batch": "B087",
       "status": "verified",
       "reviewedHash": "5438b5fb4f03a72bd33732c03a2e3278d2c11b1c6dbf4d546e5275fac28e26bd",
       "pageType": "专题导读",
@@ -11287,7 +11430,7 @@
     },
     {
       "file": "docs/network-proxy/mesh-networking.md",
-      "batch": "B086",
+      "batch": "B087",
       "status": "verified",
       "reviewedHash": "e1010618878012cde52f2f6d362373b2509ebcb4b32627083699d4dc12221c66",
       "pageType": "专题正文",
@@ -11305,7 +11448,7 @@
     },
     {
       "file": "docs/network-proxy/operations.md",
-      "batch": "B086",
+      "batch": "B087",
       "status": "verified",
       "reviewedHash": "b9b0a1c3cb0c7027503533ad3a79596a146ef3f5ff3c2ac1535102e9bebc0d9b",
       "pageType": "分层排障与运维机制",
@@ -11318,7 +11461,7 @@
     },
     {
       "file": "docs/network-proxy/protocol-stack.md",
-      "batch": "B086",
+      "batch": "B087",
       "status": "verified",
       "reviewedHash": "8510862180695011cc5400c6e243d7727f0cd49ab9a4e5bcb34583913f7f978b",
       "pageType": "实现与协议封装边界",
@@ -11331,7 +11474,7 @@
     },
     {
       "file": "docs/network-proxy/server-docker.md",
-      "batch": "B086",
+      "batch": "B087",
       "status": "verified",
       "reviewedHash": "7b0bf7fe35d962138b39a132dfcf1929ae3bbed8f93ac48fd745c4e0c37b053f",
       "pageType": "容器部署与变更实操",
@@ -11344,7 +11487,7 @@
     },
     {
       "file": "docs/network-proxy/server-systemd.md",
-      "batch": "B087",
+      "batch": "B088",
       "status": "verified",
       "reviewedHash": "34d1e3fd68fef4115919ab4afaa97a78b45a097276ff108f7867461e75ab48fc",
       "pageType": "宿主机进程部署实操",
@@ -11357,7 +11500,7 @@
     },
     {
       "file": "docs/network-proxy/user-management.md",
-      "batch": "B087",
+      "batch": "B088",
       "status": "verified",
       "reviewedHash": "d7f258bdc8eeec86d79e39a4c1eb202d3fbc6e98c7443ccc259eba5cb3d381d8",
       "pageType": "凭据变更与撤销操作",
@@ -11370,7 +11513,7 @@
     },
     {
       "file": "docs/network-proxy/vpn-v2.md",
-      "batch": "B087",
+      "batch": "B088",
       "status": "verified",
       "reviewedHash": "01af39c9e8240d4a33fc51d0a595343fa1c6deea6701d94fd05b175f8c3d9f9b",
       "pageType": "迁移说明页",
@@ -11384,7 +11527,7 @@
     },
     {
       "file": "docs/reading/2022-07-31/高效能人士的7个习惯.md",
-      "batch": "B088",
+      "batch": "B089",
       "status": "verified",
       "reviewedHash": "fedbecb0b5349ef741eede2dba1c9c264e3dff9edd39982790695bb7da7a2f19",
       "pageType": "阅读实践",
@@ -11410,11 +11553,11 @@
         "桌面 1440、手机 390、浅色/深色共 4 种布局检查通过，页面无横向溢出、坏图或客户端错误",
         "npm run docs:build 通过"
       ],
-      "batch": "B088"
+      "batch": "B089"
     },
     {
       "file": "docs/reading/index.md",
-      "batch": "B088",
+      "batch": "B089",
       "status": "verified",
       "reviewedHash": "50077405f6e7f79e54809c45d5e6b46a341fa7defb2504c7c392b4c521eb7292",
       "pageType": "阅读导读",
@@ -11429,7 +11572,7 @@
     },
     {
       "file": "docs/superpowers/plans/2026-07-26-togaf-marketing-flow-visuals.md",
-      "batch": "B089",
+      "batch": "B090",
       "status": "verified",
       "reviewedHash": "c6d3dfaeb5d59ee545dad14238d6eb5dce6e1e6cb3eb10799e21fc49680cd9e3",
       "pageType": "历史维护归档",
@@ -11444,7 +11587,7 @@
     },
     {
       "file": "docs/superpowers/specs/2026-07-26-togaf-marketing-flow-visuals-design.md",
-      "batch": "B089",
+      "batch": "B090",
       "status": "verified",
       "reviewedHash": "35f711e5687a48bb47a3d7891b710453aac4278a6143329c7b56c76897ad3435",
       "pageType": "历史维护归档",
@@ -11459,7 +11602,7 @@
     },
     {
       "file": "docs/tools/editor/andorid-studio/index.md",
-      "batch": "B090",
+      "batch": "B091",
       "status": "verified",
       "reviewedHash": "05d64ce1c7b3c803372731e0f6c24721f14e3e1be6d53e6195f8c497ea018617",
       "pageType": "IDE与构建排错",
@@ -11474,7 +11617,7 @@
     },
     {
       "file": "docs/tools/git/advanced.md",
-      "batch": "B091",
+      "batch": "B092",
       "status": "verified",
       "reviewedHash": "08ead19829d8aedfa2cce1b2654bb2ae2aa8c1f1854638411ea03fde12b4e7eb",
       "pageType": "进阶命令与适用边界",
@@ -11488,7 +11631,7 @@
     },
     {
       "file": "docs/tools/git/branching.md",
-      "batch": "B091",
+      "batch": "B092",
       "status": "verified",
       "reviewedHash": "6688d5c2dbdb0d203abf7e57a7eda93ffa2f6397beec74df75b075d01d1ab6a5",
       "pageType": "提交整合机制",
@@ -11501,7 +11644,7 @@
     },
     {
       "file": "docs/tools/git/concepts.md",
-      "batch": "B091",
+      "batch": "B092",
       "status": "verified",
       "reviewedHash": "d06769af0e2f3bc7846814a5c812f6e86eed8c5a15a428bb8b3f2cb640f31212",
       "pageType": "索引对象引用机制",
@@ -11514,7 +11657,7 @@
     },
     {
       "file": "docs/tools/git/conventions.md",
-      "batch": "B091",
+      "batch": "B092",
       "status": "verified",
       "reviewedHash": "a52b71f66772e6037a6ebf9e3cc0efacf94303520003d77bb9d2230476b7bea2",
       "pageType": "提交意图与评审规范",
@@ -11528,7 +11671,7 @@
     },
     {
       "file": "docs/tools/git/ecosystem.md",
-      "batch": "B091",
+      "batch": "B092",
       "status": "verified",
       "reviewedHash": "bc1a6c585d52b37835f728fa3d15e6524798fd8b206baf1c04b0d30476c2e2cf",
       "pageType": "工具职责与交付流程",
@@ -11542,7 +11685,7 @@
     },
     {
       "file": "docs/tools/git/git.md",
-      "batch": "B091",
+      "batch": "B092",
       "status": "verified",
       "reviewedHash": "e7e0b8d24b7326c015214703a8a1f0960890a15018d5654adb33c14c2f0fd5ea",
       "pageType": "日常命令速查",
@@ -11555,7 +11698,7 @@
     },
     {
       "file": "docs/tools/git/gitlab-cicd.md",
-      "batch": "B091",
+      "batch": "B092",
       "status": "verified",
       "reviewedHash": "61fb7f62d1d75a114b9fede2bb89279e6be2195b304b716ddcec506d983580cc",
       "pageType": "平台部署与受信发布链路",
@@ -11575,7 +11718,7 @@
     },
     {
       "file": "docs/tools/git/index.md",
-      "batch": "B091",
+      "batch": "B092",
       "status": "verified",
       "reviewedHash": "f46de0ec0f60c1985c6aa40488de7cf9a273c15d3e4436b5bb6627ce67121bf7",
       "pageType": "主题地图",
@@ -11588,7 +11731,7 @@
     },
     {
       "file": "docs/tools/git/internals-large-repositories.md",
-      "batch": "B091",
+      "batch": "B092",
       "status": "verified",
       "reviewedHash": "1101c79701eefbc4a3451c9c4f55a2f52110139e80744fe876a4e24a4f3f371c",
       "pageType": "对象图与大型仓库边界",
@@ -11608,7 +11751,7 @@
     },
     {
       "file": "docs/tools/git/recovery.md",
-      "batch": "B091",
+      "batch": "B092",
       "status": "verified",
       "reviewedHash": "0769b83f26f995a91fa8553388d2999a422a5bdf3a9e8e4031f90ea25f01a09f",
       "pageType": "恢复范围与风险判断",
@@ -11621,7 +11764,7 @@
     },
     {
       "file": "docs/tools/git/repository-strategies.md",
-      "batch": "B092",
+      "batch": "B093",
       "status": "verified",
       "reviewedHash": "a905af3b9d1320521a6790540920bf67206d5c22375da791c1344f35e56c0ed3",
       "pageType": "源码所有权与依赖交付",
@@ -11635,7 +11778,7 @@
     },
     {
       "file": "docs/tools/git/security.md",
-      "batch": "B092",
+      "batch": "B093",
       "status": "verified",
       "reviewedHash": "a0ec6e60f56f9dd25864a1a40b1493bb2520ebe32e85cfe63e1ea912dc50be60",
       "pageType": "泄露处置与恢复范围",
@@ -11649,7 +11792,7 @@
     },
     {
       "file": "docs/tools/git/video-series.md",
-      "batch": "B092",
+      "batch": "B093",
       "status": "retained",
       "reviewedHash": "22fc8b99dc9e67c2a9d87dba8b7ed0915f99547c7b7b7cd4f6799f5bd48f696c",
       "pageType": "十八集视频与阅读导航",
@@ -11663,7 +11806,7 @@
     },
     {
       "file": "docs/tools/git/workflow.md",
-      "batch": "B092",
+      "batch": "B093",
       "status": "verified",
       "reviewedHash": "caacb506c3cb62a213e1be11972a3ed153ad940832b54ac220105c7ec313942a",
       "pageType": "任务评审集成发布流程",
@@ -11676,7 +11819,7 @@
     },
     {
       "file": "docs/tools/mq/index.md",
-      "batch": "B093",
+      "batch": "B094",
       "status": "verified",
       "reviewedHash": "a82a51783a4017cea82f92c13058b5106906d650c3d926dd94daeae8a6757eed",
       "pageType": "消息系统全景与选型",
@@ -11691,7 +11834,7 @@
     },
     {
       "file": "docs/tools/mq/kafka.md",
-      "batch": "B093",
+      "batch": "B094",
       "status": "verified",
       "reviewedHash": "eedef34cb965d626419889b7377ce61b90e3a6473447be10e7aadf83f9a755be",
       "pageType": "分区日志与消费进度",
@@ -11706,7 +11849,7 @@
     },
     {
       "file": "docs/tools/mq/pulsar/index.md",
-      "batch": "B093",
+      "batch": "B094",
       "status": "verified",
       "reviewedHash": "6eb1785e4228f60402ed25832f4d7504b6401ccffff4588d73ffc0eff0e793c9",
       "pageType": "订阅与存算分离",
@@ -11721,7 +11864,7 @@
     },
     {
       "file": "docs/tools/mq/rabbitmq.md",
-      "batch": "B093",
+      "batch": "B094",
       "status": "verified",
       "reviewedHash": "10d91f499a37d16481c285d6cce6265fecaa6da243015a2225804536abe89be3",
       "pageType": "路由与可靠投递",
@@ -11736,7 +11879,7 @@
     },
     {
       "file": "docs/tools/mq/rocketmq.md",
-      "batch": "B093",
+      "batch": "B094",
       "status": "verified",
       "reviewedHash": "3aafe0cab40e30cd67ddf178e984f3fa841bdfc584ef9b8363427205b88b4289",
       "pageType": "交易消息与版本边界",
@@ -11751,7 +11894,7 @@
     },
     {
       "file": "docs/tools/sdkman/index.md",
-      "batch": "B094",
+      "batch": "B095",
       "status": "verified",
       "reviewedHash": "63db04970ddff63ec935e4db8475dc0a94faa2ae0f9a89b3426cc1c5a3398ba5",
       "pageType": "JVM环境管理",
@@ -11766,7 +11909,7 @@
     },
     {
       "file": "docs/tools/vfox/index.md",
-      "batch": "B095",
+      "batch": "B096",
       "status": "verified",
       "reviewedHash": "e48cdd600b9e665213ac041cb16863376158264eb949d3fdba9d64f3ccf03068",
       "pageType": "多语言运行时管理",
@@ -11781,7 +11924,7 @@
     },
     {
       "file": "docs/tools/vim/index.md",
-      "batch": "B096",
+      "batch": "B097",
       "status": "verified",
       "reviewedHash": "3678873233ab31bb2a43b92ac0b0e2fe89ea87eeec72d32f7f47014229c31603",
       "pageType": "编辑模型与操作入口",
@@ -11796,7 +11939,7 @@
     },
     {
       "file": "docs/tools/vim/plugin.md",
-      "batch": "B096",
+      "batch": "B097",
       "status": "verified",
       "reviewedHash": "73d4662203d38ae625db7ad08642612cad449c75a8f2540297fc5d4eb151211a",
       "pageType": "插件职责与配置排错",
@@ -11811,7 +11954,7 @@
     },
     {
       "file": "docs/tools/vim/register.md",
-      "batch": "B096",
+      "batch": "B097",
       "status": "verified",
       "reviewedHash": "f9d290726a5026b47dd54283b38fb3e932974eefd350d88128ff6b1cdbbd6fb7",
       "pageType": "寄存器与剪贴板",
@@ -11826,7 +11969,7 @@
     },
     {
       "file": "docs/tools/vim/special.md",
-      "batch": "B096",
+      "batch": "B097",
       "status": "verified",
       "reviewedHash": "76ed9e7d94740aa2dd33c09d58f2adcd775b46d9986d3225b33f6fd6b5b16bbc",
       "pageType": "替换与范围验证",
@@ -11841,7 +11984,7 @@
     },
     {
       "file": "docs/wechat/adjacent-capabilities.md",
-      "batch": "B097",
+      "batch": "B098",
       "status": "verified",
       "reviewedHash": "718b312e3d24bb6d416c69aae25a95f55079c45d4adf9b1c388f494372e4ec03",
       "pageType": "开发指南",
@@ -11854,7 +11997,7 @@
     },
     {
       "file": "docs/wechat/architecture-and-delivery.md",
-      "batch": "B097",
+      "batch": "B098",
       "status": "verified",
       "reviewedHash": "f316f490486d6f863eedbc353667f3ebc291d4995c8234f76f72a6c63a85d3f8",
       "pageType": "开发指南",
@@ -11867,7 +12010,7 @@
     },
     {
       "file": "docs/wechat/booking-mini-program.md",
-      "batch": "B097",
+      "batch": "B098",
       "status": "verified",
       "reviewedHash": "01708df28534fa2147b3a3def588ac5f1d3dad9a1fb7f2222fddf3d4687435fa",
       "pageType": "办理路线",
@@ -11884,7 +12027,7 @@
     },
     {
       "file": "docs/wechat/channels-and-content.md",
-      "batch": "B097",
+      "batch": "B098",
       "status": "verified",
       "reviewedHash": "f3fba36447751a385abefa2a12592784b723d0ec1049fa0ddcf4bf50d5fa7be8",
       "pageType": "开发指南",
@@ -11897,7 +12040,7 @@
     },
     {
       "file": "docs/wechat/cloud-development.md",
-      "batch": "B097",
+      "batch": "B098",
       "status": "verified",
       "reviewedHash": "d0b3019194a2aac6b1ca2fb45c20ba287a15252b74fc65c4c02d90331786150e",
       "pageType": "开发指南",
@@ -11910,7 +12053,7 @@
     },
     {
       "file": "docs/wechat/content-publishing.md",
-      "batch": "B097",
+      "batch": "B098",
       "status": "verified",
       "reviewedHash": "6c4fcabdc118cadd701cfb358dcebb647de172e86a5513d3611bab4ad6f079d3",
       "pageType": "办理路线",
@@ -11927,7 +12070,7 @@
     },
     {
       "file": "docs/wechat/identity-and-login.md",
-      "batch": "B097",
+      "batch": "B098",
       "status": "verified",
       "reviewedHash": "5b96fefe9efadcbb0571800648f328c72c44f4a85699acbac69042e193b1ab1e",
       "pageType": "开发指南",
@@ -11940,7 +12083,7 @@
     },
     {
       "file": "docs/wechat/in-app-payment.md",
-      "batch": "B097",
+      "batch": "B098",
       "status": "verified",
       "reviewedHash": "c624bac3d0d468f844336cf91cc24acbdaef658d0ca670f57cbce89c35af67cc",
       "pageType": "办理路线",
@@ -11957,7 +12100,7 @@
     },
     {
       "file": "docs/wechat/index.md",
-      "batch": "B097",
+      "batch": "B098",
       "status": "verified",
       "reviewedHash": "018161f7c4df8f7a562302ff04a3367b03cfb38284755a69af4d52f3dacfc789",
       "pageType": "专题导读",
@@ -11975,7 +12118,7 @@
     },
     {
       "file": "docs/wechat/menu-web-service.md",
-      "batch": "B097",
+      "batch": "B098",
       "status": "verified",
       "reviewedHash": "681a62c81a61368b92e77168b89a8db7b5d7210acbd42d35999ee56edeee483e",
       "pageType": "办理路线",
@@ -11992,7 +12135,7 @@
     },
     {
       "file": "docs/wechat/mini-program-development.md",
-      "batch": "B097",
+      "batch": "B098",
       "status": "verified",
       "reviewedHash": "b6b6eb9255bf9c20a11c2189559d84f4939ab41af6d7755492c1a85eb47f1dd8",
       "pageType": "开发指南",
@@ -12005,7 +12148,7 @@
     },
     {
       "file": "docs/wechat/official-account-development.md",
-      "batch": "B097",
+      "batch": "B098",
       "status": "verified",
       "reviewedHash": "8a7a800feb02ece42baaad215d489b492d64823364889623ce3e4ef36c1ba113",
       "pageType": "开发指南",
@@ -12018,7 +12161,7 @@
     },
     {
       "file": "docs/wechat/open-platform-and-identity.md",
-      "batch": "B098",
+      "batch": "B099",
       "status": "verified",
       "reviewedHash": "a92cf91268443e23d3d81cd60e7ce44a755fb18a23721158589031f68211c5c4",
       "pageType": "开发指南",
@@ -12031,7 +12174,7 @@
     },
     {
       "file": "docs/wechat/shop-sales.md",
-      "batch": "B098",
+      "batch": "B099",
       "status": "verified",
       "reviewedHash": "522d3662d3f9c31f94f2f3344286b7e4928f96ac1dd605c92214bb3b1503fe79",
       "pageType": "办理路线",
@@ -12048,7 +12191,7 @@
     },
     {
       "file": "docs/wechat/video-channel-and-shop.md",
-      "batch": "B098",
+      "batch": "B099",
       "status": "verified",
       "reviewedHash": "ae70fe33ea6bde00bd4034ccd9bb05ec60e276643a745bcc16057791109477a6",
       "pageType": "开发指南",
@@ -12061,7 +12204,7 @@
     },
     {
       "file": "docs/wechat/website-login-and-payment.md",
-      "batch": "B098",
+      "batch": "B099",
       "status": "verified",
       "reviewedHash": "27b76519a175c6af72c83c41e3c49736d2deda92a8c252d2009fc38c1c05eb52",
       "pageType": "开发指南",
@@ -12074,7 +12217,7 @@
     },
     {
       "file": "docs/wechat/website-scan-login.md",
-      "batch": "B098",
+      "batch": "B099",
       "status": "verified",
       "reviewedHash": "339d036a6cb648da49743b239d091f22343f347e6a1e0a7a1200d9368e7fe318",
       "pageType": "办理路线",
@@ -12091,7 +12234,7 @@
     },
     {
       "file": "docs/wechat/wechat-pay.md",
-      "batch": "B098",
+      "batch": "B099",
       "status": "verified",
       "reviewedHash": "7b20e9a73681263f68d1054fe8a234865e2180db5d4f077420af6851f584463e",
       "pageType": "开发指南",

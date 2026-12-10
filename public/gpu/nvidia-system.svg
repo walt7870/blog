@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="t d">
+  <title id="t">NVIDIA 加速器、服务器和机柜的尺度</title><desc id="d">GPU 模块组成 HGX 平台，整机包含 CPU、网络等资源，NVL72 是另一种机柜级系统形态。</desc>
+  <rect width="960" height="400" rx="12" fill="#f8fafc"/>
+  <g font-family="system-ui, 'PingFang SC', sans-serif" fill="#17334a">
+    <text x="24" y="31" font-size="20" font-weight="700">单个 GPU、整机与机柜</text>
+    <g transform="translate(24 55)">
+      <rect width="195" height="308" rx="10" fill="#e8f2ec" stroke="#9ac3a8"/>
+      <rect x="41" y="57" width="115" height="86" rx="6" fill="#276a49"/>
+      <rect x="72" y="82" width="52" height="37" rx="4" fill="#b7e0c6"/>
+      <g fill="#d7eddf"><rect x="50" y="68" width="15" height="65" rx="2"/><rect x="130" y="68" width="15" height="65" rx="2"/></g>
+      <text x="98" y="32" text-anchor="middle" font-size="17" font-weight="700">单卡 / 模块</text>
+      <text x="98" y="176" text-anchor="middle" font-size="17">H100 SXM</text><text x="98" y="203" text-anchor="middle" font-size="15">80 GB HBM3</text>
+      <text x="98" y="263" text-anchor="middle" font-size="14" fill="#52677b">单设备规格</text>
+    </g>
+    <g transform="translate(236 55)">
+      <rect width="240" height="308" rx="10" fill="#e7eff9" stroke="#a3bdd9"/>
+      <text x="120" y="32" text-anchor="middle" font-size="17" font-weight="700">HGX 多 GPU 平台</text>
+      <rect x="21" y="54" width="198" height="117" rx="7" fill="#3b6387"/>
+      <g fill="#dcefe0"><rect x="34" y="68" width="34" height="35" rx="3"/><rect x="80" y="68" width="34" height="35" rx="3"/><rect x="126" y="68" width="34" height="35" rx="3"/><rect x="172" y="68" width="34" height="35" rx="3"/><rect x="34" y="120" width="34" height="35" rx="3"/><rect x="80" y="120" width="34" height="35" rx="3"/><rect x="126" y="120" width="34" height="35" rx="3"/><rect x="172" y="120" width="34" height="35" rx="3"/></g>
+      <path d="M34 111h172" stroke="#82c3ef" stroke-width="4"/><text x="120" y="198" text-anchor="middle" font-size="16">八个 GPU 与高速互联</text><text x="120" y="224" text-anchor="middle" font-size="14">交给整机厂商集成</text>
+      <text x="120" y="263" text-anchor="middle" fill="#52677b" font-size="14">平台总容量与通信</text>
+    </g>
+    <g transform="translate(493 55)">
+      <rect width="194" height="308" rx="10" fill="#f2edf9" stroke="#bcabd9"/>
+      <text x="97" y="32" text-anchor="middle" font-size="17" font-weight="700">DGX 等整机</text>
+      <rect x="22" y="54" width="151" height="116" rx="6" fill="#57468d"/>
+      <g fill="#e0d7f3"><rect x="34" y="67" width="126" height="22" rx="3"/><rect x="34" y="99" width="126" height="22" rx="3"/><rect x="34" y="131" width="126" height="22" rx="3"/></g>
+      <g fill="#57468d"><circle cx="147" cy="78" r="4"/><circle cx="147" cy="110" r="4"/><circle cx="147" cy="142" r="4"/></g>
+      <text x="97" y="198" font-size="16" text-anchor="middle">GPU、CPU、网络</text><text x="97" y="224" font-size="14" text-anchor="middle">整机供电、散热</text>
+      <text x="97" y="263" fill="#52677b" text-anchor="middle" font-size="14">单节点实测</text>
+    </g>
+    <g transform="translate(704 55)">
+      <rect width="232" height="308" rx="10" fill="#fff0dd" stroke="#dcb981"/>
+      <text x="116" y="32" text-anchor="middle" font-size="17" font-weight="700">GB200 NVL72 机柜</text>
+      <rect x="67" y="49" width="98" height="132" rx="6" fill="#8c5e2e"/>
+      <g stroke="#fce1a7" stroke-width="5"><path d="M79 61h74M79 74h74M79 87h74M79 100h74M79 113h74M79 126h74M79 139h74M79 152h74M79 165h74"/></g>
+      <text x="116" y="205" text-anchor="middle" font-size="17">72 GPU + 36 CPU</text><text x="116" y="231" text-anchor="middle" font-size="14">NVLink 机柜级互联</text>
+      <text x="116" y="263" text-anchor="middle" fill="#52677b" font-size="14">机柜级性能与功耗</text>
+    </g>
+    <text x="480" y="388" font-size="14" text-anchor="middle" fill="#52677b">这些是不同产品形态；比较时使用相同数量和系统层级</text>
+  </g>
+</svg>
