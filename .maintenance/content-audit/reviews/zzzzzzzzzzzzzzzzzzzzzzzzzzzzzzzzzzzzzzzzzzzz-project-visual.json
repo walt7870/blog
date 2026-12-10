@@ -1,0 +1,196 @@
+{
+ "pages": [
+  {
+   "file": "projects/audio-forensics.md",
+   "status": "verified",
+   "reviewedHash": "cad942ba745bbc3407d1877cc5d9bf406a1fe10f7b21b1d51bba11e4d31058ff",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
+   "validation": [
+    "作品集构建、图示几何检查与公开内容扫描通过。",
+    "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+   ]
+  },
+  {
+   "file": "projects/commerce.md",
+   "status": "verified",
+   "reviewedHash": "b92c5f0904ed979a10ca8ec08066dba89b6b96a2c143e16598f9791d1b735a37",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
+   "validation": [
+    "作品集构建、图示几何检查与公开内容扫描通过。",
+    "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+   ]
+  },
+  {
+   "file": "projects/delivery-platform.md",
+   "status": "verified",
+   "reviewedHash": "89e87e3f8ecdd00fe097763ab4e83fbca3e1df584c04051b765b441aa005ba91",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
+   "validation": [
+    "作品集构建、图示几何检查与公开内容扫描通过。",
+    "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+   ]
+  },
+  {
+   "file": "projects/eval-platform.md",
+   "status": "verified",
+   "reviewedHash": "92240c62b8f2a352e8716be0e543b2ba0b58125bb9aa1ae7868c2b66a218154f",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
+   "validation": [
+    "作品集构建、图示几何检查与公开内容扫描通过。",
+    "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+   ]
+  },
+  {
+   "file": "projects/feishu-workflow.md",
+   "status": "verified",
+   "reviewedHash": "17e0f704e791dce7f79bc54596d15c9313b1e4b5f81497a1729552f3a262a319",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
+   "validation": [
+    "作品集构建、图示几何检查与公开内容扫描通过。",
+    "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+   ]
+  },
+  {
+   "file": "projects/gitlab-platform.md",
+   "status": "verified",
+   "reviewedHash": "404a947a657953cc6a16217f7d4e4bdf4c0df08f6cf15066a87af186feff52f6",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
+   "validation": [
+    "作品集构建、图示几何检查与公开内容扫描通过。",
+    "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+   ]
+  },
+  {
+   "file": "projects/livecode-duplex.md",
+   "status": "verified",
+   "reviewedHash": "d94f76f7064aa670b81f4803e15cd282e43f661568bb25fc1e03819c63f93c24",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
+   "validation": [
+    "作品集构建、图示几何检查与公开内容扫描通过。",
+    "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+   ]
+  },
+  {
+   "file": "projects/marketing-cloud-private.md",
+   "status": "verified",
+   "reviewedHash": "19feb37cba00acdd072e80806ca35a9c62661129b0962e19f34e8faa96eafa69",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
+   "validation": [
+    "作品集构建、图示几何检查与公开内容扫描通过。",
+    "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+   ]
+  },
+  {
+   "file": "projects/materials-website.md",
+   "status": "verified",
+   "reviewedHash": "4250ff79c6eb491096ece7572571c323bb926409c5a26d63a30946b5eafb8245",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
+   "validation": [
+    "作品集构建、图示几何检查与公开内容扫描通过。",
+    "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+   ]
+  },
+  {
+   "file": "projects/memo-ai.md",
+   "status": "verified",
+   "reviewedHash": "9a9d819cca046f24a17384e385968b1e39b0849d9189c81b4585df0173253f6c",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
+   "validation": [
+    "作品集构建、图示几何检查与公开内容扫描通过。",
+    "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+   ]
+  },
+  {
+   "file": "projects/private-asr.md",
+   "status": "verified",
+   "reviewedHash": "188659d4bd1ff0aa268319696b21435b5601691597345d61922c48b9f09b3855",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
+   "validation": [
+    "作品集构建、图示几何检查与公开内容扫描通过。",
+    "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+   ]
+  },
+  {
+   "file": "projects/siwei-marketing-cloud.md",
+   "status": "verified",
+   "reviewedHash": "a220e3c9dc5ced74002cfdba188f42fedb3af6b6c1dbb903464e086aeb0fbd72",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
+   "validation": [
+    "作品集构建、图示几何检查与公开内容扫描通过。",
+    "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+   ]
+  },
+  {
+   "file": "projects/speech-playground.md",
+   "status": "verified",
+   "reviewedHash": "eea5862750db0d1f61ac29c74861070aeec06a1deed07e25e0200afd5f79b072",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
+   "validation": [
+    "作品集构建、图示几何检查与公开内容扫描通过。",
+    "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+   ]
+  },
+  {
+   "file": "projects/speech-sdk.md",
+   "status": "verified",
+   "reviewedHash": "322036bfc24e6bf23d609272e26f524cde229312ac02093f1d71499e2b92ed2a",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
+   "validation": [
+    "作品集构建、图示几何检查与公开内容扫描通过。",
+    "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+   ]
+  },
+  {
+   "file": "projects/sub2api-platform.md",
+   "status": "verified",
+   "reviewedHash": "0f69fabeacfe1fe4f522fc911579c650db73f1647a6c0957880e2e04ea33b183",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
+   "validation": [
+    "作品集构建、图示几何检查与公开内容扫描通过。",
+    "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+   ]
+  },
+  {
+   "file": "projects/voice-platform.md",
+   "status": "verified",
+   "reviewedHash": "bc8090edca3a6cdf8b2bbe654b7efeb2f5ce1bec9887d116aee2ccd1a4ac9808",
+   "pageType": "项目案例",
+   "findings": [],
+   "decision": "2026-12-09 项目页版式与流程图样式调整，正文未改。",
+   "validation": [
+    "作品集构建、图示几何检查与公开内容扫描通过。",
+    "项目页在 1440/390 浅色深色下加载检查无横向溢出、坏图与页面错误。"
+   ]
+  }
+ ]
+}

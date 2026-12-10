@@ -21,7 +21,8 @@ const relatedProjects = computed(() => projects.filter(p => p.id !== project.val
 const study = computed(() => props.projectId ? caseStudies[props.projectId] : undefined);
 const architectureTab = ref(0);
 const mediaTab = ref(0);
-const media = computed(() => projectMedia[props.projectId || ''] || []);
+// Flow covers are list thumbnails only; the architecture section already shows the full diagram.
+const media = computed(() => (projectMedia[props.projectId || ''] || []).filter(item => item.kind !== 'flow'));
 const selectedMedia = computed(() => media.value[mediaTab.value]);
 const zoom = ref(1);
 const viewer = ref<HTMLElement>();
@@ -62,7 +63,7 @@ function endDrag() { dragging.value = false; dragOrigin = undefined; }
 const diagram = computed(() => study.value?.diagrams[architectureTab.value]);
 const diagramImage = (id: string) => withBase(`/projects/diagrams/${id}.svg`);
 const enlargedDiagram = ref(false);
-const modalImage = computed(() => enlargedDiagram.value && diagram.value ? diagramImage(diagram.value.id) : screenshot(selectedMedia.value?.id || ''));
+const modalImage = computed(() => enlargedDiagram.value && diagram.value ? diagramImage(diagram.value.id) : selectedMedia.value ? screenshot(selectedMedia.value.id) : undefined);
 const filtered = computed(() => projects.filter(p =>
   (category.value === '全部项目' || p.category === category.value) &&
   `${p.title} ${p.subtitle} ${p.summary} ${p.tags.join(' ')} ${p.stack.flat().join(' ')}`.toLowerCase().includes(query.value.trim().toLowerCase())
@@ -214,7 +215,7 @@ async function enlarge(isDiagram = false) { enlargedDiagram.value = isDiagram ==
           <button class="pf-icon" title="关闭预览" aria-label="关闭预览" @click="modal?.close()"><X :size="22"/></button>
         </div></div>
         <div ref="viewer" class="pf-lightbox-scroll" :class="{ dragging }" tabindex="0" aria-label="项目画面查看器" @pointerdown="startDrag" @pointermove="moveDrag" @pointerup="endDrag" @pointercancel="endDrag" @lostpointercapture="endDrag">
-          <div class="pf-viewer-stage" :style="{ width: `${stageSize.width}px`, height: `${stageSize.height}px` }"><img :src="modalImage" :style="{ width: `${fittedWidth * zoom}px` }" :alt="`${project.title}放大预览`" draggable="false" @load="fitImage"/></div>
+          <div class="pf-viewer-stage" :style="{ width: `${stageSize.width}px`, height: `${stageSize.height}px` }"><img v-if="modalImage" :src="modalImage" :style="{ width: `${fittedWidth * zoom}px` }" :alt="`${project.title}放大预览`" draggable="false" @load="fitImage"/></div>
         </div>
         <p>{{ enlargedDiagram ? diagram?.description : selectedMedia?.label }}</p>
       </dialog>
