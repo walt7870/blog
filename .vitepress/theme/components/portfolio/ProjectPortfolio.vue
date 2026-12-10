@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { withBase } from 'vitepress';
-import { ArrowUpRight, ArrowLeft, ArrowRight, Search, X, LayoutGrid, List, Link, Maximize2, Check, RotateCcw, ZoomIn, ZoomOut, Scan, Bot } from '@lucide/vue';
+import { ArrowUpRight, ArrowLeft, ArrowRight, Search, X, LayoutGrid, List, Link, Maximize2, Check, RotateCcw, ZoomIn, ZoomOut, Scan, Bot, CodeXml } from '@lucide/vue';
 import { categories, projects } from './projects';
 import { caseStudies } from './caseStudies';
 import { projectMedia } from './media';
@@ -169,7 +169,7 @@ async function enlarge(isDiagram = false) { enlargedDiagram.value = isDiagram ==
     <div v-else-if="project" id="portfolio-main">
       <header class="pf-case-header sc-hero sc-bleed" :data-tone="toneOf(project.category)">
         <div class="sc-hero-inner sc-single" :class="{ 'pf-hero-specs': study?.specs }">
-        <div class="pf-case-top"><a :href="withBase('/projects/')"><ArrowLeft :size="17"/> 全部项目</a><button class="pf-share" @click="share"><Check v-if="copied" :size="16"/><Link v-else :size="16"/>{{ copied ? '链接已复制' : '分享项目' }}</button><span v-if="copyError" role="status">请复制浏览器地址分享</span></div>
+        <div class="pf-case-top"><a :href="withBase('/projects/')"><ArrowLeft :size="17"/> 全部项目</a><span class="pf-case-actions"><a v-if="study?.repo" class="pf-share pf-repo" :href="study.repo.url" target="_blank" rel="noopener noreferrer"><CodeXml :size="16" aria-hidden="true"/>{{ study.repo.label }}<ArrowUpRight :size="14" aria-hidden="true"/></a><button class="pf-share" @click="share"><Check v-if="copied" :size="16"/><Link v-else :size="16"/>{{ copied ? '链接已复制' : '分享项目' }}</button></span><span v-if="copyError" role="status">请复制浏览器地址分享</span></div>
         <div class="pf-eyebrow">{{ project.category }}<span class="pf-divider">/</span>{{ project.status }}</div>
         <h1 class="sc-title">{{ project.title }}</h1><p class="pf-case-subtitle">{{ project.subtitle }}</p>
         <div class="pf-case-tags"><span v-for="tag in project.tags" :key="tag">{{ tag }}</span></div>

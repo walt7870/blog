@@ -25,6 +25,8 @@
 .pf-case-header .pf-case-top a:hover { color: var(--sc-hero-accent); }
 .pf-case-header .pf-share { border-color: rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .06); color: #cfdcd5; border-radius: 8px; }
 .pf-case-header .pf-share:hover { border-color: rgba(94, 224, 168, .6); }
+.pf-case-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pf-repo { text-decoration: none; }
 .pf-case-header .pf-eyebrow { display: inline-flex; width: fit-content; padding: 5px 14px; border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--tone) 16%, transparent); color: #e6f0ea; font-weight: 600; }
 .pf-case-header .pf-divider { color: rgba(255, 255, 255, .35); }
 .pf-case-header h1.sc-title { margin-top: 20px; font-size: 64px; }

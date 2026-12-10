@@ -111,7 +111,7 @@ const allProjects: Project[] = [
   },
   {
     id: 'personal-note', title: '个人笔记 · 收藏与知识库', subtitle: '多端收进收件箱，整理后检索，编程 agent 也能读',
-    category: 'AI 产品', status: '已发布', color: 'mint', tags: ['Rust', 'SQLite FTS5', 'React', 'Capacitor', 'Tauri', 'MCP'],
+    category: 'AI 产品', status: '个人使用', color: 'mint', tags: ['Rust', 'SQLite FTS5', 'React', 'Capacitor', 'Tauri', 'MCP'],
     summary: '各 App 的分享、浏览器收藏和随手速记先进收件箱，整理进知识库后全文检索；手机、电脑与浏览器扩展共用一套界面，Claude Code 和 Codex 通过命令行与 MCP 读取。',
     business: '收藏散在小红书、B 站、知乎、抖音和各个 App 里，想用的时候找不到，写博客时也没法让编程 agent 直接引用。笔记程序把这些入口收进同一个收件箱，人工归入知识库、目录和标签，按全文检索；agent 用个人令牌检索、读取并登记用途。',
     scope: ['个人项目：规划、实现与发布', 'Rust 服务端、检索与图片处理', 'Web 界面与安卓、Windows 外壳', '浏览器扩展收藏同步', 'agent 命令行与 MCP', '三端自动更新与发布'],

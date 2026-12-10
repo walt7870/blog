@@ -19,6 +19,8 @@ export type CaseStudy = {
   benchmark?: { label: string; title: string; lead: string; unit: string; legend: [string, string]; groups: { label: string; rows: [string, number, number][] }[]; note: string };
   delivery?: { label: string; lead: string; steps: [string, string][]; quality: { value: string; label: string; detail: string }[]; rejectedTitle: string; rejected: [string, string][] };
   mediaLabel?: string;
+  /** Public source repository. Only for projects that are open source on a public host; private or company repos never get a link. */
+  repo?: { label: string; url: string };
   /** How coding agents took part in the project: what they did, the guardrails, and how results were checked. */
   ai?: { lead: string; items: { role: string; title: string; detail: string }[]; guard: string };
 };
@@ -132,6 +134,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
     outcomes: ['浏览器、安卓手机与平板、Windows 和浏览器扩展四个入口已发布，并提供校验值与安装说明。', 'Claude Code 与 Codex 可以通过命令行和 MCP 检索、读取笔记并登记用途。', '0.4.0 接入安卓界面热更新与安装包一键安装、Windows 签名更新和扩展新版提示；未上架应用商店。'],
     caption: '收件箱、知识库与全文检索界面。',
+    repo: { label: 'GitHub 源码 · AGPL-3.0', url: 'https://github.com/walt7870/note' },
     ai: {
       lead: '这个项目既用 agent 开发，也给 agent 用：功能由 Claude Code 参与实现，完成后的笔记库又成为 agent 写文章时的素材来源。',
       items: [
