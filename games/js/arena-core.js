@@ -37,6 +37,7 @@
     FUSE_MAX: 7,
     RESPAWN_T: 1.5,     // 被撞下台后多久从台中间落回来（这个模式只有炸弹能淘汰人）
     PASS_BACK: 0.6,     // 刚传出去的人这么久内接不回来，避免两人贴着来回传
+    PASS_LOCK: 0.35,    // 任何一次传递后这么久内谁都传不出去，避免几个人挤在一起时连环传
     BOMB_ACC: 1.18,     // 拿炸弹的人加速，追得上别人
     BLAST_R: 170,       // 爆炸波及半径
     BLAST_V: 820,       // 爆炸把旁人震开的速度
@@ -179,12 +180,12 @@
       // 人多时引信长一点，剩两三个人时更紧张
       const k = clamp((alive.length - 2) / 6, 0, 1);
       const total = lerp(cfg.FUSE_MIN, cfg.FUSE_MAX, k) * rand(0.85, 1.15);
-      A.bomb = { holder: holder.id, fuse: total, total, giver: null, backId: null, backT: 0, rearm: 0 };
+      A.bomb = { holder: holder.id, fuse: total, total, giver: null, backId: null, backT: 0, lock: 0, rearm: 0 };
       emit({ e: "bombArm", id: holder.id, x: holder.x, y: holder.y });
     }
     function passBomb(from, to) {
       const b = A.bomb;
-      b.holder = to.id; b.giver = from.id; b.backId = from.id; b.backT = cfg.PASS_BACK;
+      b.holder = to.id; b.giver = from.id; b.backId = from.id; b.backT = cfg.PASS_BACK; b.lock = cfg.PASS_LOCK;
       emit({ e: "pass", from: from.id, to: to.id, x: (from.x + to.x) / 2, y: (from.y + to.y) / 2, fuse: b.fuse / b.total });
     }
     function explode() {
@@ -220,6 +221,7 @@
         return;
       }
       b.backT = Math.max(0, b.backT - dt);
+      b.lock = Math.max(0, (b.lock || 0) - dt);
       b.fuse -= dt;
       if (b.fuse <= 0) explode();
     }
@@ -241,7 +243,7 @@
       if (!bomb || !bomb.holder) return;
       let from = null, to = null;
       if (bomb.holder === a.id) { from = a; to = b; } else if (bomb.holder === b.id) { from = b; to = a; }
-      if (!from) return;
+      if (!from || bomb.lock > 0) return;
       if (bomb.backT > 0 && bomb.backId === to.id) return;
       passBomb(from, to);
     }

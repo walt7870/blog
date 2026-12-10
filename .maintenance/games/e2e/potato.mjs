@@ -9,6 +9,12 @@ await host.goto(BASE + 'party.html');
 await host.click('.mode-tile[data-mode="potato"]');
 check('大屏切到烫手山芋并显示对应规则', await host.isVisible('#rulesPotato') && !(await host.isVisible('#rulesSumo')));
 await host.screenshot({ path: OUT + 'potato-lobby-1440.png' });
+await host.setViewportSize({ width: 390, height: 844 });
+await host.waitForTimeout(300);
+check('390 宽大屏页无横向溢出', await host.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+await host.locator('.modes').first().screenshot({ path: OUT + 'potato-lobby-390-modes.png' });
+await host.screenshot({ path: OUT + 'potato-lobby-390.png' });
+await host.setViewportSize({ width: 1440, height: 900 });
 await host.evaluate(() => { const C = window.__party.CFG; C.POTATO_WIN = 4; });
 await host.click('#keyP1');
 await host.click('#startBtn');
@@ -21,7 +27,19 @@ await host.evaluate(() => {
   const orig = P.render.handle;
   P.render.handle = (ev, v) => { for (const e of ev) if (P.seen[e.e] != null) P.seen[e.e]++; return orig(ev, v); };
 });
-await host.waitForTimeout(2500);
+// 确定性检查：把持有者放到另一个人身上，应当正好传一次
+const passed = await host.evaluate(async () => {
+  const P = window.__party, A = P.game;
+  const h = A.players.get(A.bomb.holder);
+  const o = [...A.players.values()].find((p) => p !== h && p.alive && !p.falling);
+  const before = P.seen.pass;
+  for (const p of A.players.values()) { p.vx = p.vy = 0; }
+  o.x = 0; o.y = 0; h.x = -40; h.y = 0; h.vx = 200;
+  await new Promise((r) => setTimeout(r, 400));
+  return { n: P.seen.pass - before, holder: A.bomb && A.bomb.holder, target: o.id };
+});
+check('持有者碰到别人正好传一次', passed.n === 1 && passed.holder === passed.target, JSON.stringify(passed));
+await host.waitForTimeout(1500);
 await host.screenshot({ path: OUT + 'potato-play-1440.png' });
 await host.waitForFunction(() => window.__party.seen.boom > 0, null, { timeout: 60000 });
 const seen = await host.evaluate(() => window.__party.seen);
