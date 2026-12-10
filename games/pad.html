@@ -54,6 +54,11 @@
       </div>
       <h2 class="room-sub">已加入 <span id="roomCount">0</span>/8</h2>
       <ul id="roomRoster" class="roster"></ul>
+      <div class="room-modes modes" role="radiogroup" aria-label="玩法">
+        <button type="button" class="mode-tile" role="radio" data-mode="sumo" aria-checked="true"><b>冰面相扑</b><span>撞下台，留到最后</span></button>
+        <button type="button" class="mode-tile" role="radio" data-mode="potato" aria-checked="false"><b>烫手山芋</b><span>碰到就传，别在手里炸</span></button>
+      </div>
+      <p id="modeHint" class="start-hint"></p>
       <div class="room-actions">
         <label id="botsRow" class="toggle-row"><input type="checkbox" id="botsToggle" checked /> 人少时补电脑玩家</label>
         <button type="button" id="roomStart" class="btn primary">开始对战</button>

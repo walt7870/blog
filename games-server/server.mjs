@@ -89,7 +89,7 @@ function phoneRoster(room) {
   const A = room.arena;
   return {
     t: 'roster', code: room.code, mode: 'phone', phase: A.phase, round: A.round, owner: room.owner,
-    bots: room.bots, canStart: A.canStart() ? 1 : 0, champion: A.championId, winPoints: A.cfg.WIN_POINTS,
+    bots: room.bots, canStart: A.canStart() ? 1 : 0, champion: A.championId, winPoints: A.winPoints(), game: A.mode,
     players: A.roster().map((p) => ({ ...p, seat: room.players.has(p.id) })),
   };
 }
@@ -106,6 +106,8 @@ function phoneCommand(room, id, msg) {
     if (A.startMatch()) { room.started = true; room.lastHumanInput = Date.now(); room.pending = []; }
   } else if (msg.c === 'lobby' && id === room.owner && A.phase !== 'lobby') {
     A.backToLobby();
+  } else if (msg.c === 'game' && id === room.owner && A.phase === 'lobby') {
+    A.setMode(String(msg.game || ''));
   } else if (msg.c === 'bots' && id === room.owner) {
     room.bots = !!msg.on;
   } else return;
