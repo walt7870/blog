@@ -11,6 +11,7 @@ import { dirname, extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { WebSocketServer } from 'ws';
+import { createSpy } from './spy-core.mjs';
 
 // 与页面共用同一份模拟核心：发布目录里与本文件同级，仓库里在 ../games/js/
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -20,6 +21,9 @@ vm.runInThisContext(readFileSync(CORE_PATH, 'utf8'), { filename: CORE_PATH });
 const { createArena } = globalThis.ArenaCore;
 // 仅本机开发模式可用：缩短对局，方便自动化检查跑完整场
 const DEV_ARENA_CFG = process.env.DEV_STATIC && process.env.ARENA_CFG ? JSON.parse(process.env.ARENA_CFG) : undefined;
+// 词语卧底：词库只在服务器上，页面拿不到
+const SPY_WORDS = JSON.parse(readFileSync(join(HERE, 'spy-words.json'), 'utf8'));
+const DEV_SPY_CFG = process.env.DEV_STATIC && process.env.SPY_CFG ? JSON.parse(process.env.SPY_CFG) : undefined;
 
 const PORT = Number(process.env.PORT || 18962);
 const HOST = process.env.HOST || '127.0.0.1';
@@ -97,7 +101,18 @@ function broadcast(room, msg) {
   const data = JSON.stringify(msg);
   for (const p of room.players.values()) if (p.ws && p.ws.readyState === 1) p.ws.send(data);
 }
-function pushRoster(room) { broadcast(room, phoneRoster(room)); }
+function pushRoster(room) { if (room.kind === 'spy') pushSpy(room); else broadcast(room, phoneRoster(room)); }
+// 词语卧底逐个发送：公共部分一样，私密部分（自己的词）只发给本人
+function pushSpy(room) {
+  const s = room.spy.publicState();
+  for (const [id, p] of room.players) send(p.ws, { t: 'spy', code: room.code, owner: room.owner, s, me: room.spy.privateState(id) });
+}
+function spyCommand(room, ws, msg) {
+  const err = room.spy.command(ws.playerId, msg, ws.playerId === room.owner);
+  if (err) return send(ws, { t: 'spy-err', c: msg.c, reason: err });
+  if (msg.c === 'start') room.started = true;
+  pushSpy(room);
+}
 function phoneCommand(room, id, msg) {
   const A = room.arena;
   if (msg.c === 'start' && (A.phase === 'lobby' || A.phase === 'champion')) {
@@ -129,14 +144,19 @@ function createPhoneRoom(ws, msg) {
   if (rooms.size >= MAX_ROOMS || active >= MAX_PHONE_ROOMS) return send(ws, { t: 'error', reason: 'busy' });
   const code = newCode();
   if (!code) return send(ws, { t: 'error', reason: 'busy' });
-  const room = { mode: 'phone', code, hostKey: '', host: null, players: new Map(), lastActive: Date.now(), hostGoneAt: 0,
-    arena: createArena({ cfg: DEV_ARENA_CFG }), owner: '', bots: true, started: false, pending: [], ticks: 0, lastHumanInput: Date.now(), emptySince: 0 };
+  // kind 缺省为擂台，兼容旧页面
+  const kind = msg.kind === 'spy' ? 'spy' : 'arena';
+  const room = { mode: 'phone', kind, code, hostKey: '', host: null, players: new Map(), lastActive: Date.now(), hostGoneAt: 0,
+    arena: kind === 'arena' ? createArena({ cfg: DEV_ARENA_CFG }) : null,
+    spy: kind === 'spy' ? createSpy({ words: SPY_WORDS, cfg: DEV_SPY_CFG }) : null,
+    owner: '', bots: true, started: false, pending: [], ticks: 0, lastHumanInput: Date.now(), emptySince: 0 };
   rooms.set(code, room);
   joinRoom(ws, room, msg);
 }
 function leavePhone(room, id) {
   room.players.delete(id);
-  const p = room.arena.players.get(id);
+  if (room.kind === 'spy') room.spy.leave(id);
+  const p = room.arena?.players.get(id);
   if (p) { if (room.arena.phase === 'lobby') room.arena.removePlayer(id); else { p.left = true; p.online = false; } }
   if (room.owner === id) room.owner = room.players.keys().next().value || '';
   if (!room.players.size) { rooms.delete(room.code); return; }
@@ -153,6 +173,11 @@ const ticker = setInterval(() => {
     const A = room.arena;
     const online = [...room.players.values()].some((p) => p.ws);
     room.emptySince = online ? 0 : room.emptySince || now;
+    if (room.kind === 'spy') {
+      // 回合制：只按截止时间推进；空房间由 sweep 回收
+      if (++room.ticks % 6 === 0 && room.spy.tick()) pushSpy(room);
+      continue;
+    }
     if (A.phase === 'lobby' || A.phase === 'champion') continue;
     // 没人在线或长时间没人操作就停止模拟，避免空转
     if ((room.emptySince && now - room.emptySince > PHONE_EMPTY_PAUSE_MS) || now - room.lastHumanInput > PHONE_IDLE_PAUSE_MS) {
@@ -233,7 +258,8 @@ function joinRoom(ws, room, msg) {
     if (room.players.size >= MAX_PLAYERS) return send(ws, { t: 'error', reason: 'full' });
     id = randomBytes(4).toString('hex');
     room.players.set(id, { ws, name, token: token || randomBytes(12).toString('hex') });
-    if (room.mode === 'phone') room.arena.addPlayer(id, name, 'pad');
+    if (room.kind === 'spy') room.spy.addPlayer(id, name);
+    else if (room.mode === 'phone') room.arena.addPlayer(id, name, 'pad');
   } else {
     const p = room.players.get(id);
     if (p.ws && p.ws !== ws) p.ws.close(4001, 'replaced');
@@ -245,9 +271,10 @@ function joinRoom(ws, room, msg) {
   ws.playerId = id;
   if (room.mode === 'phone') {
     if (!room.owner) room.owner = id;
-    const ap = room.arena.players.get(id);
+    if (room.kind === 'spy') room.spy.setOnline(id, true, name);
+    const ap = room.arena?.players.get(id);
     if (ap) { ap.online = true; ap.name = name; }
-    send(ws, { t: 'joined', id, token: room.players.get(id).token, code: room.code, mode: 'phone', hostOnline: true });
+    send(ws, { t: 'joined', id, token: room.players.get(id).token, code: room.code, mode: 'phone', kind: room.kind, hostOnline: true });
     pushRoster(room);
     return;
   }
@@ -269,12 +296,14 @@ function onPadMessage(ws, msg) {
     const x = Math.max(-100, Math.min(100, Math.round(Number(msg.x) || 0)));
     const y = Math.max(-100, Math.min(100, Math.round(Number(msg.y) || 0)));
     const b = msg.b ? 1 : 0;
+    if (room.kind === 'spy') return;
     if (room.mode === 'phone') {
       room.arena.setInput(ws.playerId, x / 100, y / 100, b);
       if (x || y || b) room.lastHumanInput = Date.now();
     } else send(room.host, { t: 'in', id: ws.playerId, x, y, b });
   } else if (msg.t === 'cmd' && typeof msg.c === 'string') {
-    if (room.mode === 'phone') phoneCommand(room, ws.playerId, msg);
+    if (room.kind === 'spy') spyCommand(room, ws, msg);
+    else if (room.mode === 'phone') phoneCommand(room, ws.playerId, msg);
     else if (['start', 'ready'].includes(msg.c)) send(room.host, { t: 'cmd', id: ws.playerId, c: msg.c });
   } else if (msg.t === 'leave') {
     if (room.mode === 'phone') leavePhone(room, ws.playerId);
@@ -308,7 +337,7 @@ async function serveStatic(req, res) {
 const server = createServer((req, res) => {
   if (req.url === '/party-health') {
     return res.writeHead(200, { 'content-type': 'application/json' })
-      .end(JSON.stringify({ ok: true, rooms: rooms.size, phoneRooms: [...rooms.values()].filter((r) => r.mode === 'phone').length, connections }));
+      .end(JSON.stringify({ ok: true, rooms: rooms.size, phoneRooms: [...rooms.values()].filter((r) => r.mode === 'phone').length, spyRooms: [...rooms.values()].filter((r) => r.kind === 'spy').length, connections }));
   }
   if (DEV_STATIC) return serveStatic(req, res);
   res.writeHead(404).end();
@@ -356,7 +385,10 @@ wss.on('connection', (ws, req) => {
       const p = room.players.get(ws.playerId);
       if (p && p.ws === ws) {
         p.ws = null;
-        if (room.mode === 'phone') {
+        if (room.kind === 'spy') {
+          room.spy.setOnline(ws.playerId, false);
+          pushRoster(room);
+        } else if (room.mode === 'phone') {
           const ap = room.arena.players.get(ws.playerId);
           if (ap) ap.online = false;
           pushRoster(room);
