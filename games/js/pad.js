@@ -121,8 +121,9 @@ function send(m) { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); }
 
 function onMsg(m) {
   if (m.t === "joined") {
-    // 词语卧底的房间码：交给它自己的页面
-    if (m.kind === "spy") { store("party.pad.token", m.token); location.replace(`spy.html?room=${m.code}`); return; }
+    // 词语卧底、画图猜词的房间码：交给它们自己的页面
+    const page = { spy: "spy.html", draw: "draw.html" }[m.kind];
+    if (page) { store("party.pad.token", m.token); location.replace(`${page}?room=${m.code}`); return; }
     state.joined = true; state.joining = false; state.creating = false;
     state.id = m.id; state.mode = m.mode || "screen"; state.code = m.code;
     state.token = m.token; store("party.pad.token", m.token);

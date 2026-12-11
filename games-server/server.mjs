@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { WebSocketServer } from 'ws';
 import { createSpy } from './spy-core.mjs';
+import { createDraw } from './draw-core.mjs';
 
 // 与页面共用同一份模拟核心：发布目录里与本文件同级，仓库里在 ../games/js/
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -24,6 +25,14 @@ const DEV_ARENA_CFG = process.env.DEV_STATIC && process.env.ARENA_CFG ? JSON.par
 // 词语卧底：词库只在服务器上，页面拿不到
 const SPY_WORDS = JSON.parse(readFileSync(join(HERE, 'spy-words.json'), 'utf8'));
 const DEV_SPY_CFG = process.env.DEV_STATIC && process.env.SPY_CFG ? JSON.parse(process.env.SPY_CFG) : undefined;
+// 画图猜词：同样只在服务器上出词
+const DRAW_WORDS = JSON.parse(readFileSync(join(HERE, 'draw-words.json'), 'utf8'));
+const DEV_DRAW_CFG = process.env.DEV_STATIC && process.env.DRAW_CFG ? JSON.parse(process.env.DRAW_CFG) : undefined;
+// 回合制玩法（不跑 60 Hz 模拟）：按 kind 创建，接口一致
+const TURN_GAMES = {
+  spy: () => createSpy({ words: SPY_WORDS, cfg: DEV_SPY_CFG }),
+  draw: () => createDraw({ words: DRAW_WORDS, cfg: DEV_DRAW_CFG }),
+};
 
 const PORT = Number(process.env.PORT || 18962);
 const HOST = process.env.HOST || '127.0.0.1';
@@ -101,17 +110,24 @@ function broadcast(room, msg) {
   const data = JSON.stringify(msg);
   for (const p of room.players.values()) if (p.ws && p.ws.readyState === 1) p.ws.send(data);
 }
-function pushRoster(room) { if (room.kind === 'spy') pushSpy(room); else broadcast(room, phoneRoster(room)); }
-// 词语卧底逐个发送：公共部分一样，私密部分（自己的词）只发给本人
-function pushSpy(room) {
-  const s = room.spy.publicState();
-  for (const [id, p] of room.players) send(p.ws, { t: 'spy', code: room.code, owner: room.owner, s, me: room.spy.privateState(id) });
+function pushRoster(room) { if (room.game) pushTurn(room); else broadcast(room, phoneRoster(room)); }
+// 回合制玩法逐个发送：公共部分一样，私密部分（自己的词、答案）只发给本人。消息类型就是 kind
+function pushTurn(room) {
+  const s = room.game.publicState();
+  for (const [id, p] of room.players) send(p.ws, { t: room.kind, code: room.code, owner: room.owner, s, me: room.game.privateState(id) });
 }
-function spyCommand(room, ws, msg) {
-  const err = room.spy.command(ws.playerId, msg, ws.playerId === room.owner);
-  if (err) return send(ws, { t: 'spy-err', c: msg.c, reason: err });
+function turnCommand(room, ws, msg) {
+  const err = room.game.command(ws.playerId, msg, ws.playerId === room.owner);
+  if (err) return send(ws, { t: `${room.kind}-err`, c: msg.c, reason: err });
   if (msg.c === 'start') room.started = true;
-  pushSpy(room);
+  pushTurn(room);
+}
+// 画图猜词的笔画：校验后转发给除画的人以外的所有人，不重发整份状态
+function drawInk(room, ws, msg) {
+  const op = room.game.ink(ws.playerId, msg);
+  if (!op) return;
+  const data = JSON.stringify({ t: 'ink', n: room.game.board().n, ...op });
+  for (const [id, p] of room.players) if (id !== ws.playerId && p.ws && p.ws.readyState === 1) p.ws.send(data);
 }
 function phoneCommand(room, id, msg) {
   const A = room.arena;
@@ -145,17 +161,17 @@ function createPhoneRoom(ws, msg) {
   const code = newCode();
   if (!code) return send(ws, { t: 'error', reason: 'busy' });
   // kind 缺省为擂台，兼容旧页面
-  const kind = msg.kind === 'spy' ? 'spy' : 'arena';
+  const kind = Object.hasOwn(TURN_GAMES, msg.kind) ? msg.kind : 'arena';
   const room = { mode: 'phone', kind, code, hostKey: '', host: null, players: new Map(), lastActive: Date.now(), hostGoneAt: 0,
     arena: kind === 'arena' ? createArena({ cfg: DEV_ARENA_CFG }) : null,
-    spy: kind === 'spy' ? createSpy({ words: SPY_WORDS, cfg: DEV_SPY_CFG }) : null,
+    game: kind === 'arena' ? null : TURN_GAMES[kind](),
     owner: '', bots: true, started: false, pending: [], ticks: 0, lastHumanInput: Date.now(), emptySince: 0 };
   rooms.set(code, room);
   joinRoom(ws, room, msg);
 }
 function leavePhone(room, id) {
   room.players.delete(id);
-  if (room.kind === 'spy') room.spy.leave(id);
+  room.game?.leave(id);
   const p = room.arena?.players.get(id);
   if (p) { if (room.arena.phase === 'lobby') room.arena.removePlayer(id); else { p.left = true; p.online = false; } }
   if (room.owner === id) room.owner = room.players.keys().next().value || '';
@@ -173,9 +189,9 @@ const ticker = setInterval(() => {
     const A = room.arena;
     const online = [...room.players.values()].some((p) => p.ws);
     room.emptySince = online ? 0 : room.emptySince || now;
-    if (room.kind === 'spy') {
+    if (room.game) {
       // 回合制：只按截止时间推进；空房间由 sweep 回收
-      if (++room.ticks % 6 === 0 && room.spy.tick()) pushSpy(room);
+      if (++room.ticks % 6 === 0 && room.game.tick()) pushTurn(room);
       continue;
     }
     if (A.phase === 'lobby' || A.phase === 'champion') continue;
@@ -258,7 +274,7 @@ function joinRoom(ws, room, msg) {
     if (room.players.size >= MAX_PLAYERS) return send(ws, { t: 'error', reason: 'full' });
     id = randomBytes(4).toString('hex');
     room.players.set(id, { ws, name, token: token || randomBytes(12).toString('hex') });
-    if (room.kind === 'spy') room.spy.addPlayer(id, name);
+    if (room.game) room.game.addPlayer(id, name);
     else if (room.mode === 'phone') room.arena.addPlayer(id, name, 'pad');
   } else {
     const p = room.players.get(id);
@@ -271,11 +287,13 @@ function joinRoom(ws, room, msg) {
   ws.playerId = id;
   if (room.mode === 'phone') {
     if (!room.owner) room.owner = id;
-    if (room.kind === 'spy') room.spy.setOnline(id, true, name);
+    room.game?.setOnline(id, true, name);
     const ap = room.arena?.players.get(id);
     if (ap) { ap.online = true; ap.name = name; }
     send(ws, { t: 'joined', id, token: room.players.get(id).token, code: room.code, mode: 'phone', kind: room.kind, hostOnline: true });
     pushRoster(room);
+    // 画图猜词：中途加入或重连时补发当前这张画
+    if (room.game?.board) send(ws, { t: 'board', ...room.game.board() });
     return;
   }
   send(ws, { t: 'joined', id, token: room.players.get(id).token, code: room.code, mode: 'screen', hostOnline: !!room.host });
@@ -296,13 +314,15 @@ function onPadMessage(ws, msg) {
     const x = Math.max(-100, Math.min(100, Math.round(Number(msg.x) || 0)));
     const y = Math.max(-100, Math.min(100, Math.round(Number(msg.y) || 0)));
     const b = msg.b ? 1 : 0;
-    if (room.kind === 'spy') return;
+    if (room.game) return;
     if (room.mode === 'phone') {
       room.arena.setInput(ws.playerId, x / 100, y / 100, b);
       if (x || y || b) room.lastHumanInput = Date.now();
     } else send(room.host, { t: 'in', id: ws.playerId, x, y, b });
+  } else if (msg.t === 'ink') {
+    if (room.kind === 'draw') drawInk(room, ws, msg);
   } else if (msg.t === 'cmd' && typeof msg.c === 'string') {
-    if (room.kind === 'spy') spyCommand(room, ws, msg);
+    if (room.game) turnCommand(room, ws, msg);
     else if (room.mode === 'phone') phoneCommand(room, ws.playerId, msg);
     else if (['start', 'ready'].includes(msg.c)) send(room.host, { t: 'cmd', id: ws.playerId, c: msg.c });
   } else if (msg.t === 'leave') {
@@ -337,7 +357,7 @@ async function serveStatic(req, res) {
 const server = createServer((req, res) => {
   if (req.url === '/party-health') {
     return res.writeHead(200, { 'content-type': 'application/json' })
-      .end(JSON.stringify({ ok: true, rooms: rooms.size, phoneRooms: [...rooms.values()].filter((r) => r.mode === 'phone').length, spyRooms: [...rooms.values()].filter((r) => r.kind === 'spy').length, connections }));
+      .end(JSON.stringify({ ok: true, rooms: rooms.size, phoneRooms: [...rooms.values()].filter((r) => r.mode === 'phone').length, spyRooms: [...rooms.values()].filter((r) => r.kind === 'spy').length, drawRooms: [...rooms.values()].filter((r) => r.kind === 'draw').length, connections }));
   }
   if (DEV_STATIC) return serveStatic(req, res);
   res.writeHead(404).end();
@@ -385,8 +405,8 @@ wss.on('connection', (ws, req) => {
       const p = room.players.get(ws.playerId);
       if (p && p.ws === ws) {
         p.ws = null;
-        if (room.kind === 'spy') {
-          room.spy.setOnline(ws.playerId, false);
+        if (room.game) {
+          room.game.setOnline(ws.playerId, false);
           pushRoster(room);
         } else if (room.mode === 'phone') {
           const ap = room.arena.players.get(ws.playerId);
