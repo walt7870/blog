@@ -158,6 +158,33 @@
           } else {
             popText(e.x * 0.8, e.y * 0.8, `${p.name} 滑下去了`, "#ffffff", 24);
           }
+        } else if (e.e === "pass") {
+          const to = P(e.to);
+          popText(e.x, e.y - 40, "传!", e.fuse < 0.3 ? "#ff5d3b" : "#ffb03b", e.fuse < 0.3 ? 46 : 36);
+          fx.rings.push({ x: e.x, y: e.y, r: 8, max: 70, t: 0, d: 0.35, color: "#ffb03b", w: 6 });
+          for (let i = 0; i < 10; i++) spark(e.x, e.y, rand(0, TAU), rand(300, 700), i % 2 ? "#ffb03b" : "#fff6c4");
+          v(e.to).squash = 0.7;
+          beep({ f: 520, f2: 1040, d: 0.08, type: "square", vol: 0.07 });
+          if (o.meId && e.to === o.meId) popText(to.x || e.x, (to.y || e.y) - 70, "炸弹在你手里!", "#ff5d3b", 26);
+        } else if (e.e === "bombArm") {
+          const h = P(e.id);
+          fx.rings.push({ x: e.x, y: e.y, r: 10, max: 90, t: 0, d: 0.5, color: "#ff5d3b", w: 6 });
+          popText(e.x, e.y - 60, `炸弹 → ${h.name}`, "#ffb03b", 24);
+          beep({ f: 300, f2: 600, d: 0.15, type: "triangle", vol: 0.12 });
+        } else if (e.e === "boom") {
+          const p = P(e.id), k = e.by ? P(e.by) : null;
+          feedback("large", e.x, e.y, "#ff6a3b", 1, 0);
+          for (let i = 0; i < 46; i++) {
+            const a = rand(0, TAU), sp = rand(150, 620);
+            particle(e.x, e.y, Math.cos(a) * sp, Math.sin(a) * sp, ["#ffd23f", "#ff6a3b", "#ff3e7a", "#2a2f45"][i % 4], rand(0.4, 1), rand(4, 10), 0, i % 4 !== 3);
+          }
+          fx.rings.push({ x: e.x, y: e.y, r: 20, max: 230, t: 0, d: 0.5, color: "#ffb03b", w: 14 });
+          if (!o.settings.calm) fx.vignette = { color: "#ff6a3b", t: 0 };
+          popText(e.x, e.y - 20, "炸了!", "#ff6a3b", 58, true);
+          popText(e.x, e.y + 30, `${p.name} 出局`, "#ffffff", 22);
+          if (k) popText(k.x, k.y - 50, `+${e.points} 塞得好`, k.color, 28);
+          beep({ f: 90, f2: 30, d: 0.5, type: "sawtooth", vol: 0.3 });
+          beep({ f: 1200, d: 0.25, noise: true, vol: 0.25 });
         } else if (e.e === "star") {
           popText(e.x, e.y - 46, "★ 能量满格", "#ffd23f", 26);
           for (let i = 0; i < 16; i++) { const a = (i / 16) * TAU; particle(e.x, e.y, Math.cos(a) * 260, Math.sin(a) * 260, "#ffd23f", 0.5, 4, 0, true); }
@@ -175,7 +202,8 @@
           fx.banner = null;
         } else if (e.e === "roundEnd") {
           const w = e.winner ? P(e.winner) : null;
-          fx.banner = w ? { text: `${w.name} 守住了擂台`, sub: `+${e.points} 分`, color: w.color, t: 0 } : { text: "同归于尽", sub: "本局没有赢家", color: "#ffffff", t: 0 };
+          const potatoMode = current.mode === "potato";
+          fx.banner = w ? { text: potatoMode ? `${w.name} 活到了最后` : `${w.name} 守住了擂台`, sub: `+${e.points} 分`, color: w.color, t: 0 } : { text: "同归于尽", sub: "本局没有赢家", color: "#ffffff", t: 0 };
           if (w) {
             popText(e.x, e.y - 50, "+" + e.points, "#ffd23f", 44);
             for (let i = 0; i < 40; i++) particle(e.x, e.y, rand(-260, 260), rand(-520, -120), ["#ffd23f", "#ff7ae0", "#3ec7ff", "#7cf29c"][i % 4], rand(0.8, 1.6), rand(3, 6), 700);
@@ -224,6 +252,12 @@
       fx.rings = fx.rings.filter((r) => r.t < r.d);
       if (fx.vignette) { fx.vignette.t += dt; if (fx.vignette.t > 0.45) fx.vignette = null; }
       if (fx.banner) fx.banner.t += dt;
+      // 引信越短滴答越快
+      if (state.bomb && state.phase === "play" && !frozen) {
+        const k = clamp(state.bomb.fuse / state.bomb.total, 0, 1);
+        fx.tick = (fx.tick || 0) + dt * lerp(9, 1.6, k);
+        if (fx.tick >= 1) { fx.tick = 0; beep({ f: k < 0.3 ? 1500 : 1100, d: 0.03, type: "square", vol: k < 0.3 ? 0.06 : 0.035 }); }
+      }
       draw(state);
     }
 
@@ -340,6 +374,55 @@
       for (let i = 0; i < 10; i++) { const r = i % 2 ? 9 : 22, a = (i / 10) * TAU - Math.PI / 2; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
       ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.restore();
+    }
+
+    // 炸弹顶在持有者头上：越快爆越红、跳得越急
+    function drawBomb(p, b) {
+      const k = clamp(b.fuse / b.total, 0, 1);
+      const rate = lerp(14, 3, k);
+      const pulse = 0.5 + 0.5 * Math.sin(fx.t * rate);
+      const R = o.PR;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      // 脚下警示圈
+      ctx.globalAlpha = 0.35 + 0.45 * pulse * (1 - k * 0.6);
+      ctx.strokeStyle = k < 0.3 ? "#ff3b3b" : "#ffb03b";
+      ctx.lineWidth = 4;
+      ctx.setLineDash([8, 7]);
+      ctx.lineDashOffset = -fx.t * 40;
+      ctx.beginPath(); ctx.arc(0, 0, R + 12 + pulse * 4, 0, TAU); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+      // 剩余引信圆环
+      ctx.strokeStyle = "#ffffffaa"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, 0, R + 20, -Math.PI / 2, -Math.PI / 2 + k * TAU); ctx.stroke();
+      const by = -R - 50 - (o.settings.calm ? 0 : pulse * 5);   // 在名字上方，不挡名字
+      const sc = 1 + (o.settings.calm ? 0 : pulse * (1 - k) * 0.25);
+      ctx.translate(0, by);
+      ctx.scale(sc, sc);
+      ctx.globalCompositeOperation = "lighter";
+      ctx.globalAlpha = 0.5 + pulse * 0.4 * (1 - k);
+      ctx.drawImage(getGlow(k < 0.3 ? "#ff3b3b" : "#ff8a3b"), -40, -40, 80, 80);
+      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = 1;
+      const g = ctx.createRadialGradient(-5, -5, 2, 0, 0, 16);
+      g.addColorStop(0, k < 0.3 ? "#7a2430" : "#4a5070"); g.addColorStop(1, "#14172a");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(0, 0, 15, 0, TAU); ctx.fill();
+      ctx.strokeStyle = "#0b1026"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#ffffff55"; ctx.beginPath(); ctx.arc(-5, -6, 4, 0, TAU); ctx.fill();
+      // 引信与火花
+      ctx.strokeStyle = "#c9a86a"; ctx.lineWidth = 3; ctx.lineCap = "round";
+      const fl = 6 + 8 * k;
+      ctx.beginPath(); ctx.moveTo(6, -12); ctx.quadraticCurveTo(10, -12 - fl * 0.6, 6 + fl * 0.5, -12 - fl); ctx.stroke();
+      ctx.lineCap = "butt";
+      const sx = 6 + fl * 0.5, sy = -12 - fl;
+      ctx.globalCompositeOperation = "lighter";
+      ctx.drawImage(getGlow("#ffd23f"), sx - 12, sy - 12, 24, 24);
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#fff6c4"; ctx.beginPath(); ctx.arc(sx, sy, 2.5 + pulse * 1.5, 0, TAU); ctx.fill();
+      ctx.restore();
+      if (fx.t % 0.05 < 0.017) particle(p.x + sx * sc, p.y + by + sy * sc, rand(-40, 40), rand(-90, -20), "#ffd23f", 0.3, 2);
     }
 
     function drawPlayer(p) {
@@ -468,6 +551,7 @@
       // 掉落中的先画，压在冰台下面
       for (const p of list) if (p.falling) drawPlayer(p);
       for (const p of list) if (!p.falling) drawPlayer(p);
+      if (st.bomb) { const h = list.find((p) => p.id === st.bomb.holder); if (h) drawBomb(h, st.bomb); }
       for (const r of fx.rings) {
         const k = r.t / r.d;
         ctx.strokeStyle = r.color; ctx.globalAlpha = 1 - k; ctx.lineWidth = r.w * (1 - k) + 1;
@@ -548,11 +632,12 @@
         ctx.globalAlpha = 1 - st.timer / 0.7;
         const sc = 1 + st.timer * 0.6;
         ctx.save(); ctx.translate(w / 2, cy); ctx.scale(sc, sc);
-        bigText("撞！", 0, 0, 110 * k0, "#ff3e7a", 10 * k0);
+        bigText(st.mode === "potato" ? "传！" : "撞！", 0, 0, 110 * k0, "#ff3e7a", 10 * k0);
         ctx.restore();
         ctx.globalAlpha = 1;
       }
-      if (st.phase === "play" && st.roundTime > 11.5 && st.roundTime < 15.5) {
+      const shrinkAt = st.mode === "potato" ? 26 : 14;
+      if (st.phase === "play" && st.roundTime > shrinkAt - 2.5 && st.roundTime < shrinkAt + 1.5) {
         ctx.font = `800 ${24 * k0}px "PingFang SC", sans-serif`;
         ctx.fillStyle = "#ff8aab";
         ctx.fillText("冰台开始缩小", w / 2, h - 30 * k0);

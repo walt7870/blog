@@ -32,7 +32,22 @@
     COUNTDOWN: 3,
     ROUND_END_T: 2.8,
     INPUT_STALE: 3,     // 手机这么久没有上报就当松手
+    // 烫手山芋模式
+    FUSE_MIN: 4,        // 引信秒数范围；场上人越少引信越短
+    FUSE_MAX: 7,
+    RESPAWN_T: 1.5,     // 被撞下台后多久从台中间落回来（这个模式只有炸弹能淘汰人）
+    PASS_BACK: 0.6,     // 刚传出去的人这么久内接不回来，避免两人贴着来回传
+    PASS_LOCK: 0.35,    // 任何一次传递后这么久内谁都传不出去，避免几个人挤在一起时连环传
+    BOMB_ACC: 1.18,     // 拿炸弹的人加速，追得上别人
+    BLAST_R: 170,       // 爆炸波及半径
+    BLAST_V: 820,       // 爆炸把旁人震开的速度
+    REARM_T: 1.0,       // 炸完隔多久把新炸弹交给下一个人
+    PASS_PTS: 1,        // 把炸弹最后塞给爆炸者的人得分
+    POTATO_WIN: 8,      // 这个模式先到 8 分夺冠
+    POTATO_REST: 0.55,  // 这个模式碰撞没那么弹：主要靠炸弹淘汰，不是靠撞
+    POTATO_DASH: 0.75,  // 冲刺速度倍数
   };
+  const MODES = ["sumo", "potato"];
   const COLORS = [
     ["#ff5d73", "红"], ["#3ec7ff", "蓝"], ["#ffd23f", "黄"], ["#7cf29c", "绿"],
     ["#b388ff", "紫"], ["#ff9f43", "橙"], ["#ff7ae0", "粉"], ["#e8eeff", "白"],
@@ -52,7 +67,7 @@
       cfg, players, COLORS,
       phase: "lobby", round: 0, timer: 0, roundTime: 0, clock: 0,
       R: cfg.R0, star: null, starTimer: 0, winnerId: null, championId: null,
-      lastCount: 0, bots: true,
+      lastCount: 0, bots: true, mode: "sumo", bomb: null,
     };
     let events = [];
     let acc = 0;
@@ -86,6 +101,8 @@
       return p;
     };
     A.removePlayer = (id) => players.delete(id);
+    A.winPoints = () => (A.mode === "potato" ? cfg.POTATO_WIN : cfg.WIN_POINTS);
+    A.setMode = (m) => { if (A.phase === "lobby" && MODES.includes(m)) A.mode = m; };
     A.setInput = function (id, x, y, b) {
       const p = players.get(id);
       if (!p) return;
@@ -125,6 +142,7 @@
       A.timer = 0; A.roundTime = 0; A.R = cfg.R0;
       A.star = null; A.starTimer = cfg.STAR_EVERY * 0.6;
       A.winnerId = null; A.lastCount = 0;
+      A.bomb = null;
       pairs.clear();
       const list = [...players.values()];
       const off = rand(0, Math.PI * 2);
@@ -148,6 +166,88 @@
       emit({ e: "roundEnd", winner: A.winnerId, points: cfg.ROUND_WIN, x: w ? w.x : 0, y: w ? w.y : 0 });
     }
 
+    /* ---------- 烫手山芋 ---------- */
+    const potato = () => A.mode === "potato";
+    function armBomb() {
+      const alive = A.alive();
+      if (alive.length < 2) {
+        // 有人正在掉落、马上落回来：稍后再放炸弹；真的只剩一人时由 endRound 收尾
+        const standing = [...players.values()].filter((p) => p.inRound && p.alive).length;
+        A.bomb = standing >= 2 ? { holder: null, fuse: 0, total: 1, giver: null, backId: null, backT: 0, rearm: 0.3 } : null;
+        return;
+      }
+      const holder = alive[Math.floor(rnd() * alive.length)];
+      // 人多时引信长一点，剩两三个人时更紧张
+      const k = clamp((alive.length - 2) / 6, 0, 1);
+      const total = lerp(cfg.FUSE_MIN, cfg.FUSE_MAX, k) * rand(0.85, 1.15);
+      A.bomb = { holder: holder.id, fuse: total, total, giver: null, backId: null, backT: 0, lock: 0, rearm: 0 };
+      emit({ e: "bombArm", id: holder.id, x: holder.x, y: holder.y });
+    }
+    function passBomb(from, to) {
+      const b = A.bomb;
+      b.holder = to.id; b.giver = from.id; b.backId = from.id; b.backT = cfg.PASS_BACK; b.lock = cfg.PASS_LOCK;
+      emit({ e: "pass", from: from.id, to: to.id, x: (from.x + to.x) / 2, y: (from.y + to.y) / 2, fuse: b.fuse / b.total });
+    }
+    function explode() {
+      const b = A.bomb;
+      const p = players.get(b.holder);
+      A.bomb = { holder: null, fuse: 0, total: 1, giver: null, backId: null, backT: 0, rearm: cfg.REARM_T };
+      if (!p || !p.alive) return;
+      const giver = b.giver && b.giver !== p.id ? players.get(b.giver) : null;
+      if (giver && giver.inRound) giver.score += cfg.PASS_PTS;
+      for (const o of A.alive()) {
+        if (o === p) continue;
+        const dx = o.x - p.x, dy = o.y - p.y, d = Math.hypot(dx, dy) || 1;
+        if (d > cfg.BLAST_R) continue;
+        const f = cfg.BLAST_V * (1 - d / cfg.BLAST_R * 0.6);
+        o.vx += dx / d * f; o.vy += dy / d * f;
+        o.lastHitBy = p.id; o.lastHitAt = A.roundTime;   // 被炸下台不给爆炸者记分（他已经出局）
+      }
+      p.alive = false; p.falling = 0;
+      emit({ e: "boom", id: p.id, by: giver ? giver.id : null, points: cfg.PASS_PTS, x: p.x, y: p.y });
+    }
+    function stepBomb(dt) {
+      const b = A.bomb;
+      if (!b) return;
+      if (!b.holder) { b.rearm -= dt; if (b.rearm <= 0) armBomb(); return; }
+      const h = players.get(b.holder);
+      if (!h || !h.alive) {
+        // 拿炸弹的人离开了房间：随机交给一个人
+        const alive = A.alive();
+        if (alive.length < 2) { A.bomb = null; return; }
+        const to = (h && h.lastHitBy && players.get(h.lastHitBy)) || alive[Math.floor(rnd() * alive.length)];
+        if (to && to.alive && !to.falling) { b.holder = to.id; b.giver = null; emit({ e: "bombArm", id: to.id, x: to.x, y: to.y }); }
+        else { b.holder = alive[0].id; b.giver = null; }
+        return;
+      }
+      b.backT = Math.max(0, b.backT - dt);
+      b.lock = Math.max(0, (b.lock || 0) - dt);
+      b.fuse -= dt;
+      if (b.fuse <= 0) explode();
+    }
+    function respawn(p) {
+      // 在台中间附近找一个不和别人重叠的位置
+      let best = null;
+      for (let i = 0; i < 12; i++) {
+        const a = rand(0, Math.PI * 2), r = rand(0, A.R * 0.4);
+        const x = Math.cos(a) * r, y = Math.sin(a) * r;
+        const near = A.alive().reduce((m, o) => Math.min(m, Math.hypot(o.x - x, o.y - y)), Infinity);
+        if (!best || near > best.near) best = { x, y, near };
+        if (near > cfg.PR * 3) break;
+      }
+      Object.assign(p, { x: best.x, y: best.y, vx: 0, vy: 0, falling: 0, charging: false, charge: 0, dashT: 0, lastHitBy: null });
+      emit({ e: "respawn", id: p.id, x: p.x, y: p.y });
+    }
+    function touchBomb(a, b) {
+      const bomb = A.bomb;
+      if (!bomb || !bomb.holder) return;
+      let from = null, to = null;
+      if (bomb.holder === a.id) { from = a; to = b; } else if (bomb.holder === b.id) { from = b; to = a; }
+      if (!from || bomb.lock > 0) return;
+      if (bomb.backT > 0 && bomb.backId === to.id) return;
+      passBomb(from, to);
+    }
+
     function thinkBot(p, dt) {
       const b = p.bot;
       b.think -= dt;
@@ -160,13 +260,22 @@
           if (d < best) { best = d; target = o; }
         }
         let tx = 0, ty = 0;
-        if (A.star && Math.hypot(A.star.x - p.x, A.star.y - p.y) < best * 0.8) { tx = A.star.x; ty = A.star.y; }
+        const holder = potato() && A.bomb && A.bomb.holder ? players.get(A.bomb.holder) : null;
+        if (holder && holder !== p) {
+          // 没拿炸弹：躲开拿炸弹的人，往台中间偏
+          const dx = p.x - holder.x, dy = p.y - holder.y, d = Math.hypot(dx, dy) || 1;
+          if (d < 240) { tx = p.x + dx / d * 160 - p.x * 0.35; ty = p.y + dy / d * 160 - p.y * 0.35; b.tx = tx; b.ty = ty; }
+          else if (A.star) { tx = A.star.x; ty = A.star.y; b.tx = tx; b.ty = ty; }
+          else { tx = -p.x * 0.3; ty = -p.y * 0.3; }
+          if (d < 110 && p.cd <= 0 && rnd() < 0.3) b.hold = rand(0.05, 0.2);
+        } else if (A.star && Math.hypot(A.star.x - p.x, A.star.y - p.y) < best * 0.8) { tx = A.star.x; ty = A.star.y; }
         else if (target) {
           // 绕到对手外侧再往里推，比直冲更容易把人推下去
           const ol = Math.hypot(target.x, target.y) || 1;
           tx = target.x - (target.x / ol) * 60; ty = target.y - (target.y / ol) * 60;
           const ahead = (target.x - p.x) * p.vx + (target.y - p.y) * p.vy;
           if (p.cd <= 0 && !p.charging && best < 260 && ahead >= 0 && rnd() < 0.5) b.hold = rand(0.08, 0.55);
+          if (holder === p) { tx = target.x; ty = target.y; }   // 拿着炸弹：直接贴上去
         }
         b.tx = tx; b.ty = ty;
       }
@@ -187,7 +296,7 @@
       let dx = ix, dy = iy;
       if (Math.hypot(dx, dy) < 0.2) { dx = Math.cos(p.face); dy = Math.sin(p.face); }
       const l = Math.hypot(dx, dy) || 1;
-      let speed = lerp(cfg.DASH_MIN, cfg.DASH_MAX, c);
+      let speed = lerp(cfg.DASH_MIN, cfg.DASH_MAX, c) * (potato() ? cfg.POTATO_DASH : 1);
       if (p.starred) speed *= cfg.STAR_MULT;
       p.vx = dx / l * speed; p.vy = dy / l * speed;
       p.dashT = cfg.DASH_ACTIVE * (0.7 + c * 0.6);
@@ -215,7 +324,7 @@
           p.charging = false; p.charge = 0;
         }
       }
-      const k = p.charging ? 0.35 : 1;
+      const k = (p.charging ? 0.35 : 1) * (potato() && A.bomb && A.bomb.holder === p.id ? cfg.BOMB_ACC : 1);
       p.vx += ix * cfg.ACC * k * dt;
       p.vy += iy * cfg.ACC * k * dt;
       const drag = Math.exp(-cfg.DRAG * dt);
@@ -233,12 +342,14 @@
       const nx = dx / d, ny = dy / d;
       const push = (min - d) / 2;
       a.x -= nx * push; a.y -= ny * push; b.x += nx * push; b.y += ny * push;
+      if (potato()) touchBomb(a, b);
       const vrel = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
       if (vrel >= 0) return;
       const impact = -vrel;
       const ma = a.dashT > 0 ? a.dashMass : 1, mb = b.dashT > 0 ? b.dashMass : 1;
       const soft = impact < cfg.SOFT_IMPACT;   // 贴身推挤：几乎不反弹、不出反馈
-      const j = (-(1 + (soft ? 0.15 : cfg.REST)) * vrel) / (1 / ma + 1 / mb);
+      const rest = soft ? 0.15 : potato() ? cfg.POTATO_REST : cfg.REST;
+      const j = (-(1 + rest) * vrel) / (1 / ma + 1 / mb);
       a.vx -= (j / ma) * nx; a.vy -= (j / ma) * ny;
       b.vx += (j / mb) * nx; b.vy += (j / mb) * ny;
       a.lastHitBy = b.id; a.lastHitAt = A.roundTime;
@@ -253,6 +364,11 @@
     }
     function knockOut(p) {
       p.falling = 0.0001;
+      if (potato()) {
+        const ang = Math.atan2(p.y, p.x);
+        emit({ e: "fall", id: p.id, x: Math.cos(ang) * A.R, y: Math.sin(ang) * A.R });
+        return;
+      }
       const ang = Math.atan2(p.y, p.x);
       const killer = p.lastHitBy && A.roundTime - p.lastHitAt < cfg.KO_WINDOW ? players.get(p.lastHitBy) : null;
       let by = null, combo = 0;
@@ -268,7 +384,7 @@
     function stepWorld(dt) {
       A.roundTime += dt;
       const st = A.roundTime - cfg.SHRINK_DELAY;
-      if (st > 0) A.R = lerp(cfg.R0, cfg.RMIN, clamp(st / cfg.SHRINK_TIME, 0, 1));
+      if (st > 0 && !potato()) A.R = lerp(cfg.R0, cfg.RMIN, clamp(st / cfg.SHRINK_TIME, 0, 1));
       if (!A.star) {
         A.starTimer -= dt;
         if (A.starTimer <= 0) {
@@ -282,11 +398,13 @@
         if (p.falling) {
           p.falling += dt;
           p.x += p.vx * dt; p.y += p.vy * dt;
-          if (p.falling > 0.6) { p.alive = false; p.falling = 0; }
+          if (potato() && p.falling > cfg.RESPAWN_T) respawn(p);
+          else if (!potato() && p.falling > 0.6) { p.alive = false; p.falling = 0; }
           continue;
         }
         stepPlayer(p, dt);
       }
+      if (potato()) stepBomb(dt);
       const solid = list.filter((p) => p.alive && !p.falling);
       for (let i = 0; i < solid.length; i++) for (let k = i + 1; k < solid.length; k++) collide(solid[i], solid[k]);
       for (const p of solid) {
@@ -298,7 +416,7 @@
         }
         if (Math.hypot(p.x, p.y) > A.R + cfg.PR * 0.2) knockOut(p);
       }
-      if (A.alive().length <= 1 && !list.some((p) => p.falling)) endRound();
+      if (A.alive().length <= 1 && !list.some((p) => p.falling)) { A.bomb = null; endRound(); }
     }
 
     const STEP = 1 / 120;
@@ -310,14 +428,14 @@
       if (A.phase === "countdown") {
         const n = cfg.COUNTDOWN - Math.floor(A.timer);
         if (n !== A.lastCount && n > 0) { A.lastCount = n; emit({ e: "count", n }); }
-        if (A.timer >= cfg.COUNTDOWN) { A.phase = "play"; A.timer = 0; acc = 0; emit({ e: "go" }); }
+        if (A.timer >= cfg.COUNTDOWN) { A.phase = "play"; A.timer = 0; acc = 0; emit({ e: "go" }); if (potato()) armBomb(); }
       } else if (A.phase === "play") {
         acc += dt;
         while (acc >= STEP && A.phase === "play") { stepWorld(STEP); acc -= STEP; }
       } else if (A.phase === "roundEnd") {
         for (const p of A.alive()) { p.vx *= 0.9; p.vy *= 0.9; p.x += p.vx * dt; p.y += p.vy * dt; }
         if (A.timer > cfg.ROUND_END_T) {
-          const champ = [...players.values()].filter((p) => p.score >= cfg.WIN_POINTS).sort((a, b) => b.score - a.score)[0];
+          const champ = [...players.values()].filter((p) => p.score >= A.winPoints()).sort((a, b) => b.score - a.score)[0];
           if (champ) { A.phase = "champion"; A.championId = champ.id; emit({ e: "champion", id: champ.id }); }
           else nextRound();
         }
@@ -333,7 +451,8 @@
       const r = (v) => Math.round(v);
       return {
         ph: A.phase, rd: A.round, tm: r(A.timer * 100), rt: r(A.roundTime * 100), R: r(A.R),
-        s: A.star ? [r(A.star.x), r(A.star.y)] : 0, w: A.winnerId, c: A.championId,
+        s: A.star ? [r(A.star.x), r(A.star.y)] : 0, w: A.winnerId, c: A.championId, m: A.mode === "potato" ? 1 : 0,
+        b: A.bomb && A.bomb.holder ? [A.bomb.holder, r(A.bomb.fuse * 10), r(A.bomb.total * 10)] : 0,
         p: [...players.values()].filter((p) => p.inRound).map((p) => [
           p.id, r(p.x), r(p.y), r(p.vx), r(p.vy), r(p.face * 100),
           (p.alive ? 1 : 0) | (p.falling ? 2 : 0) | (p.charging ? 4 : 0) | (p.starred ? 8 : 0) | (p.dashT > 0 ? 16 : 0) | (p.online ? 32 : 0),
@@ -344,7 +463,8 @@
     // 本地运行时直接给渲染层的视图，字段与 viewFromSnapshot 一致
     A.view = () => ({
       phase: A.phase, round: A.round, timer: A.timer, roundTime: A.roundTime, R: A.R,
-      star: A.star, winnerId: A.winnerId, championId: A.championId,
+      star: A.star, winnerId: A.winnerId, championId: A.championId, mode: A.mode,
+      bomb: A.bomb && A.bomb.holder ? { holder: A.bomb.holder, fuse: A.bomb.fuse, total: A.bomb.total } : null,
       players: [...players.values()].filter((p) => p.inRound).map((p) => ({
         id: p.id, x: p.x, y: p.y, vx: p.vx, vy: p.vy, face: p.face, alive: p.alive, falling: p.falling,
         charging: p.charging, charge: Math.min(1, p.charge / cfg.CHARGE_T), starred: p.starred, dashing: p.dashT > 0,
@@ -360,7 +480,8 @@
   function viewFromSnapshot(s, roster) {
     return {
       phase: s.ph, round: s.rd, timer: s.tm / 100, roundTime: s.rt / 100, R: s.R,
-      star: s.s ? { x: s.s[0], y: s.s[1] } : null, winnerId: s.w, championId: s.c,
+      star: s.s ? { x: s.s[0], y: s.s[1] } : null, winnerId: s.w, championId: s.c, mode: s.m ? "potato" : "sumo",
+      bomb: s.b ? { holder: s.b[0], fuse: s.b[1] / 10, total: s.b[2] / 10 } : null,
       players: s.p.map((a) => {
         const info = roster.get(a[0]) || {};
         return {
@@ -373,7 +494,7 @@
     };
   }
 
-  const api = { createArena, viewFromSnapshot, DEFAULTS, COLORS, MAX_PLAYERS };
+  const api = { createArena, viewFromSnapshot, DEFAULTS, COLORS, MAX_PLAYERS, MODES };
   root.ArenaCore = api;
   if (typeof module === "object" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

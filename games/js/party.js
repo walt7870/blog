@@ -12,11 +12,13 @@ function sstore(key, value) { try { if (value === undefined) return sessionStora
 
 const settings = {
   bots: store("party.bots") !== "0",
+  mode: store("party.mode") === "potato" ? "potato" : "sumo",
   calm: store("party.calm") === "1" || reducedMotion.matches,
   sound: store("party.sound") !== "0",
 };
 const A = createArena();
 A.bots = settings.bots;
+A.setMode(settings.mode);
 const CFG = A.cfg;
 const players = A.players;
 const game = A;
@@ -117,6 +119,9 @@ function vibrateFor(e) {
   if (e.e === "hit" && e.tier !== "small") { const v = [e.tier === "large" ? 70 : 30]; pad(e.a, v); pad(e.b, v); }
   else if (e.e === "ko") { pad(e.id, [90, 50, 160]); if (e.by) pad(e.by, [30, 30, 30]); }
   else if (e.e === "star") pad(e.id, [20, 40, 20]);
+  else if (e.e === "pass") { pad(e.to, [60, 40, 60]); pad(e.from, [15]); }
+  else if (e.e === "bombArm") pad(e.id, [60, 40, 60]);
+  else if (e.e === "boom") { pad(e.id, [200, 60, 200]); if (e.by) pad(e.by, [30, 30, 30]); }
   else if (e.e === "roundEnd" && e.winner) pad(e.winner, [40, 60, 40, 60, 120]);
 }
 
@@ -124,7 +129,7 @@ function vibrateFor(e) {
 function updateHud(bump) {
   const inGame = game.phase !== "lobby";
   $("roundTag").hidden = !inGame;
-  $("roundTag").textContent = `第 ${game.round} 局 · 先到 ${CFG.WIN_POINTS} 分`;
+  $("roundTag").textContent = `${A.mode === "potato" ? "烫手山芋" : "冰面相扑"} · 第 ${game.round} 局 · 先到 ${A.winPoints()} 分`;
   $("toLobby").hidden = !inGame;
   $("roomTag").hidden = !inGame || !net.code;
   $("roomTagCode").textContent = net.code || "";
@@ -187,6 +192,21 @@ $("startBtn").addEventListener("click", startMatch);
 $("againBtn").addEventListener("click", startMatch);
 $("lobbyBtn").addEventListener("click", backToLobby);
 $("toLobby").addEventListener("click", backToLobby);
+function renderMode() {
+  for (const el of document.querySelectorAll(".mode-tile")) el.setAttribute("aria-checked", String(el.dataset.mode === A.mode));
+  $("rulesSumo").hidden = A.mode !== "sumo";
+  $("rulesPotato").hidden = A.mode !== "potato";
+}
+function setMode(m) {
+  if (A.phase !== "lobby") return;
+  A.setMode(m);
+  settings.mode = A.mode;
+  store("party.mode", A.mode);
+  renderMode();
+  syncPads(true);
+}
+for (const el of document.querySelectorAll(".mode-tile")) el.addEventListener("click", () => setMode(el.dataset.mode));
+renderMode();
 for (const key of ["bots", "calm", "sound"]) {
   const el = $(key);
   el.checked = settings[key];
@@ -316,11 +336,13 @@ function padState(p) {
   else if (!p.inRound) status = "next";
   else if (game.phase === "countdown") status = "countdown";
   else if (game.phase === "roundEnd") status = game.winnerId === p.id ? "won" : "roundEnd";
+  else if (A.mode === "potato" && p.alive && p.falling) status = "fall";
   else status = p.alive && !p.falling ? "play" : "out";
   return {
     t: "st", status, round: game.round, name: p.name, color: p.color, colorName: p.colorName,
     score: p.score, rank: ranked.indexOf(p) + 1, total: ranked.length,
-    cd: p.cd > 0 ? 1 : 0, starred: p.starred ? 1 : 0,
+    cd: p.cd > 0 ? 1 : 0, starred: p.starred ? 1 : 0, mode: A.mode,
+    bomb: A.bomb && A.bomb.holder === p.id ? 1 : 0,
     canStart: (game.phase === "lobby" || game.phase === "champion") && canStart() ? 1 : 0,
     count: humans().length, champion: game.phase === "champion" ? ([...players.values()].sort((a, b) => b.score - a.score)[0]?.name || "") : "",
   };

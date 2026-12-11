@@ -504,3 +504,24 @@ body.mode-phone .zone-hint { bottom: 8px; }
 /* 名单很长时整页滚动，不让各块被压缩后重叠 */
 .pad-room > * { flex-shrink: 0; }
 .invite.single { grid-template-columns: 1fr; }
+
+/* ---------- 玩法选择 ---------- */
+.modes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin: 14px 0 6px; }
+.mode-tile {
+  display: grid; gap: 4px; text-align: left; padding: 12px 14px; border-radius: 14px; cursor: pointer;
+  border: 1.5px solid var(--line); background: #ffffff0d; color: var(--ink); font: inherit;
+  transition: transform 0.12s ease-out, border-color 0.12s, background 0.12s;
+}
+.mode-tile b { font-size: 18px; font-weight: 900; }
+.mode-tile span { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.mode-tile:hover:not(:disabled) { transform: translateY(-1px); background: #ffffff16; }
+.mode-tile[aria-checked="true"] { border-color: var(--accent); background: linear-gradient(135deg, #ffd23f26, #ff7a3b1a); box-shadow: 0 0 0 3px #ffd23f22, 0 8px 24px #ffb03b22; }
+.mode-tile[aria-checked="true"] b { color: var(--accent); }
+.mode-tile[data-mode="potato"][aria-checked="true"] { border-color: #ff8a3b; background: linear-gradient(135deg, #ff8a3b2e, #ff3e7a1a); box-shadow: 0 0 0 3px #ff8a3b22, 0 8px 24px #ff6a3b2a; }
+.mode-tile[data-mode="potato"][aria-checked="true"] b { color: #ffa45c; }
+.mode-tile:disabled { cursor: default; opacity: 1; }
+.mode-tile:disabled:not([aria-checked="true"]) { opacity: 0.5; }
+.room-modes { margin: 0; }
+.pad-banner.hot { border-color: #ff8a3b; color: #ffd0a8; background: #3a1608e6; animation: hot-pulse 0.6s ease-in-out infinite alternate; }
+@keyframes hot-pulse { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .pad-banner.hot { animation: none; } }

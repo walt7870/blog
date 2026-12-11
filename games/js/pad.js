@@ -232,6 +232,9 @@ function vibrateFor(e) {
   else if (e.e === "ko" && e.id === me) vibrate([90, 50, 160]);
   else if (e.e === "ko" && e.by === me) vibrate([30, 30, 30]);
   else if (e.e === "star" && e.id === me) vibrate([20, 40, 20]);
+  else if ((e.e === "pass" && e.to === me) || (e.e === "bombArm" && e.id === me)) vibrate([60, 40, 60]);
+  else if (e.e === "boom" && e.id === me) vibrate([200, 60, 200]);
+  else if (e.e === "boom" && e.by === me) vibrate([30, 30, 30]);
   else if (e.e === "roundEnd" && e.winner === me) vibrate([40, 60, 40, 60, 120]);
 }
 
@@ -275,6 +278,12 @@ function renderPhone() {
     }));
     $("inviteText").value = inviteText();
     $("botsRow").hidden = r.owner !== state.id;
+    const isOwner = r.owner === state.id;
+    for (const el of document.querySelectorAll("#roomView .mode-tile")) {
+      el.setAttribute("aria-checked", String(el.dataset.mode === r.game));
+      el.disabled = !isOwner;
+    }
+    $("modeHint").textContent = isOwner ? "你是房主，可以切换玩法" : `房主选了「${r.game === "potato" ? "烫手山芋" : "冰面相扑"}」，先到 ${r.winPoints} 分夺冠`;
     $("botsToggle").checked = !!r.bots;
     $("roomStart").disabled = !r.canStart || !!offlineText();
     $("roomStartHint").textContent = !r.canStart ? "至少 2 人，或让房主打开「补电脑玩家」"
@@ -312,16 +321,19 @@ function renderPlayHeader(view) {
   const ranked = [...view.players].sort((a, b) => b.score - a.score);
   const rank = p ? ranked.indexOf(p) + 1 : 0;
   let sub, banner = offlineText();
+  const holding = !!(p && view.bomb && view.bomb.holder === p.id);
   if (!p) { sub = `第 ${view.round} 局 · 观战中`; banner = banner || "这一局开打后才加入的，下一局自动上场"; }
   else if (view.phase === "countdown") { sub = `第 ${view.round} 局 · 准备`; banner = banner || ""; }
-  else if (view.phase === "roundEnd") { sub = `第 ${view.round} 局结束`; banner = banner || (view.winnerId === state.id ? "你守住了擂台 +3" : ""); }
-  else if (!p.alive || p.falling) { sub = `第 ${view.round} 局 · 已出局`; banner = banner || "你被撞下去了，看看谁能笑到最后"; }
-  else { sub = `第 ${view.round} 局 · 第 ${rank}/${ranked.length} 名`; banner = banner || (p.starred ? "★ 下一次冲撞威力翻倍" : ""); }
+  else if (view.phase === "roundEnd") { sub = `第 ${view.round} 局结束`; banner = banner || (view.winnerId === state.id ? (view.mode === "potato" ? "你活到了最后 +3" : "你守住了擂台 +3") : ""); }
+  else if (view.mode === "potato" && p.alive && p.falling) { sub = `第 ${view.round} 局 · 掉下去了`; banner = banner || "马上落回台上"; }
+  else if (!p.alive || p.falling) { sub = `第 ${view.round} 局 · 已出局`; banner = banner || (view.mode === "potato" ? "炸弹在你手里爆了，看看谁能活到最后" : "你被撞下去了，看看谁能笑到最后"); }
+  else { sub = `第 ${view.round} 局 · 第 ${rank}/${ranked.length} 名`; banner = banner || (holding ? "炸弹在你手里！快去碰别人" : p.starred ? "★ 下一次冲撞威力翻倍" : ""); }
   setText("meSub", sub);
   setText("meScore", String(p ? p.score : roster.get(state.id)?.score || 0));
   setText("banner", banner);
   $("banner").hidden = !banner;
   $("banner").classList.toggle("bad", !!offlineText());
+  $("banner").classList.toggle("hot", holding && !offlineText());
   $("controls").classList.toggle("dim", !p || !p.alive || !!p.falling || view.phase === "roundEnd");
   setText("dashHint", p && p.cd ? "冷却中" : "按住蓄力");
 }
@@ -360,18 +372,22 @@ function renderScreenPad() {
   $("meName").textContent = st.name;
   $("meScore").textContent = String(st.score);
   $("meSub").textContent = { countdown: `第 ${st.round} 局 · 准备`, play: `第 ${st.round} 局 · 第 ${st.rank}/${st.total} 名`,
-    out: `第 ${st.round} 局 · 已出局`, won: `第 ${st.round} 局 · 你赢了`, roundEnd: `第 ${st.round} 局结束` }[st.status] || "";
-  const banner = offline || { countdown: "准备！眼睛看大屏", out: "你被撞下去了，下一局再来", won: "你守住了擂台 +3", roundEnd: "本局结束" }[st.status]
-    || (st.starred ? "★ 下一次冲撞威力翻倍" : "");
+    out: `第 ${st.round} 局 · 已出局`, fall: `第 ${st.round} 局 · 掉下去了`, won: `第 ${st.round} 局 · 你赢了`, roundEnd: `第 ${st.round} 局结束` }[st.status] || "";
+  const potatoMode = st.mode === "potato";
+  const banner = offline || { countdown: "准备！眼睛看大屏", out: potatoMode ? "炸弹在你手里爆了，下一局再来" : "你被撞下去了，下一局再来",
+    fall: "掉下去了，马上落回台上", won: potatoMode ? "你活到了最后 +3" : "你守住了擂台 +3", roundEnd: "本局结束" }[st.status]
+    || (st.bomb ? "炸弹在你手里！快去碰别人" : st.starred ? "★ 下一次冲撞威力翻倍" : "");
   $("banner").textContent = banner;
   $("banner").hidden = !banner;
   $("banner").classList.toggle("bad", !!offline);
   $("controls").classList.toggle("dim", st.status === "out" || st.status === "roundEnd");
+  $("banner").classList.toggle("hot", !!st.bomb && !offline);
   $("dashHint").textContent = st.cd ? "冷却中" : "按住蓄力";
 }
 
 $("startBtn").addEventListener("click", () => { unlockAudio(); send({ t: "cmd", c: "start" }); });
 $("roomStart").addEventListener("click", () => { unlockAudio(); send({ t: "cmd", c: "start" }); });
+for (const el of document.querySelectorAll("#roomView .mode-tile")) el.addEventListener("click", () => send({ t: "cmd", c: "game", game: el.dataset.mode }));
 $("botsToggle").addEventListener("change", (e) => send({ t: "cmd", c: "bots", on: e.target.checked }));
 function leave() {
   send({ t: "leave" });
