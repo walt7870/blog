@@ -234,6 +234,7 @@ function applyOp(m) {
     s.p.push(...m.p); board.points += m.p.length / 2; paint(s, from);
   } else if (m.o === "u") { const s = board.strokes.pop(); if (s) board.points -= s.p.length / 2; redraw(); }
   else if (m.o === "x") { board.strokes = []; board.points = 0; redraw(); }
+  renderTools();
 }
 
 // 本机作画：先画在本地，每 50 ms 把新点打包发出去
@@ -256,6 +257,7 @@ canvas.addEventListener("pointerdown", (e) => {
   paint(local.stroke, 0);
   local.buf = [x, y]; local.started = false;
   local.timer = setInterval(flush, 50);
+  renderTools();
 });
 canvas.addEventListener("pointermove", (e) => {
   if (!local.stroke || e.pointerId !== local.pointer) return;

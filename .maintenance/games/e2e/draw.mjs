@@ -1,9 +1,12 @@
 // 画图猜词：开房、好友用链接加入、开局只有画的人拿到候选词、画的人作画别人实时看到、
 // 猜错大家都看到、猜中不广播原话、没猜中的手机在公布前收不到答案（逐帧检查 WebSocket）、
 // 刷新回座位补回画面、中途加入能猜、所有人猜中提前结束、整局结束计分与再来一局、擂台页跳转、各尺寸不溢出。
+// 线上直接设 BASE=https://www.niuwancheng.cn/blog/games/ 运行（约 2 分钟）。
 // 本机运行时中继需带 DRAW_CFG='{"CHOOSE_MS":6000,"DRAW_MS":20000,"REVEAL_MS":1500,"OFFLINE_SKIP_MS":4000}'。
 import { BASE, OUT, launch, phone, check, errors } from './lib.mjs';
 
+// 线上是正式计时（每张 80 秒），等公布答案要放宽
+const LIVE = BASE.startsWith('https');
 const browser = await launch();
 const frames = new Map();   // 名字 -> 收到的文本帧
 async function player(name, size) {
@@ -92,6 +95,7 @@ await guessers[0].waitForTimeout(400);
 const seen = await ink(guessers[0]);
 check('别人实时看到画', seen > 50, `${seen} 个取样点`);
 check('画的人自己的画板有墨迹', (await ink(drawer)) > 50);
+check('画完立刻能撤销', await drawer.isEnabled('#undoBtn'));
 await drawer.click('#undoBtn');
 await guessers[1].waitForTimeout(400);
 const afterUndo = await ink(guessers[1]);
@@ -130,7 +134,7 @@ check('中途加入能看到画并参与猜', (await ink(d)) > 0 && !(await d.is
 
 // 第一张：剩下的人不猜中，等时间到公布答案
 const late = guessers[1];
-await late.waitForFunction(() => /答案是/.test(document.getElementById('overTitle').textContent) && !document.getElementById('overlay').hidden, null, { timeout: 25000 });
+await late.waitForFunction(() => /答案是/.test(document.getElementById('overTitle').textContent) && !document.getElementById('overlay').hidden, null, { timeout: LIVE ? 100000 : 25000 });
 const lateFrames = frames.get(late.tag);
 const revealAt = lateFrames.findIndex((f) => f.includes('"phase":"reveal"'));
 const early = lateFrames.slice(0, revealAt).filter((f) => f.includes(word));
