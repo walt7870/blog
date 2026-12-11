@@ -1,0 +1,242 @@
+[
+ {
+  "q": "NVIDIA GPU 中专门处理矩阵乘法的单元叫什么？",
+  "o": [
+   "Tensor Core",
+   "RT Core",
+   "视频编解码器",
+   "显示输出单元"
+  ],
+  "why": "SM 中的 Tensor Core 专门负责矩阵乘法，RT Core 用于光线追踪。",
+  "src": "/docs/gpu/01-foundations",
+  "evidence": "也可以包含专门处理矩阵乘法的 Tensor Core"
+ },
+ {
+  "q": "HBM 与 GDDR 相比，最突出的结构特点是？",
+  "o": [
+   "多个存储芯片堆叠",
+   "芯片分布在 GPU 四周",
+   "与 CPU 共享系统内存",
+   "只用于消费级显卡"
+  ],
+  "why": "HBM 把多个存储芯片堆叠起来，以较宽接口连到计算芯片。",
+  "src": "/docs/gpu/01-foundations",
+  "evidence": "HBM（High Bandwidth Memory）将多个存储芯片堆叠在一起"
+ },
+ {
+  "q": "显存位宽和每线传输速率共同决定什么？",
+  "o": [
+   "理论显存带宽",
+   "显存容量",
+   "FP32 算力",
+   "板卡功耗"
+  ],
+  "why": "容量说明能存多少，位宽乘以每线速率才得出理论带宽。",
+  "src": "/docs/gpu/01-foundations",
+  "evidence": "位宽与每线传输速率共同决定理论带宽"
+ },
+ {
+  "q": "为什么 NVIDIA 与 AMD 的核心数量不能直接换算性能？",
+  "o": [
+   "单元组织与命名不同",
+   "两家显存类型不同",
+   "核心频率无法测量",
+   "AMD 没有矩阵单元"
+  ],
+  "why": "各厂商组织计算单元和命名方式不同，核心数不是统一口径。",
+  "src": "/docs/gpu/01-foundations",
+  "evidence": "AMD 等厂商采用不同单元组织和命名"
+ },
+ {
+  "q": "NVIDIA 专业工作站卡相比游戏卡，额外强调什么？",
+  "o": [
+   "应用认证与企业驱动",
+   "更高的游戏帧率",
+   "更低的零售价格",
+   "更多的视频输出口"
+  ],
+  "why": "专业卡提供大显存、特定应用认证、可靠性特性和企业驱动。",
+  "src": "/docs/gpu/02-nvidia-geforce",
+  "evidence": "特定应用认证、可靠性特性和企业驱动"
+ },
+ {
+  "q": "NVLink 在数据中心 GPU 系统中主要负责什么？",
+  "o": [
+   "GPU 之间高速互连",
+   "连接外部显示器",
+   "CPU 与硬盘通信",
+   "GPU 视频编码"
+  ],
+  "why": "NVLink 与 NVLink Switch 为 GPU 之间提供高速互连。",
+  "src": "/docs/gpu/03-nvidia-datacenter",
+  "evidence": "NVLink 和 NVLink Switch 提供 GPU 之间的高速互连"
+ },
+ {
+  "q": "GB200 NVL72 名称中的「72」指什么？",
+  "o": [
+   "机柜内 GPU 数量",
+   "每 GPU 显存 GB 数",
+   "CPU 核心总数",
+   "整柜功耗千瓦数"
+  ],
+  "why": "NVL72 的数字表示一个机柜里有 72 颗 GPU。",
+  "src": "/docs/gpu/03-nvidia-datacenter",
+  "evidence": "NVL72 的数字是机柜中的 GPU 数量"
+ },
+ {
+  "q": "NVIDIA 提供给服务器厂商的多 GPU 平台叫什么？",
+  "o": [
+   "HGX",
+   "DGX",
+   "MIG",
+   "NCCL"
+  ],
+  "why": "HGX 面向服务器厂商，DGX 则是 NVIDIA 自己的整机系列。",
+  "src": "/docs/gpu/03-nvidia-datacenter",
+  "evidence": "HGX 是提供给服务器厂商的多 GPU 平台"
+ },
+ {
+  "q": "AMD 的 GPU 计算软件平台叫什么？",
+  "o": [
+   "ROCm",
+   "CUDA",
+   "CANN",
+   "MUSA"
+  ],
+  "why": "ROCm 是 AMD 的计算平台，包含 HIP、数学库和 RCCL。",
+  "src": "/docs/gpu/04-amd",
+  "evidence": "ROCm 是 AMD 的 GPU 计算软件平台"
+ },
+ {
+  "q": "AMD Instinct 数据中心加速器基于哪种架构？",
+  "o": [
+   "CDNA",
+   "RDNA",
+   "GCN",
+   "Hopper"
+  ],
+  "why": "Instinct 采用面向计算的 CDNA 架构，RDNA 用于 Radeon 图形卡。",
+  "src": "/docs/gpu/04-amd",
+  "evidence": "AMD 以 CDNA 架构打造 Instinct 计算加速器"
+ },
+ {
+  "q": "Apple Silicon 的统一内存有什么特点？",
+  "o": [
+   "CPU 与 GPU 共用内存池",
+   "GPU 独占全部内存",
+   "GPU 自带独立显存",
+   "内存只供 CPU 使用"
+  ],
+  "why": "统一内存让 CPU 和 GPU 访问同一物理内存池，可减少复制。",
+  "src": "/docs/gpu/05-intel-apple",
+  "evidence": "CPU 和 GPU 在同一个物理内存池中访问数据"
+ },
+ {
+  "q": "Intel Gaudi 与 Arc 显卡是什么关系？",
+  "o": [
+   "独立的 AI 加速体系",
+   "Arc 的数据中心版",
+   "Arc 的笔记本版本",
+   "Arc 的入门型号"
+  ],
+  "why": "Gaudi 有自己的设备与 SynapseAI 软件栈，独立于 Arc 显卡。",
+  "src": "/docs/gpu/05-intel-apple",
+  "evidence": "Gaudi 的设备与软件栈（SynapseAI 等）独立于 Arc 显卡"
+ },
+ {
+  "q": "华为产品名里的「Atlas」指的是什么？",
+  "o": [
+   "基于昇腾的硬件产品",
+   "昇腾的计算软件栈",
+   "华为的编程语言",
+   "华为的公有云平台"
+  ],
+  "why": "昇腾是处理器与生态品牌，Atlas 是使用这些处理器的硬件体系。",
+  "src": "/docs/gpu/06-huawei",
+  "evidence": "Atlas 是使用相关处理器的硬件产品体系"
+ },
+ {
+  "q": "PyTorch 通过哪个扩展来支持华为昇腾？",
+  "o": [
+   "torch_npu",
+   "torch_xla",
+   "torch_hip",
+   "torch_mlx"
+  ],
+  "why": "昇腾通过 torch_npu 扩展接入 PyTorch，底层依赖 CANN。",
+  "src": "/docs/gpu/06-huawei",
+  "evidence": "PyTorch 通过 torch_npu 扩展支持昇腾"
+ },
+ {
+  "q": "摩尔线程的全功能 GPU 技术体系叫什么？",
+  "o": [
+   "MUSA",
+   "ROCm",
+   "CANN",
+   "MXMACA"
+  ],
+  "why": "摩尔线程以 MUSA 作为全功能 GPU 的软硬件技术体系。",
+  "src": "/docs/gpu/07-mthreads",
+  "evidence": "摩尔线程以 MUSA（Moore Threads Unified"
+ },
+ {
+  "q": "摩尔线程的 MTLink 用来做什么？",
+  "o": [
+   "GPU 卡之间通信",
+   "连接外部显示器",
+   "媒体编解码加速",
+   "云桌面用户管理"
+  ],
+  "why": "MTLink 用于支持该技术的 GPU 卡之间互连通信。",
+  "src": "/docs/gpu/07-mthreads",
+  "evidence": "MTLink 则用于支持该技术的 GPU 卡之间的通信"
+ },
+ {
+  "q": "GPGPU 这个词指的是什么？",
+  "o": [
+   "用 GPU 架构做通用计算",
+   "专为游戏设计的 GPU",
+   "手机里的集成 GPU",
+   "只负责显示的 GPU"
+  ],
+  "why": "GPGPU 指借用图形处理器架构来执行通用计算任务。",
+  "src": "/docs/gpu/08-china-accelerators",
+  "evidence": "GPGPU 指使用图形处理器架构执行通用计算"
+ },
+ {
+  "q": "TPU 的矩阵单元为何适合密集矩阵乘法？",
+  "o": [
+   "数据在相邻单元间传递",
+   "配备了更多光追核心",
+   "直接运行 CUDA 内核",
+   "使用 GDDR 显存颗粒"
+  ],
+  "why": "TPU 矩阵单元按规律把数据传给相邻计算单元，适合密集矩阵乘。",
+  "src": "/docs/gpu/09-specialized",
+  "evidence": "TPU 的矩阵单元可以按规律向相邻的计算单元传递数据"
+ },
+ {
+  "q": "AWS Trainium 和 Inferentia 通过哪个 SDK 使用？",
+  "o": [
+   "Neuron SDK",
+   "CUDA Toolkit",
+   "MUSA SDK",
+   "CANN"
+  ],
+  "why": "AWS 的两类自研芯片都经云实例和 Neuron SDK 来使用。",
+  "src": "/docs/gpu/09-specialized",
+  "evidence": "通过 Inf 系列云实例及 Neuron SDK 使用"
+ },
+ {
+  "q": "70B 模型用 4 bit 保存，理论权重约多大？",
+  "o": [
+   "约 35 GB",
+   "约 70 GB",
+   "约 140 GB",
+   "约 18 GB"
+  ],
+  "why": "4 bit 每参数占半字节，70B 参数约 35 GB，BF16 则约 140 GB。",
+  "src": "/docs/gpu/10-comparison",
+  "evidence": "仅 BF16 权重约需 140 GB，4 bit 权重约需 35 GB"
+ }
+]

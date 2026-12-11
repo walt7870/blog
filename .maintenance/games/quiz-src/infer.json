@@ -1,0 +1,254 @@
+[
+ {
+  "q": "推理阶段，模型的参数会怎样？",
+  "o": [
+   "保持不变",
+   "随每次提问更新",
+   "按用户习惯微调",
+   "每天自动重新训练"
+  ],
+  "why": "参数在训练结束后就固定了，推理只是加载参数、结合本次输入算出结果。",
+  "src": "/docs/ai/llm-inference/01-inference-system",
+  "evidence": "推理时模型参数不会改变。"
+ },
+ {
+  "q": "上传一整本手册再提问，主要拖慢哪一段？",
+  "o": [
+   "第一个字出现前",
+   "后面每个字的间隔",
+   "回答的准确程度",
+   "分词器的启动"
+  ],
+  "why": "输入变长让 Prefill 要处理的 token 变多，首字等待随之变长。",
+  "src": "/docs/ai/llm-inference/02-prefill-decode",
+  "evidence": "主要拖慢的是第一个字，因为 Prefill 要处理的 token 变多了"
+ },
+ {
+  "q": "KV Cache 为什么只缓存 K 和 V，不缓存 Q？",
+  "o": [
+   "历史 Q 之后用不到",
+   "Q 占的显存太大",
+   "Q 每一步都不变",
+   "Q 能从 V 推算出来"
+  ],
+  "why": "每一步只有新 token 需要提问，历史 token 的 Q 用过一次就不再需要。",
+  "src": "/docs/ai/llm-inference/03-kv-cache",
+  "evidence": "历史 token 的 Q 只在它们自己作为“当前 token”的那一步用过"
+ },
+ {
+  "q": "有了 KV Cache，上下文越长，Decode 每步会怎样？",
+  "o": [
+   "变慢，要读更多历史 KV",
+   "不变，历史已被缓存",
+   "变快，缓存命中更多",
+   "只影响首字不影响出字"
+  ],
+  "why": "KV Cache 省掉的是重算，不是查询，每一步仍要读全部历史 K、V。",
+  "src": "/docs/ai/llm-inference/03-kv-cache",
+  "evidence": "上下文越长，每一步 Decode 越慢。"
+ },
+ {
+  "q": "一人用得好好的，全公司一起用就显存不够，多半是哪块？",
+  "o": [
+   "KV Cache",
+   "模型权重",
+   "分词器词表",
+   "CUDA 运行环境"
+  ],
+  "why": "权重只有一份大家共用，KV Cache 每个请求一份，随人数和长度增长。",
+  "src": "/docs/ai/llm-inference/04-memory-budget",
+  "evidence": "原因几乎总在 KV Cache"
+ },
+ {
+  "q": "为什么要看 Goodput，而不只看原始吞吐？",
+  "o": [
+   "只计入满足 SLO 的请求",
+   "它能反映 GPU 温度",
+   "它不受输入长度影响",
+   "它等于平均延迟的倒数"
+  ],
+  "why": "把批塞大能刷高原始吞吐，Goodput 只统计达标请求，能识破这种假象。",
+  "src": "/docs/ai/llm-inference/05-metrics",
+  "evidence": "只统计满足服务目标（SLO）的请求所贡献的吞吐"
+ },
+ {
+  "q": "加大 Decode 的批，哪部分读取量摊不薄？",
+  "o": [
+   "每人一份的 KV Cache",
+   "大家共用的模型权重",
+   "CUDA Graph 录制的图",
+   "分词器的词表"
+  ],
+  "why": "权重搬一次能服务整批，KV Cache 每人一份，批越大要读的越多。",
+  "src": "/docs/ai/llm-inference/06-gpu-roofline",
+  "evidence": "批处理可以摊薄权重的搬运，却摊不薄每人一份的 KV"
+ },
+ {
+  "q": "把采样温度调低，输出通常会怎样？",
+  "o": [
+   "更保守、变化更少",
+   "更多样、更易出错",
+   "生成速度明显加快",
+   "输出长度一定变短"
+  ],
+  "why": "温度低于 1 会拉大高分与低分的差距，抽取更偏向高分 token。",
+  "src": "/docs/ai/llm-inference/07-request-path",
+  "evidence": "温度小于 1，高分和低分的差距被拉大，抽取更保守"
+ },
+ {
+  "q": "PagedAttention 主要减少了哪种浪费？",
+  "o": [
+   "按最大长度预留的显存",
+   "Decode 的注意力计算量",
+   "模型权重的显存占用",
+   "CPU 分词耗费的时间"
+  ],
+  "why": "它把 KV 切成固定大小的块按需分配，浪费只剩每个请求最后一块的空余。",
+  "src": "/docs/ai/llm-inference/08-paged-attention",
+  "evidence": "把浪费压到每个请求最后一块的空余"
+ },
+ {
+  "q": "连续批处理相比静态批处理，关键改进是？",
+  "o": [
+   "有请求结束就立刻补位",
+   "把批大小固定得更大",
+   "只处理最短的请求",
+   "让所有请求同时结束"
+  ],
+  "why": "它以一步为单位重新组队，空出的位置下一步就能放进新请求。",
+  "src": "/docs/ai/llm-inference/09-continuous-batching",
+  "evidence": "短请求一结束，新请求下一步就能补进去"
+ },
+ {
+  "q": "显存不够需要抢占时，通常先赶出哪个请求？",
+  "o": [
+   "最后加入的请求",
+   "最早加入的请求",
+   "输入最长的请求",
+   "随机挑一个请求"
+  ],
+  "why": "最后加入的请求生成的内容最少，重算代价最小，也符合先来先服务。",
+  "src": "/docs/ai/llm-inference/09-continuous-batching",
+  "evidence": "它已经生成的内容最少，重算的代价最小"
+ },
+ {
+  "q": "想让前缀缓存多命中，提示词该怎样排？",
+  "o": [
+   "稳定内容在前，变化在后",
+   "把当前时间写在开头",
+   "每次打乱资料顺序",
+   "把用户问题放在最前"
+  ],
+  "why": "命中要求从第一个 token 起逐个相同，变化内容放后面才不会破坏前缀。",
+  "src": "/docs/ai/llm-inference/10-prefix-cache",
+  "evidence": "稳定的内容放前面，变化的内容放后面"
+ },
+ {
+  "q": "前缀缓存命中后，主要改善哪个指标？",
+  "o": [
+   "TTFT",
+   "TPOT",
+   "回答准确率",
+   "权重显存占用"
+  ],
+  "why": "它省掉的是命中部分的 Prefill，Decode 每一步仍要读完整的历史 KV。",
+  "src": "/docs/ai/llm-inference/10-prefix-cache",
+  "evidence": "主要改善 TTFT 和 Prefill 的计算量"
+ },
+ {
+  "q": "分块预填充主要解决什么问题？",
+  "o": [
+   "长 Prefill 卡住别人出字",
+   "KV Cache 碎片太多",
+   "模型权重放不进显存",
+   "采样结果不可复现"
+  ],
+  "why": "长输入切块后与 Decode 交错进行，其他用户的出字不会突然停住。",
+  "src": "/docs/ai/llm-inference/11-chunked-prefill",
+  "evidence": "其他用户的出字只是稍微变慢，不会突然停住"
+ },
+ {
+  "q": "FlashAttention 让注意力变快，主要靠什么？",
+  "o": [
+   "不把 N×N 矩阵写进显存",
+   "减少注意力的计算量",
+   "用近似值代替 softmax",
+   "把注意力挪到 CPU 算"
+  ],
+  "why": "它分块在片上算完注意力，省掉巨大中间矩阵在显存上的反复读写。",
+  "src": "/docs/ai/llm-inference/12-attention-kernels",
+  "evidence": "完整的 N × N 矩阵从头到尾没有出现在显存里"
+ },
+ {
+  "q": "W4A16 量化为什么对长 Prefill 帮助不大？",
+  "o": [
+   "Prefill 的瓶颈在计算",
+   "Prefill 不读取权重",
+   "4 位权重无法存储",
+   "Prefill 不用 GPU"
+  ],
+  "why": "Prefill 计算受限，W4A16 的乘法仍是 16 位，还多了一道反量化。",
+  "src": "/docs/ai/llm-inference/14-quantization",
+  "evidence": "W4A16 对 Prefill 帮助不大"
+ },
+ {
+  "q": "投机解码在哪种场景收益最大？",
+  "o": [
+   "低并发、看重单人延迟",
+   "高并发的批量服务",
+   "采样温度很高时",
+   "显存非常紧张时"
+  ],
+  "why": "它利用 Decode 闲置的算力，批变大后算力不再闲着，收益明显缩小。",
+  "src": "/docs/ai/llm-inference/15-speculative-decoding",
+  "evidence": "投机解码在单请求、低并发时收益最大"
+ },
+ {
+  "q": "张量并行为什么一般不跨机器使用？",
+  "o": [
+   "每层都要通信，怕延迟",
+   "它无法切分权重",
+   "它只适用于 MoE",
+   "它不能降低显存占用"
+  ],
+  "why": "TP 每层都要做 all-reduce，次数多，依赖机内 NVLink 这类高速互联。",
+  "src": "/docs/ai/llm-inference/16-distributed",
+  "evidence": "TP 跨机器通常得不偿失"
+ },
+ {
+  "q": "P/D 分离多出来的核心成本是什么？",
+  "o": [
+   "KV Cache 要传到另一台",
+   "模型要训练两遍",
+   "要再做一次 Prefill",
+   "输出质量必然下降"
+  ],
+  "why": "Prefill 实例算出的 KV Cache 要经网络传给 Decode 实例才能继续生成。",
+  "src": "/docs/ai/llm-inference/17-pd-disaggregation",
+  "evidence": "把 KV Cache 从 Prefill 实例传到 Decode 实例"
+ },
+ {
+  "q": "对外提供 vLLM 兼容接口时，鉴权该放在哪？",
+  "o": [
+   "放在前面的网关层",
+   "vLLM 默认已开启",
+   "只靠模型自己拒答",
+   "放在分词器里做"
+  ],
+  "why": "vLLM 的兼容服务默认不做认证，对外服务要由网关负责鉴权。",
+  "src": "/docs/ai/llm-inference/18-vllm-sglang",
+  "evidence": "对外提供服务时要在网关层加上鉴权"
+ },
+ {
+  "q": "手机上单人生成回答，出字速度主要受什么限制？",
+  "o": [
+   "内存带宽",
+   "CPU 核心数量",
+   "屏幕刷新率",
+   "网络延迟"
+  ],
+  "why": "端侧只有一个用户，没有批来摊薄权重搬运，每步读权重受带宽限制。",
+  "src": "/docs/ai/llm-inference/22-edge",
+  "evidence": "Decode 几乎完全受内存带宽限制"
+ }
+]

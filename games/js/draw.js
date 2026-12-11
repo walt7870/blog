@@ -121,7 +121,7 @@ function cmd(c, extra = {}) {
 
 function onMsg(m) {
   if (m.t === "joined") {
-    if (m.kind !== "draw") { store("party.pad.token", m.token); location.replace(`${m.kind === "spy" ? "spy" : "pad"}.html?room=${m.code}`); return; }
+    if (m.kind !== "draw") { store("party.pad.token", m.token); location.replace(`${{ spy: "spy", quiz: "quiz" }[m.kind] || "pad"}.html?room=${m.code}`); return; }
     state.joined = true; state.joining = false; state.creating = false;
     state.id = m.id; state.code = m.code;
     state.token = m.token; store("party.pad.token", m.token);

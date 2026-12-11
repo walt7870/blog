@@ -6,6 +6,7 @@
 - **手机房间**（`games/pad.html` 点「开房间」）：好友各自用手机玩，没有大屏。本服务用和页面同一份 `games/js/arena-core.js` 在服务器上运行玩法（60 Hz 模拟、20 Hz 快照，8 人房间每台手机下行约 11 KB/秒），所以开房人切去微信发邀请时对局照常进行。开房人可开关电脑补位、切换玩法（冰面相扑 / 烫手山芋）；谁都能点开始。
   - 从 `games/spy.html` 开的是**词语卧底**房间（开房消息带 `kind: 'spy'`）：回合制，玩法在 `spy-core.mjs`，词库 `spy-words.json` 只在服务器上；状态逐人发送，自己的词只发给自己。规则见 `.maintenance/games/party-spy.md`。
   - 从 `games/draw.html` 开的是**画图猜词**房间（`kind: 'draw'`）：同样是回合制，玩法在 `draw-core.mjs`，词库 `draw-words.json` 只在服务器上；答案只发给画的人和已猜中的人，笔画用 `{t:'ink'}` 校验后转发。规则见 `.maintenance/games/party-draw.md`。
+  - 从 `games/quiz.html` 开的是**博客知识抢答**房间（`kind: 'quiz'`）：限时作答，玩法在 `quiz-core.mjs`，题库 `quiz-questions.json`（由 `.maintenance/games/quiz-src/build.mjs` 生成）只在服务器上；正确答案、讲解和出处在每题公布时才下发。规则见 `.maintenance/games/party-quiz.md`。
 
 房间只在内存里，不保存账号、昵称或成绩，重启后房间失效。邀请链接只带房间码（`pad.html?room=ABCD`），座位令牌存在各自手机的 localStorage，链接转发出去不会泄露座位。
 
@@ -21,7 +22,7 @@ npm run dev          # 0.0.0.0:18962，同时提供 ../games 静态页面
 
 ## 自动化检查
 
-`.maintenance/games/e2e/` 下是 Playwright 脚本（`screen-room.mjs` 大屏房间、`phone-room.mjs` 手机房间与微信邀请、`potato.mjs` 烫手山芋、`phone-8.mjs` 8 人负载、`spy.mjs` 词语卧底、`draw.mjs` 画图猜词），先按开发模式启动本服务；手机房间要较快打完整场时加 `ARENA_CFG='{"WIN_POINTS":4,"SHRINK_DELAY":2,"SHRINK_TIME":5}'`（只在 `DEV_STATIC` 开发模式生效）；词语卧底加 `SPY_CFG='{"SPEAK_MS":8000,"VOTE_MS":8000,"REVEAL_MS":1500}'` 缩短计时；画图猜词加 `DRAW_CFG='{"CHOOSE_MS":6000,"DRAW_MS":20000,"REVEAL_MS":1500,"OFFLINE_SKIP_MS":4000}'`。
+`.maintenance/games/e2e/` 下是 Playwright 脚本（`screen-room.mjs` 大屏房间、`phone-room.mjs` 手机房间与微信邀请、`potato.mjs` 烫手山芋、`phone-8.mjs` 8 人负载、`spy.mjs` 词语卧底、`draw.mjs` 画图猜词、`quiz.mjs` 知识抢答），先按开发模式启动本服务；手机房间要较快打完整场时加 `ARENA_CFG='{"WIN_POINTS":4,"SHRINK_DELAY":2,"SHRINK_TIME":5}'`（只在 `DEV_STATIC` 开发模式生效）；词语卧底加 `SPY_CFG='{"SPEAK_MS":8000,"VOTE_MS":8000,"REVEAL_MS":1500}'` 缩短计时；画图猜词加 `DRAW_CFG='{"CHOOSE_MS":6000,"DRAW_MS":20000,"REVEAL_MS":1500,"OFFLINE_SKIP_MS":4000}'`；知识抢答加 `QUIZ_CFG='{"ANSWER_MS":8000,"REVEAL_MS":1500}'`。
 
 ## 线上部署（JD）
 

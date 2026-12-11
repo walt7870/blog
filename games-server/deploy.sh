@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 REL="$(date '+%Y%m%d%H%M%S')"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-cp server.mjs spy-core.mjs spy-words.json draw-core.mjs draw-words.json package.json package-lock.json "$TMP/"
+cp server.mjs spy-core.mjs spy-words.json draw-core.mjs draw-words.json quiz-core.mjs quiz-questions.json package.json package-lock.json "$TMP/"
 # 手机房间由服务器运行玩法，和页面共用同一份 arena-core.js
 cp ../games/js/arena-core.js "$TMP/"
 (cd "$TMP" && npm ci --omit=dev --no-fund --no-audit >/dev/null)

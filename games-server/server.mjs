@@ -13,6 +13,7 @@ import vm from 'node:vm';
 import { WebSocketServer } from 'ws';
 import { createSpy } from './spy-core.mjs';
 import { createDraw } from './draw-core.mjs';
+import { createQuiz } from './quiz-core.mjs';
 
 // 与页面共用同一份模拟核心：发布目录里与本文件同级，仓库里在 ../games/js/
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -28,10 +29,14 @@ const DEV_SPY_CFG = process.env.DEV_STATIC && process.env.SPY_CFG ? JSON.parse(p
 // 画图猜词：同样只在服务器上出词
 const DRAW_WORDS = JSON.parse(readFileSync(join(HERE, 'draw-words.json'), 'utf8'));
 const DEV_DRAW_CFG = process.env.DEV_STATIC && process.env.DRAW_CFG ? JSON.parse(process.env.DRAW_CFG) : undefined;
+// 博客知识抢答：题库带答案和讲解，也只在服务器上
+const QUIZ_BANK = JSON.parse(readFileSync(join(HERE, 'quiz-questions.json'), 'utf8'));
+const DEV_QUIZ_CFG = process.env.DEV_STATIC && process.env.QUIZ_CFG ? JSON.parse(process.env.QUIZ_CFG) : undefined;
 // 回合制玩法（不跑 60 Hz 模拟）：按 kind 创建，接口一致
 const TURN_GAMES = {
   spy: () => createSpy({ words: SPY_WORDS, cfg: DEV_SPY_CFG }),
   draw: () => createDraw({ words: DRAW_WORDS, cfg: DEV_DRAW_CFG }),
+  quiz: () => createQuiz({ bank: QUIZ_BANK, cfg: DEV_QUIZ_CFG }),
 };
 
 const PORT = Number(process.env.PORT || 18962);
@@ -357,7 +362,7 @@ async function serveStatic(req, res) {
 const server = createServer((req, res) => {
   if (req.url === '/party-health') {
     return res.writeHead(200, { 'content-type': 'application/json' })
-      .end(JSON.stringify({ ok: true, rooms: rooms.size, phoneRooms: [...rooms.values()].filter((r) => r.mode === 'phone').length, spyRooms: [...rooms.values()].filter((r) => r.kind === 'spy').length, drawRooms: [...rooms.values()].filter((r) => r.kind === 'draw').length, connections }));
+      .end(JSON.stringify({ ok: true, rooms: rooms.size, phoneRooms: [...rooms.values()].filter((r) => r.mode === 'phone').length, spyRooms: [...rooms.values()].filter((r) => r.kind === 'spy').length, drawRooms: [...rooms.values()].filter((r) => r.kind === 'draw').length, quizRooms: [...rooms.values()].filter((r) => r.kind === 'quiz').length, connections }));
   }
   if (DEV_STATIC) return serveStatic(req, res);
   res.writeHead(404).end();
