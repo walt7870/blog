@@ -525,3 +525,120 @@ body.mode-phone .zone-hint { bottom: 8px; }
 .pad-banner.hot { border-color: #ff8a3b; color: #ffd0a8; background: #3a1608e6; animation: hot-pulse 0.6s ease-in-out infinite alternate; }
 @keyframes hot-pulse { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.04); } }
 @media (prefers-reduced-motion: reduce) { .pad-banner.hot { animation: none; } }
+
+/* ---------- 手机页面精修：扫码加入、触控与层级 ---------- */
+:root {
+  --ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", system-ui, sans-serif;
+  --code: ui-monospace, "SF Mono", Menlo, "Roboto Mono", "Noto Sans Mono", monospace;
+}
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+/* 中文在等宽字体里会被拉开，标签、计时改用界面字体加等宽数字 */
+body.pad .eyebrow { font: 700 13px/1.2 var(--ui); letter-spacing: 0.06em; }
+body.pad .spy-clock, body.pad .spy-net, body.pad .room-sub span { font-family: var(--ui); font-variant-numeric: tabular-nums; }
+body.pad .room-code { font-family: var(--code); }
+
+/* 首页：卡片顶部放这款游戏的配图 */
+.pad-form .card { padding-top: 0; overflow: hidden; }
+.form-art {
+  display: block; width: calc(100% + 48px); max-width: none; height: auto; margin: 0 -24px 4px;
+  aspect-ratio: 1280 / 480; object-fit: cover; background: #0b1026;
+  border-bottom: 1px solid var(--line);
+}
+.pad-form h1 { letter-spacing: 0.01em; }
+.form-lead { line-height: 1.65; }
+@media (max-height: 640px) { .form-art { aspect-ratio: 1280 / 360; } }
+
+/* 大厅：房间码 + 二维码 */
+.room-head { gap: 6px; padding: 18px 16px 16px; }
+.room-qr {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px;
+  margin-top: 10px; padding: 10px; border-radius: 16px; text-align: left;
+  border: 1px solid var(--line); background: #0b1026b3; color: var(--ink);
+}
+.room-qr:active { transform: scale(0.99); }
+.room-qr img {
+  display: block; width: 104px; height: 104px; border-radius: 10px; background: #fff;
+  image-rendering: pixelated; -webkit-touch-callout: default;
+}
+.room-qr-text { display: grid; gap: 4px; }
+.room-qr-text b { font-size: 16px; }
+.room-qr-text small { font-size: 13px; line-height: 1.5; color: var(--muted); }
+.room-qr-text em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--accent); }
+.invite { margin-top: -4px; }
+
+/* 名单不再预留空白；开始按钮固定在底部，名单再长也够得着 */
+.pad-room .roster { min-height: 0; }
+.pad-room .modes { margin: 0; }
+.pad-room .room-actions {
+  position: sticky; bottom: calc(-1 * max(20px, env(safe-area-inset-bottom)));
+  margin: auto -16px calc(-1 * max(20px, env(safe-area-inset-bottom)));
+  padding: 14px 16px max(14px, env(safe-area-inset-bottom));
+  background: #080b19f7; border-top: 1px solid var(--line);
+  box-shadow: 0 -18px 18px -6px #070a16;
+  grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px 10px;
+  z-index: 2;
+}
+.pad-room .room-actions > * { grid-column: 1 / -1; }
+.pad-room .room-actions #roomLeave { grid-column: 1; order: 1; min-height: 54px; padding: 0 14px; }
+.pad-room .room-actions #roomStart { grid-column: 2; order: 2; }
+.pad-room .room-actions .start-hint:empty { display: none; }
+.pad-room .room-actions .toggle-row { justify-content: center; }
+
+/* 全屏二维码 */
+.qr-sheet {
+  position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; overflow: auto;
+  padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+  background: #03050ef0; touch-action: auto;
+}
+.qr-card { width: min(360px, 100%); display: grid; gap: 14px; justify-items: center; text-align: center; }
+.qr-card .eyebrow { margin: 0; }
+.qr-title { font-size: 22px; }
+.qr-title b { font-family: var(--code); color: var(--accent); letter-spacing: 0.12em; margin-left: 4px; }
+.qr-plate { width: min(300px, 78vw); aspect-ratio: 1; padding: 0; border-radius: 18px; background: #fff; overflow: hidden; box-shadow: 0 16px 48px #0009; }
+.qr-plate img { display: block; width: 100%; height: 100%; image-rendering: pixelated; -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto; }
+.qr-tip { color: #d4daf5; font-size: 14px; line-height: 1.6; max-width: 300px; }
+.qr-card .btn { width: 100%; min-height: 52px; font-size: 17px; }
+
+/* 对局顶栏的邀请按钮 */
+.qr-btn { width: 40px; height: 40px; display: grid; place-items: center; color: var(--muted); }
+.qr-btn:active { transform: scale(0.94); }
+
+/* 触控：按下有反馈，长按不弹菜单 */
+.opt, .cat, .vote-btn, .mode-tile, .room-qr { -webkit-touch-callout: none; touch-action: manipulation; }
+@media (hover: none) {
+  .btn:hover:not(:disabled), .mode-tile:hover:not(:disabled) { transform: none; }
+  .btn.primary:hover:not(:disabled) { background: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .room-qr:active, .qr-btn:active, .btn:active:not(:disabled) { transform: none; }
+}
+
+/* 对局顶栏：轮次 | 倒计时 | 邀请 | 退出 */
+body.pad .spy-top { grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 6px; }
+body.pad .spy-round { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.pad .spy-clock {
+  min-width: 0; padding: 6px 10px; border-radius: 999px; font-size: 17px; font-weight: 800; line-height: 1;
+  background: #ffffff10; color: var(--ink);
+}
+body.pad .spy-clock:empty { display: none; }
+body.pad .spy-clock.low { background: #ff5d7326; color: #ffb3bf; }
+body.pad .spy-top .btn.sm { min-height: 40px; padding: 0 10px; }
+
+/* 知识抢答：作答时提示行收小，题目才是主角 */
+.quiz .spy-panel[data-phase="question"] { padding: 12px 16px; gap: 4px; }
+.quiz .spy-panel[data-phase="question"] .panel-title { font-size: 16px; }
+.quiz .spy-panel[data-phase="question"] .panel-text { font-size: 14px; color: var(--muted); }
+.quiz .q-box { padding: 16px; border-radius: 18px; background: #ffffff07; border: 1px solid var(--line); }
+
+/* 邀请按钮让位给「开始」：一屏只有一个黄色主按钮 */
+.pad-room .invite .btn.primary { background: #ffd23f14; color: var(--accent); border-color: #ffd23f66; box-shadow: none; }
+.pad-room .invite .btn.primary:hover:not(:disabled) { background: #ffd23f24; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .qr-card { width: min(640px, 100%); grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; justify-items: start; text-align: left; align-items: center; }
+  .qr-plate { width: min(76vh, 300px); grid-column: 1; grid-row: 1 / span 4; }
+  .qr-card > :not(.qr-plate) { grid-column: 2; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .pad-room .room-code { font-size: 44px; }
+  .pad-room .room-actions { padding-top: 10px; }
+}

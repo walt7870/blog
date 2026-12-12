@@ -39,7 +39,7 @@ function setupForm() {
   $("joinDivider").textContent = invited ? "房间码" : "已有房间码";
   $("joinBtn").classList.toggle("primary", invited);
   $("switchLink").hidden = !invited;
-  (state.name ? (invited ? $("joinBtn") : $("createBtn")) : $("nameInput")).focus();
+  RoomShare.focusFirst(state.name ? (invited ? $("joinBtn") : $("createBtn")) : $("nameInput"));
 }
 setupForm();
 $("codeInput").addEventListener("input", (e) => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, ""); });
@@ -113,6 +113,7 @@ function onMsg(m) {
     state.joined = true; state.joining = false; state.creating = false;
     state.id = m.id; state.code = m.code;
     state.token = m.token; store("party.pad.token", m.token);
+    RoomShare.set(state.code, inviteUrl(), "博客知识抢答");
     // 地址里只放房间码，不放座位令牌：微信右上角转发出去的就是这个地址
     const u = new URL(location.href);
     u.searchParams.set("room", m.code);

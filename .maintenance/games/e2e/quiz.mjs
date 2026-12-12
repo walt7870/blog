@@ -33,6 +33,22 @@ const url = a.url();
 check('开房后地址带房间码', new URL(url).searchParams.get('room') === code, url);
 check('邀请文案指向知识抢答页面', (await a.inputValue('#inviteText')).includes('quiz.html?room=' + code));
 check('一个人也能开始', !(await a.isDisabled('#roomStart')));
+{
+  const qrUrl = await a.getAttribute('#roomQrImg', 'data-url');
+  const src = await a.getAttribute('#roomQrImg', 'src');
+  check('大厅二维码编码的就是邀请链接（只带房间码）', qrUrl === new URL('quiz.html?room=' + code, url).href && /^data:image\//.test(src || ''), qrUrl);
+  if (LIVE) check('线上二维码是 https 地址', qrUrl.startsWith('https://'), qrUrl);
+  const decoded = await a.evaluate(async () => {
+    if (!('BarcodeDetector' in window)) return null;
+    const img = document.getElementById('roomQrImg'); await img.decode();
+    return (await new BarcodeDetector({ formats: ['qr_code'] }).detect(img))[0]?.rawValue || '';
+  });
+  if (decoded !== null) check('二维码扫出来是邀请链接', decoded === qrUrl, decoded);
+  await a.click('#roomQr');
+  check('点二维码放大', await a.isVisible('#qrSheetImg') && (await a.getAttribute('#qrSheetImg', 'data-url')) === qrUrl);
+  await a.click('#qrSheetClose');
+  check('放大层可关闭', await a.isHidden('#qrSheet'));
+}
 
 const others = [];
 for (const n of ['小美', '大熊']) {

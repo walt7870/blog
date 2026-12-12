@@ -13,11 +13,14 @@
     <link rel="stylesheet" href="party.css" />
     <script defer src="js/arena-core.js"></script>
     <script defer src="js/arena-render.js"></script>
+    <script defer src="js/vendor/qrcode.js"></script>
+    <script defer src="js/room-share.js"></script>
     <script defer src="js/pad.js"></script>
   </head>
   <body class="pad">
     <form id="joinForm" class="pad-form" novalidate>
       <div class="card">
+        <img class="form-art" src="previews/party.webp" alt="" width="1280" height="336" decoding="async" />
         <p class="eyebrow">弹弹擂台 · 冰面相扑</p>
         <h1 id="formTitle">一起来撞</h1>
         <p id="formLead" class="form-lead">开个房间发给微信好友，每人一部手机就能对战；身边有电视或电脑，也可以用大屏开房。</p>
@@ -42,7 +45,7 @@
     <!-- 手机房间大厅：邀请好友、等待开局 -->
     <section id="roomView" class="pad-room" hidden>
       <div class="room-head">
-        <p class="eyebrow">房间码</p>
+        <p class="eyebrow">弹弹擂台 · 房间码</p>
         <p id="roomCode" class="room-code">····</p>
         <p id="roomHint" class="room-hint" role="status"></p>
       </div>

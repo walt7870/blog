@@ -47,7 +47,7 @@ function setupForm() {
   $("joinBtn").classList.toggle("primary", invited);
   $("switchLink").hidden = !invited;
   $("screenLink").hidden = invited;
-  (state.name ? (invited ? $("joinBtn") : $("createBtn")) : $("nameInput")).focus();
+  RoomShare.focusFirst(state.name ? (invited ? $("joinBtn") : $("createBtn")) : $("nameInput"));
 }
 setupForm();
 $("codeInput").addEventListener("input", (e) => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, ""); });
@@ -127,6 +127,7 @@ function onMsg(m) {
     state.joined = true; state.joining = false; state.creating = false;
     state.id = m.id; state.mode = m.mode || "screen"; state.code = m.code;
     state.token = m.token; store("party.pad.token", m.token);
+    RoomShare.set(state.code, inviteUrl(), "弹弹擂台");
     state.hostOnline = m.hostOnline;
     // 地址里写上房间码：从微信右上角转发出去的就是这个地址。只放房间码，不放座位令牌。
     const u = new URL(location.href);

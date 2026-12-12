@@ -8,7 +8,7 @@
   - 从 `games/draw.html` 开的是**画图猜词**房间（`kind: 'draw'`）：同样是回合制，玩法在 `draw-core.mjs`，词库 `draw-words.json` 只在服务器上；答案只发给画的人和已猜中的人，笔画用 `{t:'ink'}` 校验后转发。规则见 `.maintenance/games/party-draw.md`。
   - 从 `games/quiz.html` 开的是**博客知识抢答**房间（`kind: 'quiz'`）：限时作答，玩法在 `quiz-core.mjs`，题库 `quiz-questions.json`（由 `.maintenance/games/quiz-src/build.mjs` 生成）只在服务器上；正确答案、讲解和出处在每题公布时才下发。规则见 `.maintenance/games/party-quiz.md`。
 
-房间只在内存里，不保存账号、昵称或成绩，重启后房间失效。邀请链接只带房间码（`pad.html?room=ABCD`），座位令牌存在各自手机的 localStorage，链接转发出去不会泄露座位。
+房间只在内存里，不保存账号、昵称或成绩，重启后房间失效。邀请链接只带房间码（`pad.html?room=ABCD`），座位令牌存在各自手机的 localStorage，链接转发出去不会泄露座位。手机房间的大厅和对局顶栏都能打开房间二维码（`games/js/room-share.js`），编码的就是这条邀请链接，用 `<img>` 渲染以便微信长按识别。
 
 ## 本机与局域网试玩
 
