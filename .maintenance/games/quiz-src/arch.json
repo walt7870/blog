@@ -1,0 +1,266 @@
+[
+ {
+  "q": "取消订单的条件更新影响行数为 0，应该怎么处理？",
+  "o": [
+   "重新加载订单再判断原因",
+   "直接返回已取消",
+   "立即用旧数据无条件重试",
+   "忽略结果只记日志"
+  ],
+  "why": "影响行数为 0 可能是重复取消、状态不允许或版本竞争，必须重新加载判断。",
+  "src": "/docs/design/architecture/layered-architecture",
+  "evidence": "影响行数为 1 才表示这次状态变更成功"
+ },
+ {
+  "q": "六边形架构中，网页控制器和定时任务属于哪种角色？",
+  "o": [
+   "驱动适配器",
+   "输出端口",
+   "领域服务",
+   "仓储实现"
+  ],
+  "why": "它们把外部输入转成命令并调用输入端口，属于驱动适配器。",
+  "src": "/docs/design/architecture/hexagonal-architecture",
+  "evidence": "将外部输入转成命令并调用输入端口"
+ },
+ {
+  "q": "六边形架构里，存储适配器和核心的源码依赖方向是？",
+  "o": [
+   "适配器依赖核心定义的接口",
+   "核心依赖适配器的 SDK",
+   "两者之间互不依赖",
+   "核心依赖具体数据库驱动"
+  ],
+  "why": "运行时核心调用适配器，但源码上是适配器实现核心定义的端口接口。",
+  "src": "/docs/design/architecture/hexagonal-architecture",
+  "evidence": "存储适配器依赖核心定义的接口"
+ },
+ {
+  "q": "CQRS 主要解决的是哪类问题？",
+  "o": [
+   "读写模型的职责冲突",
+   "数据库主从负载分担",
+   "热点数据的读取",
+   "服务间的异步传递"
+  ],
+  "why": "CQRS 把改状态和读展示交给不同模型，解决模型职责冲突。",
+  "src": "/docs/design/architecture/cqrs-architecture",
+  "evidence": "它解决的是模型职责冲突"
+ },
+ {
+  "q": "支付已成功，订单列表却仍显示待支付，常见原因是？",
+  "o": [
+   "异步读模型还没追上",
+   "写事务被回滚了",
+   "支付渠道未收款",
+   "列表缓存被删除"
+  ],
+  "why": "写端提交成功后，异步投影更新读模型存在延迟。",
+  "src": "/docs/design/architecture/cqrs-architecture",
+  "evidence": "写事务提交成功，并不意味着异步读模型已经追上"
+ },
+ {
+  "q": "调用库存预占接口超时，下一步应怎么做？",
+  "o": [
+   "用原幂等键查询结果",
+   "换新幂等键重试",
+   "直接判定库存不足",
+   "认定远端没有执行"
+  ],
+  "why": "超时不代表远端未执行，换新键重试会多出一份预占。",
+  "src": "/docs/design/architecture/microservices-architecture",
+  "evidence": "同步调用超时只说明调用方未及时得到结果"
+ },
+ {
+  "q": "Saga 中的补偿动作和数据库回滚是什么关系？",
+  "o": [
+   "补偿是可能失败的新动作",
+   "补偿就是数据库回滚",
+   "补偿由数据库自动完成",
+   "补偿能保证强一致"
+  ],
+  "why": "补偿是新的业务动作，可能失败或延迟，不等于回滚。",
+  "src": "/docs/design/architecture/microservices-architecture",
+  "evidence": "补偿是新的业务动作，可能失败、延迟或受规则限制"
+ },
+ {
+  "q": "订单提交后直接发 MQ，引入 Outbox 主要防止什么？",
+  "o": [
+   "提交后进程退出丢消息",
+   "消费者重复处理",
+   "消息乱序到达",
+   "队列积压过高"
+  ],
+  "why": "Outbox 让业务状态和待发事件同事务提交，避免两步之间丢消息。",
+  "src": "/docs/design/architecture/event-driven-architecture",
+  "evidence": "先提交订单再直接发消息，进程可能在两步之间退出"
+ },
+ {
+  "q": "库存和积分都要收到同一条付款事件，应该怎么做？",
+  "o": [
+   "各建独立订阅或消费组",
+   "同一队列多加消费者",
+   "由订单逐个调用它们",
+   "合并成一个服务处理"
+  ],
+  "why": "同一工作队列的消费者是分担消息，要都收到需独立订阅。",
+  "src": "/docs/design/architecture/event-driven-architecture",
+  "evidence": "应创建独立订阅、队列或消费组"
+ },
+ {
+  "q": "SOA 服务接口为什么不宜设计成“更新库存表某字段”？",
+  "o": [
+   "暴露内部实现增加耦合",
+   "性能不如业务接口",
+   "无法用 HTTP 实现",
+   "不能做权限控制"
+  ],
+  "why": "消费者被迫了解表结构和并发规则，应改为表达业务意图。",
+  "src": "/docs/design/architecture/soa",
+  "evidence": "“更新库存表某字段”暴露内部实现"
+ },
+ {
+  "q": "旧 ERP 的 LOCKED 状态不能直接当“已预留”，谁负责转换语义？",
+  "o": [
+   "防腐适配",
+   "API 网关",
+   "负载均衡",
+   "服务发现"
+  ],
+  "why": "防腐适配把旧系统状态码和错误转换为服务合同中的概念。",
+  "src": "/docs/design/architecture/soa",
+  "evidence": "库存防腐适配负责把旧 ERP 状态码"
+ },
+ {
+  "q": "Serverless 函数的“无状态”指的是什么？",
+  "o": [
+   "权威状态不放在实例里",
+   "函数不能使用内存",
+   "实例不能复用连接",
+   "不能写任何临时文件"
+  ],
+  "why": "实例可随时销毁，订单进度等权威状态要放到持久化服务。",
+  "src": "/docs/design/architecture/serverless-architecture",
+  "evidence": "不能把权威业务状态只放在某个函数实例内"
+ },
+ {
+  "q": "两个请求都加载了订单版本 3，怎样防止后保存的覆盖已提交状态？",
+  "o": [
+   "按版本号做条件更新",
+   "给聚合根多加方法",
+   "把订单拆成两个聚合",
+   "调大事务超时时间"
+  ],
+  "why": "聚合不自带事务，保存时要用版本条件并检查影响行数。",
+  "src": "/docs/design/architecture/DDD/Aggregate",
+  "evidence": "仓储保存时应配合数据库事务、版本号条件更新"
+ },
+ {
+  "q": "按 DDD 的建议，哪个领域事件命名更合适？",
+  "o": [
+   "OrderPaid",
+   "SendStockMessage",
+   "UpdateOrderTable",
+   "CallPaymentApi"
+  ],
+  "why": "领域事件用过去式描述已发生的业务事实，而非技术动作。",
+  "src": "/docs/design/architecture/DDD/basic-concept",
+  "evidence": "`OrderPaid` 比 `SendStockMessage` 更稳定"
+ },
+ {
+  "q": "Pod 的 phase 是 Running，能否说明它已可以接流量？",
+  "o": [
+   "不能，还要看 Ready",
+   "能，Running 即可用",
+   "能，只要分到了 IP",
+   "不能，要看节点 CPU"
+  ],
+  "why": "Running 只表示容器已创建且有进程在跑，接流量取决于 Ready。",
+  "src": "/docs/container/kubernetes/resources/pod",
+  "evidence": "`Running` 不等于 Ready"
+ },
+ {
+  "q": "执行 Deployment 的 rollout undo，会恢复什么？",
+  "o": [
+   "只恢复 Pod template",
+   "连同数据库迁移",
+   "连同业务数据",
+   "连同外部资源"
+  ],
+  "why": "回滚只恢复 Pod 模板，迁移和已产生的数据需独立方案。",
+  "src": "/docs/container/kubernetes/resources/deployment",
+  "evidence": "回滚 Deployment 只恢复 Pod template"
+ },
+ {
+  "q": "哪类工作负载最适合用 StatefulSet？",
+  "o": [
+   "需稳定身份和独立卷",
+   "无状态 Web 接口",
+   "每节点一个代理",
+   "非敏感配置分发"
+  ],
+  "why": "StatefulSet 为每个副本提供稳定序号、网络身份和持久卷。",
+  "src": "/docs/container/kubernetes/resources/statefulset",
+  "evidence": "为一组 Pod 提供稳定序号、网络身份和每副本持久卷"
+ },
+ {
+  "q": "Headless Service 和普通 Service 的关键区别？",
+  "o": [
+   "不分配虚拟 IP",
+   "是第五种 Service 类型",
+   "会自动做应用重试",
+   "会开放公网地址"
+  ],
+  "why": "Headless 设置 clusterIP: None，DNS 直接返回后端地址。",
+  "src": "/docs/container/kubernetes/resources/service",
+  "evidence": "设置 `clusterIP: None`，不分配虚拟 IP"
+ },
+ {
+  "q": "要在每个节点上运行一个日志采集代理，该用哪种资源？",
+  "o": [
+   "DaemonSet",
+   "Deployment",
+   "StatefulSet",
+   "ConfigMap"
+  ],
+  "why": "DaemonSet 确保每个符合条件的节点运行一个 Pod。",
+  "src": "/docs/container/kubernetes/resources/daemonset",
+  "evidence": "适合节点级日志、监控、网络、存储或安全代理"
+ },
+ {
+  "q": "改了 ConfigMap，但容器里通过环境变量读到的值没变，为什么？",
+  "o": [
+   "环境变量仅在创建时读取",
+   "kubelet 同步失败",
+   "ConfigMap 被设为不可变",
+   "Pod 还没有 Ready"
+  ],
+  "why": "环境变量在容器创建时展开，更新后需重建 Pod 才生效。",
+  "src": "/docs/container/kubernetes/resources/configmap",
+  "evidence": "环境变量在容器创建时展开"
+ },
+ {
+  "q": "kubectl apply 返回成功，最多能说明什么？",
+  "o": [
+   "对象已写入 API",
+   "Pod 已全部 Ready",
+   "镜像已拉取完成",
+   "流量已切到新版"
+  ],
+  "why": "API 成功只到写入 etcd 为止，后续收敛是异步的。",
+  "src": "/docs/container/kubernetes/control-plane",
+  "evidence": "只表示对象写入成功，异步收敛尚未完成"
+ },
+ {
+  "q": "节点实际 CPU 很空闲，却拒绝调度新 Pod，最可能原因？",
+  "o": [
+   "requests 已被占满",
+   "节点内存泄漏",
+   "镜像拉取失败",
+   "探针配置错误"
+  ],
+  "why": "调度器按 requests 与可分配资源判断容量，不看实时用量。",
+  "src": "/docs/container/kubernetes/scheduling-node-lifecycle",
+  "evidence": "不读取容器此刻的 CPU、内存利用率"
+ }
+]

@@ -1,71 +1,111 @@
-// 弹弹擂台 · 手机手柄
-// 只上报摇杆和按键的当前状态（不是事件），丢一两个包下一帧就会自愈。
+// 弹弹擂台 · 手机端
+// 两种房间：
+// - 大屏房间：手机只当手柄，画面看大屏；
+// - 手机房间：好友各自用手机玩，服务器运行玩法，手机上同时显示擂台和手柄。
+// 手机始终只上报摇杆和按键的当前状态（不是事件），丢一两个包下一帧就会自愈。
 "use strict";
 
 const $ = (id) => document.getElementById(id);
 function store(key, value) { try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); } catch { return null; } }
 const CHARGE_T = 0.7;
+const INTERP_MS = 90;      // 快照 20 Hz，落后约两帧插值，网络抖动时画面不跳
+const inWeChat = /MicroMessenger/i.test(navigator.userAgent);
 
 const params = new URLSearchParams(location.search);
 const state = {
-  code: (params.get("room") || store("party.pad.code") || "").toUpperCase().slice(0, 4),
+  code: (params.get("room") || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4),
   name: store("party.pad.name") || "",
   token: store("party.pad.token") || "",
+  mode: "",              // screen | phone
+  id: "",
   joined: false,
-  st: null,
-  hostOnline: true,
+  joining: false,
+  creating: false,
   connected: false,
+  hostOnline: true,
+  st: null,              // 大屏房间推来的状态
+  roster: null,          // 手机房间的名单
 };
 const input = { x: 0, y: 0, b: 0 };
 let ws = null, tries = 0, retryTimer = 0, wakeLock = null;
 
-/* ---------- 加入表单 ---------- */
-$("codeInput").value = state.code;
-$("nameInput").value = state.name;
-(state.code ? $("nameInput") : $("codeInput")).focus();
+const settings = {
+  calm: matchMedia("(prefers-reduced-motion: reduce)").matches,
+  sound: store("party.pad.sound") !== "0",
+};
+
+/* ---------- 首页：开房或加入 ---------- */
+function setupForm() {
+  $("nameInput").value = state.name;
+  const invited = !!state.code;
+  $("formTitle").textContent = invited ? `加入房间 ${state.code}` : "一起来撞";
+  $("formLead").textContent = invited ? "好友邀你来冰面相扑：起个昵称就能加入，左手控制方向，右手按住蓄力撞人。"
+    : "开个房间发给微信好友，每人一部手机就能对战；身边有电视或电脑，也可以用大屏开房。";
+  $("createBlock").hidden = invited;
+  $("codeInput").value = state.code;
+  $("joinDivider").textContent = invited ? "房间码" : "已有房间码";
+  $("joinBtn").classList.toggle("primary", invited);
+  $("switchLink").hidden = !invited;
+  $("screenLink").hidden = invited;
+  RoomShare.focusFirst(state.name ? (invited ? $("joinBtn") : $("createBtn")) : $("nameInput"));
+}
+setupForm();
 $("codeInput").addEventListener("input", (e) => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, ""); });
-$("joinForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const code = $("codeInput").value.trim().toUpperCase();
+function readName() {
   const name = $("nameInput").value.trim();
-  if (code.length !== 4) return formError("房间码是 4 个字母，在大屏二维码下方");
-  if (!name) return formError("起个昵称，大屏上会显示它");
-  state.code = code; state.name = name;
-  store("party.pad.code", code); store("party.pad.name", name);
-  $("joinBtn").disabled = true;
-  $("joinBtn").textContent = "正在加入…";
-  formError("");
-  state.joining = true;
+  if (!name) { formError("先起个昵称，好友会在擂台上看到它"); $("nameInput").focus(); return ""; }
+  state.name = name;
+  store("party.pad.name", name);
+  return name;
+}
+$("createBtn").addEventListener("click", () => {
+  if (!readName()) return;
+  state.creating = true; state.joining = true; state.code = "";
+  busy(true);
+  unlockAudio();
   connect();
 });
+$("joinForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (!readName()) return;
+  const code = $("codeInput").value.trim().toUpperCase();
+  if (code.length !== 4) return formError("房间码是 4 个字母");
+  state.code = code; state.creating = false; state.joining = true;
+  busy(true);
+  unlockAudio();
+  connect();
+});
+function busy(on) {
+  $("createBtn").disabled = on; $("joinBtn").disabled = on;
+  $("createBtn").textContent = on && state.creating ? "正在开房间…" : "开房间 · 邀请好友";
+  $("joinBtn").textContent = on && !state.creating ? "加入中…" : "加入";
+  if (on) formError("");
+}
 function formError(text) { $("formError").textContent = text; }
-function resetJoinButton() { $("joinBtn").disabled = false; $("joinBtn").textContent = "加入"; }
 
 /* ---------- 连接 ---------- */
 function connect() {
   clearTimeout(retryTimer);
   if (ws) { ws.onclose = null; ws.close(); }
   try { ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/party-ws`); }
-  catch { return scheduleRetry(); }
+  catch { return onDrop(); }
   ws.onopen = () => {
     tries = 0;
     state.connected = true;
-    ws.send(JSON.stringify({ t: "join", code: state.code, name: state.name, token: state.token }));
+    if (state.creating && !state.joined) ws.send(JSON.stringify({ t: "create", name: state.name, token: state.token }));
+    else ws.send(JSON.stringify({ t: "join", code: state.code, name: state.name, token: state.token }));
+    render();
   };
   ws.onmessage = (e) => { let m; try { m = JSON.parse(e.data); } catch { return; } onMsg(m); };
-  ws.onclose = () => {
-    state.connected = false;
-    if (!state.joined && state.joining) {
-      if (++tries >= 3) {
-        state.joining = false;
-        resetJoinButton();
-        return formError("连不上联机服务，请检查网络后再试");
-      }
-    }
-    scheduleRetry();
-  };
+  ws.onclose = onDrop;
 }
-function scheduleRetry() {
+function onDrop() {
+  state.connected = false;
+  if (!state.joined && state.joining && ++tries >= 3) {
+    state.joining = false;
+    busy(false);
+    return formError("连不上联机服务，请检查网络后再试；也可以在电脑上打开大屏模式，用键盘玩。");
+  }
   if (!state.joined && !state.joining) return;
   tries++;
   render();
@@ -81,26 +121,45 @@ function send(m) { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); }
 
 function onMsg(m) {
   if (m.t === "joined") {
-    state.joined = true; state.joining = false;
+    // 词语卧底、画图猜词的房间码：交给它们自己的页面
+    const page = { spy: "spy.html", draw: "draw.html", quiz: "quiz.html" }[m.kind];
+    if (page) { store("party.pad.token", m.token); location.replace(`${page}?room=${m.code}`); return; }
+    state.joined = true; state.joining = false; state.creating = false;
+    state.id = m.id; state.mode = m.mode || "screen"; state.code = m.code;
     state.token = m.token; store("party.pad.token", m.token);
+    RoomShare.set(state.code, inviteUrl(), "弹弹擂台");
     state.hostOnline = m.hostOnline;
+    // 地址里写上房间码：从微信右上角转发出去的就是这个地址。只放房间码，不放座位令牌。
+    const u = new URL(location.href);
+    u.searchParams.set("room", m.code);
+    history.replaceState(null, "", u);
+    document.body.classList.toggle("mode-phone", state.mode === "phone");
     $("joinForm").hidden = true;
-    resetJoinButton();
+    busy(false);
     requestWakeLock();
+    // 换了房间：清掉上一个房间的快照和特效，画面里的「你」改指新座位
+    snaps = []; evq = [];
+    if (R) { R.setMe(state.id); R.reset(); }
+    if (state.mode === "phone") setupArena();
     if (!state.st) state.st = { status: "lobby", name: state.name, color: "#3ec7ff", colorName: "", score: 0, count: 0 };
     render();
   } else if (m.t === "error") {
-    state.joining = false;
-    resetJoinButton();
-    const text = { "no-room": "没有找到这个房间，核对一下大屏上的房间码", full: "房间已满 8 人" }[m.reason] || "加入失败，请稍后再试";
+    state.joining = false; state.creating = false;
+    busy(false);
+    const text = { "no-room": "没找到这个房间：可能已经关闭，或房间码有误", full: "房间已满 8 人", busy: "服务器上房间太多了，请稍后再试", "too-many": "开房太频繁了，请过几分钟再开，或加入好友的房间" }[m.reason] || "加入失败，请稍后再试";
     if (state.joined) { state.joined = false; showForm(); }
     formError(text);
     ws?.close();
   } else if (m.t === "st") {
-    state.st = m;
+    state.st = m; render();
+  } else if (m.t === "roster") {
+    state.roster = m;
+    roster = new Map(m.players.map((p) => [p.id, p]));
     render();
+  } else if (m.t === "snap") {
+    onSnap(m);
   } else if (m.t === "fx") {
-    try { navigator.vibrate?.(m.v); } catch { /* iOS 不支持振动 */ }
+    vibrate(m.v);
   } else if (m.t === "host-gone") {
     state.hostOnline = false; render();
   } else if (m.t === "host-back") {
@@ -108,28 +167,193 @@ function onMsg(m) {
   } else if (m.t === "closed") {
     state.joined = false;
     showForm();
-    formError(m.reason === "kicked" ? "房间已满或你被移出了房间" : "房间已关闭，大屏重新开房后再加入");
+    formError(m.reason === "kicked" ? "房间已满或你被移出了房间" : "房间已关闭，可以自己开一个新房间");
   }
 }
+function vibrate(v) { try { navigator.vibrate?.(v); } catch { /* iOS 不支持振动 */ } }
 function showForm() {
   $("joinForm").hidden = false;
-  $("waitView").hidden = true;
-  $("padView").hidden = true;
-  resetJoinButton();
+  for (const id of ["waitView", "padView", "roomView", "wxGuide"]) $(id).hidden = true;
+  document.title = "弹弹擂台 · 手机对战";
+  busy(false);
 }
 async function requestWakeLock() {
   try { if ("wakeLock" in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => { wakeLock = null; }); } } catch { /* 不支持就算了 */ }
 }
 
+/* ---------- 手机房间：擂台画面 ---------- */
+let R = null, roster = new Map(), snaps = [], evq = [], lastFrame = 0, meView = null;
+function setupArena() {
+  if (R) return;
+  $("arenaWrap").hidden = false;
+  R = window.ArenaRender.create($("arenaCanvas"), { topInset: 0, pad: 40, settings, R0: 400, PR: 26, compact: true, meId: state.id });
+  new ResizeObserver(() => R.resize()).observe($("arenaCanvas"));
+  requestAnimationFrame(loop);
+}
+function unlockAudio() { R?.unlockAudio(); }
+function onSnap(m) {
+  const now = performance.now();
+  snaps.push({ at: now, s: m.s });
+  if (snaps.length > 6) snaps.shift();
+  if (m.ev && m.ev.length) evq.push({ at: now, ev: m.ev });
+}
+function interpolated(now) {
+  if (!snaps.length) return null;
+  const target = now - INTERP_MS;
+  let a = snaps[0], b = snaps[snaps.length - 1];
+  for (let i = 0; i < snaps.length - 1; i++) if (snaps[i].at <= target && snaps[i + 1].at >= target) { a = snaps[i]; b = snaps[i + 1]; break; }
+  const view = window.ArenaCore.viewFromSnapshot(b.s, roster);
+  if (a === b || b.at === a.at) return view;
+  const k = Math.max(0, Math.min(1, (target - a.at) / (b.at - a.at)));
+  const prev = new Map(window.ArenaCore.viewFromSnapshot(a.s, roster).players.map((p) => [p.id, p]));
+  for (const p of view.players) {
+    const q = prev.get(p.id);
+    if (!q) continue;
+    p.x = q.x + (p.x - q.x) * k;
+    p.y = q.y + (p.y - q.y) * k;
+  }
+  view.R = a.s.R + (b.s.R - a.s.R) * k;
+  return view;
+}
+function loop(now) {
+  const dt = Math.min(0.05, (now - (lastFrame || now)) / 1000);
+  lastFrame = now;
+  const view = interpolated(now) || { phase: "lobby", round: 0, timer: 0, roundTime: 0, R: 400, star: null, players: [] };
+  // 事件跟画面一样延后播放，撞击特效才能对上插值后的位置
+  while (evq.length && evq[0].at <= now - INTERP_MS) {
+    const { ev } = evq.shift();
+    R.handle(ev, view);
+    for (const e of ev) vibrateFor(e);
+  }
+  if (!$("padView").hidden) R.frame(view, dt, false);
+  meView = view.players.find((p) => p.id === state.id) || null;
+  if (state.mode === "phone") renderPlayHeader(view);
+  requestAnimationFrame(loop);
+}
+function vibrateFor(e) {
+  const me = state.id;
+  if (e.e === "hit" && e.tier !== "small" && (e.a === me || e.b === me)) vibrate([e.tier === "large" ? 70 : 30]);
+  else if (e.e === "ko" && e.id === me) vibrate([90, 50, 160]);
+  else if (e.e === "ko" && e.by === me) vibrate([30, 30, 30]);
+  else if (e.e === "star" && e.id === me) vibrate([20, 40, 20]);
+  else if ((e.e === "pass" && e.to === me) || (e.e === "bombArm" && e.id === me)) vibrate([60, 40, 60]);
+  else if (e.e === "boom" && e.id === me) vibrate([200, 60, 200]);
+  else if (e.e === "boom" && e.by === me) vibrate([30, 30, 30]);
+  else if (e.e === "roundEnd" && e.winner === me) vibrate([40, 60, 40, 60, 120]);
+}
+
 /* ---------- 界面 ---------- */
+function offlineText() {
+  if (!state.connected) return "连接中断，正在重连…";
+  if (state.mode === "screen" && !state.hostOnline) return "大屏断开了，等它回来…";
+  return "";
+}
 function render() {
+  if (!state.joined) return;
+  if (state.mode === "phone") return renderPhone();
+  renderScreenPad();
+}
+
+// 手机房间
+function renderPhone() {
+  const r = state.roster;
+  if (!r) return;
+  const me = roster.get(state.id);
+  if (me) document.documentElement.style.setProperty("--me", me.color);
+  const inLobby = r.phase === "lobby";
+  const isChamp = r.phase === "champion";
+  $("roomView").hidden = !inLobby;
+  $("waitView").hidden = !isChamp;
+  $("padView").hidden = inLobby || isChamp;
+  if (inLobby) {
+    document.title = `${state.name} 邀你来弹弹擂台 · 房间 ${r.code}`;
+    $("roomCode").textContent = r.code;
+    const humans = r.players.filter((p) => p.kind !== "bot");
+    $("roomCount").textContent = String(humans.length);
+    $("roomHint").textContent = offlineText() || (humans.length < 2 ? "把房间发给好友，他们点开链接就能加入" : "人到齐了就开打，谁都能点开始");
+    $("roomRoster").replaceChildren(...humans.map((p) => {
+      const li = document.createElement("li");
+      const dot = document.createElement("span"); dot.className = "dot"; dot.style.background = p.color;
+      const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = p.name + (p.id === state.id ? "（你）" : "");
+      const kind = document.createElement("span"); kind.className = "kind";
+      kind.textContent = p.id === r.owner ? "房主" : p.online ? `${p.colorName}色` : "重连中";
+      li.append(dot, nm, kind);
+      return li;
+    }));
+    $("inviteText").value = inviteText();
+    $("botsRow").hidden = r.owner !== state.id;
+    const isOwner = r.owner === state.id;
+    for (const el of document.querySelectorAll("#roomView .mode-tile")) {
+      el.setAttribute("aria-checked", String(el.dataset.mode === r.game));
+      el.disabled = !isOwner;
+    }
+    $("modeHint").textContent = isOwner ? "你是房主，可以切换玩法" : `房主选了「${r.game === "potato" ? "烫手山芋" : "冰面相扑"}」，先到 ${r.winPoints} 分夺冠`;
+    $("botsToggle").checked = !!r.bots;
+    $("roomStart").disabled = !r.canStart || !!offlineText();
+    $("roomStartHint").textContent = !r.canStart ? "至少 2 人，或让房主打开「补电脑玩家」"
+      : humans.length < 3 && r.bots ? `将补 ${3 - humans.length} 名电脑玩家` : "";
+  } else if (isChamp) {
+    const champ = roster.get(r.champion);
+    document.title = "弹弹擂台 · 手机对战";
+    $("waitDot").style.background = champ ? champ.color : "#fff";
+    $("waitTitle").textContent = champ ? `冠军：${champ.name}` : "本场结束";
+    const ranked = [...r.players].sort((a, b) => b.score - a.score);
+    const mine = ranked.findIndex((p) => p.id === state.id);
+    $("waitText").textContent = mine >= 0 ? `你得了 ${ranked[mine].score} 分，第 ${mine + 1} 名。` : "";
+    $("waitBoard").hidden = false;
+    $("waitBoard").replaceChildren(...ranked.map((p) => {
+      const li = document.createElement("li");
+      const dot = document.createElement("span"); dot.className = "dot"; dot.style.background = p.color;
+      const nm = document.createElement("span"); nm.textContent = p.name + (p.kind === "bot" ? "（电脑）" : "");
+      const sc = document.createElement("b"); sc.textContent = String(p.score);
+      li.append(dot, nm, sc);
+      return li;
+    }));
+    $("startBtn").hidden = false;
+    $("startBtn").textContent = "再来一场";
+    $("startBtn").disabled = !!offlineText();
+  } else {
+    document.title = "弹弹擂台 · 对战中";
+    $("meName").textContent = state.name;
+    $("meDot").style.background = me ? me.color : "#fff";
+    $("meScore").textContent = String(me ? me.score : 0);
+  }
+}
+function renderPlayHeader(view) {
+  if ($("padView").hidden) return;
+  const p = meView;
+  const ranked = [...view.players].sort((a, b) => b.score - a.score);
+  const rank = p ? ranked.indexOf(p) + 1 : 0;
+  let sub, banner = offlineText();
+  const holding = !!(p && view.bomb && view.bomb.holder === p.id);
+  if (!p) { sub = `第 ${view.round} 局 · 观战中`; banner = banner || "这一局开打后才加入的，下一局自动上场"; }
+  else if (view.phase === "countdown") { sub = `第 ${view.round} 局 · 准备`; banner = banner || ""; }
+  else if (view.phase === "roundEnd") { sub = `第 ${view.round} 局结束`; banner = banner || (view.winnerId === state.id ? (view.mode === "potato" ? "你活到了最后 +3" : "你守住了擂台 +3") : ""); }
+  else if (view.mode === "potato" && p.alive && p.falling) { sub = `第 ${view.round} 局 · 掉下去了`; banner = banner || "马上落回台上"; }
+  else if (!p.alive || p.falling) { sub = `第 ${view.round} 局 · 已出局`; banner = banner || (view.mode === "potato" ? "炸弹在你手里爆了，看看谁能活到最后" : "你被撞下去了，看看谁能笑到最后"); }
+  else { sub = `第 ${view.round} 局 · 第 ${rank}/${ranked.length} 名`; banner = banner || (holding ? "炸弹在你手里！快去碰别人" : p.starred ? "★ 下一次冲撞威力翻倍" : ""); }
+  setText("meSub", sub);
+  setText("meScore", String(p ? p.score : roster.get(state.id)?.score || 0));
+  setText("banner", banner);
+  $("banner").hidden = !banner;
+  $("banner").classList.toggle("bad", !!offlineText());
+  $("banner").classList.toggle("hot", holding && !offlineText());
+  $("controls").classList.toggle("dim", !p || !p.alive || !!p.falling || view.phase === "roundEnd");
+  setText("dashHint", p && p.cd ? "冷却中" : "按住蓄力");
+}
+function setText(id, text) { const el = $(id); if (el.textContent !== text) el.textContent = text; }
+
+// 大屏房间
+function renderScreenPad() {
   const st = state.st;
-  if (!state.joined || !st) return;
+  if (!st) return;
   document.documentElement.style.setProperty("--me", st.color);
   const waiting = ["lobby", "champion", "next"].includes(st.status);
   $("waitView").hidden = !waiting;
   $("padView").hidden = waiting;
-  const offline = !state.connected ? "连接中断，正在重连…" : !state.hostOnline ? "大屏断开了，等它回来…" : "";
+  $("roomView").hidden = true;
+  $("waitBoard").hidden = true;
+  const offline = offlineText();
   if (waiting) {
     $("waitDot").style.background = st.color;
     if (st.status === "champion") {
@@ -145,40 +369,101 @@ function render() {
       $("startBtn").textContent = "开始对战";
     }
     $("startBtn").hidden = !st.canStart || !!offline;
+    $("startBtn").disabled = false;
     return;
   }
   $("meDot").style.background = st.color;
   $("meName").textContent = st.name;
   $("meScore").textContent = String(st.score);
-  const sub = { countdown: `第 ${st.round} 局 · 准备`, play: `第 ${st.round} 局 · 第 ${st.rank}/${st.total} 名`,
-    out: `第 ${st.round} 局 · 已出局`, won: `第 ${st.round} 局 · 你赢了`, roundEnd: `第 ${st.round} 局结束` }[st.status] || "";
-  $("meSub").textContent = sub;
-  const banner = offline || { countdown: "准备！眼睛看大屏", out: "你被撞下去了，下一局再来", won: "你守住了擂台 +3", roundEnd: "本局结束" }[st.status]
-    || (st.starred ? "★ 下一次冲撞威力翻倍" : "");
+  $("meSub").textContent = { countdown: `第 ${st.round} 局 · 准备`, play: `第 ${st.round} 局 · 第 ${st.rank}/${st.total} 名`,
+    out: `第 ${st.round} 局 · 已出局`, fall: `第 ${st.round} 局 · 掉下去了`, won: `第 ${st.round} 局 · 你赢了`, roundEnd: `第 ${st.round} 局结束` }[st.status] || "";
+  const potatoMode = st.mode === "potato";
+  const banner = offline || { countdown: "准备！眼睛看大屏", out: potatoMode ? "炸弹在你手里爆了，下一局再来" : "你被撞下去了，下一局再来",
+    fall: "掉下去了，马上落回台上", won: potatoMode ? "你活到了最后 +3" : "你守住了擂台 +3", roundEnd: "本局结束" }[st.status]
+    || (st.bomb ? "炸弹在你手里！快去碰别人" : st.starred ? "★ 下一次冲撞威力翻倍" : "");
   $("banner").textContent = banner;
   $("banner").hidden = !banner;
   $("banner").classList.toggle("bad", !!offline);
   $("controls").classList.toggle("dim", st.status === "out" || st.status === "roundEnd");
+  $("banner").classList.toggle("hot", !!st.bomb && !offline);
   $("dashHint").textContent = st.cd ? "冷却中" : "按住蓄力";
 }
-$("startBtn").addEventListener("click", () => send({ t: "cmd", c: "start" }));
-$("leaveBtn2").addEventListener("click", () => {
-  send({ t: "leave" });
-  state.joined = false;
-  showForm();
-  formError("");
-});
 
-/* ---------- 摇杆（左半屏任意位置按下即为圆心） ---------- */
+$("startBtn").addEventListener("click", () => { unlockAudio(); send({ t: "cmd", c: "start" }); });
+$("roomStart").addEventListener("click", () => { unlockAudio(); send({ t: "cmd", c: "start" }); });
+for (const el of document.querySelectorAll("#roomView .mode-tile")) el.addEventListener("click", () => send({ t: "cmd", c: "game", game: el.dataset.mode }));
+$("botsToggle").addEventListener("change", (e) => send({ t: "cmd", c: "bots", on: e.target.checked }));
+function leave() {
+  send({ t: "leave" });
+  state.joined = false; state.roster = null; state.st = null;
+  snaps = []; evq = []; roster = new Map();
+  const u = new URL(location.href); u.searchParams.delete("room"); history.replaceState(null, "", u);
+  state.code = "";
+  showForm();
+  setupForm();
+  formError("");
+}
+$("leaveBtn2").addEventListener("click", leave);
+$("roomLeave").addEventListener("click", leave);
+$("soundBtn").addEventListener("click", () => {
+  settings.sound = !settings.sound;
+  store("party.pad.sound", settings.sound ? "1" : "0");
+  $("soundBtn").classList.toggle("off", !settings.sound);
+  $("soundBtn").setAttribute("aria-label", settings.sound ? "关闭音效" : "打开音效");
+  if (settings.sound) unlockAudio();
+});
+$("soundBtn").classList.toggle("off", !settings.sound);
+
+/* ---------- 邀请好友 ---------- */
+function inviteUrl() {
+  const u = new URL("pad.html", location.href);
+  u.search = ""; u.hash = "";
+  u.searchParams.set("room", state.code);
+  return u.href;
+}
+function inviteText() { return `来「弹弹擂台」把我撞下冰台！房间 ${state.code}，点开就能加入：${inviteUrl()}`; }
+async function copyInvite() {
+  const text = inviteText();
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch { /* 微信内置浏览器常常不给剪贴板权限 */ }
+  if (!ok) {
+    const ta = $("inviteText");
+    ta.value = text; ta.focus(); ta.select();
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
+  }
+  $("copyStatus").textContent = ok ? "已复制，去微信里粘贴给好友" : "没能自动复制，请长按下面的文字复制";
+  $("inviteText").classList.toggle("show", !ok);
+  return ok;
+}
+$("copyBtn").addEventListener("click", copyInvite);
+$("wxCopy").addEventListener("click", async () => { if (await copyInvite()) $("wxGuide").hidden = true; else $("wxGuide").hidden = true; });
+$("wxClose").addEventListener("click", () => { $("wxGuide").hidden = true; });
+$("inviteBtn").addEventListener("click", async () => {
+  if (inWeChat) {
+    // 微信内网页不能直接调起转发，只能引导用户用右上角菜单
+    $("wxCode").textContent = state.code;
+    $("wxGuide").hidden = false;
+    return;
+  }
+  if (navigator.share) {
+    try { await navigator.share({ title: "弹弹擂台 · 来把我撞下去", text: `房间 ${state.code}，点开就能加入`, url: inviteUrl() }); return; }
+    catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  copyInvite();
+});
+$("inviteBtn").textContent = inWeChat ? "发给微信好友" : navigator.share ? "邀请好友" : "复制邀请链接";
+// 没有系统分享、也不在微信里时，主按钮本身就是复制，不再重复一个「复制邀请」
+if (!inWeChat && !navigator.share) { $("copyBtn").hidden = true; $("copyBtn").parentElement.classList.add("single"); }
+
+/* ---------- 摇杆（左侧任意位置按下即为圆心） ---------- */
 const zone = $("stickZone"), base = $("stickBase"), knob = $("stickKnob");
-const RADIUS = 60;
+const RADIUS = 56;
 let stickId = null, ox = 0, oy = 0;
 function placeStick(x, y, kx, ky) {
   base.style.left = x + "px"; base.style.top = y + "px";
   knob.style.left = kx + "px"; knob.style.top = ky + "px";
 }
 function centerStick() {
-  // 竖屏时静止位置放在拇指够得着的下半部
   const r = zone.getBoundingClientRect();
   const y = r.height > r.width * 1.3 ? r.height * 0.68 : r.height / 2;
   placeStick(r.width / 2, y, r.width / 2, y);
@@ -227,11 +512,12 @@ dashBtn.addEventListener("pointerdown", (e) => {
   input.b = 1;
   pressAt = performance.now();
   dashBtn.classList.add("held");
-  try { navigator.vibrate?.(8); } catch { /* 忽略 */ }
+  vibrate(8);
   sendInput(true);
   const ring = () => {
     const c = Math.min(1, (performance.now() - pressAt) / 1000 / CHARGE_T);
     dashBtn.style.setProperty("--charge", `${Math.round(c * 100)}%`);
+    dashBtn.classList.toggle("full", c >= 1);
     if (dashId !== null) ringFrame = requestAnimationFrame(ring);
   };
   ring();
@@ -242,7 +528,7 @@ function releaseDash(e) {
   input.b = 0;
   cancelAnimationFrame(ringFrame);
   dashBtn.style.setProperty("--charge", "0%");
-  dashBtn.classList.remove("held");
+  dashBtn.classList.remove("held", "full");
   sendInput(true);
 }
 dashBtn.addEventListener("pointerup", releaseDash);
@@ -262,16 +548,15 @@ function sendInput(now) {
   lastSent = key; lastSentAt = t;
   send(msg);
 }
-// 心跳：即使不动也定时上报当前状态，大屏据此判断手机还在
+// 心跳：即使不动也定时上报当前状态，服务器据此判断手机还在
 setInterval(() => { if (state.joined && !$("padView").hidden) sendInput(true); }, 300);
 
 addEventListener("resize", () => { if (stickId === null) centerStick(); });
 new ResizeObserver(() => { if (stickId === null) centerStick(); }).observe(zone);
 
-if (state.code && state.name && params.get("room") && state.token) {
-  // 从同一个二维码重新打开：直接用原座位重连
+// 从邀请链接打开、并且以前起过昵称：直接用原来的昵称加入，少点一步
+if (state.code && state.name) {
   state.joining = true;
-  $("joinBtn").disabled = true;
-  $("joinBtn").textContent = "正在加入…";
+  busy(true);
   connect();
 }

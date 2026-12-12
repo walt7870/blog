@@ -1,0 +1,105 @@
+/* 画图猜词：沿用 party.css 与 spy.css（大厅、顶栏、计分表），这里只放画板、工具和猜测列表。
+   画板用纸色，深色页面里一眼能看出哪里可以画。 */
+.draw-game { gap: 10px; }
+.draw-main, .draw-side { display: grid; gap: 10px; align-content: start; min-width: 0; }
+
+/* 题目栏 */
+.word-bar {
+  display: grid; justify-items: center; gap: 2px; padding: 8px 12px; border-radius: 14px;
+  background: #ffffff0a; border: 1px solid var(--line); text-align: center; min-height: 64px; align-content: center;
+}
+.word-bar.mine { border-color: var(--accent); background: #ffd23f14; }
+.word-main { font-size: 22px; font-weight: 900; line-height: 1.25; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; word-break: break-all; }
+.word-bar.mine .word-main { color: var(--accent); }
+.word-main .cell {
+  width: 1.6em; height: 1.6em; display: grid; place-items: center; border-radius: 8px;
+  border-bottom: 3px solid #ffffff55; background: #ffffff08; font-size: 20px;
+}
+.word-main .cell.on { color: var(--accent); border-bottom-color: var(--accent); }
+.word-sub { font-size: 13px; color: var(--muted); }
+.word-sub:empty { display: none; }
+
+/* 画板：正方形，竖屏时给下方输入框留出位置 */
+.stage {
+  position: relative; width: min(100%, calc(100dvh - 330px)); min-width: min(100%, 260px);
+  aspect-ratio: 1; margin: 0 auto; border-radius: 16px; overflow: hidden;
+  background: #fbf8f1; box-shadow: 0 0 0 1px #ffffff26, 0 12px 30px #0006;
+}
+.is-drawer .stage { box-shadow: 0 0 0 3px var(--accent), 0 12px 30px #0006; }
+.board { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.stage-over {
+  position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 10px; padding: 20px;
+  background: #0b1026e6; text-align: center;
+}
+.stage-over .panel-text { max-width: 30em; }
+/* 公布答案时只占底部，画还看得见 */
+.stage-over.reveal { inset: auto 0 0 0; padding: 14px 16px 16px; gap: 4px; background: #0b1026e0; }
+.stage-over.reveal .panel-title { font-size: 20px; }
+.stage-over.reveal .panel-text { font-size: 14px; }
+.pick-box { display: grid; gap: 8px; width: min(100%, 300px); }
+.pick {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 54px; padding: 0 16px;
+  border-radius: 14px; border: 1.5px solid var(--line); background: #ffffff10; color: var(--ink); text-align: left;
+}
+.pick b { font-size: 20px; }
+.pick span { font-size: 13px; color: var(--muted); }
+.pick:hover { border-color: var(--accent); background: #ffd23f1c; }
+
+/* 工具 */
+.tools { display: grid; gap: 8px; }
+.swatches { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; }
+.swatch {
+  aspect-ratio: 1; min-height: 34px; border-radius: 50%; border: 3px solid transparent; padding: 0;
+  background: var(--c); box-shadow: inset 0 0 0 1px #0004;
+}
+.swatch[aria-checked="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--bg); }
+.swatch.eraser { color: #555; font-size: 13px; font-weight: 800; }
+.tool-row { display: flex; gap: 8px; align-items: center; }
+.sizes { display: flex; gap: 6px; margin-right: auto; }
+.size {
+  width: 44px; height: 40px; display: grid; place-items: center; border-radius: 12px;
+  border: 1.5px solid var(--line); background: #ffffff0d;
+}
+.size span { display: block; border-radius: 50%; background: var(--ink); }
+.size[aria-checked="true"] { border-color: var(--accent); background: #ffd23f1c; }
+.size[aria-checked="true"] span { background: var(--accent); }
+
+/* 猜测 */
+.guess-form { grid-template-columns: minmax(0, 1fr) 76px; }
+.side-note { font-size: 14px; color: var(--muted); }
+.side-note:empty { display: none; }
+.side-note.hot { color: var(--accent); font-weight: 800; }
+.draw-side .form-error:empty { display: none; }
+.feed { list-style: none; padding: 0; display: grid; gap: 4px; max-height: 32dvh; overflow: auto; }
+.feed li { display: grid; grid-template-columns: 14px auto minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 6px 10px; border-radius: 10px; background: #ffffff08; font-size: 15px; }
+.feed .dot { width: 14px; height: 14px; align-self: center; }
+.feed b { white-space: nowrap; font-size: 14px; max-width: 8em; overflow: hidden; text-overflow: ellipsis; }
+.feed .txt { word-break: break-all; }
+.feed li.ok { background: #7cf29c1f; }
+.feed li.ok .txt { color: var(--ok); font-weight: 800; }
+.feed .sep { display: block; background: none; padding: 2px 0 0; font-size: 12px; color: var(--muted); letter-spacing: 0.1em; }
+.feed .empty { display: block; background: none; color: var(--muted); font-size: 14px; padding: 4px 0; }
+.seat .pts { font: 700 13px ui-monospace, monospace; color: var(--muted); }
+.seat .tag.ok { color: var(--ok); }
+
+.over-panel .score-list li.win { background: #ffd23f1f; }
+.over-panel .score-list li.win .role { color: var(--accent); }
+
+/* 横屏手机：画板靠左占满高度，右边放题目以外的操作 */
+@media (orientation: landscape) and (max-height: 560px) {
+  .draw-game { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); max-width: none; column-gap: 14px; }
+  .draw-game > .spy-top { grid-column: 1 / -1; }
+  .draw-main { grid-template-rows: auto auto; }
+  .word-bar { min-height: 0; padding: 4px 10px; }
+  .word-main { font-size: 18px; }
+  .stage { width: calc(100dvh - 150px); min-width: 200px; }
+  .draw-game.is-over { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .feed { max-height: none; }
+}
+/* 大屏浏览器：画板与侧栏并排 */
+@media (min-width: 900px) and (min-height: 600px) {
+  .draw-game { display: grid; grid-template-columns: minmax(0, 560px) 340px; max-width: 940px; column-gap: 24px; align-content: start; }
+  .draw-game > .spy-top { grid-column: 1 / -1; }
+  .stage { width: min(100%, calc(100dvh - 190px)); }
+  .feed { max-height: calc(100dvh - 380px); }
+}

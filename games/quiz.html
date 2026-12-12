@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b1026" />
+    <meta name="description" content="博客知识抢答：开个房间发给微信好友，题目出自博客里的大模型、推理部署、显卡与架构文章，限时作答，答得又对又快分高。" />
+    <meta property="og:title" content="博客知识抢答 · 大模型、显卡与架构" />
+    <meta property="og:description" content="开个房间发给好友，1–8 人各用一部手机，题目出自博客文章，答完附讲解和原文链接。" />
+    <meta property="og:image" content="https://www.niuwancheng.cn/blog/games/previews/quiz-share.png" />
+    <title>博客知识抢答 · 手机联机</title>
+    <link rel="stylesheet" href="party.css" />
+    <link rel="stylesheet" href="quiz.css" />
+    <script defer src="js/vendor/qrcode.js"></script>
+    <script defer src="js/room-share.js"></script>
+    <script defer src="js/quiz.js"></script>
+  </head>
+  <body class="pad quiz">
+    <form id="joinForm" class="pad-form" novalidate>
+      <div class="card">
+        <img class="form-art" src="previews/quiz.webp" alt="" width="1280" height="520" decoding="async" />
+        <p class="eyebrow">派对游戏 · 博客知识抢答</p>
+        <h1 id="formTitle">知识抢答</h1>
+        <p id="formLead" class="form-lead">题目出自这个博客的文章：大模型原理、推理部署、显卡与算力、架构与工程。每题 15 秒，答得又对又快分高，答完给讲解和原文链接。一个人也能玩，开房间发给好友一起比分更有意思。</p>
+        <label>你的昵称（最多 8 个字）
+          <input id="nameInput" name="name" maxlength="8" autocomplete="nickname" required />
+        </label>
+        <div id="createBlock" class="form-block">
+          <button type="button" id="createBtn" class="btn primary">开房间 · 邀请好友</button>
+        </div>
+        <div id="joinBlock" class="form-block">
+          <p class="divider"><span id="joinDivider">已有房间码</span></p>
+          <div class="join-row">
+            <input id="codeInput" name="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="4 个字母" aria-label="房间码" />
+            <button type="submit" id="joinBtn" class="btn">加入</button>
+          </div>
+        </div>
+        <p id="formError" class="form-error" role="alert"></p>
+        <p class="form-foot"><a id="switchLink" href="quiz.html" hidden>不加入这个房间，自己开一个</a><a href="pad.html">弹弹擂台&nbsp;↗</a><a href="index.html">‹ 休闲一下</a></p>
+      </div>
+    </form>
+
+    <!-- 大厅 -->
+    <section id="roomView" class="pad-room" hidden>
+      <div class="room-head">
+        <p class="eyebrow">知识抢答 · 房间码</p>
+        <p id="roomCode" class="room-code">····</p>
+        <p id="roomHint" class="room-hint" role="status"></p>
+      </div>
+      <div class="invite">
+        <button type="button" id="inviteBtn" class="btn primary invite-btn">邀请微信好友</button>
+        <button type="button" id="copyBtn" class="btn">复制邀请</button>
+        <p id="copyStatus" class="copy-status" role="status"></p>
+        <textarea id="inviteText" class="invite-text" readonly rows="3" aria-label="邀请文案，可长按复制"></textarea>
+      </div>
+      <h2 class="room-sub">已加入 <span id="roomCount">0</span>/8</h2>
+      <ul id="roomRoster" class="roster"></ul>
+      <div>
+        <h2 class="room-sub">专题</h2>
+        <div id="catTiles" class="cats" role="radiogroup" aria-label="专题"></div>
+      </div>
+      <div>
+        <h2 class="room-sub">题数</h2>
+        <div id="countTiles" class="cats" role="radiogroup" aria-label="题数"></div>
+      </div>
+      <ol class="spy-rules">
+        <li>每题四个选项、一个正确答案，<b>15 秒</b>内作答，选了不能改。</li>
+        <li>答对得 100 分，越快加得越多，最多再加 50；答错不扣分。</li>
+        <li>所有人答完立即公布答案，附一句讲解和出自哪篇文章。</li>
+        <li>中途进房的人从下一题开始答。</li>
+      </ol>
+      <div class="room-actions">
+        <button type="button" id="roomStart" class="btn primary">开始答题</button>
+        <p id="roomStartHint" class="start-hint"></p>
+        <button type="button" id="roomLeave" class="btn ghost">退出房间</button>
+      </div>
+    </section>
+
+    <!-- 答题 -->
+    <section id="gameView" class="spy-game quiz-game" hidden>
+      <header class="spy-top">
+        <div>
+          <p id="topRound" class="spy-round"></p>
+          <p id="topNet" class="spy-net" role="status"></p>
+        </div>
+        <p id="topClock" class="spy-clock" aria-live="off"></p>
+        <button type="button" id="gameLeave" class="btn ghost sm">退出</button>
+      </header>
+      <div id="timeBar" class="time-bar" aria-hidden="true"><span></span></div>
+
+      <div id="qBox" class="q-box">
+        <p id="qCat" class="q-cat"></p>
+        <h2 id="qText" class="q-text"></h2>
+        <div id="optBox" class="opts" role="group" aria-label="选项"></div>
+      </div>
+
+      <div id="panel" class="spy-panel" aria-live="polite">
+        <h2 id="panelTitle" class="panel-title"></h2>
+        <p id="panelText" class="panel-text"></p>
+        <a id="srcLink" class="src-link" target="_blank" rel="noopener" hidden></a>
+        <div id="overBox" class="over-box" hidden></div>
+        <p id="panelError" class="form-error" role="alert"></p>
+      </div>
+
+      <ul id="seatList" class="seats" aria-label="玩家"></ul>
+      <section id="reviewWrap" class="review-wrap" hidden>
+        <h2 class="room-sub">这一局的题</h2>
+        <ol id="reviewList" class="review"></ol>
+      </section>
+    </section>
+
+    <div id="wxGuide" class="wx-guide" hidden>
+      <div class="wx-arrow" aria-hidden="true"></div>
+      <p class="wx-title">点右上角 <b>···</b></p>
+      <p class="wx-text">选「发送给朋友」，好友点开就能直接加入房间 <b id="wxCode"></b>。</p>
+      <p class="wx-text small">也可以复制下面的邀请，粘贴到聊天里：</p>
+      <button type="button" id="wxCopy" class="btn primary">复制邀请</button>
+      <button type="button" id="wxClose" class="btn ghost">知道了</button>
+    </div>
+  </body>
+</html>

@@ -50,7 +50,7 @@ const visible = computed(() => frontmatter.value.docHeader !== false && (crumb.v
 <style scoped>
 .doc-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; margin-bottom: 20px; font-size: 13px; line-height: 1.6; }
 .doc-crumb { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--vp-c-text-3); }
-.doc-crumb a, .doc-crumb [aria-current] { color: var(--vp-c-brand-1); font-weight: 500; }
+.doc-crumb a, .doc-crumb [aria-current] { padding: 3px 10px; border-radius: 6px; background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); font-weight: 600; }
 .doc-crumb a { text-decoration: none; }
 .doc-crumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .doc-crumb .sep { color: var(--vp-c-divider); }

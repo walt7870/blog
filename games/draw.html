@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b1026" />
+    <meta name="description" content="画图猜词：开个房间发给微信好友，轮流在手机上画，其他人在自己手机上猜。" />
+    <meta property="og:title" content="画图猜词 · 你画我猜" />
+    <meta property="og:description" content="开个房间发给好友，2–8 人，轮流在手机上画，大家抢着猜。" />
+    <meta property="og:image" content="https://www.niuwancheng.cn/blog/games/previews/draw-share.png" />
+    <title>画图猜词 · 手机联机</title>
+    <link rel="stylesheet" href="party.css" />
+    <link rel="stylesheet" href="spy.css" />
+    <link rel="stylesheet" href="draw.css" />
+    <script defer src="js/vendor/qrcode.js"></script>
+    <script defer src="js/room-share.js"></script>
+    <script defer src="js/draw.js"></script>
+  </head>
+  <body class="pad spy draw">
+    <form id="joinForm" class="pad-form" novalidate>
+      <div class="card">
+        <img class="form-art" src="previews/draw.webp" alt="" width="1280" height="520" decoding="async" />
+        <p class="eyebrow">派对游戏 · 画图猜词</p>
+        <h1 id="formTitle">你画我猜</h1>
+        <p id="formLead" class="form-lead">开个房间发给微信好友，2–8 人各用一部手机。轮到你就在手机上画，其他人在自己手机上猜，猜得越快分越高。</p>
+        <label>你的昵称（最多 8 个字）
+          <input id="nameInput" name="name" maxlength="8" autocomplete="nickname" required />
+        </label>
+        <div id="createBlock" class="form-block">
+          <button type="button" id="createBtn" class="btn primary">开房间 · 邀请好友</button>
+        </div>
+        <div id="joinBlock" class="form-block">
+          <p class="divider"><span id="joinDivider">已有房间码</span></p>
+          <div class="join-row">
+            <input id="codeInput" name="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="4 个字母" aria-label="房间码" />
+            <button type="submit" id="joinBtn" class="btn">加入</button>
+          </div>
+        </div>
+        <p id="formError" class="form-error" role="alert"></p>
+        <p class="form-foot"><a id="switchLink" href="draw.html" hidden>不加入这个房间，自己开一个</a><a href="spy.html">词语卧底&nbsp;↗</a><a href="index.html">‹ 休闲一下</a></p>
+      </div>
+    </form>
+
+    <!-- 大厅 -->
+    <section id="roomView" class="pad-room" hidden>
+      <div class="room-head">
+        <p class="eyebrow">画图猜词 · 房间码</p>
+        <p id="roomCode" class="room-code">····</p>
+        <p id="roomHint" class="room-hint" role="status"></p>
+      </div>
+      <div class="invite">
+        <button type="button" id="inviteBtn" class="btn primary invite-btn">邀请微信好友</button>
+        <button type="button" id="copyBtn" class="btn">复制邀请</button>
+        <p id="copyStatus" class="copy-status" role="status"></p>
+        <textarea id="inviteText" class="invite-text" readonly rows="3" aria-label="邀请文案，可长按复制"></textarea>
+      </div>
+      <h2 class="room-sub">已加入 <span id="roomCount">0</span>/8</h2>
+      <ul id="roomRoster" class="roster"></ul>
+      <div>
+        <h2 class="room-sub">词库</h2>
+        <div id="catTiles" class="cats" role="radiogroup" aria-label="词库"></div>
+      </div>
+      <div>
+        <h2 class="room-sub">每人画几次</h2>
+        <div id="lapTiles" class="cats" role="radiogroup" aria-label="每人画几次"></div>
+      </div>
+      <ol class="spy-rules">
+        <li>轮到你时从 <b>3 个词</b>里选一个，在手机上画出来，不能写字。</li>
+        <li>其他人在自己手机上输入猜测。猜中的那句不会显示给别人，大家只看到“某某猜中了”。</li>
+        <li>猜得越早分越高，第一个猜中再加 2 分；每有一人猜中，画的人得 2 分。</li>
+        <li>时间过半会揭开答案里的一个字。所有人猜中或时间到，就公布答案，换下一个人画。</li>
+      </ol>
+      <div class="room-actions">
+        <button type="button" id="roomStart" class="btn primary">开始游戏</button>
+        <p id="roomStartHint" class="start-hint"></p>
+        <button type="button" id="roomLeave" class="btn ghost">退出房间</button>
+      </div>
+    </section>
+
+    <!-- 对局 -->
+    <section id="gameView" class="spy-game draw-game" hidden>
+      <header class="spy-top">
+        <div>
+          <p id="topRound" class="spy-round"></p>
+          <p id="topNet" class="spy-net" role="status"></p>
+        </div>
+        <p id="topClock" class="spy-clock" aria-live="off"></p>
+        <button type="button" id="gameLeave" class="btn ghost sm">退出</button>
+      </header>
+
+      <div class="draw-main">
+        <div id="wordBar" class="word-bar" aria-live="polite">
+          <p id="wordMain" class="word-main"></p>
+          <p id="wordSub" class="word-sub"></p>
+        </div>
+
+        <div id="stage" class="stage">
+          <canvas id="board" class="board" aria-label="画板"></canvas>
+          <div id="overlay" class="stage-over" hidden>
+            <h2 id="overTitle" class="panel-title"></h2>
+            <p id="overText" class="panel-text"></p>
+            <div id="pickBox" class="pick-box" hidden></div>
+          </div>
+        </div>
+
+        <div id="overBox" class="spy-panel over-panel" hidden></div>
+      </div>
+
+      <div class="draw-side">
+        <div id="tools" class="tools" hidden>
+          <div id="swatches" class="swatches" role="radiogroup" aria-label="颜色"></div>
+          <div class="tool-row">
+            <div id="sizes" class="sizes" role="radiogroup" aria-label="笔的粗细"></div>
+            <button type="button" id="undoBtn" class="btn sm">撤销</button>
+            <button type="button" id="clearBtn" class="btn ghost sm">清空</button>
+          </div>
+        </div>
+
+        <form id="guessForm" class="say-form guess-form" hidden>
+          <input id="guessInput" maxlength="16" autocomplete="off" enterkeyhint="send" placeholder="输入你的答案" aria-label="猜测" />
+          <button type="submit" class="btn primary">猜</button>
+        </form>
+        <p id="sideNote" class="side-note" role="status"></p>
+        <p id="panelError" class="form-error" role="alert"></p>
+
+        <ol id="feed" class="feed" aria-label="大家的猜测"></ol>
+        <ul id="seatList" class="seats" aria-label="玩家"></ul>
+      </div>
+    </section>
+
+    <div id="wxGuide" class="wx-guide" hidden>
+      <div class="wx-arrow" aria-hidden="true"></div>
+      <p class="wx-title">点右上角 <b>···</b></p>
+      <p class="wx-text">选「发送给朋友」，好友点开就能直接加入房间 <b id="wxCode"></b>。</p>
+      <p class="wx-text small">也可以复制下面的邀请，粘贴到聊天里：</p>
+      <button type="button" id="wxCopy" class="btn primary">复制邀请</button>
+      <button type="button" id="wxClose" class="btn ghost">知道了</button>
+    </div>
+  </body>
+</html>

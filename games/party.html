@@ -7,6 +7,8 @@
     <title>弹弹擂台 · 休闲一下</title>
     <link rel="stylesheet" href="party.css" />
     <script defer src="js/vendor/qrcode.js"></script>
+    <script defer src="js/arena-core.js"></script>
+    <script defer src="js/arena-render.js"></script>
     <script defer src="js/party.js"></script>
   </head>
   <body class="host">
@@ -25,15 +27,27 @@
         <section class="card pitch">
           <p class="eyebrow">手机当手柄 · 2–8 人同屏</p>
           <h1>弹弹擂台</h1>
-          <p class="lead">把别人撞下冰台，自己留到最后。</p>
+          <div class="modes" role="radiogroup" aria-label="玩法">
+            <button type="button" class="mode-tile" role="radio" data-mode="sumo" aria-checked="true">
+              <b>冰面相扑</b><span>把别人撞下冰台，自己留到最后</span>
+            </button>
+            <button type="button" class="mode-tile" role="radio" data-mode="potato" aria-checked="false">
+              <b>烫手山芋</b><span>炸弹碰到谁就归谁，别让它在你手里炸</span>
+            </button>
+          </div>
           <ol class="howto">
             <li>手机扫二维码，起个昵称</li>
             <li>左半屏任意位置按住拖动，控制方向</li>
             <li>右边按住「冲」蓄力，松开猛撞过去</li>
           </ol>
-          <p class="rules">
+          <p class="remote-tip">好友不在身边？<a href="pad.html">用手机开房间，发到微信里一起玩&nbsp;↗</a></p>
+          <p id="rulesSumo" class="rules">
             冰面很滑，撞得越快弹得越远。<strong>留到最后 +3</strong>，<strong>把人撞下台 +1</strong>，先到 10 分夺冠。
             抢到台中间的星星，下一次冲撞威力翻倍。冰台会慢慢缩小。
+          </p>
+          <p id="rulesPotato" class="rules" hidden>
+            开局炸弹随机落在一人头上，<strong>碰到别人就传过去</strong>，刚传出的人接不回来。引信烧完谁拿着谁出局，
+            <strong>最后塞给他的人 +1</strong>，<strong>留到最后 +3</strong>，先到 8 分夺冠。被撞下台不会出局，很快会落回来。
           </p>
         </section>
 

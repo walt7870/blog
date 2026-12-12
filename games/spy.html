@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b1026" />
+    <meta name="description" content="词语卧底：开个房间发给微信好友，每人手机上看到自己的词，轮流描述、投票找出拿到不同词的卧底。" />
+    <meta property="og:title" content="词语卧底 · 谁拿到了不一样的词" />
+    <meta property="og:description" content="开个房间发给好友，3–8 人，每人手机上一个词，描述、投票、找卧底。" />
+    <meta property="og:image" content="https://www.niuwancheng.cn/blog/games/previews/spy-share.png" />
+    <title>词语卧底 · 手机联机</title>
+    <link rel="stylesheet" href="party.css" />
+    <link rel="stylesheet" href="spy.css" />
+    <script defer src="js/vendor/qrcode.js"></script>
+    <script defer src="js/room-share.js"></script>
+    <script defer src="js/spy.js"></script>
+  </head>
+  <body class="pad spy">
+    <form id="joinForm" class="pad-form" novalidate>
+      <div class="card">
+        <img class="form-art" src="previews/spy.webp" alt="" width="1280" height="520" decoding="async" />
+        <p class="eyebrow">派对游戏 · 词语卧底</p>
+        <h1 id="formTitle">谁是卧底</h1>
+        <p id="formLead" class="form-lead">开个房间发给微信好友，3–8 人各用一部手机。大家拿到同一个词，只有卧底的词不一样：轮流描述，再投票把卧底找出来。</p>
+        <label>你的昵称（最多 8 个字）
+          <input id="nameInput" name="name" maxlength="8" autocomplete="nickname" required />
+        </label>
+        <div id="createBlock" class="form-block">
+          <button type="button" id="createBtn" class="btn primary">开房间 · 邀请好友</button>
+        </div>
+        <div id="joinBlock" class="form-block">
+          <p class="divider"><span id="joinDivider">已有房间码</span></p>
+          <div class="join-row">
+            <input id="codeInput" name="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="4 个字母" aria-label="房间码" />
+            <button type="submit" id="joinBtn" class="btn">加入</button>
+          </div>
+        </div>
+        <p id="formError" class="form-error" role="alert"></p>
+        <p class="form-foot"><a id="switchLink" href="spy.html" hidden>不加入这个房间，自己开一个</a><a href="pad.html">弹弹擂台&nbsp;↗</a><a href="index.html">‹ 休闲一下</a></p>
+      </div>
+    </form>
+
+    <!-- 大厅 -->
+    <section id="roomView" class="pad-room" hidden>
+      <div class="room-head">
+        <p class="eyebrow">词语卧底 · 房间码</p>
+        <p id="roomCode" class="room-code">····</p>
+        <p id="roomHint" class="room-hint" role="status"></p>
+      </div>
+      <div class="invite">
+        <button type="button" id="inviteBtn" class="btn primary invite-btn">邀请微信好友</button>
+        <button type="button" id="copyBtn" class="btn">复制邀请</button>
+        <p id="copyStatus" class="copy-status" role="status"></p>
+        <textarea id="inviteText" class="invite-text" readonly rows="3" aria-label="邀请文案，可长按复制"></textarea>
+      </div>
+      <h2 class="room-sub">已加入 <span id="roomCount">0</span>/8</h2>
+      <ul id="roomRoster" class="roster"></ul>
+      <div>
+        <h2 class="room-sub">词库</h2>
+        <div id="catTiles" class="cats" role="radiogroup" aria-label="词库"></div>
+      </div>
+      <ol class="spy-rules">
+        <li>大家拿到同一个词，<b>卧底</b>拿到相近的另一个词；谁也不知道自己是不是卧底。</li>
+        <li>轮流用一句话描述自己的词，别直接说出来，也别说得太明白。</li>
+        <li>说完一圈投票，得票最多的人出局并公布身份；平票没人出局。</li>
+        <li>卧底全部出局平民赢；卧底撑到和平民人数一样多，或撑过所有轮次，卧底赢。</li>
+      </ol>
+      <div class="room-actions">
+        <button type="button" id="roomStart" class="btn primary">开始游戏</button>
+        <p id="roomStartHint" class="start-hint"></p>
+        <button type="button" id="roomLeave" class="btn ghost">退出房间</button>
+      </div>
+    </section>
+
+    <!-- 对局 -->
+    <section id="gameView" class="spy-game" hidden>
+      <header class="spy-top">
+        <div>
+          <p id="topRound" class="spy-round"></p>
+          <p id="topNet" class="spy-net" role="status"></p>
+        </div>
+        <p id="topClock" class="spy-clock" aria-live="off"></p>
+        <button type="button" id="gameLeave" class="btn ghost sm">退出</button>
+      </header>
+
+      <button type="button" id="wordCard" class="word-card" aria-pressed="false">
+        <span class="word-label">你的词</span>
+        <span id="wordText" class="word-text"></span>
+        <span id="wordHint" class="word-hint"></span>
+      </button>
+
+      <div id="panel" class="spy-panel" aria-live="polite">
+        <h2 id="panelTitle" class="panel-title"></h2>
+        <p id="panelText" class="panel-text"></p>
+        <form id="sayForm" class="say-form" hidden>
+          <input id="sayInput" maxlength="20" autocomplete="off" enterkeyhint="send" placeholder="一句话描述你的词" aria-label="描述" />
+          <button type="submit" id="sayBtn" class="btn primary">发送</button>
+          <button type="button" id="saidBtn" class="btn ghost sm">我已经口头说过了</button>
+        </form>
+        <div id="voteBox" class="vote-box" hidden></div>
+        <div id="overBox" class="over-box" hidden></div>
+        <p id="panelError" class="form-error" role="alert"></p>
+      </div>
+
+      <ul id="seatList" class="seats" aria-label="玩家"></ul>
+      <section class="says-wrap">
+        <h2 class="room-sub">大家的描述</h2>
+        <ol id="sayList" class="says"></ol>
+      </section>
+    </section>
+
+    <div id="wxGuide" class="wx-guide" hidden>
+      <div class="wx-arrow" aria-hidden="true"></div>
+      <p class="wx-title">点右上角 <b>···</b></p>
+      <p class="wx-text">选「发送给朋友」，好友点开就能直接加入房间 <b id="wxCode"></b>。</p>
+      <p class="wx-text small">也可以复制下面的邀请，粘贴到聊天里：</p>
+      <button type="button" id="wxCopy" class="btn primary">复制邀请</button>
+      <button type="button" id="wxClose" class="btn ghost">知道了</button>
+    </div>
+  </body>
+</html>
