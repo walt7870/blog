@@ -1,11 +1,12 @@
 {
-  "reviewedSharedHash": "188c00da54e30ac729bd6493b0f6d2fb52c54899aa4e82899f86e663e873c192",
-  "reviewedAt": "2026-12-09",
-  "decision": "侧边栏“大模型推理优化 / 五、规模化与工程”在第 21 篇后新增 21.1 子号条目，未改组件和样式。 同批：作品集 caseStudies.ts 全双工案例新增一条机制和成果，组件与样式未改。 合并显卡与 AI 加速卡专题入口及侧栏。 2026-12-09：作品集组件 ProjectPortfolio.vue 首屏把“分享项目”放进 pf-case-actions 容器，并可在其左侧显示公开源码链接（CaseStudy.repo，仅个人笔记案例使用）；portfolio-refresh.css 增加该容器样式。其他页面与组件未改。",
+  "reviewedSharedHash": "1b113c81246b0a748afa9357d929dfffc4467a5b38b00124364c2baaea61d7ca",
+  "reviewedAt": "2026-12-11",
+  "decision": "侧边栏“大模型推理优化 / 五、规模化与工程”在第 21 篇后新增 21.1 子号条目，未改组件和样式。 同批：作品集 caseStudies.ts 全双工案例新增一条机制和成果，组件与样式未改。 合并显卡与 AI 加速卡专题入口及侧栏。 2026-12-09：作品集组件 ProjectPortfolio.vue 首屏把“分享项目”放进 pf-case-actions 容器，并可在其左侧显示公开源码链接（CaseStudy.repo，仅个人笔记案例使用）；portfolio-refresh.css 增加该容器样式。其他页面与组件未改。 同日另一批：侧边栏“AI 工程化”加“AI 原生协作平台的设计方法”，“架构设计”加“项目经验：AI 原生统一授权与协作平台”，未改组件和样式。",
   "validation": [
     "npm run docs:build（含 check:nav）通过；推理系列导读、第 21 篇与 21.1 篇在 1440/390 浅深色下检查通过。本次未重跑全站逐页加载。",
     "显卡专题此前 11 个页面的 1440/390 浅深色检查全部通过；合并后全站构建、显卡导读、综合对比及 21.1 篇的 12 组显示检查通过，导航入口与中文搜索实际跳转通过。",
     "2026-12-09：对比 65920e2 与 cb7bd43 构建产物，其余 23 个案例页只多出空的 pf-case-actions 容器，项目列表只有新卡片与计数变化；作品集 verify-portfolio 257 项、verify-media-views 40 项通过；check-pages 对 25 个作品集页面与个人概览在 1440 / 390 浅深色 104 次加载通过并目视截图。组件只被作品集页面使用，未重跑全站逐页加载。",
-    "2026-12-09 合并远端显卡专题后：check:nav 通过、全站构建通过；check-pages 对项目列表、个人笔记、AI 能力云平台、个人概览、显卡导读与综合对比在 1440 / 390 浅深色 24 次加载通过并目视；作品集 verify-portfolio 257 项通过。"
+    "2026-12-09 合并远端显卡专题后：check:nav 通过、全站构建通过；check-pages 对项目列表、个人笔记、AI 能力云平台、个人概览、显卡导读与综合对比在 1440 / 390 浅深色 24 次加载通过并目视；作品集 verify-portfolio 257 项通过。",
+    "侧边栏两条新增（只加两行链接，未改组件和样式）：2026-12-11 核对差异后重跑 npm run docs:build（含 check:nav）通过，全站审计 857 页无过期；新页与两个专题导读的浏览器检查记录见 reviews/*-ai-native-platform.json。已刷新 reviewedSharedHash。"
   ]
 }

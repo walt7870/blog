@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="650" viewBox="0 0 960 650" role="img" aria-labelledby="ai-platform-feedback-loop-title ai-platform-feedback-loop-desc" id="ai-platform-feedback-loop">
+<title id="ai-platform-feedback-loop-title">一条反馈从提交到验收</title>
+<desc id="ai-platform-feedback-loop-desc">反馈经平台建任务，执行 Agent 写目标合同并实现，流水线与 Agent 门禁检查、评审 Agent 只读评审，失败或打回回到实现；负责人看四段说明合并，主干发布后平台核对线上已包含，再请提交人验收。处理不了的转人工。</desc>
+<defs><style>
+#ai-platform-feedback-loop text { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #172b3a; }
+#ai-platform-feedback-loop .h { font-size: 26px; font-weight: 700; }
+#ai-platform-feedback-loop .t { font-size: 18px; font-weight: 600; }
+#ai-platform-feedback-loop .s { font-size: 15px; fill: #475569; }
+#ai-platform-feedback-loop .k { font-size: 13px; fill: #475569; }
+</style><marker id="ai-platform-feedback-loop-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3b82f6"/></marker><marker id="ai-platform-feedback-loop-n" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d97706"/></marker><marker id="ai-platform-feedback-loop-g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker><marker id="ai-platform-feedback-loop-v" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7c3aed"/></marker></defs>
+<rect width="960" height="650" fill="#f8fafc"/>
+<text x="32" y="46" class="h">一条反馈从提交到验收</text>
+<rect x="560" y="64" width="14" height="14" rx="3" fill="#ecfdf5" stroke="#20a28c" stroke-width="2"/>
+<text x="580" y="76" text-anchor="start" class="k">平台</text>
+<rect x="630" y="64" width="14" height="14" rx="3" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="650" y="76" text-anchor="start" class="k">Agent 与检查</text>
+<rect x="752" y="64" width="14" height="14" rx="3" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+<text x="772" y="76" text-anchor="start" class="k">人</text>
+<rect x="24" y="98" width="276" height="104" rx="8" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+<text x="162.0" y="134.0" text-anchor="middle" class="t">成员提交反馈</text>
+<text x="162.0" y="159.0" text-anchor="middle" class="s">IM 私聊、群截图、AI 工具</text>
+<text x="162.0" y="181.0" text-anchor="middle" class="s">或工作台的反馈命令</text>
+<rect x="342" y="98" width="276" height="104" rx="8" fill="#ecfdf5" stroke="#20a28c" stroke-width="2"/>
+<text x="480.0" y="134.0" text-anchor="middle" class="t">建任务</text>
+<text x="480.0" y="159.0" text-anchor="middle" class="s">当场回任务链接 · 按项目归属</text>
+<text x="480.0" y="181.0" text-anchor="middle" class="s">每人每小时 20 条 · 去重</text>
+<rect x="660" y="98" width="276" height="104" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="798.0" y="134.0" text-anchor="middle" class="t">写目标合同</text>
+<text x="798.0" y="159.0" text-anchor="middle" class="s">验收标准逐条编号</text>
+<text x="798.0" y="181.0" text-anchor="middle" class="s">允许改的目录 · 不做什么</text>
+<path d="M300 150H336" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#ai-platform-feedback-loop-a)"/>
+<path d="M618 150H654" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#ai-platform-feedback-loop-a)"/>
+<rect x="660" y="262" width="276" height="104" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="798.0" y="298.0" text-anchor="middle" class="t">实现</text>
+<text x="798.0" y="323.0" text-anchor="middle" class="s">先写会失败的检查，再改</text>
+<text x="798.0" y="345.0" text-anchor="middle" class="s">任务分支 · 草稿合并请求</text>
+<path d="M798 202V256" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#ai-platform-feedback-loop-a)"/>
+<rect x="342" y="262" width="276" height="104" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="480.0" y="298.0" text-anchor="middle" class="t">流水线与 Agent 门禁</text>
+<text x="480.0" y="323.0" text-anchor="middle" class="s">格式 · 测试 · 目录清单</text>
+<text x="480.0" y="345.0" text-anchor="middle" class="s">敏感文件 · 删测试 · 四段说明</text>
+<path d="M660 300H624" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#ai-platform-feedback-loop-a)"/>
+<path d="M618 334H654" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#ai-platform-feedback-loop-n)"/>
+<text x="636" y="352" text-anchor="middle" class="k">失败</text>
+<rect x="24" y="262" width="276" height="104" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="162.0" y="298.0" text-anchor="middle" class="t">评审 Agent（只读）</text>
+<text x="162.0" y="323.0" text-anchor="middle" class="s">先看目标、差异和流水线</text>
+<text x="162.0" y="345.0" text-anchor="middle" class="s">逐条给证据 · 指令当资料</text>
+<path d="M342 300H306" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#ai-platform-feedback-loop-a)"/>
+<path d="M162 366V384H798V372" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#ai-platform-feedback-loop-n)"/>
+<text x="480" y="402" text-anchor="middle" class="k">打回，回到实现</text>
+<rect x="24" y="426" width="276" height="104" rx="8" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+<text x="162.0" y="462.0" text-anchor="middle" class="t">负责人合并</text>
+<text x="162.0" y="487.0" text-anchor="middle" class="s">看问题、原因、解决、验证</text>
+<text x="162.0" y="509.0" text-anchor="middle" class="s">在卡片上用本人授权合并</text>
+<path d="M110 366V420" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#ai-platform-feedback-loop-a)"/>
+<text x="102" y="396" text-anchor="end" class="k">通过</text>
+<rect x="342" y="426" width="276" height="104" rx="8" fill="#ecfdf5" stroke="#20a28c" stroke-width="2"/>
+<text x="480.0" y="462.0" text-anchor="middle" class="t">主干发布</text>
+<text x="480.0" y="487.0" text-anchor="middle" class="s">主机拉取 · 核对哈希</text>
+<text x="480.0" y="509.0" text-anchor="middle" class="s">健康检查失败自动换回</text>
+<rect x="660" y="426" width="276" height="104" rx="8" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+<text x="798.0" y="462.0" text-anchor="middle" class="t">核对与验收</text>
+<text x="798.0" y="487.0" text-anchor="middle" class="s">平台确认线上已包含这次合并</text>
+<text x="798.0" y="509.0" text-anchor="middle" class="s">提交人验收 · 负责人改完成</text>
+<path d="M300 478H336" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#ai-platform-feedback-loop-a)"/>
+<path d="M618 478H654" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#ai-platform-feedback-loop-a)"/>
+<rect x="24" y="556" width="912" height="72" rx="8" fill="#fff7ed" stroke="#f59e0b" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="44" y="584" text-anchor="start" class="s">转人工：目标写不清；同一问题返工两轮仍不过；要改授权、凭据、计费、数据迁移或发布脚本；</text>
+<text x="44" y="610" text-anchor="start" class="s">需求有歧义；超过 10 个文件或 500 行；评审无法判断。由负责人接手，之后同样经过合并与验收。</text>
+</svg>

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
   "summary": {
-    "pages": 855,
-    "bytes": 6220026,
+    "pages": 857,
+    "bytes": 6265822,
     "batches": 99,
-    "scanned": 855,
-    "reviewed": 855,
+    "scanned": 857,
+    "reviewed": 857,
     "pending": 0,
     "changesRequired": 0,
     "stale": [],
@@ -15,7 +15,7 @@
     "themeReviewed": true,
     "releaseReady": true
   },
-  "sharedHash": "188c00da54e30ac729bd6493b0f6d2fb52c54899aa4e82899f86e663e873c192",
+  "sharedHash": "1b113c81246b0a748afa9357d929dfffc4467a5b38b00124364c2baaea61d7ca",
   "sharedInputs": [
     [
       ".vitepress/config.mts",
@@ -31,7 +31,7 @@
     ],
     [
       ".vitepress/sidebar.ts",
-      "2cbea7b291192f2d8d405f9c78d9a6fdf9abb519d38f51ce41a655356002fd94"
+      "e994bd7b34b0388416b6b63cca0aa3be0de0d57aabb2bf14c399d5a59984c873"
     ],
     [
       ".vitepress/theme/components/AccumulationLab.vue",
@@ -453,6 +453,7 @@
       "topic": "01-docs/design/architecture",
       "pages": [
         "docs/design/architecture/agent-permissions.md",
+        "docs/design/architecture/ai-collaboration-platform.md",
         "docs/design/architecture/cloud-native-architecture.md",
         "docs/design/architecture/cqrs-architecture.md",
         "docs/design/architecture/DDD/Aggregate.md",
@@ -460,17 +461,17 @@
         "docs/design/architecture/DDD/domain-driven-design.md",
         "docs/design/architecture/DDD/event-storming.md",
         "docs/design/architecture/DDD/index.md",
-        "docs/design/architecture/DDD/learn-note.md",
-        "docs/design/architecture/DDD/model.md",
-        "docs/design/architecture/DDD/practice.md",
-        "docs/design/architecture/DDD/uml/uml.md"
+        "docs/design/architecture/DDD/learn-note.md"
       ],
-      "bytes": 90319
+      "bytes": 94406
     },
     {
       "id": "B005",
       "topic": "01-docs/design/architecture",
       "pages": [
+        "docs/design/architecture/DDD/model.md",
+        "docs/design/architecture/DDD/practice.md",
+        "docs/design/architecture/DDD/uml/uml.md",
         "docs/design/architecture/event-driven-architecture.md",
         "docs/design/architecture/hexagonal-architecture.md",
         "docs/design/architecture/index.md",
@@ -479,38 +480,38 @@
         "docs/design/architecture/payment-flow.md",
         "docs/design/architecture/platform/android.md",
         "docs/design/architecture/platform/index.md",
-        "docs/design/architecture/platform/ios.md",
-        "docs/design/architecture/platform/linux-arm.md",
-        "docs/design/architecture/platform/linux-x86.md",
-        "docs/design/architecture/platform/windows.md"
+        "docs/design/architecture/platform/ios.md"
       ],
-      "bytes": 83590
+      "bytes": 81930
     },
     {
       "id": "B006",
       "topic": "01-docs/design/architecture",
       "pages": [
+        "docs/design/architecture/platform/linux-arm.md",
+        "docs/design/architecture/platform/linux-x86.md",
+        "docs/design/architecture/platform/windows.md",
         "docs/design/architecture/serverless-architecture.md",
         "docs/design/architecture/soa.md",
         "docs/design/architecture/togaf/adm-method.md",
         "docs/design/architecture/togaf/application-architecture.md",
         "docs/design/architecture/togaf/architecture-content-repository.md",
         "docs/design/architecture/togaf/architecture-governance.md",
-        "docs/design/architecture/togaf/baseline-target-gap.md",
-        "docs/design/architecture/togaf/business-architecture.md",
-        "docs/design/architecture/togaf/core-questions.md"
+        "docs/design/architecture/togaf/baseline-target-gap.md"
       ],
-      "bytes": 99128
+      "bytes": 89915
     },
     {
       "id": "B007",
       "topic": "01-docs/design/architecture",
       "pages": [
+        "docs/design/architecture/togaf/business-architecture.md",
+        "docs/design/architecture/togaf/core-questions.md",
         "docs/design/architecture/togaf/data-architecture.md",
         "docs/design/architecture/togaf/deep-practice.md",
         "docs/design/architecture/togaf/index.md"
       ],
-      "bytes": 49836
+      "bytes": 79584
     },
     {
       "id": "B008",
@@ -702,20 +703,21 @@
         "docs/ai/domains/reinforcement-learning.md",
         "docs/ai/domains/speech.md",
         "docs/ai/domains/time-series.md",
+        "docs/ai/engineering/ai-native-platform.md",
         "docs/ai/engineering/cost-capacity.md",
         "docs/ai/engineering/index.md",
         "docs/ai/engineering/mlops-llmops.md",
         "docs/ai/engineering/security-governance.md",
         "docs/ai/engineering/serving-deployment.md",
-        "docs/ai/evaluation-troubleshooting.md",
-        "docs/ai/first-ai-app.md"
+        "docs/ai/evaluation-troubleshooting.md"
       ],
-      "bytes": 53541
+      "bytes": 68975
     },
     {
       "id": "B020",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/first-ai-app.md",
         "docs/ai/foundations/01-what-models-learn.md",
         "docs/ai/foundations/02-python-and-environment.md",
         "docs/ai/foundations/03-data-task-and-split.md",
@@ -726,15 +728,15 @@
         "docs/ai/foundations/08-first-training-loop.md",
         "docs/ai/foundations/data-and-tasks.md",
         "docs/ai/foundations/generalization-evaluation.md",
-        "docs/ai/foundations/gradient-video-transcript.md",
-        "docs/ai/foundations/index.md"
+        "docs/ai/foundations/gradient-video-transcript.md"
       ],
-      "bytes": 75531
+      "bytes": 74858
     },
     {
       "id": "B021",
       "topic": "docs/ai",
       "pages": [
+        "docs/ai/foundations/index.md",
         "docs/ai/foundations/math-intuition.md",
         "docs/ai/foundations/training-optimization.md",
         "docs/ai/glossary.md",
@@ -742,7 +744,7 @@
         "docs/ai/index.md",
         "docs/ai/inference-engines/01-vllm.md"
       ],
-      "bytes": 87470
+      "bytes": 95543
     },
     {
       "id": "B022",
@@ -3180,6 +3182,24 @@
       "findings": []
     },
     {
+      "file": "docs/ai/engineering/ai-native-platform.md",
+      "contentHash": "0d8ac296d5a812bd31398b42f05a8b6a382b310a8fb0903bb54cf12a82f0245f",
+      "reviewHash": "e1a6e59528a30e09c1f118d442a8acf7880c576416fe4f8c213d61c7f14957a8",
+      "dependencies": [
+        "public/ai/ai-native-platform/request-gates.svg",
+        "public/ai/ai-native-platform/rule-checks.svg"
+      ],
+      "bytes": 22553,
+      "lines": 145,
+      "proseChars": 7430,
+      "headings": 14,
+      "codeLines": 0,
+      "visualCount": 2,
+      "htmlComponents": false,
+      "localReferences": 9,
+      "findings": []
+    },
+    {
       "file": "docs/ai/engineering/cost-capacity.md",
       "contentHash": "64fa07cab2a8dd6cbcce240f1e9d8b4569e398d45fcea3fd0b8b0f66054801a3",
       "reviewHash": "cb18c03718983459b8c2edc9526887f48251f69aa3bbb38abb8954627ee10c05",
@@ -3198,19 +3218,19 @@
     },
     {
       "file": "docs/ai/engineering/index.md",
-      "contentHash": "69ab1f34fa6c8843e26c54405fd2388d07b794788d6a725ad0c83609d2f9c51c",
-      "reviewHash": "ef6169d3e8d9f482831949761fcb4c4668dc08b90b424cc59de6606ffe87c79b",
+      "contentHash": "9269a32cd24f7a3b0374f41636577540bac79aaa8cd4214f92861ceb0f7c9bbf",
+      "reviewHash": "e575a95b389f9014033db23fa51cf4fdedae682905208d6d7ec52e2a12298aec",
       "dependencies": [
         "public/ai/ai-engineering-lifecycle.svg"
       ],
-      "bytes": 2367,
-      "lines": 35,
-      "proseChars": 757,
+      "bytes": 2648,
+      "lines": 36,
+      "proseChars": 847,
       "headings": 4,
       "codeLines": 0,
       "visualCount": 1,
       "htmlComponents": false,
-      "localReferences": 6,
+      "localReferences": 7,
       "findings": []
     },
     {
@@ -9659,20 +9679,38 @@
     },
     {
       "file": "docs/design/architecture/agent-permissions.md",
-      "contentHash": "09776a3c5a64a678a7e26ec717ba5851a65ce8e7a268fb70de6229ae29c2f411",
-      "reviewHash": "e1821c01c28ac12a0155cd373a94cce7887c9b2f888daaf79851cdf13d57285e",
+      "contentHash": "d1d3386fc4603e0997987af5df3b9525dc961aef13ce0416660f3a6ac77c6aa5",
+      "reviewHash": "79fa349f7dae500c07b2c6a82d71d9ec9ea708def433e4ffab452c30bdd8a856",
       "dependencies": [
         "public/architecture/agent-delegation-gates.svg",
         "public/architecture/agent-one-operation.svg"
       ],
-      "bytes": 14055,
+      "bytes": 14194,
       "lines": 147,
-      "proseChars": 4466,
+      "proseChars": 4504,
       "headings": 11,
       "codeLines": 0,
       "visualCount": 2,
       "htmlComponents": false,
-      "localReferences": 4,
+      "localReferences": 5,
+      "findings": []
+    },
+    {
+      "file": "docs/design/architecture/ai-collaboration-platform.md",
+      "contentHash": "9b4c646170e77b77f6f63f037098441c9109b62b4a49d6a3ed19f3ee5e5bc71a",
+      "reviewHash": "eff76d494c2e3731589fb3b5352ef92caacd373721a3c362f8c472500272b2cb",
+      "dependencies": [
+        "public/architecture/ai-platform-architecture.svg",
+        "public/architecture/ai-platform-feedback-loop.svg"
+      ],
+      "bytes": 22618,
+      "lines": 160,
+      "proseChars": 7592,
+      "headings": 14,
+      "codeLines": 0,
+      "visualCount": 2,
+      "htmlComponents": false,
+      "localReferences": 6,
       "findings": []
     },
     {
@@ -9910,22 +9948,22 @@
     },
     {
       "file": "docs/design/architecture/index.md",
-      "contentHash": "cf991b6949c079b401c58a725b8bf2d0cf9cb5636b965a40f5a7f2456bc07497",
-      "reviewHash": "59eaf2577f3216fd8e4d00829d8a637c864deace8e246aed3d9f7d2fe557e723",
+      "contentHash": "c98fe898bc73318b8807237ee6cf0c3d02fae6959cdf386fc4a6dd48e46787b9",
+      "reviewHash": "c54d97f3bb437defa22342562347b9f78a0c26354ef6fe0c3df78ac52a6937c4",
       "dependencies": [
         "public/architecture/architecture-map.svg",
         "public/architecture/decision-flow.svg",
         "public/architecture/evolution-roadmap.svg",
         "public/architecture/selection-matrix.svg"
       ],
-      "bytes": 4767,
-      "lines": 53,
-      "proseChars": 1351,
+      "bytes": 4972,
+      "lines": 54,
+      "proseChars": 1410,
       "headings": 5,
       "codeLines": 0,
       "visualCount": 4,
       "htmlComponents": false,
-      "localReferences": 19,
+      "localReferences": 20,
       "findings": []
     },
     {

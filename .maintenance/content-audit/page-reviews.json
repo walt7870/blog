@@ -1048,6 +1048,21 @@
       ]
     },
     {
+      "file": "docs/ai/engineering/ai-native-platform.md",
+      "status": "verified",
+      "reviewedHash": "e1a6e59528a30e09c1f118d442a8acf7880c576416fe4f8c213d61c7f14957a8",
+      "pageType": "经验 / 方法",
+      "findings": [],
+      "decision": "新增：以一个内部统一授权与协作平台的建设经验整理设计方法，前半讲身份委托、能力分级、确认、外部账号授权、先开放后收敛，后半讲分仓、规则写成检查、闭环与发布、证据分层。权限模型细节链接 agent-permissions，建设过程与事故链接项目经验页，不重讲。",
+      "validation": [
+        "2026-12-08 通读全文。事实依据该平台企业仓库与核心仓库的规范、设计文档、变更记录和发布标签（12-06 至 12-08 的 27 个标签按标签名计数，日期为 UTC）；Agent 门禁行为按门禁脚本核对；开头的三项待办为说明用的组合场景（IM 助手里批量建任务与以本人名义发消息各一张确认卡片，与平台规则一致）；确认作用于平台操作、风险级别管默认开放，按核心改动框架与安全规范核对。",
+        "构建通过；本页在 1440/390、浅色/深色下无横向溢出、失效图片和报错（script/check-pages.mjs 本地预览），截图已人工查看。 两张图由 .maintenance/content-figures/ai-native-platform.py 生成，脚本按字宽估算断言不越框，另在浏览器中用 getBBox 核对文字未出方框。",
+        "匿名检查：正文、SVG、构建产物中无公司与产品名、人名、域名、IP、任务编号、应用号；用作品集仓库 scan-public.mjs 的词表扫描通过。Pagefind 中文检索“协作平台 设计方法”“调用人断言”可命中本页。"
+      ],
+      "dependencyFiles": [],
+      "batch": "B019"
+    },
+    {
       "file": "docs/ai/engineering/cost-capacity.md",
       "batch": "B019",
       "status": "verified",
@@ -1065,14 +1080,14 @@
       "file": "docs/ai/engineering/index.md",
       "batch": "B019",
       "status": "verified",
-      "reviewedHash": "ef6169d3e8d9f482831949761fcb4c4668dc08b90b424cc59de6606ffe87c79b",
-      "pageType": "生产生命周期导读",
+      "reviewedHash": "e575a95b389f9014033db23fa51cf4fdedae682905208d6d7ec52e2a12298aec",
+      "pageType": "导读",
       "findings": [],
-      "decision": "退款政策v3至v4贯穿整份配置发布与回滚；移除重复Mermaid，重绘候选、隔离验证、生产路由、反馈和回退图。",
+      "decision": "阅读入口增加第 6 项并补一句适用场景；说明前五页共用退款助手案例。",
       "validation": [
-        "全文及子页入口审查；四模式截图、资源、真实分页、双视口键盘放大及原尺寸通过。",
-        "最终共享UI复验：本页在1280桌面/390像素iframe、浅色/深色四模式分别访问，全文截图、图片加载及整页宽度通过；见evidence/final与final-ui-summary.json。"
-      ]
+        "2026-12-08 只改阅读入口一段并核对链接；构建通过；本页在 1440/390、浅色/深色下无横向溢出、失效图片和报错（script/check-pages.mjs 本地预览），截图已人工查看。"
+      ],
+      "dependencyFiles": []
     },
     {
       "file": "docs/ai/engineering/mlops-llmops.md",
@@ -1129,7 +1144,7 @@
     },
     {
       "file": "docs/ai/first-ai-app.md",
-      "batch": "B019",
+      "batch": "B020",
       "status": "verified",
       "reviewedHash": "1f181af7a2120667f75c2aafbdc3036d4aec7bc6d9d832804daa1c9c1f092ec2",
       "pageType": "公开知识库入门实操导读",
@@ -1315,7 +1330,7 @@
     },
     {
       "file": "docs/ai/foundations/index.md",
-      "batch": "B020",
+      "batch": "B021",
       "status": "verified",
       "reviewedHash": "e5ba235514c402c078f8c4a775576dbdd3a2557eb9cdf045ac7ff3b8d79320d5",
       "pageType": "速查或迁移",
@@ -6076,15 +6091,29 @@
       "file": "docs/design/architecture/agent-permissions.md",
       "batch": "B004",
       "status": "verified",
-      "reviewedHash": "e1821c01c28ac12a0155cd373a94cce7887c9b2f888daaf79851cdf13d57285e",
+      "reviewedHash": "79fa349f7dae500c07b2c6a82d71d9ec9ea708def433e4ffab452c30bdd8a856",
       "pageType": "项目经验",
       "findings": [],
-      "decision": "依据一个内部平台的会话记录与设计文档整理权限设计经验；按项目经验写法组织，去掉项目身份、环境标识和人员。",
+      "decision": "开头补一句链接到平台整体的项目经验页，其余不变。",
       "validation": [
-        "2026-11-30 通读全文；待确认有效期、新系统默认不开放、授权范围收窄按核心源码与更新日志核对，其余依据会话记录。线上未验证的部分在正文写明。",
-        "构建通过；正文与两张图自查无项目名、人员、地址、发布编号；本页在 1440/390 浅色深色下无横向溢出、失效图片和报错；两张图文字未越框并目视。"
+        "2026-12-08 通读全文确认与新页分工不重复；构建通过；本页在 1440/390、浅色/深色下无横向溢出、失效图片和报错（script/check-pages.mjs 本地预览），截图已人工查看。"
       ],
       "dependencyFiles": []
+    },
+    {
+      "file": "docs/design/architecture/ai-collaboration-platform.md",
+      "status": "verified",
+      "reviewedHash": "eff76d494c2e3731589fb3b5352ef92caacd373721a3c362f8c472500272b2cb",
+      "pageType": "项目经验",
+      "findings": [],
+      "decision": "新增：平台整体的项目经验，按速览、架构、演进、一条反馈的完整链路、关键机制（约束/做法/效果）、弯路、效果与验证分层、适用边界组织。作品集已有该平台的组件化案例且源头在私有作品集仓库，本页放在架构专题与 agent-permissions 并列，不新增作品集案例，只链接已有卡片。",
+      "validation": [
+        "2026-12-08 通读全文。演进时间、反馈闭环试跑（两次退回、第三次通过，实现与评审由两个独立会话代替）、CI 提速数字、发布子密钥与公开状态问题、跨应用标识问题，均按设计文档、处理记录、提交说明核对；116 与 27 个发布标签按标签名计数。效果按本地合成数据、线上外部核对、真实使用、未验证四层分开写。",
+        "构建通过；本页在 1440/390、浅色/深色下无横向溢出、失效图片和报错（script/check-pages.mjs 本地预览），截图已人工查看。 两张图同上脚本生成并在浏览器核对文字边界；架构图只画实际组件与数据流。",
+        "匿名检查同上；事故只写已修的问题与之后加的闸门。"
+      ],
+      "dependencyFiles": [],
+      "batch": "B004"
     },
     {
       "file": "docs/design/architecture/cloud-native-architecture.md",
@@ -6230,7 +6259,7 @@
     },
     {
       "file": "docs/design/architecture/DDD/model.md",
-      "batch": "B004",
+      "batch": "B005",
       "status": "verified",
       "reviewedHash": "55ea304a8303e8deff9503a85e870926096fcace34e6bbff26e907c9dcdef2d8",
       "pageType": "模型机制",
@@ -6246,7 +6275,7 @@
     },
     {
       "file": "docs/design/architecture/DDD/practice.md",
-      "batch": "B004",
+      "batch": "B005",
       "status": "verified",
       "reviewedHash": "21ccb75e6d158eb71007755e630e42f785104fa8a1215d9405c30e4d3c7af6e0",
       "pageType": "订单支付实践",
@@ -6262,7 +6291,7 @@
     },
     {
       "file": "docs/design/architecture/DDD/uml/uml.md",
-      "batch": "B004",
+      "batch": "B005",
       "status": "retained",
       "reviewedHash": "1eec7fd157fd2c1dafbef13b331cff7ea4c222d63a5f327b5cbd0b03ca80c1a1",
       "pageType": "迁移入口",
@@ -6310,12 +6339,12 @@
       "file": "docs/design/architecture/index.md",
       "batch": "B005",
       "status": "verified",
-      "reviewedHash": "59eaf2577f3216fd8e4d00829d8a637c864deace8e246aed3d9f7d2fe557e723",
+      "reviewedHash": "c54d97f3bb437defa22342562347b9f78a0c26354ef6fe0c3df78ac52a6937c4",
       "pageType": "导读",
       "findings": [],
-      "decision": "阅读表增加新文章一行。",
+      "decision": "按问题阅读表增加新项目经验页一行。",
       "validation": [
-        "2026-11-30 只增加一行入口并核对链接；页面在两种宽度和主题下通过检查。此前对正文的结论见更早记录。"
+        "2026-12-08 只增加一行入口并核对链接与站内跳转；构建通过；本页在 1440/390、浅色/深色下无横向溢出、失效图片和报错（script/check-pages.mjs 本地预览），截图已人工查看。"
       ],
       "dependencyFiles": []
     },
@@ -6419,7 +6448,7 @@
     },
     {
       "file": "docs/design/architecture/platform/linux-arm.md",
-      "batch": "B005",
+      "batch": "B006",
       "status": "verified",
       "reviewedHash": "54a47287849d580206bfd6dfeaca25777315f02229e1dfe031b186ae1b8de45d",
       "pageType": "平台机制与迁移",
@@ -6435,7 +6464,7 @@
     },
     {
       "file": "docs/design/architecture/platform/linux-x86.md",
-      "batch": "B005",
+      "batch": "B006",
       "status": "verified",
       "reviewedHash": "64fe15a34ded70a6a1e9ce4747a9d76b5423260036b7765bbe39ce21110a24fe",
       "pageType": "平台构建与运行",
@@ -6451,7 +6480,7 @@
     },
     {
       "file": "docs/design/architecture/platform/windows.md",
-      "batch": "B005",
+      "batch": "B006",
       "status": "verified",
       "reviewedHash": "1a5226882567db389a1f3c539790f547e7e43b299246810a87fb38240efddc05",
       "pageType": "平台应用与服务边界",
@@ -6574,7 +6603,7 @@
     },
     {
       "file": "docs/design/architecture/togaf/business-architecture.md",
-      "batch": "B006",
+      "batch": "B007",
       "status": "verified",
       "reviewedHash": "ae9c7a9d8b1ca357b12552bdcbe53bb219e491382f9842324612b43f3e1d65c8",
       "pageType": "业务架构机制",
@@ -6589,7 +6618,7 @@
     },
     {
       "file": "docs/design/architecture/togaf/core-questions.md",
-      "batch": "B006",
+      "batch": "B007",
       "status": "verified",
       "reviewedHash": "d9b8955704db4e87a34d083e102031e781a6d31d1746a5889f8ad504a07827b9",
       "pageType": "概念辨析",

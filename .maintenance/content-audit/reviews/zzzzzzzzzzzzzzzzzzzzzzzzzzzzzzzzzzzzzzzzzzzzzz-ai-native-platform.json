@@ -1,0 +1,68 @@
+{
+ "pages": [
+  {
+   "file": "docs/ai/engineering/ai-native-platform.md",
+   "status": "verified",
+   "reviewedHash": "e1a6e59528a30e09c1f118d442a8acf7880c576416fe4f8c213d61c7f14957a8",
+   "pageType": "经验 / 方法",
+   "findings": [],
+   "decision": "新增：以一个内部统一授权与协作平台的建设经验整理设计方法，前半讲身份委托、能力分级、确认、外部账号授权、先开放后收敛，后半讲分仓、规则写成检查、闭环与发布、证据分层。权限模型细节链接 agent-permissions，建设过程与事故链接项目经验页，不重讲。",
+   "validation": [
+    "2026-12-08 通读全文。事实依据该平台企业仓库与核心仓库的规范、设计文档、变更记录和发布标签（12-06 至 12-08 的 27 个标签按标签名计数，日期为 UTC）；Agent 门禁行为按门禁脚本核对；开头的三项待办为说明用的组合场景（IM 助手里批量建任务与以本人名义发消息各一张确认卡片，与平台规则一致）；确认作用于平台操作、风险级别管默认开放，按核心改动框架与安全规范核对。",
+    "构建通过；本页在 1440/390、浅色/深色下无横向溢出、失效图片和报错（script/check-pages.mjs 本地预览），截图已人工查看。 两张图由 .maintenance/content-figures/ai-native-platform.py 生成，脚本按字宽估算断言不越框，另在浏览器中用 getBBox 核对文字未出方框。",
+    "匿名检查：正文、SVG、构建产物中无公司与产品名、人名、域名、IP、任务编号、应用号；用作品集仓库 scan-public.mjs 的词表扫描通过。Pagefind 中文检索“协作平台 设计方法”“调用人断言”可命中本页。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/design/architecture/ai-collaboration-platform.md",
+   "status": "verified",
+   "reviewedHash": "eff76d494c2e3731589fb3b5352ef92caacd373721a3c362f8c472500272b2cb",
+   "pageType": "项目经验",
+   "findings": [],
+   "decision": "新增：平台整体的项目经验，按速览、架构、演进、一条反馈的完整链路、关键机制（约束/做法/效果）、弯路、效果与验证分层、适用边界组织。作品集已有该平台的组件化案例且源头在私有作品集仓库，本页放在架构专题与 agent-permissions 并列，不新增作品集案例，只链接已有卡片。",
+   "validation": [
+    "2026-12-08 通读全文。演进时间、反馈闭环试跑（两次退回、第三次通过，实现与评审由两个独立会话代替）、CI 提速数字、发布子密钥与公开状态问题、跨应用标识问题，均按设计文档、处理记录、提交说明核对；116 与 27 个发布标签按标签名计数。效果按本地合成数据、线上外部核对、真实使用、未验证四层分开写。",
+    "构建通过；本页在 1440/390、浅色/深色下无横向溢出、失效图片和报错（script/check-pages.mjs 本地预览），截图已人工查看。 两张图同上脚本生成并在浏览器核对文字边界；架构图只画实际组件与数据流。",
+    "匿名检查同上；事故只写已修的问题与之后加的闸门。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/ai/engineering/index.md",
+   "status": "verified",
+   "reviewedHash": "e575a95b389f9014033db23fa51cf4fdedae682905208d6d7ec52e2a12298aec",
+   "pageType": "导读",
+   "findings": [],
+   "decision": "阅读入口增加第 6 项并补一句适用场景；说明前五页共用退款助手案例。",
+   "validation": [
+    "2026-12-08 只改阅读入口一段并核对链接；构建通过；本页在 1440/390、浅色/深色下无横向溢出、失效图片和报错（script/check-pages.mjs 本地预览），截图已人工查看。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/design/architecture/index.md",
+   "status": "verified",
+   "reviewedHash": "c54d97f3bb437defa22342562347b9f78a0c26354ef6fe0c3df78ac52a6937c4",
+   "pageType": "导读",
+   "findings": [],
+   "decision": "按问题阅读表增加新项目经验页一行。",
+   "validation": [
+    "2026-12-08 只增加一行入口并核对链接与站内跳转；构建通过；本页在 1440/390、浅色/深色下无横向溢出、失效图片和报错（script/check-pages.mjs 本地预览），截图已人工查看。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/design/architecture/agent-permissions.md",
+   "status": "verified",
+   "reviewedHash": "79fa349f7dae500c07b2c6a82d71d9ec9ea708def433e4ffab452c30bdd8a856",
+   "pageType": "项目经验",
+   "findings": [],
+   "decision": "开头补一句链接到平台整体的项目经验页，其余不变。",
+   "validation": [
+    "2026-12-08 通读全文确认与新页分工不重复；构建通过；本页在 1440/390、浅色/深色下无横向溢出、失效图片和报错（script/check-pages.mjs 本地预览），截图已人工查看。"
+   ],
+   "dependencyFiles": []
+  }
+ ]
+}

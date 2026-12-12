@@ -637,6 +637,7 @@ export const sidebar: DefaultTheme.Sidebar = {
             { text: 'MLOps 与 LLMOps', link: '/docs/ai/engineering/mlops-llmops' },
             { text: '成本、容量与性能', link: '/docs/ai/engineering/cost-capacity' },
             { text: '安全、隐私与治理', link: '/docs/ai/engineering/security-governance' },
+            { text: 'AI 原生协作平台的设计方法', link: '/docs/ai/engineering/ai-native-platform' },
             { text: '评估与排错', link: '/docs/ai/evaluation-troubleshooting' },
           ],
         },
@@ -836,6 +837,7 @@ export const sidebar: DefaultTheme.Sidebar = {
         { text: '无服务器架构', link: '/docs/design/architecture/serverless-architecture' },
         { text: '支付链路：资金流、对账与幂等', link: '/docs/design/architecture/payment-flow' },
         { text: '项目经验：AI 代人操作的权限设计', link: '/docs/design/architecture/agent-permissions' },
+        { text: '项目经验：AI 原生统一授权与协作平台', link: '/docs/design/architecture/ai-collaboration-platform' },
         {
           text: '领域驱动设计(DDD)',
           collapsed: true,

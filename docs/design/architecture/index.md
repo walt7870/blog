@@ -37,6 +37,7 @@
 | 事件触发的托管计算 | [Serverless](./serverless-architecture) | 运行限制、状态、并发和成本 |
 | 下单、扣款和到账对不上 | [支付链路](./payment-flow) | 信息流与资金流、幂等和对账 |
 | 让 AI 代人操作后台，怕越权或误操作 | [项目经验：AI 代人操作的权限设计](./agent-permissions) | 权限模型、本人确认、个人授权代用 |
+| 成员和 AI 工具要按本人身份访问多个内部系统 | [项目经验：AI 原生统一授权与协作平台](./ai-collaboration-platform) | 签名断言、分仓、发布链路、反馈闭环 |
 | 需要表达与沟通模型 | [UML 建模](./uml/) | 结构、交互与状态分开表达 |
 | 选择运行平台与二进制环境 | [开发平台](./platform/) | Linux x86/ARM、Windows、Android 与 iOS |
 | 企业目标与变革治理 | [TOGAF](./togaf/) | ADM、现状/目标/差距与实施治理 |

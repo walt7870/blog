@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="request-gates-title request-gates-desc" id="request-gates">
+<title id="request-gates-title">一次请求经过的关口</title>
+<desc id="request-gates-desc">IM 助手和成员的 AI 工具只持有平台授权；网关依次核对身份、按权限与授权范围的交集列出能力、按操作类型决定直接执行或本人确认，再附签名断言转发给子系统，并写入审计。</desc>
+<defs><style>
+#request-gates text { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #172b3a; }
+#request-gates .h { font-size: 26px; font-weight: 700; }
+#request-gates .t { font-size: 18px; font-weight: 600; }
+#request-gates .s { font-size: 15px; fill: #475569; }
+#request-gates .k { font-size: 13px; fill: #475569; }
+</style><marker id="request-gates-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3b82f6"/></marker><marker id="request-gates-n" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d97706"/></marker><marker id="request-gates-g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker><marker id="request-gates-v" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7c3aed"/></marker></defs>
+<rect width="960" height="600" fill="#f8fafc"/>
+<text x="32" y="46" class="h">一次请求经过的关口</text>
+<rect x="32" y="84" width="260" height="104" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="162.0" y="120.0" text-anchor="middle" class="t">AI 入口</text>
+<text x="162.0" y="145.0" text-anchor="middle" class="s">IM 助手、成员的 AI 工具</text>
+<text x="162.0" y="167.0" text-anchor="middle" class="s">只持有平台为本人签发的授权</text>
+<rect x="350" y="84" width="260" height="104" rx="8" fill="#ecfdf5" stroke="#20a28c" stroke-width="2"/>
+<text x="480.0" y="120.0" text-anchor="middle" class="t">① 身份</text>
+<text x="480.0" y="145.0" text-anchor="middle" class="s">令牌摘要 → 授权 → 本人账号</text>
+<text x="480.0" y="167.0" text-anchor="middle" class="s">过期、停用、撤销即失效</text>
+<rect x="668" y="84" width="260" height="104" rx="8" fill="#ecfdf5" stroke="#20a28c" stroke-width="2"/>
+<text x="798.0" y="120.0" text-anchor="middle" class="t">② 能力目录</text>
+<text x="798.0" y="145.0" text-anchor="middle" class="s">本人当前权限 ∩ 授权范围</text>
+<text x="798.0" y="167.0" text-anchor="middle" class="s">只列出交集里的能力</text>
+<path d="M292 136H344" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#request-gates-a)"/>
+<path d="M610 136H662" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#request-gates-a)"/>
+<rect x="668" y="244" width="260" height="110" rx="8" fill="#ecfdf5" stroke="#20a28c" stroke-width="2"/>
+<text x="798.0" y="283.0" text-anchor="middle" class="t">③ 要不要确认</text>
+<text x="798.0" y="308.0" text-anchor="middle" class="s">查看、改本人内容：直接执行</text>
+<text x="798.0" y="330.0" text-anchor="middle" class="s">删除·改权限·对外·批量：确认</text>
+<path d="M798 188V238" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#request-gates-a)"/>
+<rect x="350" y="244" width="250" height="110" rx="8" fill="#ecfdf5" stroke="#20a28c" stroke-width="2"/>
+<text x="475.0" y="283.0" text-anchor="middle" class="t">④ 委托转发</text>
+<text x="475.0" y="308.0" text-anchor="middle" class="s">附平台签名的调用人断言</text>
+<text x="475.0" y="330.0" text-anchor="middle" class="s">Ed25519 · 60 秒 · 受众与工具</text>
+<path d="M668 299H606" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#request-gates-a)"/>
+<text x="634" y="290" text-anchor="middle" class="k">直接执行</text>
+<rect x="32" y="244" width="260" height="110" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
+<text x="162.0" y="283.0" text-anchor="middle" class="t">子系统</text>
+<text x="162.0" y="308.0" text-anchor="middle" class="s">用平台的 JWKS 验签</text>
+<text x="162.0" y="330.0" text-anchor="middle" class="s">只按断言里的人过滤数据</text>
+<path d="M350 299H298" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#request-gates-a)"/>
+<rect x="668" y="420" width="260" height="104" rx="8" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+<text x="798.0" y="456.0" text-anchor="middle" class="t">本人确认</text>
+<text x="798.0" y="481.0" text-anchor="middle" class="s">在原对话答复，或点 IM 卡片</text>
+<text x="798.0" y="503.0" text-anchor="middle" class="s">确认时按当前权限重新校验</text>
+<path d="M798 354V414" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#request-gates-a)"/>
+<text x="806" y="388" text-anchor="start" class="k">需要确认</text>
+<path d="M668 472H560V360" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#request-gates-a)"/>
+<text x="614" y="462" text-anchor="middle" class="k">同意后</text>
+<rect x="32" y="420" width="470" height="104" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="267.0" y="456.0" text-anchor="middle" class="t">调用审计</text>
+<text x="267.0" y="481.0" text-anchor="middle" class="s">人 · 授权 · 系统 · 能力 · 结果 · 耗时</text>
+<text x="267.0" y="503.0" text-anchor="middle" class="s">不记参数原文，凭据不进日志</text>
+<path d="M430 354V414" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#request-gates-g)"/>
+<path d="M32 566H70" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#request-gates-n)"/>
+<text x="80" y="571" text-anchor="start" class="s">任何一关不通过：返回错误结果并说明缺什么权限、找谁开通、去哪里重新连接</text>
+</svg>
