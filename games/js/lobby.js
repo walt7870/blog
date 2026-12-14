@@ -51,3 +51,8 @@ document.addEventListener("visibilitychange", () => {
 });
 motion.addEventListener("change", play);
 play();
+
+// 弹弹擂台：手机上直接进手机房间（开房的人自己也能上场），电脑上进大屏页面
+if (matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600) {
+  document.querySelector('a.game-card[href="party.html"]')?.setAttribute("href", "pad.html");
+}

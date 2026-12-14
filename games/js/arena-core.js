@@ -32,6 +32,16 @@
     COUNTDOWN: 3,
     ROUND_END_T: 2.8,
     INPUT_STALE: 3,     // 手机这么久没有上报就当松手
+    // 抓地：只管自己用摇杆推出来的运动；被重撞、刚冲撞完的一小段时间不管，撞飞效果不变
+    STICK_CURVE: 1.4,   // 摇杆曲线：小幅度更细，推满不变
+    RUN_MAX: 440,       // 摇杆推满能跑到的最高速度（以前没有上限，推 1 秒就到 740）
+    TURN_BOOST: 1.8,    // 推向和滑行方向相反时加速度放大，掉头更快
+    GRIP_IDLE: 3,       // 松开摇杆时的额外刹车：轻推一下滑 70 左右就停（以前滑 240、3 秒才停）
+    GRIP_SIDE: 3,       // 推着摇杆时，偏离推杆方向的速度分量额外衰减，转向更跟手
+    HIT_SLIDE: 2,       // 被重撞后这么久不刹车
+    DASH_SLIDE: 0.45,   // 冲撞结束后这么久不刹车
+    BOT_DASH_RANGE: 260, // 电脑玩家离对手多近开始找机会冲撞
+    BOT_DASH_P: 0.5,     // 每次思考时冲撞的概率
     // 烫手山芋模式
     FUSE_MIN: 4,        // 引信秒数范围；场上人越少引信越短
     FUSE_MAX: 7,
@@ -77,7 +87,9 @@
     A.humans = () => [...players.values()].filter((p) => p.kind !== "bot");
     A.inRound = () => [...players.values()].filter((p) => p.inRound);
     A.alive = () => [...players.values()].filter((p) => p.inRound && p.alive && !p.falling);
-    A.canStart = () => A.humans().length >= 1 && A.humans().length + (A.bots ? 3 : 0) >= 2;
+    // 电脑玩家只在一个人玩时补上陪练；两个人以上就是真人对战，不再塞电脑玩家
+    A.botsWanted = () => (A.bots && A.humans().length === 1 ? 2 : 0);
+    A.canStart = () => A.humans().length >= 2 || A.botsWanted() > 0;
     A.ranked = () => [...players.values()].filter((p) => p.inRound || A.phase === "lobby")
       .sort((a, b) => b.score - a.score);
 
@@ -94,7 +106,7 @@
         x: 0, y: 0, vx: 0, vy: 0, face: 0,
         inRound: false, alive: false, falling: 0,
         charging: false, charge: 0, cd: 0, dashT: 0, dashMass: 1, dashStar: false, starred: false,
-        lastHitBy: null, lastHitAt: -99, lastKoAt: -99, combo: 0, score: 0,
+        lastHitBy: null, lastHitAt: -99, hardHitAt: -99, dashEndAt: -99, lastKoAt: -99, combo: 0, score: 0,
         bot: kind === "bot" ? { think: 0, hold: 0, tx: 0, ty: 0 } : null,
       };
       players.set(id, p);
@@ -114,7 +126,7 @@
 
     function refillBots() {
       for (const p of [...players.values()]) if (p.kind === "bot") players.delete(p.id);
-      const want = A.bots ? Math.max(0, 3 - A.humans().length) : 0;
+      const want = A.botsWanted();
       for (let i = 0; i < want; i++) A.addPlayer("bot" + i, BOT_NAMES[i % BOT_NAMES.length], "bot");
     }
     A.startMatch = function () {
@@ -151,7 +163,7 @@
         Object.assign(p, {
           x: Math.cos(a) * cfg.R0 * 0.58, y: Math.sin(a) * cfg.R0 * 0.58, vx: 0, vy: 0, face: a + Math.PI,
           inRound: true, alive: true, falling: 0, charging: false, charge: 0, cd: 0, dashT: 0,
-          starred: false, lastHitBy: null, lastHitAt: -99, lastKoAt: -99, combo: 0,
+          starred: false, lastHitBy: null, lastHitAt: -99, hardHitAt: -99, dashEndAt: -99, lastKoAt: -99, combo: 0,
         });
       });
       emit({ e: "round", n: A.round });
@@ -201,6 +213,7 @@
         if (d > cfg.BLAST_R) continue;
         const f = cfg.BLAST_V * (1 - d / cfg.BLAST_R * 0.6);
         o.vx += dx / d * f; o.vy += dy / d * f;
+        o.hardHitAt = A.roundTime;
         o.lastHitBy = p.id; o.lastHitAt = A.roundTime;   // 被炸下台不给爆炸者记分（他已经出局）
       }
       p.alive = false; p.falling = 0;
@@ -274,7 +287,7 @@
           const ol = Math.hypot(target.x, target.y) || 1;
           tx = target.x - (target.x / ol) * 60; ty = target.y - (target.y / ol) * 60;
           const ahead = (target.x - p.x) * p.vx + (target.y - p.y) * p.vy;
-          if (p.cd <= 0 && !p.charging && best < 260 && ahead >= 0 && rnd() < 0.5) b.hold = rand(0.08, 0.55);
+          if (p.cd <= 0 && !p.charging && best < cfg.BOT_DASH_RANGE && ahead >= 0 && rnd() < cfg.BOT_DASH_P) b.hold = rand(0.08, 0.55);
           if (holder === p) { tx = target.x; ty = target.y; }   // 拿着炸弹：直接贴上去
         }
         b.tx = tx; b.ty = ty;
@@ -312,7 +325,7 @@
       // 摇杆：径向死区并重新映射
       let ix = p.input.x, iy = p.input.y;
       const mag = Math.hypot(ix, iy);
-      if (mag < 0.15) { ix = iy = 0; } else { const k = Math.min(1, (mag - 0.15) / 0.85) / mag; ix *= k; iy *= k; }
+      if (mag < 0.15) { ix = iy = 0; } else { const k = Math.pow(Math.min(1, (mag - 0.15) / 0.85), cfg.STICK_CURVE) / mag; ix *= k; iy *= k; }
       // 冷却期间按住，冷却结束后自动开始蓄力（输入缓冲）
       const b = p.input.b;
       if (b && !p.charging && p.cd <= 0) { p.charging = true; p.charge = 0; }
@@ -324,15 +337,40 @@
           p.charging = false; p.charge = 0;
         }
       }
-      const k = (p.charging ? 0.35 : 1) * (potato() && A.bomb && A.bomb.holder === p.id ? cfg.BOMB_ACC : 1);
-      p.vx += ix * cfg.ACC * k * dt;
-      p.vy += iy * cfg.ACC * k * dt;
+      const boost = potato() && A.bomb && A.bomb.holder === p.id ? cfg.BOMB_ACC : 1;
+      const k = (p.charging ? 0.35 : 1) * boost;
+      const im = Math.hypot(ix, iy);
+      const free = p.dashT > 0 || A.roundTime - p.hardHitAt < cfg.HIT_SLIDE || A.roundTime - p.dashEndAt < cfg.DASH_SLIDE;
+      if (im > 0) {
+        // 沿推杆方向的速度到了上限就不再加速；往反方向推时加速度放大
+        const along = (p.vx * ix + p.vy * iy) / im;
+        let a = cfg.ACC * k;
+        if (along < 0 && !free) a *= cfg.TURN_BOOST;   // 被撞飞时不给掉头加成，撞飞效果和以前一样
+        if (along < cfg.RUN_MAX * boost * im || free) {
+          p.vx += ix * a * dt;
+          p.vy += iy * a * dt;
+        }
+      }
       const drag = Math.exp(-cfg.DRAG * dt);
       p.vx *= drag; p.vy *= drag;
+      if (!free) {
+        if (im < 0.05) {
+          const g = Math.exp(-cfg.GRIP_IDLE * dt);
+          p.vx *= g; p.vy *= g;
+        } else {
+          const ux = ix / im, uy = iy / im;
+          const along = p.vx * ux + p.vy * uy;
+          const g = Math.exp(-cfg.GRIP_SIDE * dt);
+          const keep = along > 0 ? along : along * g;
+          p.vx = ux * keep + (p.vx - ux * along) * g;
+          p.vy = uy * keep + (p.vy - uy * along) * g;
+        }
+      }
       p.x += p.vx * dt; p.y += p.vy * dt;
-      if (Math.hypot(ix, iy) > 0.2) p.face = Math.atan2(iy, ix);
-      else if (Math.hypot(p.vx, p.vy) > 40) p.face = Math.atan2(p.vy, p.vx);
+      // 眼睛只跟摇杆：松手后保持最后瞄准的方向，不跟着滑行方向转
+      if (Math.hypot(p.input.x, p.input.y) > 0.25) p.face = Math.atan2(p.input.y, p.input.x);
       p.cd = Math.max(0, p.cd - dt);
+      if (p.dashT > 0 && p.dashT - dt <= 0) p.dashEndAt = A.roundTime;
       p.dashT = Math.max(0, p.dashT - dt);
     }
     function collide(a, b) {
@@ -355,6 +393,7 @@
       a.lastHitBy = b.id; a.lastHitAt = A.roundTime;
       b.lastHitBy = a.id; b.lastHitAt = A.roundTime;
       if (soft) return;
+      a.hardHitAt = b.hardHitAt = A.roundTime;
       const key = a.id < b.id ? a.id + "|" + b.id : b.id + "|" + a.id;
       if (A.roundTime - (pairs.get(key) ?? -1) < 0.15) return;
       pairs.set(key, A.roundTime);

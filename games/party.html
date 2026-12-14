@@ -12,6 +12,17 @@
     <script defer src="js/party.js"></script>
   </head>
   <body class="host">
+    <div id="phoneGate" class="phone-gate" hidden>
+      <div class="card" role="dialog" aria-labelledby="gateTitle">
+        <img class="form-art" src="previews/party.webp" alt="" width="1280" height="336" decoding="async" />
+        <p class="eyebrow">弹弹擂台</p>
+        <h1 id="gateTitle">在手机上玩，开手机房间</h1>
+        <p class="form-lead">这个页面是给电脑、电视当大屏用的：打开它的设备只显示擂台，没法操作。用手机开房间，你和扫码进来的好友每人一部手机就是手柄，两个人也能直接对战。</p>
+        <a class="btn primary" href="pad.html">开手机房间，我也上场</a>
+        <button type="button" id="gateScreen" class="btn ghost">就把这台设备当大屏（只看不玩）</button>
+        <p class="form-foot"><a href="index.html">‹ 休闲一下</a></p>
+      </div>
+    </div>
     <canvas id="stage" class="stage-canvas" aria-label="弹弹擂台对战画面"></canvas>
 
     <header class="hud">
@@ -70,7 +81,7 @@
             </div>
             <p class="start-hint">键盘 1P：WASD 移动，空格冲撞；2P：方向键移动，回车冲撞</p>
             <div class="toggles">
-              <label><input type="checkbox" id="bots" checked /> 人少时补电脑玩家</label>
+              <label><input type="checkbox" id="bots" checked /> 只有一个人时补电脑玩家陪练</label>
               <label><input type="checkbox" id="calm" /> 减弱震屏与闪光</label>
               <label><input type="checkbox" id="sound" checked /> 音效</label>
             </div>

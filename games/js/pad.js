@@ -183,6 +183,7 @@ async function requestWakeLock() {
 
 /* ---------- 手机房间：擂台画面 ---------- */
 let R = null, roster = new Map(), snaps = [], evq = [], lastFrame = 0, meView = null;
+let localAim = null;   // 本机摇杆最后瞄准的方向；每回合开局清掉，跟服务器一起重新朝向台中间
 function setupArena() {
   if (R) return;
   $("arenaWrap").hidden = false;
@@ -223,10 +224,13 @@ function loop(now) {
   while (evq.length && evq[0].at <= now - INTERP_MS) {
     const { ev } = evq.shift();
     R.handle(ev, view);
+    if (ev.some((e) => e.e === "round")) localAim = null;
     for (const e of ev) vibrateFor(e);
   }
-  if (!$("padView").hidden) R.frame(view, dt, false);
   meView = view.players.find((p) => p.id === state.id) || null;
+  if (meView && localAim !== null) meView.face = localAim;
+  if (!$("padView").hidden) R.frame(view, dt, false);
+
   if (state.mode === "phone") renderPlayHeader(view);
   requestAnimationFrame(loop);
 }
@@ -281,7 +285,7 @@ function renderPhone() {
       return li;
     }));
     $("inviteText").value = inviteText();
-    $("botsRow").hidden = r.owner !== state.id;
+    $("botsRow").hidden = r.owner !== state.id || humans.length > 1;
     const isOwner = r.owner === state.id;
     for (const el of document.querySelectorAll("#roomView .mode-tile")) {
       el.setAttribute("aria-checked", String(el.dataset.mode === r.game));
@@ -290,8 +294,9 @@ function renderPhone() {
     $("modeHint").textContent = isOwner ? "你是房主，可以切换玩法" : `房主选了「${r.game === "potato" ? "烫手山芋" : "冰面相扑"}」，先到 ${r.winPoints} 分夺冠`;
     $("botsToggle").checked = !!r.bots;
     $("roomStart").disabled = !r.canStart || !!offlineText();
-    $("roomStartHint").textContent = !r.canStart ? "至少 2 人，或让房主打开「补电脑玩家」"
-      : humans.length < 3 && r.bots ? `将补 ${3 - humans.length} 名电脑玩家` : "";
+    $("roomStartHint").textContent = !r.canStart ? (isOwner ? "再来 1 个人就能对战；也可以打开上面的「补电脑玩家陪练」先练手" : "再来 1 个人就能对战")
+      : humans.length === 1 ? "只有你一个人：会补 2 个电脑玩家陪练"
+      : humans.length === 2 ? "两人对战，不加电脑玩家" : `${humans.length} 人对战，不加电脑玩家`;
   } else if (isChamp) {
     const champ = roster.get(r.champion);
     document.title = "弹弹擂台 · 手机对战";
@@ -457,7 +462,8 @@ if (!inWeChat && !navigator.share) { $("copyBtn").hidden = true; $("copyBtn").pa
 
 /* ---------- 摇杆（左侧任意位置按下即为圆心） ---------- */
 const zone = $("stickZone"), base = $("stickBase"), knob = $("stickKnob");
-const RADIUS = 56;
+const RADIUS = 60;
+const FOLLOW = 1.2;   // 手指拖出摇杆这么多倍半径后圆心跟着走：反方向拨时不用把手指拖回很远
 let stickId = null, ox = 0, oy = 0;
 function placeStick(x, y, kx, ky) {
   base.style.left = x + "px"; base.style.top = y + "px";
@@ -483,11 +489,12 @@ zone.addEventListener("pointermove", (e) => {
   let dx = e.clientX - r.left - ox, dy = e.clientY - r.top - oy;
   const d = Math.hypot(dx, dy);
   // 手指拖得太远时圆心跟着移动，不用把手指收回来
-  if (d > RADIUS * 1.6) { ox += dx / d * (d - RADIUS * 1.6); oy += dy / d * (d - RADIUS * 1.6); dx = e.clientX - r.left - ox; dy = e.clientY - r.top - oy; }
+  if (d > RADIUS * FOLLOW) { ox += dx / d * (d - RADIUS * FOLLOW); oy += dy / d * (d - RADIUS * FOLLOW); dx = e.clientX - r.left - ox; dy = e.clientY - r.top - oy; }
   const l = Math.min(RADIUS, Math.hypot(dx, dy));
   const a = Math.atan2(dy, dx);
   placeStick(ox, oy, ox + Math.cos(a) * l, oy + Math.sin(a) * l);
   input.x = Math.cos(a) * l / RADIUS; input.y = Math.sin(a) * l / RADIUS;
+  if (l / RADIUS > 0.25) localAim = a;
   sendInput();
 });
 function releaseStick(e) {
