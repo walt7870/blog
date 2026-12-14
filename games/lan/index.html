@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#070a16" />
+    <meta name="robots" content="noindex" />
+    <title>两台手机直连 · 连通性测试</title>
+    <link rel="stylesheet" href="lan.css" />
+    <script defer src="../js/vendor/qrcode.js"></script>
+    <script defer src="lan.js"></script>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="head">
+        <p class="eyebrow">弹弹擂台 · 离线联机试验</p>
+        <h1>不用网络，两台手机直接连</h1>
+        <p class="lead">这一页只测两台手机能不能直接连上、延迟多少，还不能对战。</p>
+      </header>
+
+      <p class="banner warn" id="wxBanner" hidden>
+        微信里断网打不开这个页面，摄像头也可能用不了。点右上角「···」，选「在浏览器打开」，用 Safari 或 Chrome 测。
+      </p>
+
+      <!-- 首页 -->
+      <section class="card" id="homeView">
+        <h2>测试前准备</h2>
+        <ol class="steps">
+          <li>两台手机都<b>先联网</b>用 Safari 或 Chrome 打开本页，等下面变成「已存到本机」。</li>
+          <li>一台手机开个人热点，另一台连上它。热点不需要有流量，也可以关掉移动数据。</li>
+          <li>一台点「我来开局」，另一台点「我扫码加入」，按提示互扫两次。</li>
+        </ol>
+        <p class="pill" id="offlinePill" data-state="wait">正在检查能不能离线打开…</p>
+        <div class="actions">
+          <button class="btn primary" id="hostBtn" type="button">我来开局</button>
+          <button class="btn" id="joinBtn" type="button">我扫码加入</button>
+        </div>
+      </section>
+
+      <!-- 出示二维码 -->
+      <section class="card" id="showView" hidden>
+        <p class="step-no" id="showStep">第 1 步</p>
+        <h2 id="showTitle">让对方扫这个码</h2>
+        <p class="hint" id="showHint"></p>
+        <div class="qr-box"><img id="qrImg" alt="连接二维码" width="280" height="280" /></div>
+        <details class="raw">
+          <summary>扫不了？改用复制粘贴</summary>
+          <p class="hint">把这段文字发给对方（同一台电脑上调试时用），对方在扫码页点「粘贴」。</p>
+          <textarea id="codeOut" readonly rows="3"></textarea>
+          <button class="btn small" id="copyBtn" type="button">复制</button>
+        </details>
+        <div class="actions">
+          <button class="btn primary" id="showNext" type="button">对方已出示二维码，去扫</button>
+          <button class="btn ghost" id="showCancel" type="button">取消</button>
+        </div>
+      </section>
+
+      <!-- 扫码 -->
+      <section class="card" id="scanView" hidden>
+        <p class="step-no" id="scanStep">第 1 步</p>
+        <h2 id="scanTitle">扫对方屏幕上的二维码</h2>
+        <div class="cam"><video id="cam" playsinline muted></video><span class="cam-frame" aria-hidden="true"></span></div>
+        <p class="hint" id="scanMsg" role="status">正在打开摄像头…</p>
+        <details class="raw" id="pasteBox">
+          <summary>没有摄像头？粘贴对方的码</summary>
+          <textarea id="codeIn" rows="3" placeholder="粘贴对方复制给你的整段文字"></textarea>
+          <button class="btn small" id="pasteBtn" type="button">用这段连接</button>
+        </details>
+        <div class="actions">
+          <button class="btn ghost" id="scanCancel" type="button">取消</button>
+        </div>
+      </section>
+
+      <!-- 连接中 / 结果 -->
+      <section class="card" id="linkView" hidden>
+        <p class="verdict" id="verdict" data-state="wait">正在连接…</p>
+        <p class="hint" id="verdictHint"></p>
+        <div class="stats" id="stats" hidden>
+          <div><span>来回延迟</span><b id="rtt">–</b></div>
+          <div><span>丢包</span><b id="loss">–</b></div>
+          <div><span>连接方式</span><b id="path">–</b></div>
+        </div>
+        <div class="pad-wrap" id="padWrap" hidden>
+          <p class="hint">在方块里拖动手指：黄点是你，粉点是对方，看对方的点跟得紧不紧。</p>
+          <canvas id="pad" width="300" height="300" aria-label="拖动测试区"></canvas>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="copyDiag" type="button">复制诊断信息</button>
+          <button class="btn ghost" id="again" type="button">重新配对</button>
+        </div>
+        <p class="hint small" id="copyMsg" role="status"></p>
+      </section>
+
+      <details class="card log">
+        <summary>连接记录</summary>
+        <pre id="log"></pre>
+      </details>
+    </main>
+  </body>
+</html>
