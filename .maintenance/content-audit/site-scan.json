@@ -2,20 +2,22 @@
   "schemaVersion": 2,
   "summary": {
     "pages": 857,
-    "bytes": 6265822,
+    "bytes": 6266414,
     "batches": 99,
     "scanned": 857,
-    "reviewed": 857,
+    "reviewed": 856,
     "pending": 0,
     "changesRequired": 0,
-    "stale": [],
+    "stale": [
+      "AGENTS.md"
+    ],
     "missing": [],
     "brokenLocalReferences": 0,
     "openFindings": 0,
     "themeReviewed": true,
-    "releaseReady": true
+    "releaseReady": false
   },
-  "sharedHash": "62378aaaf7330918f7feed7c114a4f7f189cf149a13f018e2e00be042099ed72",
+  "sharedHash": "eecbec2146a893174bebe1391fc6fc4050bf6adcf8a259f3793204389c5839c2",
   "sharedInputs": [
     [
       ".vitepress/config.mts",
@@ -23,7 +25,7 @@
     ],
     [
       ".vitepress/navbar.ts",
-      "938e5ffb122ddc3e1a28cd91e4b7c879b8c63b0173b32e8e12d274c1b1206ceb"
+      "e18ca89ea6351e1effa7330726b4c3d41d002ff9125b3e79ca75d4c370ac144e"
     ],
     [
       ".vitepress/seo.mts",
@@ -412,7 +414,7 @@
         "projects/delivery-platform.md",
         "projects/dsh-mobile.md"
       ],
-      "bytes": 39757
+      "bytes": 40349
     },
     {
       "id": "B002",
@@ -1949,12 +1951,12 @@
   "pages": [
     {
       "file": "AGENTS.md",
-      "contentHash": "9030cca2705b68edcb2b59e9f70346cea9840eb7258d7f144bfd704e6d15803c",
-      "reviewHash": "53721a8212946988426ec9da7665c5e1f7d56c3d0ff16d396f1104181c52bd64",
+      "contentHash": "287318a3cc2f9a24dd74c74a29c2774fae7451760a34b0a1f3b8038c8061e5ed",
+      "reviewHash": "60e97461f2c04b00eeb4805745e3a2aa7ca2b446c388aedbacdd5ddd5d31573f",
       "dependencies": [],
-      "bytes": 25847,
-      "lines": 130,
-      "proseChars": 10064,
+      "bytes": 26439,
+      "lines": 131,
+      "proseChars": 10389,
       "headings": 9,
       "codeLines": 0,
       "visualCount": 0,

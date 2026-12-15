@@ -23,4 +23,6 @@ export const nav: DefaultTheme.NavItem[] = [
       { text: '休闲一下', link: '/games/', target: '_blank', rel: 'noopener' },
     ],
   },
+  // 回到个人主页（站点首页，不属于博客 base），在当前标签打开
+  { text: '主页', link: 'https://www.niuwancheng.cn/', target: '_self', rel: '' },
 ];
