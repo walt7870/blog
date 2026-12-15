@@ -97,6 +97,7 @@
         </div>
 
         <div id="stage" class="stage">
+          <div class="timebar" aria-hidden="true"><i id="timeFill"></i></div>
           <canvas id="board" class="board" aria-label="画板"></canvas>
           <div id="overlay" class="stage-over" hidden>
             <h2 id="overTitle" class="panel-title"></h2>
@@ -113,13 +114,18 @@
           <div id="swatches" class="swatches" role="radiogroup" aria-label="颜色"></div>
           <div class="tool-row">
             <div id="sizes" class="sizes" role="radiogroup" aria-label="笔的粗细"></div>
-            <button type="button" id="undoBtn" class="btn sm">撤销</button>
-            <button type="button" id="clearBtn" class="btn ghost sm">清空</button>
+            <button type="button" id="undoBtn" class="btn sm tool-btn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>撤销</button>
+            <button type="button" id="clearBtn" class="btn ghost sm tool-btn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>清空</button>
           </div>
         </div>
 
         <form id="guessForm" class="say-form guess-form" hidden>
-          <input id="guessInput" maxlength="16" autocomplete="off" enterkeyhint="send" placeholder="输入你的答案" aria-label="猜测" />
+          <div class="guess-field">
+            <input id="guessInput" maxlength="16" autocomplete="off" enterkeyhint="send" placeholder="输入你的答案" aria-label="猜测" />
+            <button type="button" id="micBtn" class="mic" aria-pressed="false" aria-label="语音回答：点一下，说出答案" title="语音回答" hidden>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+            </button>
+          </div>
           <button type="submit" class="btn primary">猜</button>
         </form>
         <p id="sideNote" class="side-note" role="status"></p>

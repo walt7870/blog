@@ -35,7 +35,7 @@ const state = {
   id: "", joined: false, joining: false, creating: false, connected: false,
   s: null, me: { word: "", options: [], note: "", noteN: 0 }, owner: "",
   deadline: 0, error: "", note: "", noteTimer: 0, noteN: 0,
-  ink: 0, width: 1,
+  ink: 0, width: 1, total: 0, totalKey: "",
 };
 let ws = null, tries = 0, retryTimer = 0;
 
@@ -138,6 +138,9 @@ function onMsg(m) {
     const prev = state.s;
     state.s = m.s; state.me = m.me || state.me; state.owner = m.owner;
     state.deadline = m.s.left ? performance.now() + m.s.left : 0;
+    // 进度条的总时长：每张图每个阶段开始时服务器给的剩余时间
+    const key = `${m.s.turnNo}:${m.s.phase}`;
+    if (key !== state.totalKey) { state.totalKey = key; state.total = m.s.left || 0; }
     if (m.s.turnNo !== board.n) resetBoard(m.s.turnNo);
     if (prev && prev.phase !== m.s.phase) {
       state.error = "";
@@ -205,14 +208,14 @@ function fit() {
 new ResizeObserver(fit).observe(canvas);
 function redraw() {
   if (!board.size) return;
-  ctx.fillStyle = PAPER;
-  ctx.fillRect(0, 0, board.size, board.size);
+  ctx.clearRect(0, 0, board.size, board.size);
   for (const s of board.strokes) paint(s, 0);
 }
 // 画一条笔画从第 from 个点开始的部分（from 为 0 时从头画）
 function paint(s, from) {
   const k = board.size / 1000, p = s.p, n = p.length / 2;
   if (!n) return;
+  ctx.globalCompositeOperation = s.c === INKS.length - 1 ? "destination-out" : "source-over";
   ctx.strokeStyle = ctx.fillStyle = INKS[s.c]?.c || INKS[0].c;
   ctx.lineWidth = WIDTHS[s.w] * k;
   ctx.lineCap = ctx.lineJoin = "round";
@@ -332,6 +335,7 @@ function renderTools() {
 setupTools();
 
 /* ---------- 界面 ---------- */
+function avatar(s, id, name) { const a = el("span", "dot avatar", [...(name || "?")][0]); a.style.background = colorOf(s, id); return a; }
 const colorOf = (s, id) => COLORS[Math.max(0, s.players.findIndex((p) => p.id === id)) % COLORS.length];
 const nameOf = (s, id) => s.players.find((p) => p.id === id)?.name || "已离开";
 function setText(id, text) { const e = $(id); if (e.textContent !== text) e.textContent = text; }
@@ -355,7 +359,7 @@ function renderLobby(s) {
   const list = $("roomRoster");
   list.replaceChildren(...s.players.map((p) => {
     const li = el("li");
-    const dot = el("span", "dot"); dot.style.background = colorOf(s, p.id);
+    const dot = avatar(s, p.id, p.name);
     const tags = [p.id === state.id ? "你" : "", p.id === state.owner ? "房主" : "", p.online ? "" : "离线", p.score ? `${p.score} 分` : ""].filter(Boolean).join(" · ");
     li.append(dot, el("span", "nm", p.name), el("span", "kind", tags));
     return li;
@@ -446,6 +450,7 @@ function renderGame(s) {
   const guessing = s.phase === "draw" && playing && !drawing && !meP?.solved;
   $("tools").hidden = !(s.phase === "draw" && drawing);
   $("guessForm").hidden = !guessing;
+  if (!guessing && voice.on) { voice.got = ""; stopVoice(); }
   $("guessInput").disabled = !state.connected;
   renderTools();
   let note = state.note;
@@ -467,7 +472,7 @@ function renderOver(s, isOwner) {
   const ol = el("ol", "score-list");
   for (const p of rows) {
     const li = el("li", p.score === top && top > 0 ? "spy win" : "");
-    const dot = el("span", "dot"); dot.style.background = colorOf(s, p.id);
+    const dot = avatar(s, p.id, p.name);
     li.append(dot, el("span", "nm", p.name), el("span", "role", p.score === top && top > 0 ? "第一" : p.left ? "离开" : ""), el("b", "", String(p.score)));
     ol.append(li);
   }
@@ -490,7 +495,7 @@ function renderFeed(s) {
     if (lastTn !== null && m.tn !== lastTn) items.push(el("li", "sep", "上一张"));
     lastTn = m.tn;
     const li = el("li", m.k === "ok" ? "ok" : "");
-    const dot = el("span", "dot"); dot.style.background = colorOf(s, m.id);
+    const dot = avatar(s, m.id, nameOf(s, m.id));
     li.append(dot, el("b", "", nameOf(s, m.id)), el("span", "txt", m.k === "ok" ? "猜中了！" : m.text));
     items.push(li);
     if (items.length >= 30) break;
@@ -505,7 +510,7 @@ function renderSeats(s) {
     li.classList.toggle("now", p.id === s.drawer && s.phase !== "over");
     li.classList.toggle("me", p.id === state.id);
     li.classList.toggle("out", p.left);
-    const dot = el("span", "dot"); dot.style.background = colorOf(s, p.id);
+    const dot = avatar(s, p.id, p.name);
     li.append(dot, el("span", "nm", p.name), el("span", "pts", String(p.score)));
     let tag = "";
     if (p.left) tag = "离开";
@@ -518,13 +523,57 @@ function renderSeats(s) {
 }
 
 function tickClock() {
-  const s = state.s;
-  if (!s || !state.deadline || !["choose", "draw"].includes(s.phase)) return setText("topClock", "");
-  const sec = Math.max(0, Math.ceil((state.deadline - performance.now()) / 1000));
+  const s = state.s, fill = $("timeFill");
+  if (!s || !state.deadline || !["choose", "draw"].includes(s.phase)) { fill.style.transform = "scaleX(0)"; return setText("topClock", ""); }
+  const left = Math.max(0, state.deadline - performance.now());
+  const sec = Math.ceil(left / 1000);
   setText("topClock", `${sec} 秒`);
   $("topClock").classList.toggle("low", sec <= 10);
+  fill.style.transform = `scaleX(${state.total ? Math.min(1, left / state.total) : 0})`;
+  fill.classList.toggle("low", sec <= 10);
 }
 setInterval(tickClock, 250);
+
+/* ---------- 语音回答 ---------- */
+// 用浏览器自带的语音识别（Chrome、Safari 等）：点麦克风说出答案，说完自动提交。
+// 手机微信里的内置浏览器大多不支持，这时不显示麦克风，用输入法自带的语音输入即可。
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+const voice = { rec: null, on: false, got: "" };
+function setMic(on) {
+  voice.on = on;
+  $("micBtn").setAttribute("aria-pressed", String(on));
+  $("guessForm").classList.toggle("listening", on);
+  $("guessInput").placeholder = on ? "正在听，请说出答案…" : "输入你的答案";
+}
+function stopVoice() { try { voice.rec?.stop(); } catch { /* 已经停了 */ } }
+function startVoice() {
+  if (!SpeechRec || voice.on) return;
+  const rec = new SpeechRec();
+  rec.lang = "zh-CN"; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+  voice.rec = rec; voice.got = "";
+  rec.onresult = (e) => {
+    let text = "", final = false;
+    for (const r of e.results) { text += r[0].transcript; if (r.isFinal) final = true; }
+    text = text.replace(/[，。！？、,.!?\s]+/g, "").slice(0, 16);
+    $("guessInput").value = text; voice.got = final ? text : "";
+  };
+  rec.onerror = (e) => {
+    const why = { "not-allowed": "没有麦克风权限，可以直接打字", "service-not-allowed": "没有麦克风权限，可以直接打字", "no-speech": "没听清，再点一下麦克风说一次", "audio-capture": "找不到麦克风，可以直接打字", network: "语音识别连不上，可以直接打字" }[e.error];
+    if (why) { flashNote(why); render(); }
+  };
+  rec.onend = () => {
+    setMic(false);
+    const text = voice.got; voice.got = "";
+    if (text && canGuess()) { cmd("guess", { text }); $("guessInput").value = ""; }
+  };
+  try { rec.start(); setMic(true); $("guessInput").value = ""; }
+  catch { setMic(false); flashNote("语音暂时用不了，可以直接打字"); render(); }
+}
+const canGuess = () => !$("guessForm").hidden && state.connected;
+if (SpeechRec && window.isSecureContext) {
+  $("micBtn").hidden = false;
+  $("micBtn").addEventListener("click", () => (voice.on ? stopVoice() : startVoice()));
+}
 
 /* ---------- 操作 ---------- */
 $("guessForm").addEventListener("submit", (e) => {
