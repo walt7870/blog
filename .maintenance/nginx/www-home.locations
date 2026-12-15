@@ -1,0 +1,71 @@
+# 个人主页、系统说明页与统一登录入口（www.niuwancheng.cn）
+# 安装位置：/usr/local/openresty/nginx/conf/www-home.locations，在 www 的 server 块里 include 一行。
+# 页面文件由博客构建 script/build-site.mjs 输出到 /opt/blog/dist/site/，随博客 dep.sh 发布。
+# 依赖：http 级 map $aid_rd_path（conf.d/aid-00-http.conf）；共享的 location = /_auth/callback（在 /etc/memhub/openresty-location.conf）。
+# 注意：return 在 rewrite 阶段执行、早于 auth_request，受保护的入口必须落到静态文件（内容阶段）。
+
+# ---- 首页：独立静态页；页面缺失时回落到博客首页 ----
+location = / {
+    if ($scheme = http) {
+        return 301 https://$host/;
+    }
+    root /opt/blog/dist/site;
+    try_files /index.html @www_home_fallback;
+    add_header Cache-Control "no-cache";
+}
+location @www_home_fallback {
+    return 302 /blog/;
+}
+
+# ---- 可展示系统的说明页（公开） ----
+location = /apps {
+    return 301 /apps/;
+}
+location ^~ /apps/ {
+    alias /opt/blog/dist/site/apps/;
+    index index.html;
+    add_header Cache-Control "no-cache";
+}
+
+# ---- 统一登录（ai-native-id，应用 id=www）：只保护登录入口，其余路径照常公开 ----
+# 入口：已登录直接给出回跳页（由页面脚本回到登录前的位置）；未登录跳统一登录，登录后回到这里。
+location = /login/sso {
+    auth_request /_www_aid_verify;
+    error_page 401 403 = @www_aid_login;
+    default_type text/html;
+    charset utf-8;
+    alias /opt/blog/dist/site/sso-done.html;
+    add_header Cache-Control "no-store" always;
+    add_header X-Robots-Tag "noindex" always;
+}
+# 当前登录身份：已登录时响应头带 X-Auth-Name（URL 编码），未登录返回 {"user":null}，都是 200。
+location = /login/whoami {
+    auth_request /_www_aid_verify;
+    auth_request_set $www_aid_name $upstream_http_x_auth_name;
+    error_page 401 403 = @www_aid_anon;
+    default_type application/json;
+    alias /opt/blog/dist/site/whoami.json;
+    add_header X-Auth-Name $www_aid_name always;
+    add_header Cache-Control "no-store" always;
+}
+location @www_aid_anon {
+    default_type application/json;
+    add_header Cache-Control "no-store" always;
+    return 200 '{"user":null}';
+}
+location @www_aid_login {
+    add_header Cache-Control "no-store" always;
+    return 302 "https://sso.niuwancheng.cn/app/authorize?app=www&rd=$scheme%3A%2F%2F$host$aid_rd_path";
+}
+location = /_www_aid_verify {
+    internal;
+    proxy_pass http://127.0.0.1:8792/_auth/verify?app=www;
+    proxy_pass_request_body off;
+    proxy_set_header Content-Length "";
+    proxy_set_header Host $host;
+    proxy_set_header Cookie $http_cookie;
+    proxy_set_header Authorization "";
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}

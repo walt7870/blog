@@ -10,7 +10,7 @@
   "scripts": {
     "docs:dev": "vitepress dev",
     "check:nav": "node --test script/sidebar-numbering.test.mjs",
-    "docs:build": "npm run check:nav && vitepress build && node script/copy-games.mjs && node script/build-search.mjs",
+    "docs:build": "npm run check:nav && vitepress build && node script/copy-games.mjs && node script/build-search.mjs && node script/build-site.mjs",
     "docs:preview": "vitepress preview"
   },
   "dependencies": {

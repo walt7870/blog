@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>已登录</title>
+<link rel="icon" href="/favicon.png">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;font:15px/1.7 -apple-system,"PingFang SC",sans-serif;text-align:center;color:#222;background:#f6f7f5}a{color:#0f9f6e}@media(prefers-color-scheme:dark){body{color:#e9f0ec;background:#0c1210}a{color:#46d39b}}</style>
+</head>
+<body>
+<p id="msg">已通过统一登录，正在返回……</p>
+<noscript><p>需要启用 JavaScript 才能返回原页面。<a href="/">回到主页</a></p></noscript>
+<script>
+// /login/sso 只有登录成功才会给出本页：记下账号名（游戏昵称用），再回到登录前的页面。
+(async () => {
+  let back = "/";
+  try {
+    const saved = sessionStorage.getItem("sso.back");
+    sessionStorage.removeItem("sso.back");
+    if (saved && /^\/(?![/\\])\S*$/.test(saved)) back = saved;
+  } catch { /* 回主页 */ }
+  try {
+    const response = await fetch("/login/whoami", { cache: "no-store", credentials: "same-origin" });
+    const raw = response.headers.get("X-Auth-Name");
+    if (raw) {
+      const name = decodeURIComponent(raw);
+      localStorage.setItem("sso.session", JSON.stringify({ via: "aid", name }));
+      localStorage.setItem("party.pad.name", name.slice(0, 8));
+    }
+  } catch { /* 拿不到名字也照常返回 */ }
+  location.replace(back);
+})();
+</script>
+</body>
+</html>
