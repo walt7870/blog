@@ -75,8 +75,11 @@ const seats = await b.evaluate(() => [...roster.values()].filter((p) => p.kind !
 const ownerBack = await a.evaluate(() => document.getElementById('meName').textContent);
 check('开房人回来回到原座位、没有多出新座位', seats === 2 && ownerBack === '房主阿强', `名单 ${seats} 人`);
 
-// 一直打到冠军（电脑玩家会得分；测试中缩短了对局）
+// 一直打到冠军：两个真人不再补电脑玩家，让房主一直往外推、自己滑下台，好友每局得分（测试中缩短了对局）
+check('两个真人对战不补电脑玩家', await b.evaluate(() => [...roster.values()].every((p) => p.kind !== 'bot')));
+await a.evaluate(() => { window.__push = setInterval(() => { input.x = 1; input.y = 0; sendInput(true); }, 100); });
 await b.waitForSelector('#waitView:not([hidden])', { timeout: 120000 });
+await a.evaluate(() => { clearInterval(window.__push); input.x = 0; sendInput(true); });
 const title = await b.textContent('#waitTitle');
 check('整场打到冠军并显示排名', title.startsWith('冠军') && (await b.$$('#waitBoard li')).length >= 2, title);
 await b.screenshot({ path: OUT + 'phone-champion.png' });

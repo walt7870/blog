@@ -178,8 +178,8 @@ function renderRoster() {
   const ok = canStart();
   $("startBtn").disabled = !ok;
   $("startHint").textContent = !list.length ? "至少 1 名玩家加入后可以开始"
-    : !ok ? "至少 2 人，或勾选「人少时补电脑玩家」"
-    : list.length < 3 && settings.bots ? `将补 ${3 - list.length} 名电脑玩家；手机上也能点开始` : "手机上也能点开始";
+    : !ok ? "至少 2 人，或勾选「只有一个人时补电脑玩家陪练」"
+    : A.botsWanted() ? `只有 1 人：会补 ${A.botsWanted()} 名电脑玩家陪练；手机上也能点开始` : `${list.length} 人对战；手机上也能点开始`;
 }
 function toggleKeyPlayer(id) {
   if (players.has(id)) A.removePlayer(id);
@@ -360,7 +360,12 @@ function syncPads(force) { for (const p of players.values()) sendState(p, force)
 /* ---------------- 启动 ---------------- */
 renderRoster();
 updateHud();
-connect();
+// 手机打开大屏页面：先说明这台设备只能看，引导去手机房间；选了「当大屏」才开房
+const onPhone = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600;
+if (onPhone && sstore("party.asScreen") !== "1") {
+  $("phoneGate").hidden = false;
+  $("gateScreen").addEventListener("click", () => { sstore("party.asScreen", "1"); $("phoneGate").hidden = true; connect(); }, { once: true });
+} else connect();
 requestAnimationFrame(frame);
 // 中继丢消息时手机也能在 1 秒内回到正确画面
 setInterval(() => syncPads(true), 1000);

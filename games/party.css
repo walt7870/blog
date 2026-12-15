@@ -261,15 +261,21 @@ h1, h2, p, ul, ol { margin: 0; }
 }
 
 /* ---------- 手机手柄 ---------- */
+/* 手机页面：整页不跟手指橡皮筋晃动；禁止滚动、选字只放在手柄画面上。
+   不能把 touch-action: none 放在 body 上：iPhone 的 Safari 和微信会把它叠加到所有子元素，
+   首页、大厅、回合制游戏都滑不动。 */
 body.pad {
-  touch-action: none;
   overscroll-behavior: none;
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
   position: fixed;
   inset: 0;
 }
+.pad-screen {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+body.pad button, body.pad .btn { -webkit-user-select: none; user-select: none; }
 .pad-screen {
   position: fixed;
   inset: 0;
@@ -383,11 +389,13 @@ body.pad {
   position: fixed;
   inset: 0;
   display: grid;
-  place-items: center;
-  padding: 24px 16px;
+  justify-items: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
   overflow: auto;
-  touch-action: auto;
+  -webkit-overflow-scrolling: touch;
 }
+/* 用 auto 外边距居中：卡片比屏幕高时贴顶，标题不会被裁掉、也滑得到 */
+.pad-form > .card, .pad-wait > .card { margin-block: auto; }
 .pad-form .card, .pad-wait .card { width: min(420px, 100%); display: grid; gap: 14px; }
 .pad-form h1 { font-size: 34px; line-height: 1.1; }
 .pad-form label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
@@ -642,3 +650,13 @@ body.pad .spy-top .btn.sm { min-height: 40px; padding: 0 10px; }
   .pad-room .room-code { font-size: 44px; }
   .pad-room .room-actions { padding-top: 10px; }
 }
+
+/* ---------- 手机打开大屏页面时的引导 ---------- */
+.phone-gate {
+  position: fixed; inset: 0; z-index: 30; overflow: auto; touch-action: auto;
+  display: grid; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: var(--bg);
+}
+.phone-gate .card { margin: auto; width: min(420px, 100%); display: grid; gap: 14px; padding-top: 0; overflow: hidden; }
+.phone-gate h1 { font-size: 28px; line-height: 1.2; }
+.phone-gate .btn { width: 100%; min-height: 52px; font-size: 17px; display: grid; place-items: center; text-decoration: none; }

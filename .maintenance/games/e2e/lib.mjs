@@ -25,10 +25,10 @@ export const BASE = process.env.BASE || 'http://127.0.0.1:18962/blog/games/';
 export const OUT = process.env.OUT || '/tmp/party-e2e/';
 mkdirSync(OUT, { recursive: true });
 
-export async function launch() {
+export async function launch(opts = {}) {
   const { chromium } = await loadPlaywright();
   const executablePath = findChrome();
-  return chromium.launch(executablePath ? { executablePath } : {});
+  return chromium.launch({ ...(executablePath ? { executablePath } : {}), ...opts });
 }
 export const errors = [];
 export function watch(page, tag) {
