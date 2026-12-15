@@ -45,8 +45,8 @@ export const systems = [
   {
     id: 'reading-quest', name: '书海寻宝', short: '书海寻宝', tone: 'orange', access: 'open',
     line: '给中小学生的阅读与学习闯关：读懂、学会是目的，游戏只是外壳。',
-    open: { label: '开始闯关', href: '/read/' },
-    shot: 'read.jpg', shotUrl: 'www.niuwancheng.cn/read/',
+    open: { label: '开始闯关', href: '/read/play/' },
+    shot: 'read.jpg', shotUrl: 'www.niuwancheng.cn/read/play/',
     can: [
       '先读再闯：关前有故事卡，古文可以切换原文和白话，每题答完都有讲解。',
       '内容覆盖课外必读书目、唐诗宋词与文言文、成语和英语单词。',
@@ -127,7 +127,7 @@ export const systems = [
     id: 'remotedesk', name: '远程桌面', short: '远程桌面', tone: 'blue', access: 'member',
     line: '自建远程桌面服务的连接指引，按名单发放连接参数。',
     deep: { label: '登录后查看', href: 'https://desk.niuwancheng.cn/' },
-    steps: [['登录', '用统一登录账号进入指引页'], ['配置', '按步骤填写客户端的连接参数'], ['连接', '用开源客户端连接自己的设备']],
+    steps: [['登录', '用统一登录账号进入指引页'], ['配置', '按步骤填写客户端的连接参数'], ['对照', '按指引核对客户端配置']],
     can: [
       '登录后查看自建服务的连接参数和逐步配置说明。',
       '覆盖两款开源远程桌面客户端的配置方式。',

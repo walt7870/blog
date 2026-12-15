@@ -258,7 +258,7 @@ writeFileSync(join(OUT, 'apps/index.html'), layout({
 const howto = (s) => {
   if (s.access === 'open') return '<ol class="howto"><li>点上方按钮直接打开，不需要注册。</li><li>手机和电脑都能用。</li></ol>';
   if (s.access === 'invite') return `<p>${esc(s.accessNote || '页面公开，使用需要邀请。')}</p>`;
-  return `<ol class="howto"><li>先有统一登录账号（邀请制），并由管理员开通本系统。</li><li>点“${esc(s.deep.label)}”，未登录时会先到统一登录页。</li><li>登录后自动回到系统。没有权限时，统一登录页会说明。</li></ol>`;
+  return `<ol class="howto"><li>先有统一登录账号（邀请制），并由管理员开通本系统。</li><li>点“${esc(s.deep.label)}”，按页面提示用统一登录账号登录。</li><li>登录后进入系统；没有开通权限时，统一登录页会说明。</li></ol>`;
 };
 for (const s of systems) {
   const others = systems.filter((o) => o.id !== s.id);
