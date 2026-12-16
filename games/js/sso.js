@@ -4,7 +4,7 @@
  * 站点不是正式域名（例如镜像站）时什么都不做。
  * 原“服务台”登录已随服务台下线，旧令牌在这里清掉。 */
 (() => {
-  if (location.origin !== "https://www.niuwancheng.cn") return;
+  if (location.origin !== "https://blog.niuwancheng.cn") return;
   const KEY = "sso.session", NAME_KEY = "party.pad.name", BACK = "sso.back";
   const ls = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },

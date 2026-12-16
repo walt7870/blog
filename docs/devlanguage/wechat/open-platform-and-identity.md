@@ -5,10 +5,10 @@ docHeader: false
 head:
   - - script
     - {}
-    - "location.replace('/blog/docs/wechat/open-platform-and-identity.html' + location.search + location.hash)"
+    - "location.replace('/docs/wechat/open-platform-and-identity.html' + location.search + location.hash)"
   - - meta
     - http-equiv: refresh
-      content: "0; url=/blog/docs/wechat/open-platform-and-identity.html"
+      content: "0; url=/docs/wechat/open-platform-and-identity.html"
 ---
 
 # 页面已迁移

@@ -5,10 +5,10 @@ docHeader: false
 head:
   - - script
     - {}
-    - "location.replace('/blog/docs/wechat/video-channel-and-shop.html' + location.search + location.hash)"
+    - "location.replace('/docs/wechat/video-channel-and-shop.html' + location.search + location.hash)"
   - - meta
     - http-equiv: refresh
-      content: "0; url=/blog/docs/wechat/video-channel-and-shop.html"
+      content: "0; url=/docs/wechat/video-channel-and-shop.html"
 ---
 
 # 页面已迁移

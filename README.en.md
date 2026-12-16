@@ -4,7 +4,7 @@ English | [中文](README.md)
 
 Source of Niu Wancheng's technical blog: an engineering-practice knowledge base. Each topic first uses concepts, diagrams and real scenarios to explain why something is designed the way it is, then gives the configuration entry points, how to verify it and how to troubleshoot it. The articles are written in Chinese.
 
-[Read online](https://www.niuwancheng.cn/blog/) · [GitHub Pages mirror](https://walt7870.github.io/blog/)
+[Read online](https://blog.niuwancheng.cn/) · [GitHub Pages mirror](https://walt7870.github.io/blog/)
 
 ![Daocao Xiaozhan home page: topic entries, site search and project case studies](.github/readme/home.jpg)
 
@@ -63,7 +63,7 @@ npm run docs:preview  # 预览构建产物
 
 In order: install dependencies, start the dev server, build (navigation check first, then the site and search index), and preview the build output.
 
-The site is served under `/blog/`, so local URLs need that prefix too, e.g. `http://localhost:5173/blog/`.
+The site is served at the root of `https://blog.niuwancheng.cn/`, so local URLs are plain `http://localhost:5173/`. The GitHub Pages mirror lives under `/blog/` and is built with `BLOG_BASE=/blog/`.
 
 ## Layout
 

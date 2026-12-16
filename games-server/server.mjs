@@ -344,7 +344,7 @@ function onPadMessage(ws, msg) {
 async function serveStatic(req, res) {
   // 仅本机/局域网试玩时使用；线上由 nginx 提供静态页面，本服务只负责 WebSocket。
   const url = new URL(req.url, 'http://local');
-  let path = decodeURIComponent(url.pathname).replace(/^\/blog\/games/, '');
+  let path = decodeURIComponent(url.pathname).replace(/^(\/blog)?\/games/, '');
   if (path === '' || path.endsWith('/')) path += 'index.html';
   const file = normalize(join(DEV_STATIC, path));
   if (!file.startsWith(DEV_STATIC)) return res.writeHead(403).end();

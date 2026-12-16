@@ -4,7 +4,7 @@
 
 牛万成的技术博客源码。一个面向工程实践的知识库：先用概念、图示和真实场景讲清一件事为什么这样设计，再给出配置入口、验证方法和排错路径。
 
-[在线阅读](https://www.niuwancheng.cn/blog/) · [GitHub Pages 镜像](https://walt7870.github.io/blog/)
+[在线阅读](https://blog.niuwancheng.cn/) · [GitHub Pages 镜像](https://walt7870.github.io/blog/)
 
 ![稻草小站首页：专题入口、站内搜索与项目案例](.github/readme/home.jpg)
 
@@ -61,7 +61,7 @@ npm run docs:build    # 先做导航检查，再构建站点并生成搜索索�
 npm run docs:preview  # 预览构建产物
 ```
 
-站点部署在 `/blog/` 下，本地访问也要带这个路径前缀，例如 `http://localhost:5173/blog/`。
+站点部署在 `https://blog.niuwancheng.cn/` 的根路径，本地访问 `http://localhost:5173/` 即可；GitHub Pages 镜像在 `/blog/` 子路径下，构建时设置 `BLOG_BASE=/blog/`。
 
 ## 目录
 

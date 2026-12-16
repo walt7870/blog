@@ -6,7 +6,7 @@ search: false
 head:
   - - meta
     - http-equiv: refresh
-      content: 0; url=/blog/docs/basic/protocol/capacity/
+      content: 0; url=/docs/basic/protocol/capacity/
 ---
 
 # 一台服务器能连多少客户端

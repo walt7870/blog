@@ -18,7 +18,7 @@ npm ci
 npm run dev          # 0.0.0.0:18962，同时提供 ../games 静态页面
 ```
 
-电脑打开 `http://<电脑局域网 IP>:18962/blog/games/party.html`（不要用 127.0.0.1，否则二维码里的地址手机打不开），手机和电脑连同一个 Wi‑Fi 扫码即可。开发模式不校验 Origin。
+电脑打开 `http://<电脑局域网 IP>:18962/games/party.html`（不要用 127.0.0.1，否则二维码里的地址手机打不开），手机和电脑连同一个 Wi‑Fi 扫码即可。开发模式不校验 Origin。
 
 ## 自动化检查
 
@@ -34,7 +34,7 @@ REMOTE_HOST=root@117.72.10.198 bash games-server/deploy.sh
 
 - 代码在 `/opt/party-relay/releases/<时间>`，`current` 软链指向当前版本，保留最近 3 个；容器以只读方式挂载它。
 - 容器 `party-relay`：`node` 用户、只读根文件系统、去掉全部 capability、内存 128 MB，只映射 `127.0.0.1:18962`（18960 已被其他服务占用）。
-- nginx：`/etc/party-relay/openresty-location.conf`，由主站 `nginx.conf` 的 `www.niuwancheng.cn` server 块 include。脚本只放出 `.new` 文件，内容有变化时先备份旧文件，替换后 `nginx -t` 再 `systemctl reload openresty`。
+- nginx：`/etc/party-relay/openresty-location.conf`，由 `conf.d/blog.conf` 的 `blog.niuwancheng.cn` 与主站 `nginx.conf` 的 `www.niuwancheng.cn` server 块 include。脚本只放出 `.new` 文件，内容有变化时先备份旧文件，替换后 `nginx -t` 再 `systemctl reload openresty`。
 - 健康检查：服务器上 `curl -s 127.0.0.1:18962/party-health`；日志 `docker logs party-relay`。
 - 回退：`ln -sfn` 指回上一个版本后 `docker restart party-relay`；下线则 `docker rm -f party-relay` 并去掉 include。
 
@@ -48,7 +48,7 @@ REMOTE_HOST=root@117.72.10.198 bash games-server/deploy.sh
 | 总连接 | 1000 |
 | 单条消息 | 2 KB，超出断开 |
 | 每连接频率 | 90 条/秒，超出丢弃 |
-| Origin | 线上只接受 `https://www.niuwancheng.cn` |
+| Origin | 线上只接受 `https://blog.niuwancheng.cn`（游戏所在域名）与 `https://www.niuwancheng.cn`（迁移前打开的旧页面） |
 | 回收 | 大屏断开 2 分钟、或房间 30 分钟无消息；手机房间无人在线 30 秒或无人操作 90 秒暂停模拟，无人在线 10 分钟关闭；没开过局的空房间 2 分钟关闭 |
 | 容器 | 内存 128 MB、CPU 0.5 核 |
 

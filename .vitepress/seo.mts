@@ -2,9 +2,9 @@ import MarkdownIt from 'markdown-it';
 import { createContentLoader } from 'vitepress';
 import type { HeadConfig, PageData } from 'vitepress';
 
-// The public server redirects the bare domain to www. Keep every discovery
-// signal on the final URL so crawlers do not have to reconcile two hosts.
-export const siteUrl = 'https://www.niuwancheng.cn/blog/';
+// The blog lives at the root of its own host; www.niuwancheng.cn/blog/... answers with 301 to the same path here.
+// Keep every discovery signal (canonical, sitemap, structured data) on this final URL.
+export const siteUrl = 'https://blog.niuwancheng.cn/';
 export const siteDescription = '牛万成（万成，niuwancheng）的个人技术博客稻草小站，记录人工智能与语音、开发语言、系统架构、云原生、数据工程及项目实践。';
 const markdown = new MarkdownIt({ html: true });
 

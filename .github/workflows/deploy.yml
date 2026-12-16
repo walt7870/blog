@@ -32,6 +32,8 @@ jobs:
       - name: Build
         env:
           NODE_OPTIONS: --max-old-space-size=4096
+          # 镜像站在 /blog/ 子路径下；正式站 blog.niuwancheng.cn 在根路径（见 .vitepress/config.mts）
+          BLOG_BASE: /blog/
         run: |
           node -v
           npm -v

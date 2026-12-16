@@ -101,7 +101,9 @@
 
 - 站点视觉以 `.vitepress/theme/components/portfolio/showcase.css` 为共享语言：深色全幅首屏（品牌光晕、网格底纹）、真实项目截图拼贴、等宽大数字统计、`01/02` 编号章节标题，以及按分类区分的色彩（`data-tone`，项目分类映射见 `portfolio/tones.ts`）。首页、个人概览、项目列表与案例页沿用同一套样式，新页面优先复用这些类，不另起风格。
 - 站长偏好有冲击力的“作品感”界面：过于克制、只有细线与留白的方案会被评价为“太朴素”。在保持信息真实与可读的前提下，用色块面板、分类色、真实截图、浮起面板和悬停反馈建立层次；装饰效果限定在首屏，正文区以内容为主。改动明显的视觉方向前，先给出两三个方向（可用 ASCII 预览）请站长选择。
-- 站点根路径 `www.niuwancheng.cn/` 的个人主页与 `/apps/<id>/` 系统说明页不经 VitePress：源在 `site/`（`systems.mjs` 为系统文案与入口，`shots/` 为公开页真实截图），由 `script/build-site.mjs` 在 `docs:build` 最后一步生成 `dist/site/`。博客根首页 `index.md`（/blog/）不受影响。路由与统一登录入口（`/login/sso`、`/login/whoami`）的 nginx 片段在 `.maintenance/nginx/www-home.locations`，修改后需手动安装到服务器并 reload。系统说明页只写已上线能力，不写供应商、内部端口与地址。
+- 博客正式地址是 `https://blog.niuwancheng.cn/`（VitePress `base` 为 `/`；GitHub Pages 镜像在工作流里用 `BLOG_BASE=/blog/` 构建）。`www.niuwancheng.cn/blog/...` 与旧的 `/docs/...` 由 nginx 301 到新域名同一路径。站内链接一律写站内相对路径，不写死域名或 `/blog/` 前缀。
+- 个人门户 `www.niuwancheng.cn/`（首页、`/apps/<id>/` 系统说明页、英文版）已独立为仓库 `walt7870/niuwancheng-home`，本仓库不再生成。门户读取本仓库构建输出的 `dist/index.json`（`script/build-index.mjs`：文章数、最近更新、专题、精选专题、项目摘要、能力），字段增减要同步门户的 `build.mjs`。
+- nginx 片段在 `.maintenance/nginx/`：`blog.conf`（blog 域名、小游戏联机、统一登录应用 `blog`）与 `www-blog-redirect.locations`（www 上旧地址的跳转），修改后需手动安装到服务器，`nginx -t` 后 reload。小游戏的统一登录入口是 blog 域名下的 `/login/sso`（落点 `games/sso-done.html`），联机中继允许的来源见 `games-server/deploy.sh`。
 - 首页的数据全部来自构建：`home/home.data.ts` 统计文章数和专题篇数，并从 git 提交时间取得“最近更新”；专题目录由 `topics.ts` 生成，与顶部导航同源，不在首页手写专题清单。
 - 文章页模板由 `DocHeader.vue` 注入：标题上方是所属专题面包屑与“更新于 · 阅读时长”，页尾是返回所属专题的卡片。更新日期来自 `lastUpdated`（git），阅读时长按正文汉字约 400 字/分钟估算且不计代码块；单页可用 frontmatter `docHeader: false` 关闭。
 - 项目作品集组件的源头仓库是 `walt7870/project-portfolio`（本机 `~/Documents/项目/工作记录/项目整理`），通过其 `npm run sync:blog` 复制 `portfolio/` 目录、`projects/` 与 `public/projects/` 到本仓库。在本仓库修改作品集组件后，要把同名文件回写到作品集仓库并运行它的 `build` 与 `verify`，否则下次同步会覆盖本仓库的改动。项目事实、表达边界与截图规则以该仓库 `context/FACTS.md`、`context/DESIGN.md` 为准。

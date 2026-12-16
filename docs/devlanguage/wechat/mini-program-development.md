@@ -5,10 +5,10 @@ docHeader: false
 head:
   - - script
     - {}
-    - "location.replace('/blog/docs/wechat/mini-program-development.html' + location.search + location.hash)"
+    - "location.replace('/docs/wechat/mini-program-development.html' + location.search + location.hash)"
   - - meta
     - http-equiv: refresh
-      content: "0; url=/blog/docs/wechat/mini-program-development.html"
+      content: "0; url=/docs/wechat/mini-program-development.html"
 ---
 
 # 页面已迁移

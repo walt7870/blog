@@ -5,10 +5,10 @@ docHeader: false
 head:
   - - script
     - {}
-    - "location.replace('/blog/docs/wechat/identity-and-login.html' + location.search + location.hash)"
+    - "location.replace('/docs/wechat/identity-and-login.html' + location.search + location.hash)"
   - - meta
     - http-equiv: refresh
-      content: "0; url=/blog/docs/wechat/identity-and-login.html"
+      content: "0; url=/docs/wechat/identity-and-login.html"
 ---
 
 # 页面已迁移

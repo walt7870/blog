@@ -5,10 +5,10 @@ docHeader: false
 head:
   - - script
     - {}
-    - "location.replace('/blog/docs/wechat/wechat-pay.html' + location.search + location.hash)"
+    - "location.replace('/docs/wechat/wechat-pay.html' + location.search + location.hash)"
   - - meta
     - http-equiv: refresh
-      content: "0; url=/blog/docs/wechat/wechat-pay.html"
+      content: "0; url=/docs/wechat/wechat-pay.html"
 ---
 
 # 页面已迁移

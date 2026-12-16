@@ -5,10 +5,10 @@ docHeader: false
 head:
   - - script
     - {}
-    - "location.replace('/blog/docs/wechat/cloud-development.html' + location.search + location.hash)"
+    - "location.replace('/docs/wechat/cloud-development.html' + location.search + location.hash)"
   - - meta
     - http-equiv: refresh
-      content: "0; url=/blog/docs/wechat/cloud-development.html"
+      content: "0; url=/docs/wechat/cloud-development.html"
 ---
 
 # 页面已迁移

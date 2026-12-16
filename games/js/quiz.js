@@ -15,7 +15,7 @@ const ERR = {
   phase: "这题已经结束了",
 };
 const KEYS = ["A", "B", "C", "D"];
-const BLOG = "/blog";
+const BLOG = "";
 
 const params = new URLSearchParams(location.search);
 const state = {

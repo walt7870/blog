@@ -7,7 +7,7 @@ const siteInfo = {
   name: '稻草小站',
   slogan: '技术笔记与知识归档',
   description: '后端 / 架构 / 数据 / AI / Linux / 工具链，系统化整理的技术文档。',
-  homeUrl: 'https://niuwancheng.cn/blog/'
+  homeUrl: 'https://blog.niuwancheng.cn/'
 }
 
 const totalArticles = computed(() =>

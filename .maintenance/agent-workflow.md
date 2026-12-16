@@ -43,4 +43,4 @@ Playwright 不是项目依赖：能 `import('playwright')` 就用它，否则回
 ## 不发布的仓库文件
 
 - `.vitepress/config.mts` 的 `srcExclude` 排除 `AGENTS.md`、`README.md`、`README.en.md`、`miniapp/**`、`games-server/**`：这些是仓库维护与开发文档，不是站点页面。根目录新增维护类 Markdown 时同样加进 `srcExclude`，`.maintenance/` 以点开头默认不参与构建。审查台账照常覆盖这些文件（`script/audit-site.mjs` 按仓库文件扫描，不看是否发布）。
-- 个人主页与 `/apps/` 的多语言与引导页约定见 `.maintenance/apps-guides.md`。
+- 个人主页与 `/apps/` 系统说明页已迁到仓库 `walt7870/niuwancheng-home`（多语言与引导页约定见该仓库 `docs/apps-guides.md`）；本仓库只输出它读取的 `index.json`。

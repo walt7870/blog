@@ -6,12 +6,12 @@
       "file": "AGENTS.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "60e97461f2c04b00eeb4805745e3a2aa7ca2b446c388aedbacdd5ddd5d31573f",
+      "reviewedHash": "36da05721719a2dbf7566fefa177816b3d988f7afffa05a374610e7bdc692567",
       "pageType": "仓库协作规则",
       "findings": [],
-      "decision": "2026-12-15 全文复读：新增的“个人主页与系统说明页”一条与 script/build-site.mjs、site/ 现状一致。AGENTS.md 是仓库维护规则，自本次起经 srcExclude 不再作为站点页面发布（线上 /blog/AGENTS.html 下线），正文未改。",
+      "decision": "2026-12-16 全文复读改动段：博客迁到 blog.niuwancheng.cn（base 改为 /，镜像用 BLOG_BASE），个人主页迁到 walt7870/niuwancheng-home，本仓库只输出 index.json；nginx 片段改为 blog.conf 与 www-blog-redirect.locations。与本次提交的代码一致。",
       "validation": [
-        "npm run docs:build 通过，构建产物中不再有 AGENTS.html、README.html、miniapp/README.html、games-server/README.html，sitemap 不含这些地址。"
+        "npm run docs:build（base=/）通过；构建产物里跳转目标为 /docs/... 且对应页面存在，全站 HTML 不再含 /blog/ 前缀的站内地址。"
       ],
       "dependencyFiles": []
     },
@@ -4746,14 +4746,12 @@
       "file": "docs/basic/protocol/capacity-performance.md",
       "batch": "B047",
       "status": "verified",
-      "reviewedHash": "8cbeff38f51d31bcb86a9ad262744268f627a6e6fc3a1adaf27a2da07f9313be",
+      "reviewedHash": "cb361c9e2cb4c0d266afb7bbf8aeba8b967743264252894dad335e8232ec99d1",
       "pageType": "跳转页",
       "findings": [],
-      "decision": "旧单篇改为跳转页：meta refresh 到 capacity/，search: false，保留旧外链可达。",
+      "decision": "2026-12-16 博客迁到 blog.niuwancheng.cn 根路径：跳转脚本与 meta refresh 的目标去掉 /blog 前缀，指向的新地址与原来相同；正文未改。",
       "validation": [
-        "预览中访问旧地址 2.5 秒内跳转到 /blog/docs/basic/protocol/capacity/。",
-        "本地 vitepress preview：1280/390 宽、浅深色四模式逐页访问，图片全部解码、无整页横向溢出、无运行错误；侧边栏高亮与 H1 一致；页内所有站内链接与锚点逐个打开确认存在。",
-        "整站 npm run docs:build 通过（本机 Node v26.9.0，非项目指定的 Node 24）。"
+        "npm run docs:build（base=/）通过；构建产物里跳转目标为 /docs/... 且对应页面存在，全站 HTML 不再含 /blog/ 前缀的站内地址。"
       ],
       "dependencyFiles": []
     },
@@ -10222,145 +10220,157 @@
       "file": "docs/devlanguage/wechat/adjacent-capabilities.md",
       "batch": "B079",
       "status": "verified",
-      "reviewedHash": "29ee15c6627eeb465a99b0bfa699e283e631584a96a46d6f7481f5de2226df05",
-      "pageType": "迁移页",
+      "reviewedHash": "cde74961eb860702043623f5b750e58427a9edbc9c85d91c8510a95c172c538a",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "decision": "2026-12-16 博客迁到 blog.niuwancheng.cn 根路径：跳转脚本与 meta refresh 的目标去掉 /blog 前缀，指向的新地址与原来相同；正文未改。",
       "validation": [
-        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
-      ]
+        "npm run docs:build（base=/）通过；构建产物里跳转目标为 /docs/... 且对应页面存在，全站 HTML 不再含 /blog/ 前缀的站内地址。"
+      ],
+      "dependencyFiles": []
     },
     {
       "file": "docs/devlanguage/wechat/architecture-and-delivery.md",
       "batch": "B079",
       "status": "verified",
-      "reviewedHash": "e325ec4a8dc409aefbda47503afd360dbc5fbda3eb913c5213cb09991d1d97b1",
-      "pageType": "迁移页",
+      "reviewedHash": "dd12977efe9cef9f72252791b04b46f505cad6fabbc5fc17f87b084fa44ae50f",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "decision": "2026-12-16 博客迁到 blog.niuwancheng.cn 根路径：跳转脚本与 meta refresh 的目标去掉 /blog 前缀，指向的新地址与原来相同；正文未改。",
       "validation": [
-        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
-      ]
+        "npm run docs:build（base=/）通过；构建产物里跳转目标为 /docs/... 且对应页面存在，全站 HTML 不再含 /blog/ 前缀的站内地址。"
+      ],
+      "dependencyFiles": []
     },
     {
       "file": "docs/devlanguage/wechat/channels-and-content.md",
       "batch": "B079",
       "status": "verified",
-      "reviewedHash": "8d9254cb0038b6a428abcb6ffe7c29b54c3a84746383150003605f244a5b2252",
-      "pageType": "迁移页",
+      "reviewedHash": "036ecc68735e481c6ca856009b736a86a825c7da483218878b0e19e7193bf118",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "decision": "2026-12-16 博客迁到 blog.niuwancheng.cn 根路径：跳转脚本与 meta refresh 的目标去掉 /blog 前缀，指向的新地址与原来相同；正文未改。",
       "validation": [
-        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
-      ]
+        "npm run docs:build（base=/）通过；构建产物里跳转目标为 /docs/... 且对应页面存在，全站 HTML 不再含 /blog/ 前缀的站内地址。"
+      ],
+      "dependencyFiles": []
     },
     {
       "file": "docs/devlanguage/wechat/cloud-development.md",
       "batch": "B079",
       "status": "verified",
-      "reviewedHash": "408f4e028b7de48830fc5255168c9bbbbd62bf322523bea4faf858376031f2bd",
-      "pageType": "迁移页",
+      "reviewedHash": "97c7765f52c18c78b31b89af1427c01ed804a7ef0b1ef4c5cd56e1d088628c88",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "decision": "2026-12-16 博客迁到 blog.niuwancheng.cn 根路径：跳转脚本与 meta refresh 的目标去掉 /blog 前缀，指向的新地址与原来相同；正文未改。",
       "validation": [
-        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
-      ]
+        "npm run docs:build（base=/）通过；构建产物里跳转目标为 /docs/... 且对应页面存在，全站 HTML 不再含 /blog/ 前缀的站内地址。"
+      ],
+      "dependencyFiles": []
     },
     {
       "file": "docs/devlanguage/wechat/identity-and-login.md",
       "batch": "B079",
       "status": "verified",
-      "reviewedHash": "c43f6e5c5cd1a00229ffaec4d4f67230f196fcada766c9d6784a0255d59e075a",
-      "pageType": "迁移页",
+      "reviewedHash": "05dddd6ff6735100a2d4b82f9826334eae25ad28bc6e0a48e00931e7272fd172",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "decision": "2026-12-16 博客迁到 blog.niuwancheng.cn 根路径：跳转脚本与 meta refresh 的目标去掉 /blog 前缀，指向的新地址与原来相同；正文未改。",
       "validation": [
-        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
-      ]
+        "npm run docs:build（base=/）通过；构建产物里跳转目标为 /docs/... 且对应页面存在，全站 HTML 不再含 /blog/ 前缀的站内地址。"
+      ],
+      "dependencyFiles": []
     },
     {
       "file": "docs/devlanguage/wechat/index.md",
       "batch": "B079",
       "status": "verified",
-      "reviewedHash": "9ed7370bb5d3e84405d2cd701b51c46ec9252c914256e857d421865f82c24251",
-      "pageType": "迁移页",
+      "reviewedHash": "dc70bdaf40967cc0292fc90d13686ee2c309821892009aff0ac28f6403622082",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "decision": "2026-12-16 博客迁到 blog.niuwancheng.cn 根路径：跳转脚本与 meta refresh 的目标去掉 /blog 前缀，指向的新地址与原来相同；正文未改。",
       "validation": [
-        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
-      ]
+        "npm run docs:build（base=/）通过；构建产物里跳转目标为 /docs/... 且对应页面存在，全站 HTML 不再含 /blog/ 前缀的站内地址。"
+      ],
+      "dependencyFiles": []
     },
     {
       "file": "docs/devlanguage/wechat/mini-program-development.md",
       "batch": "B079",
       "status": "verified",
-      "reviewedHash": "2f150830329e0d56e92fc9f47f03925e005d2370b87f1dbbe4860e93231b26a3",
-      "pageType": "迁移页",
+      "reviewedHash": "75e3211757576547561f514d0210e521c11c765e1518f196da519d62f1b34a93",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "decision": "2026-12-16 博客迁到 blog.niuwancheng.cn 根路径：跳转脚本与 meta refresh 的目标去掉 /blog 前缀，指向的新地址与原来相同；正文未改。",
       "validation": [
-        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
-      ]
+        "npm run docs:build（base=/）通过；构建产物里跳转目标为 /docs/... 且对应页面存在，全站 HTML 不再含 /blog/ 前缀的站内地址。"
+      ],
+      "dependencyFiles": []
     },
     {
       "file": "docs/devlanguage/wechat/official-account-development.md",
       "batch": "B079",
       "status": "verified",
-      "reviewedHash": "00c1b5f78d74c1ad2a4700f95ad98f3818c0e7ae41331a6b75bbf5e3cb0a6433",
-      "pageType": "迁移页",
+      "reviewedHash": "6fee004ae3d4c6714bddda9285b0a6b1ab83a160e188b15906683d57f91ee056",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "decision": "2026-12-16 博客迁到 blog.niuwancheng.cn 根路径：跳转脚本与 meta refresh 的目标去掉 /blog 前缀，指向的新地址与原来相同；正文未改。",
       "validation": [
-        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
-      ]
+        "npm run docs:build（base=/）通过；构建产物里跳转目标为 /docs/... 且对应页面存在，全站 HTML 不再含 /blog/ 前缀的站内地址。"
+      ],
+      "dependencyFiles": []
     },
     {
       "file": "docs/devlanguage/wechat/open-platform-and-identity.md",
       "batch": "B079",
       "status": "verified",
-      "reviewedHash": "d4c94383a329919ca24dea9c5491663d07be236533efb8ada580f9b2deb1fdab",
-      "pageType": "迁移页",
+      "reviewedHash": "0e199f4f4e94a27379f01538014968a35e8e486bb4a5f630470c1bdcf88398f2",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "decision": "2026-12-16 博客迁到 blog.niuwancheng.cn 根路径：跳转脚本与 meta refresh 的目标去掉 /blog 前缀，指向的新地址与原来相同；正文未改。",
       "validation": [
-        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
-      ]
+        "npm run docs:build（base=/）通过；构建产物里跳转目标为 /docs/... 且对应页面存在，全站 HTML 不再含 /blog/ 前缀的站内地址。"
+      ],
+      "dependencyFiles": []
     },
     {
       "file": "docs/devlanguage/wechat/video-channel-and-shop.md",
       "batch": "B079",
       "status": "verified",
-      "reviewedHash": "acb177d932e361c743e22defcde9c5eae567d87dec0320856ea67643efa3f94e",
-      "pageType": "迁移页",
+      "reviewedHash": "bfd276463fda62e31872c99e38fb68161e0e4151ac719cb9efc13847f59c11da",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "decision": "2026-12-16 博客迁到 blog.niuwancheng.cn 根路径：跳转脚本与 meta refresh 的目标去掉 /blog 前缀，指向的新地址与原来相同；正文未改。",
       "validation": [
-        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
-      ]
+        "npm run docs:build（base=/）通过；构建产物里跳转目标为 /docs/... 且对应页面存在，全站 HTML 不再含 /blog/ 前缀的站内地址。"
+      ],
+      "dependencyFiles": []
     },
     {
       "file": "docs/devlanguage/wechat/website-login-and-payment.md",
       "batch": "B079",
       "status": "verified",
-      "reviewedHash": "cb6ba88ddf7e3e041d075cbaa4e91a52f931da3518867bd03289c76226fa917d",
-      "pageType": "迁移页",
+      "reviewedHash": "4e66bc0a5c05ee767557377b7937d3d43ab705104c6af7532a8d25a7edc180b6",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "decision": "2026-12-16 博客迁到 blog.niuwancheng.cn 根路径：跳转脚本与 meta refresh 的目标去掉 /blog 前缀，指向的新地址与原来相同；正文未改。",
       "validation": [
-        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
-      ]
+        "npm run docs:build（base=/）通过；构建产物里跳转目标为 /docs/... 且对应页面存在，全站 HTML 不再含 /blog/ 前缀的站内地址。"
+      ],
+      "dependencyFiles": []
     },
     {
       "file": "docs/devlanguage/wechat/wechat-pay.md",
       "batch": "B079",
       "status": "verified",
-      "reviewedHash": "0e3220d6eff5741d26f208a97b163c9820b116f009e2eef5c7962e3c3177c296",
-      "pageType": "迁移页",
+      "reviewedHash": "3fdf4da7c5dfcdea545d78e2bc295702719f06b21a5e40dcba5f981af02a4ca0",
+      "pageType": "跳转页",
       "findings": [],
-      "decision": "原网址保留跳转页，不进入站内搜索。",
+      "decision": "2026-12-16 博客迁到 blog.niuwancheng.cn 根路径：跳转脚本与 meta refresh 的目标去掉 /blog 前缀，指向的新地址与原来相同；正文未改。",
       "validation": [
-        "2026-11-27 启用脚本时跳转并保留查询参数与锚点，禁用脚本时由 meta refresh 跳到对应新页面。"
-      ]
+        "npm run docs:build（base=/）通过；构建产物里跳转目标为 /docs/... 且对应页面存在，全站 HTML 不再含 /blog/ 前缀的站内地址。"
+      ],
+      "dependencyFiles": []
     },
     {
       "file": "docs/embedded/c-programming.md",
@@ -13820,34 +13830,28 @@
     {
       "file": "README.en.md",
       "status": "verified",
-      "reviewedHash": "d6820166c00d4cedda61f2d949ef201c2d43c275035fa4a56dae4f3242b855f5",
-      "pageType": "维护说明",
+      "reviewedHash": "93a87d77044813a80b76e47dfe0d94933b86195eff54385ea9298b4b4b93d655",
+      "pageType": "仓库说明",
       "findings": [],
-      "decision": "README.md 的英文版，供 GitHub 仓库首页英文读者使用；结构、数字、命令与代码块和中文版一致，代码块原样保留，另用英文表格解释目录。不新增服务器地址等内部信息。",
+      "decision": "2026-12-16 只改在线地址与本地访问路径（blog.niuwancheng.cn 根路径，镜像 /blog/），其余正文未改。",
       "validation": [
-        "2026-12-15 逐节对照中文 README：分组、统计数字、技术栈版本、命令与目录一致；两段代码块与中文版逐字相同；相对链接与截图路径存在。"
+        "npm run docs:build（base=/）通过；构建产物里跳转目标为 /docs/... 且对应页面存在，全站 HTML 不再含 /blog/ 前缀的站内地址。"
       ],
-      "dependencyFiles": [
-        ".github/readme/article.jpg",
-        ".github/readme/home.jpg"
-      ],
+      "dependencyFiles": [],
       "batch": "B003"
     },
     {
       "file": "README.md",
       "batch": "B003",
       "status": "verified",
-      "reviewedHash": "8476fbcdb7cc40a6d8d1524417845de66de05adb6cf0451f3cecf1ad6774be3b",
-      "pageType": "维护说明",
+      "reviewedHash": "4b82bfcbd3b25b0cf225e7952335660e055919aa1ac54c67d900e151b91f26f8",
+      "pageType": "仓库说明",
       "findings": [],
-      "decision": "仅在顶部增加中英互链，正文未改。",
+      "decision": "2026-12-16 只改在线地址与本地访问路径（blog.niuwancheng.cn 根路径，镜像 /blog/），其余正文未改。",
       "validation": [
-        "2026-12-15 核对：新增的 README.en.md 链接在本地构建中可解析，其余正文与上次审查一致。"
+        "npm run docs:build（base=/）通过；构建产物里跳转目标为 /docs/... 且对应页面存在，全站 HTML 不再含 /blog/ 前缀的站内地址。"
       ],
-      "dependencyFiles": [
-        ".github/readme/article.jpg",
-        ".github/readme/home.jpg"
-      ]
+      "dependencyFiles": []
     }
   ],
   "missing": [

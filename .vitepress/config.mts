@@ -17,8 +17,11 @@ import { sidebar } from './sidebar.ts';
 import { pageHead, pageMetadata, pageRoute, publicRoute, siteDescription, siteUrl } from './seo.mts';
 
 // https://vitepress.dev/reference/site-config
+// 正式地址是 https://blog.niuwancheng.cn/（站点在域名根路径）；GitHub Pages 镜像在 /blog/ 下，由工作流传入 BLOG_BASE。
+const base = process.env.BLOG_BASE || '/';
+
 export default  defineConfig({
-  base: '/blog/',
+  base,
   title: '稻草小站',
   lang: 'zh-CN',
   description: siteDescription,
@@ -69,8 +72,8 @@ export default  defineConfig({
   },
   // logo: 'logo.png',)
   head: [
-    ['link', { rel: 'icon', type: 'image/png', href: '/blog/favicon.png' }],
-    ['link', { rel: 'apple-touch-icon', href: '/blog/apple-touch-icon.png' }]
+    ['link', { rel: 'icon', type: 'image/png', href: `${base}favicon.png` }],
+    ['link', { rel: 'apple-touch-icon', href: `${base}apple-touch-icon.png` }]
   ],
   themeConfig: {
     logo: {
@@ -86,7 +89,7 @@ export default  defineConfig({
     docFooter: { prev: '上一篇', next: '下一篇' },
     footer: {
       message:
-        '专题：<a href="/blog/docs/ai/skill/">Agent Skill</a> · <a href="/blog/docs/ai/skill/recommendations">推荐与选型</a>',
+        `专题：<a href="${base}docs/ai/skill/">Agent Skill</a> · <a href="${base}docs/ai/skill/recommendations">推荐与选型</a>`,
       copyright: '稻草小站 · 粤ICP备2026008222号-1',
     },
   },

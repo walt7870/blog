@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "summary": {
     "pages": 858,
-    "bytes": 6273343,
+    "bytes": 6273896,
     "batches": 99,
     "scanned": 858,
     "reviewed": 858,
@@ -15,11 +15,11 @@
     "themeReviewed": true,
     "releaseReady": true
   },
-  "sharedHash": "49a53f1730b43f01e6ab9f9d450ad4fd30650aa49a7305153814d8a55900258b",
+  "sharedHash": "ede58b2b62a8bce5b7b076d9484d71c1c77787e4bf7f0c3071d3de3bd37c14d9",
   "sharedInputs": [
     [
       ".vitepress/config.mts",
-      "8af40cfc88adf77aa0cb9fbfacd373f01acc528ca4e3cca78357b28f7ed97202"
+      "da58123e44830ffb506ab994516fb0473f99aac32b83126a45a7f8790f6e1740"
     ],
     [
       ".vitepress/navbar.ts",
@@ -27,7 +27,7 @@
     ],
     [
       ".vitepress/seo.mts",
-      "b83dab4a96f73653732c8602eb45cea9395681bcdee955dacfa93dc864b998e2"
+      "d8c1e7e8e7ef37fc91a48c5addf89e938a8c30adf485e07665fe30c90617303b"
     ],
     [
       ".vitepress/sidebar.ts",
@@ -412,7 +412,7 @@
         "projects/delivery-platform.md",
         "projects/dsh-mobile.md"
       ],
-      "bytes": 40349
+      "bytes": 40862
     },
     {
       "id": "B002",
@@ -447,7 +447,7 @@
         "README.en.md",
         "README.md"
       ],
-      "bytes": 14660
+      "bytes": 14825
     },
     {
       "id": "B004",
@@ -1153,7 +1153,7 @@
         "docs/basic/protocol/http-vs-websocket.md",
         "docs/basic/protocol/index.md"
       ],
-      "bytes": 97298
+      "bytes": 97293
     },
     {
       "id": "B048",
@@ -1668,7 +1668,7 @@
         "docs/devlanguage/wechat/website-login-and-payment.md",
         "docs/devlanguage/wechat/wechat-pay.md"
       ],
-      "bytes": 5502
+      "bytes": 5382
     },
     {
       "id": "B080",
@@ -1950,12 +1950,12 @@
   "pages": [
     {
       "file": "AGENTS.md",
-      "contentHash": "287318a3cc2f9a24dd74c74a29c2774fae7451760a34b0a1f3b8038c8061e5ed",
-      "reviewHash": "60e97461f2c04b00eeb4805745e3a2aa7ca2b446c388aedbacdd5ddd5d31573f",
+      "contentHash": "b37426b1c43ede2e3271d6d35809c6748d0129620aec8d5da5c8d399300a3e6c",
+      "reviewHash": "36da05721719a2dbf7566fefa177816b3d988f7afffa05a374610e7bdc692567",
       "dependencies": [],
-      "bytes": 26439,
-      "lines": 131,
-      "proseChars": 10389,
+      "bytes": 26952,
+      "lines": 133,
+      "proseChars": 10678,
       "headings": 9,
       "codeLines": 0,
       "visualCount": 0,
@@ -8008,10 +8008,10 @@
     },
     {
       "file": "docs/basic/protocol/capacity-performance.md",
-      "contentHash": "aefce792ec4ba9b7ca1d6a6369569a347540d49e09bf7c8663a7616adbf6b35f",
-      "reviewHash": "8cbeff38f51d31bcb86a9ad262744268f627a6e6fc3a1adaf27a2da07f9313be",
+      "contentHash": "a15a70a97e22894b80bf66c33ef155381d9b914e842a021cc684122b29f4dd98",
+      "reviewHash": "cb361c9e2cb4c0d266afb7bbf8aeba8b967743264252894dad335e8232ec99d1",
       "dependencies": [],
-      "bytes": 427,
+      "bytes": 422,
       "lines": 15,
       "proseChars": 67,
       "headings": 1,
@@ -14687,10 +14687,10 @@
     },
     {
       "file": "docs/devlanguage/wechat/adjacent-capabilities.md",
-      "contentHash": "8c6a3ef94a9fea4c3ecda64fdbf540be0a4216151d0a39b3d6b6b07738d58a19",
-      "reviewHash": "29ee15c6627eeb465a99b0bfa699e283e631584a96a46d6f7481f5de2226df05",
+      "contentHash": "4ca5785e75f9d64d8baa4f59dbe54d0cde5875dfe50f7d9f9073747b2a7a6aba",
+      "reviewHash": "cde74961eb860702043623f5b750e58427a9edbc9c85d91c8510a95c172c538a",
       "dependencies": [],
-      "bytes": 480,
+      "bytes": 470,
       "lines": 17,
       "proseChars": 29,
       "headings": 1,
@@ -14713,10 +14713,10 @@
     },
     {
       "file": "docs/devlanguage/wechat/architecture-and-delivery.md",
-      "contentHash": "d8ff88632fd1eaa9371ff2b0d1e5570deea100bccf3731319188b4b4668c5c70",
-      "reviewHash": "e325ec4a8dc409aefbda47503afd360dbc5fbda3eb913c5213cb09991d1d97b1",
+      "contentHash": "ee184afb06ec3cb20e65ef6e5268ecd7803509cf0f9f077c5534ac786629f06c",
+      "reviewHash": "dd12977efe9cef9f72252791b04b46f505cad6fabbc5fc17f87b084fa44ae50f",
       "dependencies": [],
-      "bytes": 504,
+      "bytes": 494,
       "lines": 17,
       "proseChars": 31,
       "headings": 1,
@@ -14739,10 +14739,10 @@
     },
     {
       "file": "docs/devlanguage/wechat/channels-and-content.md",
-      "contentHash": "6f7953c4b0a9a6ed156fe3cfcd6f7814de1c2fd423baa32e1dbd6a619b0fb415",
-      "reviewHash": "8d9254cb0038b6a428abcb6ffe7c29b54c3a84746383150003605f244a5b2252",
+      "contentHash": "951f851a1081f4dd48b8b32ad4c9c2890121c3525569d7ffb93dde7fe8221691",
+      "reviewHash": "036ecc68735e481c6ca856009b736a86a825c7da483218878b0e19e7193bf118",
       "dependencies": [],
-      "bytes": 447,
+      "bytes": 437,
       "lines": 17,
       "proseChars": 24,
       "headings": 1,
@@ -14765,10 +14765,10 @@
     },
     {
       "file": "docs/devlanguage/wechat/cloud-development.md",
-      "contentHash": "c507eabaf135e65fcb64002862918d3e1c215cf8fb3de53c0c13eadc0e2e12ec",
-      "reviewHash": "408f4e028b7de48830fc5255168c9bbbbd62bf322523bea4faf858376031f2bd",
+      "contentHash": "2ad17625e69c9a24bbb0092e664880dd5bac37e6ba5e7ed1b8209f13c7267176",
+      "reviewHash": "97c7765f52c18c78b31b89af1427c01ed804a7ef0b1ef4c5cd56e1d088628c88",
       "dependencies": [],
-      "bytes": 462,
+      "bytes": 452,
       "lines": 17,
       "proseChars": 28,
       "headings": 1,
@@ -14791,10 +14791,10 @@
     },
     {
       "file": "docs/devlanguage/wechat/identity-and-login.md",
-      "contentHash": "c47a2bdb4a1379b55d9e47dd2f2ca3db16a21ce598e042fc1772d058edcc9ac7",
-      "reviewHash": "c43f6e5c5cd1a00229ffaec4d4f67230f196fcada766c9d6784a0255d59e075a",
+      "contentHash": "def9dde12654a14cdfa259b5133e5e1993af56ab877f186bd629196defa20f59",
+      "reviewHash": "05dddd6ff6735100a2d4b82f9826334eae25ad28bc6e0a48e00931e7272fd172",
       "dependencies": [],
-      "bytes": 435,
+      "bytes": 425,
       "lines": 17,
       "proseChars": 23,
       "headings": 1,
@@ -14817,10 +14817,10 @@
     },
     {
       "file": "docs/devlanguage/wechat/index.md",
-      "contentHash": "062012a5807e44306af30fd79ec803cb79c862cb33ecd5341e966bbe44f90880",
-      "reviewHash": "9ed7370bb5d3e84405d2cd701b51c46ec9252c914256e857d421865f82c24251",
+      "contentHash": "51eb6c93898608062fcf9d09cc5df15811d807b53e5ea3e1f583301eab0c2522",
+      "reviewHash": "dc70bdaf40967cc0292fc90d13686ee2c309821892009aff0ac28f6403622082",
       "dependencies": [],
-      "bytes": 351,
+      "bytes": 341,
       "lines": 17,
       "proseChars": 17,
       "headings": 1,
@@ -14843,10 +14843,10 @@
     },
     {
       "file": "docs/devlanguage/wechat/mini-program-development.md",
-      "contentHash": "91c90c1542cab6e0ffc18c084687b7d9d3470ecd82e282fce485cc4d272c86d0",
-      "reviewHash": "2f150830329e0d56e92fc9f47f03925e005d2370b87f1dbbe4860e93231b26a3",
+      "contentHash": "499e3794d16230bb0b61bb6a7caf03ed517bed0bc02333a4d3adf782dde6eaf9",
+      "reviewHash": "75e3211757576547561f514d0210e521c11c765e1518f196da519d62f1b34a93",
       "dependencies": [],
-      "bytes": 465,
+      "bytes": 455,
       "lines": 17,
       "proseChars": 25,
       "headings": 1,
@@ -14869,10 +14869,10 @@
     },
     {
       "file": "docs/devlanguage/wechat/official-account-development.md",
-      "contentHash": "51e3716766dcb6bb1e04d98f1016c1214eade47ae0222ed06d44bf21b6d406da",
-      "reviewHash": "00c1b5f78d74c1ad2a4700f95ad98f3818c0e7ae41331a6b75bbf5e3cb0a6433",
+      "contentHash": "1ffa185cb544673563f21ae8a6f991df6eef7dd052a7b25f3fc0bc3ffceeebf5",
+      "reviewHash": "6fee004ae3d4c6714bddda9285b0a6b1ab83a160e188b15906683d57f91ee056",
       "dependencies": [],
-      "bytes": 477,
+      "bytes": 467,
       "lines": 17,
       "proseChars": 25,
       "headings": 1,
@@ -14895,10 +14895,10 @@
     },
     {
       "file": "docs/devlanguage/wechat/open-platform-and-identity.md",
-      "contentHash": "81fd7f7340afbcd1f4a2445b70184e501c1996feb425c3c2fd1d7c6b27f38f6d",
-      "reviewHash": "d4c94383a329919ca24dea9c5491663d07be236533efb8ada580f9b2deb1fdab",
+      "contentHash": "1787dfc54b224fdb9341d06452db1c80b87913c72141e1a5c9081a8e651a972e",
+      "reviewHash": "0e199f4f4e94a27379f01538014968a35e8e486bb4a5f630470c1bdcf88398f2",
       "dependencies": [],
-      "bytes": 459,
+      "bytes": 449,
       "lines": 17,
       "proseChars": 23,
       "headings": 1,
@@ -14921,10 +14921,10 @@
     },
     {
       "file": "docs/devlanguage/wechat/video-channel-and-shop.md",
-      "contentHash": "2a51078225a97a08a6662c13ff86d969f6ebbc2fd7f31449b30c3ea195f45ee0",
-      "reviewHash": "acb177d932e361c743e22defcde9c5eae567d87dec0320856ea67643efa3f94e",
+      "contentHash": "9bfb01096d547e192b0b0e83e8aa08fc4cc7a8ac785c41c3d743f8c521f504be",
+      "reviewHash": "bfd276463fda62e31872c99e38fb68161e0e4151ac719cb9efc13847f59c11da",
       "dependencies": [],
-      "bytes": 489,
+      "bytes": 479,
       "lines": 17,
       "proseChars": 30,
       "headings": 1,
@@ -14947,10 +14947,10 @@
     },
     {
       "file": "docs/devlanguage/wechat/website-login-and-payment.md",
-      "contentHash": "42eed35f65f14df91e757b36bd8b8da25ab936d94910fe74bf3ae2a4ee5ec05b",
-      "reviewHash": "cb6ba88ddf7e3e041d075cbaa4e91a52f931da3518867bd03289c76226fa917d",
+      "contentHash": "16b59247c6ddc53296af22294905718c33b5b6f13322b0cd9112adc8ebf938e7",
+      "reviewHash": "4e66bc0a5c05ee767557377b7937d3d43ab705104c6af7532a8d25a7edc180b6",
       "dependencies": [],
-      "bytes": 504,
+      "bytes": 494,
       "lines": 17,
       "proseChars": 33,
       "headings": 1,
@@ -14973,10 +14973,10 @@
     },
     {
       "file": "docs/devlanguage/wechat/wechat-pay.md",
-      "contentHash": "172229d24a1308f7099c16285ea39379f409d9af69df6ef504fffec34aef4563",
-      "reviewHash": "0e3220d6eff5741d26f208a97b163c9820b116f009e2eef5c7962e3c3177c296",
+      "contentHash": "7ae5b3d54cb0020d2c16739e491b7ca17bce0df799f503ace36f08c1db0238f6",
+      "reviewHash": "3fdf4da7c5dfcdea545d78e2bc295702719f06b21a5e40dcba5f981af02a4ca0",
       "dependencies": [],
-      "bytes": 429,
+      "bytes": 419,
       "lines": 17,
       "proseChars": 26,
       "headings": 1,
@@ -19235,15 +19235,12 @@
     },
     {
       "file": "README.en.md",
-      "contentHash": "70dcb9c0af0b647d52eddaff699dc048324594b3e9f457f0e2a506e6e66de6fd",
-      "reviewHash": "d6820166c00d4cedda61f2d949ef201c2d43c275035fa4a56dae4f3242b855f5",
-      "dependencies": [
-        ".github/readme/article.jpg",
-        ".github/readme/home.jpg"
-      ],
-      "bytes": 6895,
+      "contentHash": "5d5c49b2d69fa25918c6265dacf9f19eba06975e44b6e43ee374b0e3350d81a6",
+      "reviewHash": "93a87d77044813a80b76e47dfe0d94933b86195eff54385ea9298b4b4b93d655",
+      "dependencies": [],
+      "bytes": 6983,
       "lines": 108,
-      "proseChars": 5242,
+      "proseChars": 5330,
       "headings": 9,
       "codeLines": 16,
       "visualCount": 2,
@@ -19253,15 +19250,12 @@
     },
     {
       "file": "README.md",
-      "contentHash": "9555b9febefe8effcd5b7742b34dac7f846a0dd7beeeccc6f6f9d638e7f347c8",
-      "reviewHash": "8476fbcdb7cc40a6d8d1524417845de66de05adb6cf0451f3cecf1ad6774be3b",
-      "dependencies": [
-        ".github/readme/article.jpg",
-        ".github/readme/home.jpg"
-      ],
-      "bytes": 5215,
+      "contentHash": "7ad9475612513024d0d7e7d9c72061ea297fe50b15dcbb0c7502050f85db24cc",
+      "reviewHash": "4b82bfcbd3b25b0cf225e7952335660e055919aa1ac54c67d900e151b91f26f8",
+      "dependencies": [],
+      "bytes": 5292,
       "lines": 92,
-      "proseChars": 1519,
+      "proseChars": 1582,
       "headings": 9,
       "codeLines": 16,
       "visualCount": 2,

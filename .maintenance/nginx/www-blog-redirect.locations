@@ -1,0 +1,15 @@
+# 博客迁到 blog.niuwancheng.cn 之后，www.niuwancheng.cn 上博客旧地址的永久跳转（同路径、保留查询串）。
+# 安装位置：/usr/local/openresty/nginx/conf/www-blog-redirect.locations，在 www 的 server 块里 include 一行。
+# 依赖 http 级 map $blog_path_from_www（conf.d/blog.conf）：直接截取原始 $request_uri，中文等已编码的字符原样带过去。
+# www 根路径下其他旧的博客地址（/profile/、/notes.html 等）由门户的 www-home.locations 兜底跳转。
+
+location = /blog {
+    return 301 https://blog.niuwancheng.cn/$is_args$args;
+}
+location ^~ /blog/ {
+    return 301 https://blog.niuwancheng.cn$blog_path_from_www;
+}
+# 更早的 /docs/... 地址（博客当年在根路径时的链接）
+location /docs/ {
+    return 301 https://blog.niuwancheng.cn$request_uri;
+}

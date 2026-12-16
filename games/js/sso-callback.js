@@ -4,7 +4,7 @@
   try {
     const pending = JSON.parse(sessionStorage.getItem("sso.pending"));
     sessionStorage.removeItem("sso.pending");
-    if (pending && /^\/blog\/games\/[\w./-]*(\?[\w=&.-]*)?$/.test(pending.back)) back = pending.back;
+    if (pending && /^\/games\/[\w./-]*(\?[\w=&.-]*)?$/.test(pending.back)) back = pending.back;
   } catch { /* 用默认 */ }
   location.replace(back);
 })();

@@ -5,10 +5,10 @@ docHeader: false
 head:
   - - script
     - {}
-    - "location.replace('/blog/docs/wechat/adjacent-capabilities.html' + location.search + location.hash)"
+    - "location.replace('/docs/wechat/adjacent-capabilities.html' + location.search + location.hash)"
   - - meta
     - http-equiv: refresh
-      content: "0; url=/blog/docs/wechat/adjacent-capabilities.html"
+      content: "0; url=/docs/wechat/adjacent-capabilities.html"
 ---
 
 # 页面已迁移

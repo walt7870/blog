@@ -10,11 +10,11 @@
 </head>
 <body>
 <p id="msg">已通过统一登录，正在返回……</p>
-<noscript><p>需要启用 JavaScript 才能返回原页面。<a href="/">回到主页</a></p></noscript>
+<noscript><p>需要启用 JavaScript 才能返回原页面。<a href="/games/">回到小游戏</a></p></noscript>
 <script>
-// /login/sso 只有登录成功才会给出本页：记下账号名（游戏昵称用），再回到登录前的页面。
+// blog.niuwancheng.cn/login/sso 只有登录成功才会给出本页：记下账号名（游戏昵称用），再回到登录前的游戏页。
 (async () => {
-  let back = "/";
+  let back = "/games/";
   try {
     const saved = sessionStorage.getItem("sso.back");
     sessionStorage.removeItem("sso.back");

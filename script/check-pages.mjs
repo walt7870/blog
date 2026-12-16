@@ -1,7 +1,7 @@
 // Opens pages at desktop and phone widths in light and dark mode, and fails on
 // horizontal overflow, broken images, page errors or 4xx/5xx responses.
 // Usage: node script/check-pages.mjs <base url> <screenshot dir> <route>...
-//   e.g. node script/check-pages.mjs https://niuwancheng.cn/blog/ /tmp/shots profile/ projects/private-asr.html
+//   e.g. node script/check-pages.mjs https://blog.niuwancheng.cn/ /tmp/shots profile/ projects/private-asr.html
 // Playwright is not a project dependency; set PLAYWRIGHT_MODULE to its index.mjs when it is not resolvable.
 import { mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
