@@ -47,6 +47,7 @@ function setupForm() {
   $("joinBtn").classList.toggle("primary", invited);
   $("switchLink").hidden = !invited;
   $("screenLink").hidden = invited;
+  if ($("lanLink")) $("lanLink").hidden = invited;
   RoomShare.focusFirst(state.name ? (invited ? $("joinBtn") : $("createBtn")) : $("nameInput"));
 }
 setupForm();
