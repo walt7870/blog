@@ -1,7 +1,7 @@
 # 核对记录：LMDeploy 与 MLX-LM/端侧（第 06、07 篇）
 
 查询日期 2026-10-27。源码只读检出在
-`/private/tmp/claude-501/-Users-waltniu-project-blog/ab2dea5d-ac09-4d96-a1ed-1bc537d34308/scratchpad/src/`：
+`<临时目录>/src/`：
 
 - `lmdeploy`：`git clone --depth 1 --branch v0.18.0`，提交 `110965c7706b`（2026-09-28）。下文 `L/` 指该目录。
 - `mlx-lm`：`git clone --depth 1 --branch v0.32.2`。下文 `M/` 指该目录。

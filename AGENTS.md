@@ -119,7 +119,7 @@
 - 改动前先快速查看现有目录、风格和导航配置，保持与已有文档体系一致。
 - 工作区可能已有其他未提交改动，不回退无关文件，只处理当前任务相关文件。
 - 部署前核对线上页面与导航，不能假定 Git HEAD 就是线上版本。使用隔离构建目录时，应保留已上线但尚未提交的内容，同时避免把其他未发布改动一起上线；发布前检查是否会意外删除页面。
-- 发布到 JD 使用 `REMOTE_HOST=root@117.72.10.198 bash ./dep.sh`（无 `jd` ssh 别名）。主工作区干净（`git status` 为空）时直接在主工作区发布。存在他人未发布的改动时，从目标提交建立 `git worktree`（不能用 `git archive` 快照：缺少 git 历史会让 `lastUpdated` 和首页“最近更新”失效），软链 `node_modules`，把主工作区中“未入库但线上已存在”的 `public/` 文件按线上清单复制进 worktree（未上线的新素材不复制），再在 worktree 内执行 `dep.sh`。两种方式都要保证“线上有而构建没有”的非哈希文件为空（`dep.sh` 会检查，缺失时停止），发布后确认“构建有而线上没有”为空且新增页面只属于本次内容。详见 `/Users/waltniu/.codex/knowledge/blog-jd-deploy.md`。
+- 发布使用 `bash ./dep.sh`：部署目标写在本机 `deploy.env`（已被 `.gitignore` 忽略，参考 `deploy.env.example`），也可临时用 `REMOTE_HOST=<user>@<部署主机> bash ./dep.sh` 覆盖。主工作区干净（`git status` 为空）时直接在主工作区发布。存在他人未发布的改动时，从目标提交建立 `git worktree`（不能用 `git archive` 快照：缺少 git 历史会让 `lastUpdated` 和首页“最近更新”失效），软链 `node_modules`（worktree 里没有被忽略的 `deploy.env`，需复制过去或用 `REMOTE_HOST` 指定），把主工作区中“未入库但线上已存在”的 `public/` 文件按线上清单复制进 worktree（未上线的新素材不复制），再在 worktree 内执行 `dep.sh`。两种方式都要保证“线上有而构建没有”的非哈希文件为空（`dep.sh` 会检查，缺失时停止），发布后确认“构建有而线上没有”为空且新增页面只属于本次内容。详见本机知识库中的博客部署记录（`~/.codex/knowledge/`，不入库）。
 - 作品集页面、“AI 编程实战手记”系列、页面验收脚本 `script/check-pages.mjs`、审查台账过期规则和发布顺序（含 `dep.sh` 内置的公开内容扫描、删除页面时的服务器备份、GitHub 推送即触发 Pages）见 `.maintenance/agent-workflow.md`，接手这些任务前先读。
 - 用户发来外部文章（公众号等）要求整合或新开系列时，按 `.maintenance/article-integration.md` 处理：先查站内覆盖再决定补进现有页、新开页面，或与已有系列合并（大量重叠时先问用户）；追溯原系列并以一手来源核实；第三方全文不提交进仓库；合并旧系列时保留旧地址为跳转页。
 - 大模型推理（Prefill/Decode、KV、调度、量化、投机解码、分布式、引擎、压测、端侧）统一在 `docs/ai/llm-inference/` 系列维护；`docs/ai/inference-series/` 只保留跳转页，不再新增正文。数字口径、版本基线和图示生成方式见 `.maintenance/llm-inference/README.md`。

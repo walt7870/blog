@@ -1,5 +1,6 @@
 // node render_svg.mjs <out.png> <width> <height> <svg>  — rasterise an SVG in Chrome, stretched to the source image size
-import { chromium } from '/Users/waltniu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+import { homedir } from 'node:os'
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? `${homedir()}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs`)
 import { readFileSync } from 'node:fs'
 const [out, w, h, svgPath] = process.argv.slice(2)
 const svg = readFileSync(svgPath, 'utf8')

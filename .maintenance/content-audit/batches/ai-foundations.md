@@ -12,7 +12,7 @@
 
 隔离环境 `/tmp/blog-ai-foundations-env`：Python3.12.14、PyTorch2.14.1、NumPy2.5.4，CPU。公开源码 `public/ai/examples/tiny-torch-classifier.py` 运行结果：初始损失0.788171，300次更新后0.097969，独立坐标构造的16点验证集15正确；保存重载输出逐值一致；三类非法输入被拒绝。只有合成训练/验证，没有独立测试或生产收益证明。
 
-浏览器实际下载 `/Users/waltniu/Downloads/tiny-torch-classifier.py`，与源文件SHA256一致：`742f199d5ff41edd1ea7f73adff6fc692f959ea330536df0e3f74f2f50cf3675`。没有把模型检查点或虚拟环境提交到站点。
+浏览器实际下载 `~/Downloads/tiny-torch-classifier.py`，与源文件SHA256一致：`742f199d5ff41edd1ea7f73adff6fc692f959ea330536df0e3f74f2f50cf3675`。没有把模型检查点或虚拟环境提交到站点。
 
 ## 页面验收
 

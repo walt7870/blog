@@ -22,7 +22,7 @@
 
 沿用本次学习任务已核验的原始记录：
 
-- `/Users/waltniu/Documents/项目/个人学习/模型推理学习资料/模型推理全景学习指南.md`
+- `~/Documents/项目/个人学习/模型推理学习资料/模型推理全景学习指南.md`
 - 同目录 `sources/releases-2026-10-20.json` 保存 GitHub Releases 原始记录、完整 release body 及 TensorRT-LLM RC。
 - `vllm-prefix.json`、`vllm-v1.json`、`vllm-optimization.json`、`vllm-quickstart.json`：固定 v0.32.0 文档。
 - `sglang-hicache.json`、`sglang-eviction.json`、`sglang-quickstart.json`：固定 v0.5.22 文档。

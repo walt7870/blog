@@ -39,6 +39,9 @@ cache
 out
 gen
 
+# 本机部署配置（主机等），见 deploy.env.example
+deploy.env
+
 # Other
 *.xml.versionsBackup
 

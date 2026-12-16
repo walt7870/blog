@@ -29,7 +29,8 @@ npm run dev          # 0.0.0.0:18962，同时提供 ../games 静态页面
 宿主机没有 Node，中继和 DSH 随行一样跑在 `node:24-alpine` 容器里：
 
 ```bash
-REMOTE_HOST=root@117.72.10.198 bash games-server/deploy.sh
+bash games-server/deploy.sh                        # 部署目标读仓库根目录的 deploy.env
+REMOTE_HOST=<user>@<部署主机> bash games-server/deploy.sh   # 或临时指定
 ```
 
 - 代码在 `/opt/party-relay/releases/<时间>`，`current` 软链指向当前版本，保留最近 3 个；容器以只读方式挂载它。

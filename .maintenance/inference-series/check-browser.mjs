@@ -1,4 +1,5 @@
-import { chromium } from '/Users/waltniu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+import { homedir } from 'node:os'
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? `${homedir()}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs`)
 import { mkdirSync, writeFileSync, readdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
 

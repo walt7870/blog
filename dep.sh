@@ -11,7 +11,10 @@ if [ "$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null)" != 24 ]; the
   fi
 fi
 
-: "${REMOTE_HOST:?请通过 REMOTE_HOST 指定部署目标，例如 REMOTE_HOST=jd}"
+# 本机部署配置：deploy.env（已被 .gitignore 忽略，参考 deploy.env.example），命令行环境变量优先
+cd "$(dirname "${BASH_SOURCE[0]}")"
+if [ -f ./deploy.env ]; then . ./deploy.env; fi
+: "${REMOTE_HOST:?请通过 REMOTE_HOST（或 deploy.env）指定部署目标，例如 REMOTE_HOST=<user>@<部署主机>}"
 REMOTE_TMP="${REMOTE_TMP:-/opt/tmpfile}"
 REMOTE_SITE="${REMOTE_SITE:-/opt/blog}"
 

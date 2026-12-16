@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import runpy
 import time
@@ -14,7 +15,11 @@ parser.add_argument("--voice", default="噜噜")
 parser.add_argument("--output", type=Path, default=source / "voice-source.local")
 args = parser.parse_args()
 client = runpy.run_path(str(args.client))
-if client["BASE"] != "https://test-playground.amphion.top":
+# 测试站点地址不入库：用 TTS_TEST_BASE 指定期望的站点，客户端目标不符时拒绝运行
+expected_base = os.environ.get("TTS_TEST_BASE")
+if not expected_base:
+    raise ValueError("请用环境变量 TTS_TEST_BASE 指定本次使用的测试站点")
+if client["BASE"] != expected_base:
     raise ValueError("客户端目标与本次指定的测试站点不符")
 opener, _ = client["session"]()
 with client["call"](opener, "/tts-sso/voices") as response:

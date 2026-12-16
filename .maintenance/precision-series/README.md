@@ -39,7 +39,7 @@ Node.js 24 下从主工作区启动发布构建，使用已提交源码快照、
 | [PyTorch numerical accuracy](https://github.com/pytorch/pytorch/blob/main/docs/source/notes/numerical_accuracy.md) | 非结合性、累加与归约精度、极值和 TF32 计算模式 | 区分保存格式、计算位置和设备行为；不宣称位数下降必然加速 |
 | [NVIDIA Transformer Engine FP8/FP4 primer 源稿](https://github.com/NVIDIA/TransformerEngine/blob/main/docs/examples/fp8_primer.ipynb) | 读取官方 notebook 的相关 Markdown，核对 E4M3/E5M2 的位数和最大值，以及 NVFP4 的块缩放 | 保留 448、57344 与 E2M1 说明，细分组方案只交代比较维度；未把训练配方扩展成新手前置 |
 
-通过 `find-skills` 检索技术写作技能，核查源码后安装 `doc-coauthoring`。本机技能路径为 `/Users/waltniu/.codex/skills/find-skills/` 与 `/Users/waltniu/.codex/skills/doc-coauthoring/`。参考文章与官方材料独立阅读，未复制作者的图、段落或交互实现。
+通过 `find-skills` 检索技术写作技能，核查源码后安装 `doc-coauthoring`。本机技能路径为 `~/.codex/skills/find-skills/` 与 `~/.codex/skills/doc-coauthoring/`。参考文章与官方材料独立阅读，未复制作者的图、段落或交互实现。
 
 资料访问限制：Google technical writing 页读取超时，Distill 页读取失败；一次 NVIDIA 文档旧地址及 Ciechanowski 的 `/float/` 地址返回 404。这些失败结果没有作为事实依据；Ciechanowski 正确文章已完整读取。正文解释稳定的数值规则，不声称覆盖当天各后端的最新发行特性。
 

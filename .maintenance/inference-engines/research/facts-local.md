@@ -1,7 +1,7 @@
 # 核对记录：local 组（05-llama-cpp.md、06-ollama.md）
 
 查询日期 2026-10-27（本机时区；GitHub 时间为 UTC，部分已是 10-28）。源码只读检出在
-`/private/tmp/claude-501/-Users-waltniu-project-blog/ab2dea5d-ac09-4d96-a1ed-1bc537d34308/scratchpad/src/`：
+`<临时目录>/src/`：
 `llama.cpp`（tag v0.7.0，commit 620d2225c）、`ollama`（tag v0.40.12，commit f067033f9）。下文路径相对各自仓库根目录。
 
 ## 版本

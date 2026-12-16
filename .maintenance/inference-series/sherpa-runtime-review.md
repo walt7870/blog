@@ -34,7 +34,7 @@
 
 用户后续授权提交、推送并部署。内容提交 `3180f4d`，发布构建提交 `0c1654c`，均已推送至 GitHub main；此前四个本地提交也随 main 正常同步。导读只提交语音入口的一段改动，其余数值精度重组保留给原任务。
 
-发布使用主工作区依赖与 public 资源，按固定提交导出源码，避免未完成内容进入页面、导航及搜索。`RELEASE_REF=0c1654c RELEASE_LIVE_HOST=root@117.72.10.198 node .maintenance/inference-series/build-sherpa-release.mjs` 完整构建通过，17.36 秒；过滤 65 个未提交且线上未提供的静态文件。构建保留全部 1497 个线上非哈希文件，仅新增两张 sherpa-runtime SVG，完整文件比较见 `evidence/sherpa-20261023/release-files.json`。
+发布使用主工作区依赖与 public 资源，按固定提交导出源码，避免未完成内容进入页面、导航及搜索。`RELEASE_REF=0c1654c RELEASE_LIVE_HOST=<user>@<部署主机> node .maintenance/inference-series/build-sherpa-release.mjs` 完整构建通过，17.36 秒；过滤 65 个未提交且线上未提供的静态文件。构建保留全部 1497 个线上非哈希文件，仅新增两张 sherpa-runtime SVG，完整文件比较见 `evidence/sherpa-20261023/release-files.json`。
 
 复用 `dep.sh` 的文件保留门禁、打包、上传、远端备份及 rsync 流程；执行时用已验收的构建替换脚本开头的重复构建步骤，未修改部署脚本。发布包 31,988,047 字节，本地与远端 SHA-256 均为 `8adafd6929428c9ee41f44652029d1b1e1ec8127a43f68822f7f2fcfe670d123`。部署前备份 `/opt/tmpfile/20261023142158_backup`。
 

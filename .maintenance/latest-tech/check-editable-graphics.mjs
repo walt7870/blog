@@ -1,6 +1,7 @@
 // 「让模型输出可编辑的图形」系列的导航、响应图源与中文搜索检查。
 // 先 npm run docs:build，再 npx vitepress preview --port 5197，然后 node 本文件。
-import { chromium } from '/Users/waltniu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+import { homedir } from 'node:os'
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? `${homedir()}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs`)
 import assert from 'node:assert/strict'
 import { mkdirSync } from 'node:fs'
 

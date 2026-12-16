@@ -2,8 +2,10 @@
 # 把中继发布到 JD：代码放 /opt/party-relay/releases/<时间>，current 软链指向它，
 # 用 node:24-alpine 容器以 node 用户、只读根文件系统运行，只监听 127.0.0.1:18962。
 set -euo pipefail
-: "${REMOTE_HOST:?例如 REMOTE_HOST=root@117.72.10.198}"
 cd "$(dirname "$0")"
+# 本机部署配置：仓库根目录 deploy.env（已被 .gitignore 忽略，参考 deploy.env.example），命令行环境变量优先
+if [ -f ../deploy.env ]; then . ../deploy.env; fi
+: "${REMOTE_HOST:?请设置 REMOTE_HOST（或写入 deploy.env），例如 REMOTE_HOST=<user>@<部署主机>}"
 REL="$(date '+%Y%m%d%H%M%S')"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT

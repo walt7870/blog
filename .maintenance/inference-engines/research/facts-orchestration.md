@@ -1,7 +1,7 @@
 # 第 08 篇核对记录：分布式编排与 KV 缓存组件
 
 查询日期 2026-10-27（UTC 时间部分发布已是 10-28）。源码均为浅克隆，位于
-`/private/tmp/claude-501/-Users-waltniu-project-blog/ab2dea5d-ac09-4d96-a1ed-1bc537d34308/scratchpad/src/<name>`，下文路径相对该目录。
+`<临时目录>/src/<name>`，下文路径相对该目录。
 
 ## 版本快照（gh release list / releases/latest）
 

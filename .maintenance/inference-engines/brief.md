@@ -29,7 +29,7 @@
 
 - 贯穿案例沿用推理系列的公司**资料助手**；服务端示例模型优先 **Qwen3-8B**（Apache 2.0）或 **Llama-3.1-8B**，硬件 **NVIDIA H100 80GB**；本地类框架用 Apple Silicon 笔记本或消费级显卡。
 - 版本以 2026-10-27 查询的 GitHub 正式发布为准（`gh api repos/OWNER/REPO/releases/latest`、`gh release list -R OWNER/REPO -L 10`），写明版本和发布日期，预发布单独标注。推理系列第 18 篇已有快照：vLLM 0.32.0（2026-10-18）、SGLang 0.5.22（2026-10-19）、TensorRT-LLM 1.2.1（2026-04-20，之后只有预发布，最新 1.4.0rc1）、llama.cpp 0.7.0（2026-10-15，语义化版本、服务默认端口改为 9931）、LMDeploy 0.18.0（2026-09-28）、Ollama 0.40.11（2026-10-24）、ExecuTorch 1.5.1。发现不一致在 facts 文件里记录并以一手来源为准。
-- 源码已检出：vLLM v0.32.0 在 `/private/tmp/claude-501/-Users-waltniu-project-blog/ab2dea5d-ac09-4d96-a1ed-1bc537d34308/scratchpad/src/vllm`，SGLang v0.5.22 在同目录 `src/sglang`。其他框架需要源码时浅克隆到 `.../scratchpad/src/<name>`（`git clone --depth 1 --branch <tag>`），只读，不放进博客仓库。默认值、参数名、命令以源码或固定版本文档为准，写明出处行号到 facts 文件。
+- 源码已检出：vLLM v0.32.0 在 `<临时目录>/src/vllm`，SGLang v0.5.22 在同目录 `src/sglang`。其他框架需要源码时浅克隆到 `.../scratchpad/src/<name>`（`git clone --depth 1 --branch <tag>`），只读，不放进博客仓库。默认值、参数名、命令以源码或固定版本文档为准，写明出处行号到 facts 文件。
 - 本机是 Apple Silicon（arm64，24 GB 内存，磁盘剩余约 30 GB）。llama.cpp、Ollama、MLX-LM 篇可以在本机用小模型（如 Qwen3-0.6B / Qwen2.5-0.5B 的 GGUF 或 MLX 版本，≤1.5 GB）实际运行命令并记录输出；装在 scratchpad 里，不用 sudo，不改系统配置，跑完停掉进程。运行过的写“在 Apple M 系列笔记本上实测”，没运行的写明未实测。GPU 框架无法本机运行，命令按文档与源码核对并写明未在 GPU 上运行。
 
 ## 写作要求

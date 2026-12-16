@@ -1,4 +1,5 @@
-import { chromium } from '/Users/waltniu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+import { homedir } from 'node:os'
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? `${homedir()}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs`)
 import assert from 'node:assert/strict'
 
 const root = process.env.BLOG_RELEASE_URL || 'http://127.0.0.1:5195/blog/'
