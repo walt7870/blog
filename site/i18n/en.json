@@ -1,0 +1,535 @@
+{
+  "meta": { "code": "en", "htmlLang": "en", "hreflang": "en", "prefix": "/en", "label": "English", "ogLocale": "en_US" },
+  "ui": {
+    "skip": "Skip to content",
+    "siteName": "Daocao Station",
+    "themeToggle": "Toggle light and dark",
+    "toLight": "Switch to light",
+    "toDark": "Switch to dark",
+    "navLabel": "Main",
+    "footLabel": "Footer",
+    "langLabel": "Language",
+    "nav": { "abilities": "Skills", "systems": "Systems", "blog": "Blog", "projects": "Projects", "games": "Games" },
+    "foot": { "icp": "粤ICP备2026008222号-1", "blog": "Blog", "profile": "Profile", "apps": "All systems", "resume": "Résumé (by invitation)", "account": "Sign-in account" },
+    "offer": { "text": "This site is also available in English.", "go": "Read in English", "stay": "Dismiss" },
+    "zhOnly": " (Chinese)",
+    "access": { "open": "Open to all", "invite": "Invite only", "member": "Sign-in" },
+    "home": {
+      "title": "Wancheng Niu · Daocao Station",
+      "description": "Wancheng Niu's homepage: engineering work in applied AI and system architecture, skills, self-hosted systems you can use online, a technical blog and party games.",
+      "eyebrow": "AI-native full stack · Architecture · Engineering lead",
+      "name": "Wancheng Niu",
+      "lead": "10+ years building software, including leading a backend team. Today I work on the full path of putting AI to work: letting agents act inside company systems within permissions and confirmations, running speech and model services in real environments, and backing results with evaluations and release gates. On the side I write a technical blog and run a few small systems I use every day.",
+      "statPosts": "technical notes",
+      "statProjects": "case studies",
+      "statSystems": "live systems",
+      "ctaProjects": "See projects",
+      "ctaBlog": "Read the blog",
+      "ctaSystems": "Live systems",
+      "collage": "Screenshots of pages on this site",
+      "shotAlt": "Screenshot of {name}",
+      "abilitiesH": "Skills",
+      "abilitiesP": "Each skill comes from shipped projects; details and matching cases are in the profile (in Chinese).",
+      "abilitiesMore": "Full profile",
+      "subAi": "AI-native",
+      "subAiNote": "Agents, MCP, retrieval, speech and model serving",
+      "subCore": "Foundations",
+      "subCoreNote": "Architecture, full stack, data, release, security and delivery",
+      "projectsH": "Featured projects",
+      "projectsP": "Business context, scope of ownership, architecture and scoped results. Case studies are in Chinese.",
+      "projectsMore": "All {n} projects",
+      "projectShotAlt": "{name} interface",
+      "systemsH": "Live systems",
+      "systemsP": "Systems I built and use. Each has a page on what it does, who it is for and how to start.",
+      "systemsMore": "All systems",
+      "blogH": "Recent writing",
+      "blogP": "The blog is organized by topic and written in Chinese. Last updated {date}.",
+      "blogMore": "Open the blog",
+      "topicsCount": "{n} topics",
+      "topicsP": "Start from a topic; the sidebar lists articles in reading order.",
+      "topicsAll": "All topics…",
+      "postFallbackRead": "Reading notes",
+      "postFallbackTech": "Tech notes",
+      "gamesH": "Take a break",
+      "gamesTitle": "Grab some friends and play a round",
+      "gamesP": "Host a room on a big screen and join by scanning a QR code with your phone. No sign-up; if you have a sign-in account, your nickname can come from it.",
+      "gamesList": ["Bounce Arena", "Who's the Spy", "Draw & Guess", "Blog Quiz", "Mahjong Match", "Tetris"],
+      "gamesCta": "Play now",
+      "gamesAlt": "Screenshot of the game lobby"
+    },
+    "apps": {
+      "title": "Live systems · Daocao Station",
+      "description": "Self-hosted systems on Daocao Station: the tech blog, party games, a news digest, a reading quest for kids, a teaching-interview coach, Notes, plus member systems such as Flow and Project Memory.",
+      "h1": "Live systems",
+      "lead": "{n} systems I built and use. Public ones open right away; member systems share one sign-in account and are enabled per person by an admin.",
+      "openTitle": "Open right away",
+      "openNote": "No account needed; a few products are invite-only during beta",
+      "memberTitle": "Member systems",
+      "memberNote": "Pages are public; using them needs a sign-in account enabled by an admin"
+    },
+    "page": {
+      "crumbHome": "Home",
+      "crumbApps": "Live systems",
+      "crumbLabel": "Breadcrumb",
+      "titleSuffix": " · Daocao Station",
+      "badgeMember": "Member system · sign-in required",
+      "badgeOpen": "Public · open right away",
+      "badgeInvite": "Invite only",
+      "flowCap": "How it works",
+      "flowAria": "How {name} works",
+      "canH": "What it does",
+      "whoH": "Who it's for",
+      "startH": "How to start",
+      "othersH": "Other systems",
+      "backHome": "Back to home",
+      "howtoOpen": ["Use the button above. No sign-up needed.", "Works on phones and computers."],
+      "howtoMember": ["Get a sign-in account (by invitation) and ask an admin to enable this system.", "Click “{label}” and sign in when prompted.", "You're in. If the system isn't enabled for you, the sign-in page says so."],
+      "inviteDefault": "The page is public; using it needs an invitation.",
+      "guidesH": "Guides",
+      "subnavLabel": "Pages for this system",
+      "sub": { "intro": "Overview", "site": "Website", "guide": "Guide", "download": "Download", "changelog": "Changelog" },
+      "extMark": "External page"
+    },
+    "guide": {
+      "inapp": "You're inside an app such as WeChat, QQ or Feishu, which may block downloads and sign-in. Tap “…” in the top-right corner and choose “Open in browser”.",
+      "cardsLabel": "Choose a client or platform",
+      "rec": "For you",
+      "stepsEyebrow": "Steps",
+      "stepsH": "Set it up",
+      "tabsLabel": "Choose a method",
+      "faqEyebrow": "FAQ",
+      "faqH": "Troubleshooting",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyFail": "Selected — copy it manually",
+      "copyLabel": "Copy command",
+      "stepsOf": "Setup steps for {name}",
+      "changelogH": "Changelog",
+      "changelogLead": "What has shipped in {name}, newest first.",
+      "versionLabel": "Version",
+      "accessDescription": "{name}: {title}."
+    }
+  },
+  "systems": {
+    "blog": {
+      "name": "Daocao Station · Tech Blog", "short": "Tech blog",
+      "line": "A practical engineering knowledge base on development and architecture, AI and speech, systems and data, and tooling. Written in Chinese.",
+      "openLabel": "Open the blog", "deepLabel": "",
+      "can": [
+        "Long-lived notes organized by topic: each topic starts with concepts and boundaries, then configuration, typical scenarios and troubleshooting.",
+        "Processes, architectures and data flows come with dedicated diagrams; some chapters include hands-on interactive demos.",
+        "Site-wide search (Ctrl K). Every article shows its topic, last-updated date and reading time.",
+        "Projects and profile sections describe systems I've built by scope, technical design and verified results."
+      ],
+      "who": "Developers, architects and ops engineers, and readers who want a structured view of LLM inference or speech engineering.",
+      "steps": [], "accessNote": ""
+    },
+    "games": {
+      "name": "Take a Break · Games", "short": "Games",
+      "line": "Browser games you can play right away, including party games for groups of friends.",
+      "openLabel": "Play now", "deepLabel": "",
+      "can": [
+        "Party games: Bounce Arena, Who's the Spy, Draw & Guess and Blog Quiz. Host on a big screen, join by scanning with your phone.",
+        "Solo games: Mahjong Match, Snake, Tetris, Match-3 and more.",
+        "No sign-up. With a sign-in account you can set your nickname to your account name in one click."
+      ],
+      "who": "Get-togethers, team ice-breakers, or anyone who wants a quick break.",
+      "steps": [], "accessNote": ""
+    },
+    "news": {
+      "name": "News Digest", "short": "News Digest",
+      "line": "Tech and AI news from China and abroad in one timeline, plus GitHub Trending.",
+      "openLabel": "Open News Digest", "deepLabel": "",
+      "can": [
+        "Three columns: China, international and GitHub Trending. Filter the news columns by source.",
+        "Updated automatically twice a day, sorted by time, with the source on every item.",
+        "GitHub Trending across several time ranges.",
+        "Paged lists that are quick to skim on a phone."
+      ],
+      "who": "Anyone who wants a few minutes a day on tech and AI news.",
+      "steps": [], "accessNote": ""
+    },
+    "reading-quest": {
+      "name": "Reading Quest", "short": "Reading Quest",
+      "line": "Reading and learning quests for school kids: understanding is the goal, the game is the wrapper.",
+      "openLabel": "Start a quest", "deepLabel": "",
+      "can": [
+        "Read first, then play: each level opens with a story card, classical texts switch between original and plain language, and every answer comes with an explanation.",
+        "Covers recommended reading lists, Tang and Song poetry, classical Chinese, idioms and English words.",
+        "Word Guard, a spaced-repetition word book and live 1-on-1 quizzes keep review fun.",
+        "Parents get learning reports; teachers can assign reading and run lessons on the classroom screen."
+      ],
+      "who": "Mainly primary-school students, plus the parents and Chinese or English teachers who read with them.",
+      "steps": [], "accessNote": ""
+    },
+    "jiaobian": {
+      "name": "Beijiang", "short": "Beijiang",
+      "line": "Practice for primary-school Chinese teacher hiring: mock teaching and written tests, on your phone.",
+      "openLabel": "Open Beijiang", "deepLabel": "",
+      "can": [
+        "Mock teaching: draw a topic, time your preparation, record your lesson with live captions.",
+        "After each lesson, feedback on goals, lesson structure and teaching language, plus follow-up questions like a real panel.",
+        "Written tests: mock papers, practice by module, frequent questions and a mistake book.",
+        "Add it to your home screen and open it like an app."
+      ],
+      "who": "Candidates preparing for primary-school Chinese teacher hiring.",
+      "steps": [], "accessNote": "The page is public; during beta it needs an invitation code."
+    },
+    "note": {
+      "name": "Notes", "short": "Notes",
+      "line": "Bring saved posts and quick notes from many apps into one searchable knowledge base.",
+      "openLabel": "Product website", "deepLabel": "Sign in",
+      "can": [
+        "Save from Xiaohongshu, Bilibili, Zhihu, WeChat articles or any web page in one tap; title, author and cover are filled in for you.",
+        "New items land in an inbox, then go into libraries and folders with tags. Full-text search works for Chinese.",
+        "The browser extension imports your existing favorites in bulk, then syncs only new ones.",
+        "Android, Windows, the browser extension and the web app share one account; quick notes work offline."
+      ],
+      "who": "People whose saved content is scattered across apps and who want one place to sort and find it.",
+      "steps": [], "accessNote": "The product website is public. Sign-up needs an invitation link; sign-in members can go straight to the workspace."
+    },
+    "flow": {
+      "name": "Flow", "short": "Flow",
+      "line": "One authorization entry for AI tools, so coding assistants use self-hosted systems with your own permissions.",
+      "openLabel": "", "deepLabel": "Sign in",
+      "can": [
+        "Grant your AI coding assistants access once, instead of configuring keys for each system.",
+        "Register connected systems in one place and open their capabilities by account and role.",
+        "Actions taken by AI are audited; sensitive ones wait for your confirmation.",
+        "Server monitoring and availability alerts, with entries to every system in one console."
+      ],
+      "who": "The owner and invited members who use several AI tools and need them to reach self-hosted services safely.",
+      "steps": [["Connect", "Grant your AI coding assistant access once"], ["Use", "It works in connected systems with your permissions"], ["Confirm & audit", "Sensitive actions need confirmation; every call is logged"]],
+      "accessNote": ""
+    },
+    "memhub": {
+      "name": "Project Memory", "short": "Project Memory",
+      "line": "Project memory for AI assistants: principles, boundaries and lessons, loaded when work starts.",
+      "openLabel": "", "deepLabel": "Sign in",
+      "can": [
+        "One card per project with its principles, red lines and pinned rules, read by AI assistants at the start of each session.",
+        "Lessons are stored one per entry and searchable, so assistants read only the few that matter for the task.",
+        "Outdated memories are archived, not deleted, and every write is versioned.",
+        "New computers are approved after checking a confirmation code; each device token can be limited to projects and revoked anytime."
+      ],
+      "who": "People who run several AI coding assistants across computers and want them to share project knowledge.",
+      "steps": [["Record", "Project cards hold principles, red lines and rules"], ["Retrieve", "Read only the relevant lessons when work starts"], ["Maintain", "Archive what's outdated; every change is versioned"]],
+      "accessNote": ""
+    },
+    "tunnel": {
+      "name": "Tunnel Control", "short": "Tunnel",
+      "line": "Expose internal services safely: register first, then allow.",
+      "openLabel": "", "deepLabel": "Sign in",
+      "can": [
+        "Nodes and mappings are registered in the console first; anything unregistered is refused, with no shared passwords.",
+        "One command turns a machine into a node, with batch enrollment and services published at install time.",
+        "Nodes report status and listening ports, making it easy to find services worth mapping.",
+        "Tiered users and roles, sign-in integration, and audit logs for key actions."
+      ],
+      "who": "Individuals and small teams who need to reach services at home or in the office from outside.",
+      "steps": [["Register", "Add the node and the service to map in the console"], ["Install", "One command turns the machine into a node"], ["Allow", "Only registered mappings get through"]],
+      "accessNote": ""
+    },
+    "remotedesk": {
+      "name": "Remote Desktop", "short": "Remote Desktop",
+      "line": "Connection guide for a self-hosted remote desktop service; connection details go only to approved members.",
+      "openLabel": "", "deepLabel": "Sign in to view",
+      "can": [
+        "After signing in, see the connection details and step-by-step setup.",
+        "Covers two open-source remote desktop clients.",
+        "Connection details are shared only with approved members, never published."
+      ],
+      "who": "Invited members.",
+      "steps": [["Sign in", "Open the guide with your sign-in account"], ["Configure", "Enter the connection details in your client"], ["Check", "Compare your client settings with the guide"]],
+      "accessNote": ""
+    },
+    "voice-hub": {
+      "name": "Voice Platform", "short": "Voice Platform",
+      "line": "Console for building and publishing voice conversation apps.",
+      "openLabel": "", "deepLabel": "Sign in",
+      "can": [
+        "Configure, publish and run voice conversation apps without code.",
+        "Chain speech recognition, language understanding and speech synthesis into a full conversation.",
+        "Releases are versioned; editing a draft never touches what's live.",
+        "Multiple projects and team members."
+      ],
+      "who": "Invited members.",
+      "steps": [["Configure", "Build a voice conversation flow without code"], ["Publish", "Release by version; drafts don't affect production"], ["Run", "Recognition, understanding and synthesis in one conversation"]],
+      "accessNote": ""
+    },
+    "tangguomama": {
+      "name": "Tangguo Mama Shop Console", "short": "Shop Console",
+      "line": "Daily back office for a dessert shop: products, quotes and customer inquiries.",
+      "openLabel": "", "deepLabel": "Sign in",
+      "can": [
+        "Manage products and listings. Cakes are priced by size and cream; gift boxes by unit or by box.",
+        "The shop website quotes the customer's chosen combination right away, and customers can send inquiries online.",
+        "Inquiries move through New, Contacted, Confirmed and Done.",
+        "Keep contact details and address up to date; uploaded images are compressed; the console can be added to a phone's home screen."
+      ],
+      "who": "Shop owners.",
+      "steps": [["List", "Maintain products, sizes and prices"], ["Quote", "The website quotes each customer's combination"], ["Follow up", "Track every inquiry to completion"]],
+      "accessNote": ""
+    }
+  },
+  "access": {
+    "flow": {
+      "nav": "Connect",
+      "title": "Connect your AI tools to Flow",
+      "lead": "Copy a setup snippet from Flow and hand it to your AI coding assistant; it configures itself. About 3 minutes; repeat on each new computer or tool.",
+      "cards": [],
+      "tabs": [
+        {
+          "id": "ai", "icon": "bot", "ua": [], "label": "AI coding assistants", "title": "Three steps",
+          "steps": [
+            "Sign in to Flow with your sign-in account, open **My MCP access** and click **Copy for AI**. The copied text contains a one-time code, valid for 10 minutes.",
+            "Open the [setup page](/ai-native-mcp/) (in Chinese), paste what you copied to generate full setup instructions, then send them to the AI tool you want to connect (for example Claude Code or Codex). It finishes the setup itself.",
+            "Start a new session and ask the AI to “show the project memory overview”. If it lists projects, you're connected. Sessions that were already open won't see the new tools."
+          ],
+          "note": "Access never exceeds your own permissions. Revoke it anytime under **My authorizations** in Flow; the AI tool is disconnected immediately."
+        }
+      ],
+      "faq": [
+        ["What can I use once connected?", "Through Flow you can currently use Project Memory and Tunnel Control. The console's resources page also links to News Digest, Notes, the shop console and more. What you can actually use depends on what an admin has enabled for you."],
+        ["Setup finished, but I don't see the new tools", "Start a new session; open sessions don't refresh their tool list. Still missing? Check which systems the authorization covers under **My authorizations**; if it's limited, revoke it and connect again."],
+        ["The code is invalid or expired", "Codes last 10 minutes and work once. Go back to **My MCP access**, click **Copy for AI** again and regenerate the instructions."],
+        ["I already connected another Flow on this computer. Will they clash?", "No. The setup uses its own config directory and a fixed service name, so other Flow setups are left alone."],
+        ["How do I revoke access for a borrowed computer?", "Revoke that computer's authorization under **My authorizations**."],
+        ["It asks me to authorize again", "The authorization was revoked or expired. Get a new code in Flow and repeat the steps above."]
+      ],
+      "more": { "label": "Full setup page (Chinese)", "href": "/ai-native-mcp/" }
+    },
+    "memhub": {
+      "nav": "Connect",
+      "title": "Give your AI assistants project memory",
+      "lead": "Two ways in: invited members connect through Flow; the owner's new computers run the setup script from the personal environment and approve it in the browser after checking a code.",
+      "cards": [],
+      "tabs": [
+        {
+          "id": "flow", "icon": "workflow", "ua": [], "label": "Through Flow", "title": "Members: connect through Flow",
+          "steps": [
+            "Ask an admin to enable Flow and Project Memory for your sign-in account.",
+            "Follow the [Flow setup steps]({base}/apps/flow/access/) to connect your AI tool to Flow.",
+            "Start a new session and ask the AI to “show the project memory overview”. If it lists projects, you're done. From then on, the AI reads the project card first whenever it starts work in a project folder."
+          ],
+          "note": "An admin decides, per person, which projects members can read or write."
+        },
+        {
+          "id": "device", "icon": "key-round", "ua": [], "label": "Owner's new computer", "title": "Owner: set up a new computer",
+          "steps": [
+            "Install git and python3 on the new computer and make sure it can reach the personal environment repository (private, owner only).",
+            { "text": "Run the setup script in the personal environment folder. It fills in whatever is missing and is safe to rerun; add `DRY=1` to preview without changes.", "cmd": "bash bootstrap.sh" },
+            "The script opens an approval page: click **Sign in with unified login**, check that the code on the page matches the one in the terminal, then click **Approve**. The link is valid for 10 minutes.",
+            "The terminal receives this computer's own access token and configures Claude Code and Codex. Restart your AI tools and start in any project folder; the project memory card should appear first."
+          ],
+          "note": "Each computer gets its own token. In the Project Memory console you can limit it to certain projects or revoke it anytime."
+        }
+      ],
+      "faq": [
+        ["The browser didn't open", "The terminal prints the approval link and the code. Copy the link into your browser."],
+        ["The codes don't match", "Don't approve. Close the page and run the script again to get a new code."],
+        ["It says the approval expired or was denied", "Run the setup script again and approve once more."],
+        ["No project memory card after setup", "Quit and reopen your AI tools completely; open sessions don't load new configuration."],
+        ["I'm retiring a computer", "Revoke its token in the Project Memory console and it can no longer connect."]
+      ],
+      "more": { "label": "Sign in to the Project Memory console", "href": "/memhub/sso" }
+    },
+    "tunnel": {
+      "nav": "Install",
+      "title": "Add a machine to Tunnel Control",
+      "lead": "Install a node agent on the machine whose services you want to map. After that, everything is configured in the console and reaches the node within seconds. Servers use the command line; personal computers can use the desktop client.",
+      "cards": [
+        {
+          "id": "client", "icon": "app-window", "ua": ["mac", "windows"], "tab": "client", "title": "Desktop client",
+          "desc": "For personal computers: no command line or admin password. An admin approves it after checking a code.",
+          "meta": "macOS 11+ · Windows x86_64",
+          "btns": [
+            { "label": "macOS", "href": "https://tunnel.niuwancheng.cn/agent/v1/client/darwin", "download": true },
+            { "label": "Windows", "href": "https://tunnel.niuwancheng.cn/agent/v1/client/windows", "download": true }
+          ]
+        },
+        {
+          "id": "unix", "icon": "terminal", "ua": ["linux"], "tab": "unix", "title": "Linux / macOS CLI",
+          "desc": "One command installs a system service that starts at boot and stays online without a logged-in user.",
+          "meta": "x86_64, ARM64, 32-bit ARM",
+          "btns": [{ "label": "Install steps", "href": "#install-unix", "download": false }]
+        },
+        {
+          "id": "windows", "icon": "monitor", "ua": [], "tab": "windows", "title": "Windows CLI",
+          "desc": "Run the PowerShell command from the console as administrator; it installs a scheduled task that starts at boot.",
+          "meta": "Windows x86_64",
+          "btns": [{ "label": "Install steps", "href": "#install-windows", "download": false }]
+        },
+        {
+          "id": "docker", "icon": "container", "ua": [], "tab": "docker", "title": "Container",
+          "desc": "For environments without systemd. State lives in a volume, so restarts don't enroll the node again.",
+          "meta": "Docker",
+          "btns": [{ "label": "Install steps", "href": "#install-docker", "download": false }]
+        }
+      ],
+      "tabs": [
+        {
+          "id": "client", "icon": "app-window", "ua": [], "label": "Desktop client", "title": "Connect a personal computer with the desktop client",
+          "steps": [
+            "Download the client for your system and open it: on macOS unzip and open “Tunnel 客户端”; on Windows run `tunnel-client.exe`. A client page opens in your browser.",
+            "If the system blocks it the first time: the client isn't developer-signed yet. On macOS go to **System Settings → Privacy & Security** and click “Open Anyway”; on Windows click **More info → Run anyway**.",
+            "Click **Connect this computer**. The page shows an 8-character code and opens the approval page in the console.",
+            "An admin signs in to the console, checks that the code matches and clicks **Approve**. The client finishes installing and comes online within seconds."
+          ],
+          "note": "The client installs for the current user and runs only while you're logged in. For machines that must be online at boot without anyone logged in, use the command line."
+        },
+        {
+          "id": "unix", "icon": "terminal", "ua": [], "label": "Linux / macOS", "title": "Install from the command line on Linux or macOS",
+          "steps": [
+            "Sign in to the console, go to **Nodes → New node**, and fill in an ID and name.",
+            { "text": "Copy the install command from the console and run it on the machine. The enrollment code works once and expires in 15 minutes.", "cmd": "curl -fsSL https://tunnel.niuwancheng.cn/agent/v1/install.sh | sudo sh -s -- --code <enrollment-code>" },
+            "When you see “node online”, you're done and the console shows the node as online. Linux gets a systemd service and macOS a launchd service; both start at boot.",
+            "The script downloads the node agent and verifies its checksum. Behind a proxy, add `--proxy http://host:port`; to publish a service at install time, add `--expose web=tcp:8080`."
+          ],
+          "note": "For a batch of machines, ask an admin for a batch enrollment key and use `--key <key>` instead of `--code` on each machine."
+        },
+        {
+          "id": "windows", "icon": "monitor", "ua": [], "label": "Windows", "title": "Install from the command line on Windows",
+          "steps": [
+            "Sign in to the console, go to **Nodes → New node**, and fill in an ID and name.",
+            "Copy the PowerShell command from the “Windows” tab under **Nodes → Install agent**.",
+            "Run it in PowerShell as administrator. It downloads and verifies the node agent and installs a scheduled task that starts at boot.",
+            "Done once the node shows online in the console. To uninstall, run `tunnel-agent.exe uninstall`; add `--purge` to also delete the node credentials."
+          ],
+          "note": ""
+        },
+        {
+          "id": "docker", "icon": "container", "ua": [], "label": "Container", "title": "Run the node in a container",
+          "steps": [
+            "Create a node in the console and copy the `docker run …` command from the “Container” tab.",
+            "Run it on the host. Keep `--network host` in the command to reach services on the host.",
+            "Node state and credentials live in a volume, so restarting the container doesn't enroll it again."
+          ],
+          "note": ""
+        }
+      ],
+      "faq": [
+        ["The enrollment code expired", "In the node's details, click “Regenerate install command” and run it again. Rerunning is safe; it reinstalls."],
+        ["Install hangs at “cannot reach the control server”", "Usually DNS can't resolve, or outbound traffic needs a proxy (reinstall with `--proxy`). On Linux, check logs with `journalctl -u ai-native-tunnel-agent -f`."],
+        ["A mapping shows “error”", "The node can't reach the local service. Check on the node that the port is listening and that the mapping uses an address the node can reach."],
+        ["I only need it for myself and don't want a public port", "Choose STCP when creating the mapping: no public port, and only the node you specify can connect."],
+        ["How do I upgrade the node agent?", "Nodes upgrade automatically to the version the console publishes, verify checksums and roll back if the new version fails to start. Nothing to do by hand."],
+        ["How do I uninstall?", "On Linux or macOS, run the install command with `--uninstall` instead; add `--purge` to also delete node credentials. Uninstalling doesn't remove the node from the console; delete it there if you no longer need it."]
+      ],
+      "more": { "label": "Full console guide (Chinese)", "href": "https://tunnel.niuwancheng.cn/guide" }
+    },
+    "remotedesk": {
+      "nav": "Install",
+      "title": "Install a client and connect to the self-hosted service",
+      "lead": "Remote Desktop uses open-source clients that connect to a self-hosted server. Get the clients from their official sites; server addresses, the key and other connection details go only to approved members and are shown after you sign in.",
+      "cards": [
+        {
+          "id": "rustdesk", "icon": "monitor", "ua": ["windows", "mac", "linux", "android", "ios"], "tab": "rd-desktop", "title": "RustDesk",
+          "desc": "Clients for Windows, macOS, Linux, Android and iOS. Computers and Android can control or be controlled, with a relay when direct connections fail.",
+          "meta": "Free official client",
+          "btns": [{ "label": "Official site", "href": "https://rustdesk.com/", "download": false }]
+        },
+        {
+          "id": "crossdesk", "icon": "laptop", "ua": [], "tab": "crossdesk", "title": "CrossDesk",
+          "desc": "Clients for Windows, macOS and Linux; phone and web clients can only control. This server has no relay, so both ends must reach each other directly.",
+          "meta": "Open-source client",
+          "btns": [{ "label": "Releases page", "href": "https://github.com/kunkundi/crossdesk/releases/latest", "download": false }]
+        }
+      ],
+      "tabs": [
+        {
+          "id": "rd-desktop", "icon": "monitor", "ua": ["windows", "mac", "linux"], "label": "RustDesk desktop", "title": "Set up RustDesk on a computer",
+          "steps": [
+            "Download the client for your system from the [RustDesk website](https://rustdesk.com/) and install it.",
+            "Open the [Remote Desktop page](https://desk.niuwancheng.cn/) with your sign-in account to see the ID server, relay server and key.",
+            "In the client, open **Settings → Network → ID/Relay server**, enter the ID server, relay server and key, leave the API server empty, and save.",
+            "On computers that will be controlled, set a strong permanent password or use “click to accept”."
+          ],
+          "note": "The key works like an entry password for the server; don't forward it. There are no accounts: devices are identified by ID and password."
+        },
+        {
+          "id": "rd-mobile", "icon": "smartphone", "ua": ["android", "ios"], "label": "RustDesk mobile", "title": "Set up RustDesk on a phone",
+          "steps": [
+            "Get the client for your phone from the [RustDesk website](https://rustdesk.com/).",
+            "Sign in to the [Remote Desktop page](https://desk.niuwancheng.cn/) and enter the same values under **ID/Relay server** in the client settings.",
+            "Android can control and be controlled; set a strong password if it will be controlled. iOS can only control other devices."
+          ],
+          "note": ""
+        },
+        {
+          "id": "crossdesk", "icon": "laptop", "ua": [], "label": "CrossDesk", "title": "Set up CrossDesk",
+          "steps": [
+            "Download the Windows, macOS or Linux client from the [CrossDesk releases page](https://github.com/kunkundi/crossdesk/releases/latest).",
+            "Sign in to the [Remote Desktop page](https://desk.niuwancheng.cn/), download the root certificate, check its fingerprint against the page, and trust it in your system.",
+            "In the client, under **Settings → General → Self-hosted**, enter the address and port from the Remote Desktop page and enable it.",
+            "A new device's first registration needs an admin to open registration temporarily; contact the admin first."
+          ],
+          "note": "This server has no relay: both ends must reach each other directly. Otherwise, use RustDesk."
+        }
+      ],
+      "faq": [
+        ["The Remote Desktop page won't open or says I have no access", "Connection details are shared by allowlist. Ask an admin to enable Remote Desktop for your sign-in account, then reopen the page."],
+        ["Which client should I use?", "Usually RustDesk: it has a relay and phones can be controlled too. CrossDesk has no relay and suits networks where both ends connect directly."],
+        ["Download does nothing inside WeChat or QQ", "In-app browsers block downloads. Tap “…” in the top-right corner, choose “Open in browser”, and download there."],
+        ["Can I share the connection details?", "No. The key is the server's entry password; anyone who needs access should ask an admin."]
+      ],
+      "more": { "label": "Sign in for connection details", "href": "https://desk.niuwancheng.cn/" }
+    }
+  },
+  "changelog": {
+    "games": {
+      "lead": "Shipped together with the blog. New games and noticeable changes, by date.",
+      "entries": [
+        { "date": "2026-12-15", "version": "", "items": ["Sign in with your sign-in account to use your account name as nickname; playing without signing in still works.", "Draw & Guess got a polished interface and voice answers."] },
+        { "date": "2026-12-13", "version": "", "items": ["Bounce Arena feels steadier and the characters' eyes follow the joystick; hosting from a phone is smoother."] },
+        { "date": "2026-12-11", "version": "", "items": ["New party games: Draw & Guess and Blog Quiz.", "Join phone rooms by scanning a QR code; lobby and game screens are easier to use on phones."] },
+        { "date": "2026-12-10", "version": "", "items": ["New party game: Who's the Spy.", "Bounce Arena adds the Hot Potato mode."] },
+        { "date": "2026-12-09", "version": "", "items": ["Bounce Arena gets new visuals, phone rooms and WeChat invites."] },
+        { "date": "2026-12-07", "version": "", "items": ["New party game Bounce Arena: host on a big screen and use phones as controllers."] },
+        { "date": "2026-11-24", "version": "", "items": ["The game collection launched."] }
+      ]
+    },
+    "reading-quest": {
+      "lead": "Version numbers follow the mini-program preview builds; the web app updates in the same round.",
+      "entries": [
+        { "date": "2026-11-29", "version": "0.2.8", "items": ["Word book, recent activity and main module follow your account, so you can continue on any device.", "Word Guard works in landscape; results suggest what to do next by subject.", "Abstract words in the CET-4/6 lists got original concept pictures."] },
+        { "date": "2026-11-29", "version": "0.2.7", "items": ["Word Guard switches to picture-based recognition, with learn, warm-up and review in one path.", "A spaced-repetition word book and daily review reminders.", "“Recently studied” on the home page; set one module as your main focus."] },
+        { "date": "2026-11-25", "version": "0.2.6", "items": ["The web app and mini-program fit more screens, from small phones to classroom projectors."] },
+        { "date": "2026-11-25", "version": "0.2.5", "items": ["Classroom, admin and student pages polished page by page.", "Five new website pages, plus a privacy policy and terms of use.", "Level packs reorganized into recommended, themed and “for you”."] },
+        { "date": "2026-11-25", "version": "0.2.4", "items": ["Homeroom tools: points and rewards, attendance and homework, grades and progress reports.", "The admin console was reorganized."] },
+        { "date": "2026-11-24", "version": "0.2.3", "items": ["Classroom quests: whole-class answers, team buzzers and answering on students' phones.", "Home–school messaging; the school edition supports subject teachers and grade summaries."] },
+        { "date": "2026-11-24", "version": "0.2.2", "items": ["More classroom tools: team draw, scoreboard, class polls and a mini whiteboard.", "Digital certificates and a companion collection."] },
+        { "date": "2026-11-24", "version": "0.2.1", "items": ["Classroom mode for the big screen: roster, team points, random picker and timer."] },
+        { "date": "2026-11-24", "version": "0.2.0", "items": ["Achievement posters for finishing a book or reading 7 days in a row."] },
+        { "date": "2026-11-23", "version": "0.1.9", "items": ["Teachers can create classes, invite students and assign reading.", "1-on-1 quiz questions are more varied."] },
+        { "date": "2026-11-23", "version": "0.1.8", "items": ["Parent center with learning reports."] },
+        { "date": "2026-11-22", "version": "0.1.7", "items": ["Redesigned mini-program home page."] },
+        { "date": "2026-11-22", "version": "0.1.6", "items": ["New game: Word Guard, an English vocabulary tower defense."] },
+        { "date": "2026-11-21", "version": "0.1.5", "items": ["Idiom level names no longer give away the answer; level packs got new covers."] },
+        { "date": "2026-11-21", "version": "0.1.4", "items": ["Live 1-on-1 quizzes: quick match, friend rooms and practice partner.", "Content grew to 62 level packs and 1,487 questions."] },
+        { "date": "2026-11-21", "version": "0.1.3", "items": ["New idioms subject with idiom-guessing games."] },
+        { "date": "2026-11-20", "version": "0.1.2", "items": ["English words have phonetics and audio; stories can be read aloud sentence by sentence."] },
+        { "date": "2026-11-20", "version": "0.1.1", "items": ["Fixed oversized visuals and missed taps on real phones."] },
+        { "date": "2026-11-20", "version": "0.1.0", "items": ["First mini-program preview build."] },
+        { "date": "2026-11-15", "version": "0.0.x", "items": ["The web app launched: read first, then play, with classical texts side by side with plain language.", "Poetry, classical Chinese, English and the game hall followed."] }
+      ]
+    },
+    "memhub": {
+      "lead": "What has shipped, by version and date.",
+      "entries": [
+        { "date": "2026-12-15", "version": "", "items": ["New computers are approved in the browser with unified sign-in, plus a one-step setup script.", "The console opens directly with unified sign-in or Flow, and redirects to sign-in when there's no session.", "A refreshed console: the overview now has stat tiles and a filterable table.", "Revoking someone's access takes effect within 10 minutes."] },
+        { "date": "2026-12-14", "version": "0.4.1", "items": ["New console: register projects, approve new devices and manage each device's token.", "New computers sign in through the browser instead of pasting tokens.", "When used through Flow, readable and writable projects are limited per person.", "Projects can link several repositories; tool descriptions carry a “Project Memory” prefix."] },
+        { "date": "2026-12-13", "version": "0.4", "items": ["Personal and team memories can be connected side by side.", "Tokens can be limited to projects, and projects can be migrated."] },
+        { "date": "2026-12-13", "version": "0.3.1", "items": ["Project cards include an index of memories.", "Search understands Chinese–English synonyms; only admins can change pinned rules."] },
+        { "date": "2026-12-13", "version": "0.3", "items": ["First release: one fixed-size card per project (principles, red lines, pinned rules), loaded when an AI assistant starts work; search lessons by describing the task."] }
+      ]
+    },
+    "tunnel": {
+      "lead": "What has shipped, by date.",
+      "entries": [
+        { "date": "2026-12-15", "version": "", "items": ["Desktop client for macOS and Windows: click “Connect this computer” and it comes online once an admin approves the code.", "The node agent is now a single-file program for Linux, macOS, Windows and containers; batch enrollment keys; configuration changes reach nodes instantly.", "Signed-out visitors go straight to unified sign-in.", "Connected to Flow: AI assistants can check nodes and create mappings with your permissions; public setup notes."] },
+        { "date": "2026-12-14", "version": "", "items": ["First release: nodes and mappings are registered in the console before they're allowed.", "One command turns a machine into a node: downloads and verifies the agent, waits until it's online, and can uninstall.", "Built-in users and roles, with unified sign-in.", "Manage server versions and install packages in the console with automatic node upgrades; access is revoked automatically when a sign-in account is disabled."] }
+      ]
+    }
+  }
+}

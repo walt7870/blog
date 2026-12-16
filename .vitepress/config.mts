@@ -22,6 +22,9 @@ export default  defineConfig({
   title: '稻草小站',
   lang: 'zh-CN',
   description: siteDescription,
+  // 仓库维护文件不是站点页面：AGENTS.md（维护规则）、README（GitHub 仓库首页）、
+  // 小程序与游戏中继的说明（各自目录的开发文档）。.maintenance 以点开头，默认不参与构建。
+  srcExclude: ['AGENTS.md', 'README.md', 'README.en.md', 'miniapp/**', 'games-server/**'],
   lastUpdated: true,
   sitemap: {
     hostname: siteUrl,

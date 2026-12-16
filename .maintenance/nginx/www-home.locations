@@ -27,6 +27,16 @@ location ^~ /apps/ {
     add_header Cache-Control "no-cache";
 }
 
+# ---- 英文版：首页与系统说明页同构输出在 /en/ 下（语言包见 site/i18n/）。不按浏览器语言做服务端跳转 ----
+location = /en {
+    return 301 /en/;
+}
+location ^~ /en/ {
+    alias /opt/blog/dist/site/en/;
+    index index.html;
+    add_header Cache-Control "no-cache";
+}
+
 # ---- 统一登录（ai-native-id，应用 id=www）：只保护登录入口，其余路径照常公开 ----
 # 入口：已登录直接给出回跳页（由页面脚本回到登录前的位置）；未登录跳统一登录，登录后回到这里。
 location = /login/sso {

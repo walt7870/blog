@@ -5,23 +5,21 @@
     "bytes": 6273343,
     "batches": 99,
     "scanned": 858,
-    "reviewed": 857,
+    "reviewed": 858,
     "pending": 0,
     "changesRequired": 0,
-    "stale": [
-      "AGENTS.md"
-    ],
+    "stale": [],
     "missing": [],
     "brokenLocalReferences": 0,
     "openFindings": 0,
     "themeReviewed": true,
-    "releaseReady": false
+    "releaseReady": true
   },
-  "sharedHash": "eecbec2146a893174bebe1391fc6fc4050bf6adcf8a259f3793204389c5839c2",
+  "sharedHash": "49a53f1730b43f01e6ab9f9d450ad4fd30650aa49a7305153814d8a55900258b",
   "sharedInputs": [
     [
       ".vitepress/config.mts",
-      "9ad8facc9624e11e2b32800523c71f50634ffbab0ba864702e06967c8717ee91"
+      "8af40cfc88adf77aa0cb9fbfacd373f01acc528ca4e3cca78357b28f7ed97202"
     ],
     [
       ".vitepress/navbar.ts",

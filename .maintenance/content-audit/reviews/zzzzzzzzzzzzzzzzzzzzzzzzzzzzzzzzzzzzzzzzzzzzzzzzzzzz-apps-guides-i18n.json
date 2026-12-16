@@ -1,0 +1,16 @@
+{
+  "pages": [
+    {
+      "file": "AGENTS.md",
+      "status": "verified",
+      "reviewedHash": "60e97461f2c04b00eeb4805745e3a2aa7ca2b446c388aedbacdd5ddd5d31573f",
+      "pageType": "仓库协作规则",
+      "findings": [],
+      "decision": "2026-12-15 全文复读：新增的“个人主页与系统说明页”一条与 script/build-site.mjs、site/ 现状一致。AGENTS.md 是仓库维护规则，自本次起经 srcExclude 不再作为站点页面发布（线上 /blog/AGENTS.html 下线），正文未改。",
+      "validation": [
+        "npm run docs:build 通过，构建产物中不再有 AGENTS.html、README.html、miniapp/README.html、games-server/README.html，sitemap 不含这些地址。"
+      ],
+      "dependencyFiles": []
+    }
+  ]
+}

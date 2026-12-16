@@ -1,170 +1,39 @@
-// 个人主页“可展示系统”与各系统说明页的内容。
+// 个人主页“可展示系统”与各系统说明页的结构数据：入口地址、分类色、截图和引导页。
+// 文案（名称、简介、能力、适合谁、接入步骤、更新日志）在 site/i18n/<语言>.json 的 systems / access / changelog 段。
 // 公开系统直接给入口；成员系统的“登录后使用”指向各自的统一登录入口（未登录时跳 sso.niuwancheng.cn）。
 // 文案只写已上线、可核实的能力；不写供应商、内部端口、服务器地址与密钥。
 // access: open = 打开即用；invite = 页面公开、使用需邀请；member = 统一登录且由管理员开通
+// links: 子导航里链到系统自带页面（官网、使用指南、下载、更新日志）；接入与下载、更新日志页由 i18n 的 access / changelog 段决定是否生成。
+// 引导页的取舍与内容来源见 .maintenance/apps-guides.md。
 
 export const systems = [
+  { id: 'blog', tone: 'green', access: 'open', open: '/blog/', shot: 'blog.jpg', shotUrl: 'www.niuwancheng.cn/blog/' },
+  { id: 'games', tone: 'violet', access: 'open', open: '/blog/games/', shot: 'games.jpg', shotUrl: 'www.niuwancheng.cn/blog/games/' },
+  { id: 'news', tone: 'blue', access: 'open', open: 'https://news.niuwancheng.cn/knology-news/', shot: 'news.jpg', shotUrl: 'news.niuwancheng.cn' },
   {
-    id: 'blog', name: '稻草小站 · 技术博客', short: '技术博客', tone: 'green', access: 'open',
-    line: '工程实践知识库：开发与架构、AI 与语音、系统与数据、工程工具。',
-    open: { label: '进入博客', href: '/blog/' },
-    shot: 'blog.jpg', shotUrl: 'www.niuwancheng.cn/blog/',
-    can: [
-      '按专题组织的长期笔记，每个专题先讲概念边界，再给配置入口、典型场景和排查路径。',
-      '流程、架构和数据流配有独立图示，部分章节带可以动手操作的交互演示。',
-      '全站中文搜索（Ctrl K），文章页标明所属专题、更新日期和阅读时长。',
-      '项目实践与个人概览栏目，按业务范围、技术机制和验证结果介绍做过的系统。',
-    ],
-    who: '开发者、架构与运维工程师，以及想系统了解大模型推理、语音工程的读者。',
+    id: 'reading-quest', tone: 'orange', access: 'open', open: '/read/play/', shot: 'read.jpg', shotUrl: 'www.niuwancheng.cn/read/play/',
+    links: [{ key: 'site', href: '/read/', zhOnly: true }],
   },
+  { id: 'jiaobian', tone: 'teal', access: 'invite', open: '/jiaobian/', shot: 'jiaobian.jpg', shotUrl: 'www.niuwancheng.cn/jiaobian/' },
   {
-    id: 'games', name: '休闲一下 · 小游戏', short: '小游戏', tone: 'violet', access: 'open',
-    line: '浏览器里就能玩的小游戏，几款派对游戏适合和朋友一起玩。',
-    open: { label: '开始玩', href: '/blog/games/' },
-    shot: 'games.jpg', shotUrl: 'www.niuwancheng.cn/blog/games/',
-    can: [
-      '多人派对：弹弹擂台、词语卧底、画图猜词、博客知识抢答，大屏开房、手机扫码加入。',
-      '单人休闲：麻将消消乐、贪吃蛇、俄罗斯方块、开心消消乐等。',
-      '不用注册，打开就能玩；有统一登录账号时，可以一键把昵称设成账号名。',
-    ],
-    who: '朋友聚会、团队破冰，或者想随手放松一下的访客。',
-  },
-  {
-    id: 'news', name: '资讯汇览', short: '资讯汇览', tone: 'blue', access: 'open',
-    line: '国内、国际科技与 AI 资讯按时间汇总，附 GitHub 趋势榜。',
-    open: { label: '打开资讯汇览', href: 'https://news.niuwancheng.cn/knology-news/' },
-    shot: 'news.jpg', shotUrl: 'news.niuwancheng.cn',
-    can: [
-      '分国内、国际与 GitHub 趋势三栏，国内与国际资讯可按信源筛选。',
-      '每天早晚两次自动更新，按时间线排列，标注来源。',
-      'GitHub 趋势榜支持多个时间周期。',
-      '列表分页加载，手机上也能快速扫一遍当天动态。',
-    ],
-    who: '想每天花几分钟了解科技与 AI 动态的人。',
-  },
-  {
-    id: 'reading-quest', name: '书海寻宝', short: '书海寻宝', tone: 'orange', access: 'open',
-    line: '给中小学生的阅读与学习闯关：读懂、学会是目的，游戏只是外壳。',
-    open: { label: '开始闯关', href: '/read/play/' },
-    shot: 'read.jpg', shotUrl: 'www.niuwancheng.cn/read/play/',
-    can: [
-      '先读再闯：关前有故事卡，古文可以切换原文和白话，每题答完都有讲解。',
-      '内容覆盖课外必读书目、唐诗宋词与文言文、成语和英语单词。',
-      '单词守卫、间隔复习的单词本和双人实时 PK，让复习不枯燥。',
-      '家长可以看学习报告，老师可以布置读书任务、在教室大屏上组织课堂。',
-    ],
-    who: '小学生为主，也适合陪读的家长和语文、英语老师。',
-  },
-  {
-    id: 'jiaobian', name: '备讲', short: '备讲', tone: 'teal', access: 'invite',
-    line: '小学语文教师招聘的试讲与笔试练习，手机上随时练。',
-    open: { label: '打开备讲', href: '/jiaobian/' },
-    shot: 'jiaobian.jpg', shotUrl: 'www.niuwancheng.cn/jiaobian/',
-    can: [
-      '试讲练习：抽题、备课计时、录音试讲并显示实时字幕。',
-      '试讲结束后按教学目标、环节设计、教学语言等维度逐项点评，并模拟评委追问。',
-      '笔试刷题：模拟卷、按模块分类练习、高频题与错题本。',
-      '可以添加到手机主屏幕，像应用一样打开。',
-    ],
-    who: '备考小学语文教师招聘的考生。',
-    accessNote: '页面公开，内测期间凭邀请码使用。',
-  },
-  {
-    id: 'note', name: '笔记', short: '笔记', tone: 'green', access: 'invite',
-    line: '把各个平台的收藏和随手记收进一个可以搜索的知识库。',
-    open: { label: '看产品介绍', href: '/note/site/' },
-    deep: { label: '用统一登录进入', href: 'https://note.niuwancheng.cn/note/api/v1/auth/sso' },
+    id: 'note', tone: 'green', access: 'invite', open: '/note/site/', deep: 'https://note.niuwancheng.cn/note/api/v1/auth/sso',
     shot: 'note.jpg', shotUrl: 'www.niuwancheng.cn/note/site/',
-    can: [
-      '从小红书、B 站、知乎、公众号和任意网页一键收藏，自动补全标题、作者和封面。',
-      '新内容先进收件箱，再归入知识库与目录、打标签，支持中文全文搜索。',
-      '浏览器扩展可以把已有的收藏夹整体同步进来，之后只同步新增的。',
-      '安卓、Windows、浏览器扩展与网页版共用一个账号，速记离线也能写。',
+    links: [
+      { key: 'guide', href: '/note/site/guide/', zhOnly: true },
+      { key: 'download', href: '/note/download/', zhOnly: true },
+      { key: 'changelog', href: '/note/site/changelog/', zhOnly: true },
     ],
-    who: '收藏散落在多个 App、想集中整理和回查的人。',
-    accessNote: '产品介绍公开；注册需要邀请链接，统一登录成员可以直接进入工作台。',
   },
   {
-    id: 'flow', name: 'Flow', short: 'Flow', tone: 'blue', access: 'member',
-    line: 'AI 工具的统一授权入口：让编程助手按本人权限使用各个自建系统。',
-    deep: { label: '登录后使用', href: 'https://flow.niuwancheng.cn/' },
-    steps: [['接入', '给自己的 AI 编程助手发一次接入授权'], ['调用', '助手按本人权限使用已接入的系统'], ['确认与审计', '敏感操作先确认，调用都有记录']],
-    can: [
-      '给 AI 编程助手发统一的接入授权，不必为每个系统单独配置密钥。',
-      '集中登记已接入的系统，按账号与角色开放各系统的能力。',
-      'AI 代为执行的操作留有审计记录，敏感操作需要本人确认后才执行。',
-      '汇总服务器运行监控与可用性告警，在控制台集中列出各系统入口。',
-    ],
-    who: '本人和受邀成员：同时用多个 AI 工具、需要它们安全访问自建服务的人。',
+    id: 'flow', tone: 'blue', access: 'member', deep: 'https://flow.niuwancheng.cn/',
+    links: [{ key: 'guide', href: '/ai-native-mcp/', zhOnly: true }],
   },
+  { id: 'memhub', tone: 'violet', access: 'member', deep: '/memhub/sso' },
   {
-    id: 'memhub', name: '项目记忆', short: '项目记忆', tone: 'violet', access: 'member',
-    line: '给 AI 助手用的项目记忆：理念、边界和经验，开工时自动带上。',
-    deep: { label: '登录后使用', href: '/memhub/sso' },
-    steps: [['记录', '项目卡片写明理念、红线与规则'], ['检索', '开工时只读相关的几条经验'], ['维护', '过期记忆归档，改动留有版本']],
-    can: [
-      '每个项目一张卡片，写明理念、红线和置顶规则，AI 助手开工时自动读取。',
-      '经验按“一事一条”记录，可以检索，只读与当前任务相关的几条。',
-      '过期的记忆归档而不删除，每次写入都有版本记录，可以追溯。',
-      '新电脑接入时核对确认码再批准；每台设备的访问令牌可以限定项目、随时吊销。',
-    ],
-    who: '在多台电脑上同时使用几个 AI 编程助手、希望它们共享项目经验的人。',
+    id: 'tunnel', tone: 'teal', access: 'member', deep: 'https://tunnel.niuwancheng.cn/auth/aid/start',
+    links: [{ key: 'guide', href: 'https://tunnel.niuwancheng.cn/guide', zhOnly: true }],
   },
-  {
-    id: 'tunnel', name: '内网映射管控', short: '内网映射', tone: 'teal', access: 'member',
-    line: '把内网服务安全地暴露出去：先登记，再放行。',
-    deep: { label: '登录后使用', href: 'https://tunnel.niuwancheng.cn/auth/aid/start' },
-    steps: [['登记', '在控制台登记节点和要映射的服务'], ['安装', '一条命令把机器装成节点'], ['放行', '只有登记过的映射才会被放行']],
-    can: [
-      '节点和映射先在控制台登记，未登记的映射一律拒绝，不依赖共享口令。',
-      '一条命令把一台机器装成节点，支持批量注册，装好即发布服务。',
-      '节点上报运行状态和监听端口，方便发现可以映射的服务。',
-      '分级的用户与权限，可以接入统一登录，关键操作有审计记录。',
-    ],
-    who: '需要从外网访问家里或办公室内网服务的个人和小团队。',
-  },
-  {
-    id: 'remotedesk', name: '远程桌面', short: '远程桌面', tone: 'blue', access: 'member',
-    line: '自建远程桌面服务的连接指引，按名单发放连接参数。',
-    deep: { label: '登录后查看', href: 'https://desk.niuwancheng.cn/' },
-    steps: [['登录', '用统一登录账号进入指引页'], ['配置', '按步骤填写客户端的连接参数'], ['对照', '按指引核对客户端配置']],
-    can: [
-      '登录后查看自建服务的连接参数和逐步配置说明。',
-      '覆盖两款开源远程桌面客户端的配置方式。',
-      '连接参数只发给被授权的成员，不对外公开。',
-    ],
-    who: '受邀成员。',
-  },
-  {
-    id: 'voice-hub', name: '语音平台', short: '语音平台', tone: 'pink', access: 'member',
-    line: '语音对话应用的配置与发布后台。',
-    deep: { label: '登录后使用', href: 'https://voice-hub.niuwancheng.cn/' },
-    steps: [['配置', '不写代码搭好一段语音对话流程'], ['发布', '按版本发布，草稿修改不影响线上'], ['运行', '识别、理解与合成串成一次对话']],
-    can: [
-      '不写代码就能配置、发布和运行语音对话应用。',
-      '把语音识别、语言理解和语音合成串成完整的对话流程。',
-      '发布按版本固化，修改草稿不影响已经发布的版本。',
-      '支持多个项目和多位成员协作。',
-    ],
-    who: '受邀成员。',
-  },
-  {
-    id: 'tangguomama', name: '糖果妈妈门店工作台', short: '门店工作台', tone: 'orange', access: 'member',
-    line: '甜品门店的日常经营后台：商品、报价与顾客咨询。',
-    deep: { label: '登录后使用', href: 'https://tgmm.niuwancheng.cn/tangguomama/admin/' },
-    steps: [['上架', '维护商品、尺寸与价格'], ['报价', '官网按顾客选的组合自动报价'], ['跟进', '咨询单逐条跟进到完成']],
-    can: [
-      '维护商品与上下架；蛋糕按尺寸和奶油组合定价，礼盒类商品可设单价或整盒价。',
-      '门店官网按顾客选择的组合直接报价，顾客可以在线提交咨询。',
-      '咨询单按“新咨询、已联系、已确认、已完成”跟进。',
-      '维护门店联系方式与地址，上传图片自动压缩；后台可以添加到手机主屏幕。',
-    ],
-    who: '门店经营者。',
-  },
+  { id: 'remotedesk', tone: 'blue', access: 'member', deep: 'https://desk.niuwancheng.cn/' },
+  { id: 'voice-hub', tone: 'pink', access: 'member', deep: 'https://voice-hub.niuwancheng.cn/' },
+  { id: 'tangguomama', tone: 'orange', access: 'member', deep: 'https://tgmm.niuwancheng.cn/tangguomama/admin/' },
 ];
-
-export const accessText = {
-  open: '打开即用',
-  invite: '需要邀请',
-  member: '统一登录',
-};

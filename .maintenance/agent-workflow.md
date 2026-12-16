@@ -39,3 +39,8 @@ Playwright 不是项目依赖：能 `import('playwright')` 就用它，否则回
 3. 删除或改名页面时，保留检查会拦住部署。先在服务器上把旧文件**移到** `/opt/tmpfile/removed-<名称>-<日期>/`（保留相对路径），再部署，不直接删除。
 4. 发布后用 `script/check-pages.mjs` 对线上地址回读改动页面；HTTP 200 不等于发布成功。
 5. 推送到 GitHub 会触发 GitHub Pages 发布。用户要求“先部署 JD 审核”时，先部署 JD，等用户确认后再推送。
+
+## 不发布的仓库文件
+
+- `.vitepress/config.mts` 的 `srcExclude` 排除 `AGENTS.md`、`README.md`、`README.en.md`、`miniapp/**`、`games-server/**`：这些是仓库维护与开发文档，不是站点页面。根目录新增维护类 Markdown 时同样加进 `srcExclude`，`.maintenance/` 以点开头默认不参与构建。审查台账照常覆盖这些文件（`script/audit-site.mjs` 按仓库文件扫描，不看是否发布）。
+- 个人主页与 `/apps/` 的多语言与引导页约定见 `.maintenance/apps-guides.md`。

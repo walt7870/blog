@@ -1,0 +1,47 @@
+{
+  "capabilities": {
+    "agent": { "title": "Agent apps & orchestration", "line": "Agents that finish the job within permissions and confirmations", "tech": ["Tool loops", "Skills", "Human confirmation", "Session resume"] },
+    "mcp": { "title": "MCP & tool authorization", "line": "AI tools acting on your behalf in company systems", "tech": ["MCP", "OAuth 2 / PKCE", "JWT / JWKS", "Call auditing"] },
+    "context": { "title": "Context engineering & retrieval", "line": "Control what the model sees; trace answers back to sources", "tech": ["On-demand tools", "RAG", "FTS5 + vectors", "Source citations"] },
+    "guard": { "title": "Agent runtime & guardrails", "line": "Constrain execution so side effects are confirmed and traceable", "tech": ["Change locks", "Confirmation", "Signed updates", "Auditing"] },
+    "eval": { "title": "Evaluation & quality loops", "line": "Decide releases with fixed samples and thresholds", "tech": ["CER / WER", "Release acceptance", "Load testing", "Regression gates"] },
+    "voice": { "title": "Speech & real-time multimodal", "line": "Streaming recognition, full-duplex dialogue and on-device speech", "tech": ["ASR / TTS", "Speaker processing", "WebSocket / WebRTC", "On-device inference"] },
+    "serving": { "title": "Model serving & inference", "line": "Run models reliably on the hardware you're given", "tech": ["Ascend / GPU", "Batched inference", "vLLM", "Private deployment"] },
+    "coding": { "title": "AI coding in practice", "line": "Coding agents in daily delivery, with verifiable results", "tech": ["Claude Code", "Codex", "Repo rules", "Release gates"] },
+    "architecture": { "title": "System & architecture design", "line": "Clear service boundaries and data ownership", "tech": ["Domain boundaries", "Microservices", "Plugin architecture"] },
+    "fullstack": { "title": "Backend & full stack", "line": "From APIs and data to interfaces and clients", "tech": ["Java", "Go", "Rust", "Python", "TypeScript / Vue"] },
+    "data": { "title": "Data & distributed consistency", "line": "Books still balance when messages repeat and requests fail", "tech": ["PostgreSQL / MySQL", "Redis", "RocketMQ", "Outbox"] },
+    "cloud": { "title": "Cloud native & operations", "line": "Releases you can promote, roll back and verify", "tech": ["Kubernetes", "Docker", "GitLab CI", "Observability"] },
+    "security": { "title": "Security & access governance", "line": "Clear boundaries for permissions, keys and sensitive data", "tech": ["OAuth / SSO", "Signing & verification", "Field encryption", "Least privilege"] },
+    "lead": { "title": "Engineering leadership & delivery", "line": "Lead teams, set direction, own delivery", "tech": ["Team management", "Design reviews", "On-prem delivery", "Acceptance criteria"] }
+  },
+  "projects": {
+    "feishu-workflow": { "title": "AI-native unified authorization platform", "subtitle": "AI tools act on your behalf in company systems, within what you've authorized", "category": "AI product", "status": "Ongoing", "tags": ["Rust", "MCP", "OAuth 2", "Vue 3"] },
+    "ai-cloud": { "title": "AI capability cloud", "subtitle": "Unified access and regional deployment for multiple AI services", "category": "Cloud platform", "status": "Ongoing", "tags": ["Go", "Kubernetes", "PostgreSQL", "RocketMQ"] },
+    "private-asr": { "title": "On-prem streaming speech system", "subtitle": "Plain, diarized and target-speaker streaming recognition on a single Ascend card", "category": "SDK & delivery", "status": "Ongoing", "tags": ["Go", "WebSocket", "Ascend 910B4", "ARM64"] }
+  },
+  "topics": {
+    "/docs/devlanguage/": "Programming languages",
+    "/docs/wechat/": "WeChat development",
+    "/docs/design/architecture/": "Architecture",
+    "/docs/design/design-pattern/": "Design patterns",
+    "/docs/design/develop-pattern/": "Development methods",
+    "/docs/algorithm/": "Algorithms",
+    "/docs/embedded/": "Embedded development",
+    "/docs/ai/": "AI & speech engineering",
+    "/docs/ai/deepseek/": "DeepSeek explained",
+    "/docs/gpu/": "GPUs & AI accelerators",
+    "/docs/latest-tech/": "Latest tech",
+    "/docs/basic/acoustics/": "Acoustics & speech",
+    "/docs/database/": "Databases & data engineering",
+    "/docs/tools/mq/": "Message queues",
+    "/docs/container/": "Containers & cloud native",
+    "/docs/linux/": "Linux",
+    "/docs/basic/protocol/": "Network protocols",
+    "/docs/network-proxy/": "Network proxies",
+    "/docs/tools/git/": "Git & continuous delivery",
+    "/docs/tools/vim/": "Vim",
+    "/docs/tools/vfox/": "Runtime management · vfox",
+    "/docs/tools/sdkman/": "JVM toolchains · SDKMAN"
+  }
+}

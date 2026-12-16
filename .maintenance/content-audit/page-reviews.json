@@ -6,12 +6,12 @@
       "file": "AGENTS.md",
       "batch": "B001",
       "status": "verified",
-      "reviewedHash": "53721a8212946988426ec9da7665c5e1f7d56c3d0ff16d396f1104181c52bd64",
+      "reviewedHash": "60e97461f2c04b00eeb4805745e3a2aa7ca2b446c388aedbacdd5ddd5d31573f",
       "pageType": "仓库协作规则",
       "findings": [],
-      "decision": "新增规则：新材料按基础清单并入模块文章。",
+      "decision": "2026-12-15 全文复读：新增的“个人主页与系统说明页”一条与 script/build-site.mjs、site/ 现状一致。AGENTS.md 是仓库维护规则，自本次起经 srcExclude 不再作为站点页面发布（线上 /blog/AGENTS.html 下线），正文未改。",
       "validation": [
-        "2026-11-29 阅读新增条目并核对清单路径。"
+        "npm run docs:build 通过，构建产物中不再有 AGENTS.html、README.html、miniapp/README.html、games-server/README.html，sitemap 不含这些地址。"
       ],
       "dependencyFiles": []
     },
