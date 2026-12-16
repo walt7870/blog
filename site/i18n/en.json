@@ -515,7 +515,7 @@
       ]
     },
     "memhub": {
-      "lead": "What has shipped, by version and date.",
+      "lead": "What has shipped, by version and date, newest first.",
       "entries": [
         { "date": "2026-12-15", "version": "", "items": ["New computers are approved in the browser with unified sign-in, plus a one-step setup script.", "The console opens directly with unified sign-in or Flow, and redirects to sign-in when there's no session.", "A refreshed console: the overview now has stat tiles and a filterable table.", "Revoking someone's access takes effect within 10 minutes."] },
         { "date": "2026-12-14", "version": "0.4.1", "items": ["New console: register projects, approve new devices and manage each device's token.", "New computers sign in through the browser instead of pasting tokens.", "When used through Flow, readable and writable projects are limited per person.", "Projects can link several repositories; tool descriptions carry a “Project Memory” prefix."] },
@@ -525,7 +525,7 @@
       ]
     },
     "tunnel": {
-      "lead": "What has shipped, by date.",
+      "lead": "What has shipped, by date, newest first.",
       "entries": [
         { "date": "2026-12-15", "version": "", "items": ["Desktop client for macOS and Windows: click “Connect this computer” and it comes online once an admin approves the code.", "The node agent is now a single-file program for Linux, macOS, Windows and containers; batch enrollment keys; configuration changes reach nodes instantly.", "Signed-out visitors go straight to unified sign-in.", "Connected to Flow: AI assistants can check nodes and create mappings with your permissions; public setup notes."] },
         { "date": "2026-12-14", "version": "", "items": ["First release: nodes and mappings are registered in the console before they're allowed.", "One command turns a machine into a node: downloads and verifies the agent, waits until it's online, and can uninstall.", "Built-in users and roles, with unified sign-in.", "Manage server versions and install packages in the console with automatic node upgrades; access is revoked automatically when a sign-in account is disabled."] }

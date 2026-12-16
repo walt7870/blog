@@ -494,7 +494,7 @@ function changelogPage(L, s) {
   return layout(L, {
     title: `${t.short} · ${L.ui.page.sub.changelog}${L.ui.page.titleSuffix}`, description: fill(g.changelogLead, { name: t.name }),
     path: `/apps/${s.id}/changelog/`, current: 'apps',
-    body: `${subHero(L, s, L.ui.page.sub.changelog, `${t.short} · ${g.changelogH}`, `${fill(g.changelogLead, { name: t.name })} ${c.lead}`)}
+    body: `${subHero(L, s, L.ui.page.sub.changelog, `${t.short} · ${g.changelogH}`, c.lead)}
 ${subnav(L, s, 'changelog')}
 <section class="sec" data-tone="${s.tone}"><div class="wrap">
   <ol class="log">${c.entries.map((e) => `<li>
