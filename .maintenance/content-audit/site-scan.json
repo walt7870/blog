@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
   "summary": {
-    "pages": 857,
-    "bytes": 6266414,
+    "pages": 858,
+    "bytes": 6273343,
     "batches": 99,
-    "scanned": 857,
-    "reviewed": 856,
+    "scanned": 858,
+    "reviewed": 857,
     "pending": 0,
     "changesRequired": 0,
     "stale": [
@@ -446,9 +446,10 @@
         "projects/voice-platform.md",
         "projects/vpn-console.md",
         "projects/xiaoan-browser.md",
+        "README.en.md",
         "README.md"
       ],
-      "bytes": 7731
+      "bytes": 14660
     },
     {
       "id": "B004",
@@ -19235,21 +19236,39 @@
       ]
     },
     {
-      "file": "README.md",
-      "contentHash": "cbbd34969618480df3ad3dcca8c607d795cb79c0968a4d21fa6db0d82ad0273f",
-      "reviewHash": "9983a9dfafefa7448e7eec1bd7deb57ddeb9f8fabce524fb2426b898278a758a",
+      "file": "README.en.md",
+      "contentHash": "70dcb9c0af0b647d52eddaff699dc048324594b3e9f457f0e2a506e6e66de6fd",
+      "reviewHash": "d6820166c00d4cedda61f2d949ef201c2d43c275035fa4a56dae4f3242b855f5",
       "dependencies": [
         ".github/readme/article.jpg",
         ".github/readme/home.jpg"
       ],
-      "bytes": 5181,
-      "lines": 90,
-      "proseChars": 1507,
+      "bytes": 6895,
+      "lines": 108,
+      "proseChars": 5242,
       "headings": 9,
       "codeLines": 16,
       "visualCount": 2,
       "htmlComponents": false,
-      "localReferences": 2,
+      "localReferences": 3,
+      "findings": []
+    },
+    {
+      "file": "README.md",
+      "contentHash": "9555b9febefe8effcd5b7742b34dac7f846a0dd7beeeccc6f6f9d638e7f347c8",
+      "reviewHash": "8476fbcdb7cc40a6d8d1524417845de66de05adb6cf0451f3cecf1ad6774be3b",
+      "dependencies": [
+        ".github/readme/article.jpg",
+        ".github/readme/home.jpg"
+      ],
+      "bytes": 5215,
+      "lines": 92,
+      "proseChars": 1519,
+      "headings": 9,
+      "codeLines": 16,
+      "visualCount": 2,
+      "htmlComponents": false,
+      "localReferences": 3,
       "findings": []
     }
   ]

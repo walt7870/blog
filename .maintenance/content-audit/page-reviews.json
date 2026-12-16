@@ -13818,16 +13818,31 @@
       ]
     },
     {
+      "file": "README.en.md",
+      "status": "verified",
+      "reviewedHash": "d6820166c00d4cedda61f2d949ef201c2d43c275035fa4a56dae4f3242b855f5",
+      "pageType": "维护说明",
+      "findings": [],
+      "decision": "README.md 的英文版，供 GitHub 仓库首页英文读者使用；结构、数字、命令与代码块和中文版一致，代码块原样保留，另用英文表格解释目录。不新增服务器地址等内部信息。",
+      "validation": [
+        "2026-12-15 逐节对照中文 README：分组、统计数字、技术栈版本、命令与目录一致；两段代码块与中文版逐字相同；相对链接与截图路径存在。"
+      ],
+      "dependencyFiles": [
+        ".github/readme/article.jpg",
+        ".github/readme/home.jpg"
+      ],
+      "batch": "B003"
+    },
+    {
       "file": "README.md",
       "batch": "B003",
       "status": "verified",
-      "reviewedHash": "9983a9dfafefa7448e7eec1bd7deb57ddeb9f8fabce524fb2426b898278a758a",
+      "reviewedHash": "8476fbcdb7cc40a6d8d1524417845de66de05adb6cf0451f3cecf1ad6774be3b",
       "pageType": "维护说明",
       "findings": [],
-      "decision": "项目案例数量更新。",
+      "decision": "仅在顶部增加中英互链，正文未改。",
       "validation": [
-        "2026-12-05 作品集构建、公开内容扫描、图示布局检查与页面脚本通过。",
-        "能力页、个人概览、项目列表、授权平台、企业工作台与云平台页在 1440/390 浅色深色下检查无横向溢出与坏图。"
+        "2026-12-15 核对：新增的 README.en.md 链接在本地构建中可解析，其余正文与上次审查一致。"
       ],
       "dependencyFiles": [
         ".github/readme/article.jpg",
