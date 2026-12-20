@@ -11,7 +11,7 @@ const allProjects: Project[] = [
   {
     id: 'feishu-workflow', title: 'AI 原生统一授权平台', subtitle: '让 AI 工具代表本人、按授权访问企业系统',
     category: 'AI 产品', status: '持续迭代', color: 'mint', tags: ['Rust', 'MCP', 'OAuth 2', 'Vue 3'],
-    summary: '统一 MCP 网关、授权与审计，让成员的 AI 工具和飞书助手以本人身份访问内部系统，高风险操作由本人确认。',
+    summary: '我负责统一授权架构和 MCP 网关核心开发。工作台与飞书助手按本人权限调用工具，高风险操作经本人确认后，网关重新校验权限并记录执行结果。',
     business: '团队成员开始用自己的 AI 工具办事，需要一处统一回答谁授权、能做什么、多久有效、做过什么以及能否收回。平台把内部系统接到同一个网关，按本人权限开放能力并记录调用，飞书助手、运维和费用等能力以插件组织。',
     scope: ['MCP 统一网关与一键接入', '授权、权限与调用审计', 'AI 代人操作后台与待确认', '子系统接入协议与插件框架', '飞书助手与反馈闭环', '核心与企业分层、发布代理'],
     stack: [['服务端', 'Rust · axum · tokio · SQLite'], ['协议', 'MCP · OAuth 2 / PKCE · JWT / JWKS'], ['控制台', 'Vue 3 · Element Plus · Vite'], ['集成', '飞书开放平台 · 企业 SSO · GitLab'], ['交付', 'systemd · nginx · GitLab CI · cargo-zigbuild · Playwright']],
@@ -54,7 +54,7 @@ const allProjects: Project[] = [
   {
     id: 'private-asr', title: '私有化流式语音系统', subtitle: '单卡昇腾上的普通、角色分离与目标说话人流式识别',
     category: 'SDK 与交付', status: '持续迭代', color: 'peach', tags: ['Go', 'WebSocket', 'Ascend 910B4', 'ARM64', 'Docker'],
-    summary: '在客户既有协议下交付流式识别，覆盖角色分离、目标说话人、十万级热词与号码规整。',
+    summary: '我负责私有化语音处理全链路，从音频接入、断句、流式识别到说话人归属和结果回传。针对单卡 52 路并发下的重复解码开销，为热词复核单独设置并发上限。',
     business: '企业私有部署要求在已接入的 WebSocket 协议下提供流式识别：会议需要区分说话人，终端场景只转写注册机主，行业指令和身份证、手机号需要准确规整。服务运行在客户的 ARM64 服务器与单张昇腾 910B4 上，以加密镜像和授权文件交付，按客户问题清单逐轮回归、出包。',
     scope: ['协议兼容的会话网关、断句与终态调度', '角色分离与目标说话人识别链路', '热词召回、号码与数数规整', '单卡并发调优与容器资源治理', '加密镜像组包、蓝绿上线与版本回归'],
     stack: [['会话与协议', 'Go · WebSocket · HTTP · 并发准入'], ['语音模型', 'TEN VAD · ASR / TS-ASR · Nemotron-3-Diarization · ERes2Net 声纹'], ['热词与文本', '向量召回 · OpenBLAS · ITN 规整'], ['私有运行', 'Ascend 910B4 · OM · ARM64 · Python 模型服务 · Docker'], ['验证与交付', 'CER / DER 回归 · 纯镜像验证 · 加密模型包 · 蓝绿切换']],
@@ -140,7 +140,7 @@ const allProjects: Project[] = [
   {
     id: 'speech-sdk', title: '语音 SDK 与模型服务', subtitle: '原生离线语音、模型接口与多平台交付',
     category: 'SDK 与交付', status: '阶段交付', color: 'sky', tags: ['C++', 'Kotlin', 'ArkTS', 'ONNX Runtime'],
-    summary: '覆盖端侧 ASR / TTS、音频鉴伪接口、原生运行时与离线授权，按平台组织交付。',
+    summary: '我负责 Android 与鸿蒙离线语音 SDK 的接口设计与交付。两端统一录音会话和识别回调，复用模型，每路音频独立解码。',
     business: '对联网受限或要求端侧处理的场景，语音能力需要随应用部署。SDK 为 Android 与 HarmonyOS 提供原生调用接口，负责模型初始化、音频输入、推理回调与资源释放，并配套 Demo 和设备授权产物。',
     scope: ['跨平台原生桥接', '流式音频与会话状态', '模型与 Demo 打包', '离线许可证与设备适配'],
     stack: [['公共推理', 'C++ · sherpa-onnx · ONNX Runtime'], ['Android', 'Kotlin · JNI · Gradle · AAR / APK'], ['HarmonyOS', 'ArkTS · N-API · DevEco · HAR / HAP'], ['授权与交付', '离线许可证 · 设备绑定 · 模型清单与验签']],
