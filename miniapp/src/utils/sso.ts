@@ -11,6 +11,9 @@ export interface ScanInfo {
   dest?: string
   account?: string
   expires_in?: number
+  device?: string
+  bound?: boolean
+  wechat?: 'free' | 'mine' | 'taken' | 'other'
   detail?: string
 }
 
@@ -41,7 +44,13 @@ function post<T>(path: string, data: Record<string, string>): Promise<T> {
   })
 }
 
-export const scan = (scene: string) => post<ScanInfo>('/api/wxmp/scan', { scene })
+// 先取一次 wx.login 的 code 一起发给服务端，用于提前显示「会登录到哪个账号 / 这个微信能否绑定」。取不到也照常读取。
+export function scan(scene: string): Promise<ScanInfo> {
+  return new Promise((resolve) => {
+    const go = (code?: string) => post<ScanInfo>('/api/wxmp/scan', code ? { scene, code } : { scene }).then(resolve)
+    uni.login({ provider: 'weixin', success: (r) => go(r.code), fail: () => go() })
+  })
+}
 
 export const cancel = (scene: string) =>
   post<ConfirmResult>('/api/wxmp/confirm', { scene, decision: 'cancel' })
