@@ -21,6 +21,14 @@
         "navigationBarBackgroundColor": "#0d1117",
         "navigationBarTextStyle": "white"
       }
+    },
+    {
+      "path": "pages/login-confirm/index",
+      "style": {
+        "navigationBarTitleText": "确认登录",
+        "navigationBarBackgroundColor": "#0d1117",
+        "navigationBarTextStyle": "white"
+      }
     }
   ],
   "tabBar": {
