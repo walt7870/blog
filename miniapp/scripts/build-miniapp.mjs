@@ -27,6 +27,11 @@ const DOCS_DIR = path.resolve(__dirname, '../../docs')
 const OUTPUT_DIR = path.resolve(__dirname, '../src')
 const SUBPACKAGES_DIR = path.join(OUTPUT_DIR, 'subpackages')
 const CATALOG_PATH = path.join(OUTPUT_DIR, 'static', 'catalog.json')
+const PAGES_JSON_PATH = path.join(OUTPUT_DIR, 'pages.json')
+// 微信限制单个分包 2MB（按编译后的源码计）。一个分类的文章正文超过预算时，
+// 多出的文章放进同分类的续包 <分类>-p2、-p3…（只有 article 页），列表页按文章所在包跳转。
+const PART_BUDGET = 1400 * 1024
+const PART_RE = /^(.+)-p(\d+)$/
 
 // 分包定义（细粒度拆分，确保每个分包 < 2MB）
 const SUBPACKAGES = [
@@ -89,6 +94,9 @@ function generateCategoryVue(categoryKey, categoryName, articlesMeta) {
     ...item,
     idx: String(idx + 1).padStart(2, '0')
   }))
+  const pkgOf = {}
+  articlesMeta.forEach(item => { if (item.pkg && item.pkg !== categoryKey) pkgOf[item.id] = item.pkg })
+  const pkgLiteral = scriptLiteral(pkgOf)
   const metaLiteral = scriptLiteral(withIndex)
 
   return `<script setup>
@@ -111,9 +119,12 @@ onShareTimeline(() => ({
   title: '${categoryName} - 稻草小站'
 }))
 
+// 正文较多的分类会拆成续包：这里记录不在本包的文章在哪个包
+const articlePkg = ${pkgLiteral}
+
 const openArticle = (id) => {
   uni.navigateTo({
-    url: '/subpackages/${categoryKey}/pages/article?id=' + id
+    url: '/subpackages/' + (articlePkg[id] || '${categoryKey}') + '/pages/article?id=' + id
   })
 }
 <\/script>
@@ -415,6 +426,41 @@ const goBack = () => {
 `
 }
 
+/**
+ * 续包目录与 pages.json 同步：删掉旧的 <分类>-pN 目录和路由，再按本次切分结果写入。
+ * 只按行增删续包那一行，保持 pages.json 其余内容和格式不变。
+ */
+function syncPartPages(parts) {
+  if (fs.existsSync(SUBPACKAGES_DIR)) {
+    fs.readdirSync(SUBPACKAGES_DIR).forEach(d => {
+      const m = d.match(PART_RE)
+      if (m && SUBPACKAGES.includes(m[1])) fs.rmSync(path.join(SUBPACKAGES_DIR, d), { recursive: true, force: true })
+    })
+  }
+  let lines = fs.readFileSync(PAGES_JSON_PATH, 'utf-8').split('\n')
+  lines = lines.filter(l => {
+    const m = l.match(/"root": "subpackages\/([^"]+)"/)
+    const pm = m && m[1].match(PART_RE)
+    return !(pm && SUBPACKAGES.includes(pm[1]))
+  })
+  SUBPACKAGES.forEach(pkg => {
+    const extra = parts[pkg].slice(1)
+    if (!extra.length) return
+    const start = lines.findIndex(l => l.includes(`"root": "subpackages/${pkg}"`))
+    if (start < 0) throw new Error(`pages.json 里没有分包 ${pkg}`)
+    let end = start
+    while (end < lines.length && !/^\s*\]\},?\s*$/.test(lines[end])) end++
+    const last = !lines[end].trim().endsWith(',')
+    if (last) lines[end] = lines[end].replace(/\]\}\s*$/, ']},')
+    const add = extra.map((part, i) => `    { "root": "subpackages/${part.root}", "pages": [ { "path": "pages/article", "style": { "navigationBarTitleText": "文章详情" } } ]}` +
+      (last && i === extra.length - 1 ? '' : ','))
+    lines.splice(end + 1, 0, ...add)
+  })
+  const out = lines.join('\n')
+  JSON.parse(out.replace(/\/\/.*$/gm, ''))          // 写之前确认仍是合法 JSON
+  fs.writeFileSync(PAGES_JSON_PATH, out, 'utf-8')
+}
+
 function main() {
   console.log('🚀 开始构建小程序内容...\n')
 
@@ -478,6 +524,21 @@ function main() {
     console.log(`   ${pkg}: ${count} 篇`)
   })
 
+  // 3a. 按正文大小切分续包
+  const parts = {}
+  SUBPACKAGES.forEach(pkg => {
+    const list = []
+    let cur = [], size = 0
+    articlesByCategory[pkg].forEach(a => {
+      const n = Buffer.byteLength(JSON.stringify(a), 'utf-8')
+      if (cur.length && size + n > PART_BUDGET) { list.push(cur); cur = []; size = 0 }
+      cur.push(a); size += n
+    })
+    list.push(cur)
+    parts[pkg] = list.map((arts, i) => ({ root: i === 0 ? pkg : `${pkg}-p${i + 1}`, articles: arts }))
+  })
+  syncPartPages(parts)
+
   // 3. 输出分包 content.json + category.vue + article.vue 页面
   //    category/article 里把 content 作为字面量内联，避免 vite 把 JSON 模块提升到主包
   console.log('\n💾 写入分包内容...')
@@ -491,9 +552,9 @@ function main() {
     const lightContent = {
       category: pkg,
       categoryName: CATEGORY_NAMES[pkg],
-      articles: articlesByCategory[pkg].map(a => ({ id: a.id, title: a.title }))
+      articles: parts[pkg].flatMap(part => part.articles.map(a => ({ id: a.id, title: a.title, pkg: part.root })))
     }
-    const fullArticles = articlesByCategory[pkg]
+    const fullArticles = parts[pkg][0].articles
 
     // content.json 只做调试用，不被 import
     fs.writeFileSync(path.join(pkgDir, 'content.json'), JSON.stringify(lightContent), 'utf-8')
@@ -505,6 +566,13 @@ function main() {
     // 生成分包 article.vue —— 完整 HTML 内容字面量嵌入
     const articleVueContent = generateArticleVue(pkg, fullArticles)
     fs.writeFileSync(path.join(pagesDir, 'article.vue'), articleVueContent, 'utf-8')
+
+    parts[pkg].slice(1).forEach(part => {
+      const dir = path.join(SUBPACKAGES_DIR, part.root, 'pages')
+      fs.mkdirSync(dir, { recursive: true })
+      fs.writeFileSync(path.join(dir, 'article.vue'), generateArticleVue(part.root, part.articles), 'utf-8')
+      console.log(`   ✓ ${part.root}/pages/article.vue (续包，${part.articles.length} 篇)`)
+    })
 
     console.log(`   ✓ ${pkg}/pages/category.vue (${lightContent.articles.length} 篇元信息)`)
     console.log(`   ✓ ${pkg}/pages/article.vue (完整内容)`)

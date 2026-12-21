@@ -58,6 +58,9 @@
       { "path": "pages/category", "style": { "navigationBarTitleText": "AI 基础" } },
       { "path": "pages/article", "style": { "navigationBarTitleText": "文章详情" } }
     ]},
+    { "root": "subpackages/ai-p2", "pages": [ { "path": "pages/article", "style": { "navigationBarTitleText": "文章详情" } } ]},
+    { "root": "subpackages/ai-p3", "pages": [ { "path": "pages/article", "style": { "navigationBarTitleText": "文章详情" } } ]},
+    { "root": "subpackages/ai-p4", "pages": [ { "path": "pages/article", "style": { "navigationBarTitleText": "文章详情" } } ]},
     { "root": "subpackages/ai-engineering", "pages": [
       { "path": "pages/category", "style": { "navigationBarTitleText": "AI 工程" } },
       { "path": "pages/article", "style": { "navigationBarTitleText": "文章详情" } }
