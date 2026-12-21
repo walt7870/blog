@@ -11,6 +11,7 @@ export interface ScanInfo {
   dest?: string
   account?: string
   expires_in?: number
+  detail?: string
 }
 
 export interface ConfirmResult {
@@ -18,6 +19,7 @@ export interface ConfirmResult {
   error?: string
   result?: 'login' | 'bound' | 'cancelled'
   name?: string
+  detail?: string
 }
 
 function post<T>(path: string, data: Record<string, string>): Promise<T> {
@@ -33,7 +35,8 @@ function post<T>(path: string, data: Record<string, string>): Promise<T> {
         if (body && typeof body === 'object' && 'ok' in body) resolve(body as T)
         else resolve({ ok: false, error: 'http_' + res.statusCode } as unknown as T)
       },
-      fail: () => resolve({ ok: false, error: 'network' } as unknown as T)
+      // 把微信给的失败原因带出来（如 url not in domain list、ssl hand shake error），便于排查
+      fail: (e: any) => resolve({ ok: false, error: 'network', detail: String((e && e.errMsg) || '').slice(0, 120) } as unknown as T)
     })
   })
 }
@@ -71,4 +74,5 @@ const MESSAGES: Record<string, string> = {
   network: '网络不可用，请检查后重试'
 }
 
-export const errorText = (code?: string) => MESSAGES[code || ''] || '出错了，请在网页上重新获取二维码'
+export const errorText = (code?: string, detail?: string) =>
+  (MESSAGES[code || ''] || '出错了，请在网页上重新获取二维码') + (detail ? `（${detail}）` : '')

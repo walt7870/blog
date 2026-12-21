@@ -21,7 +21,7 @@ onLoad(async (options: any) => {
   const r = await scan(scene)
   if (!r.ok) {
     phase.value = 'error'
-    message.value = errorText(r.error)
+    message.value = errorText(r.error, r.detail)
     return
   }
   info.value = r
@@ -39,11 +39,11 @@ const onConfirm = async () => {
   }
   if (r.error === 'wechat_failed' || r.error === 'wx_login' || r.error === 'network') {
     phase.value = 'ask'                       // 可以再试一次
-    uni.showToast({ title: errorText(r.error), icon: 'none' })
+    uni.showModal({ title: '没有完成', content: errorText(r.error, r.detail), showCancel: false })
     return
   }
   phase.value = 'error'
-  message.value = errorText(r.error)
+  message.value = errorText(r.error, r.detail)
 }
 
 const onCancel = async () => {
