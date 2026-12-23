@@ -1,48 +1,63 @@
 {
   "course": "https://www.niuwancheng.cn/auth-course/",
-  "season": null,
+  "season": {
+    "title": "认证与授权：OAuth 2.0 与 OpenID Connect",
+    "url": "https://space.bilibili.com/181407346/lists/9875855?type=season"
+  },
   "episodes": [
     {
       "ep": 1,
       "file": "01-overview.md",
       "title": "认证与授权全景",
       "length": "3:31",
-      "lab": "交密码和交令牌的区别"
+      "lab": "交密码和交令牌的区别",
+      "bvid": "BV1SuUmzHEMq",
+      "date": "12-24"
     },
     {
       "ep": 2,
       "file": "02-authorization-code.md",
       "title": "授权码流程",
       "length": "3:39",
-      "lab": "逐步走完授权码流程"
+      "lab": "逐步走完授权码流程",
+      "bvid": "BV1TGUmznEit",
+      "date": "12-25"
     },
     {
       "ep": 3,
       "file": "03-pkce-state-redirect.md",
       "title": "三道防护",
       "length": "3:20",
-      "lab": "三种攻击的攻防台"
+      "lab": "三种攻击的攻防台",
+      "bvid": "BV1PBU2zCEEt",
+      "date": "12-26"
     },
     {
       "ep": 4,
       "file": "04-openid-connect.md",
       "title": "OpenID Connect 登录",
       "length": "3:28",
-      "lab": "检查 ID Token"
+      "lab": "检查 ID Token",
+      "bvid": "BV1krU2zrEGR",
+      "date": "12-27"
     },
     {
       "ep": 5,
       "file": "05-tokens-and-sessions.md",
       "title": "令牌与会话",
       "length": "3:16",
-      "lab": "停用账号后还能用多久"
+      "lab": "停用账号后还能用多久",
+      "bvid": "BV1NaU2zmE9U",
+      "date": "12-28"
     },
     {
       "ep": 6,
       "file": "06-sso-and-choices.md",
       "title": "单点登录与方案选择",
       "length": "3:14",
-      "lab": "单点登录与选型"
+      "lab": "单点登录与选型",
+      "bvid": "BV1NvU2z1E7a",
+      "date": "12-29"
     }
   ]
 }

@@ -11,7 +11,7 @@ description: 逐步拆开一次授权的两次跳转、每个参数的用途、�
 
 <!-- video:start -->
 ::: tip 配套视频 · 3:39
-[课程站观看](https://www.niuwancheng.cn/auth-course/#ep2)　[动手实验：逐步走完授权码流程](https://www.niuwancheng.cn/auth-course/#lab2)
+[B 站观看](https://www.bilibili.com/video/BV1TGUmznEit)（12-25 公开）　[课程站观看](https://www.niuwancheng.cn/auth-course/#ep2)　[动手实验：逐步走完授权码流程](https://www.niuwancheng.cn/auth-course/#lab2)
 :::
 <!-- video:end -->
 

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
   "summary": {
-    "pages": 858,
-    "bytes": 6273896,
-    "batches": 99,
-    "scanned": 858,
-    "reviewed": 858,
+    "pages": 866,
+    "bytes": 6325890,
+    "batches": 100,
+    "scanned": 866,
+    "reviewed": 866,
     "pending": 0,
     "changesRequired": 0,
     "stale": [],
@@ -15,7 +15,7 @@
     "themeReviewed": true,
     "releaseReady": true
   },
-  "sharedHash": "ede58b2b62a8bce5b7b076d9484d71c1c77787e4bf7f0c3071d3de3bd37c14d9",
+  "sharedHash": "9f6c884ae11950682c03fab71c3b870183cce6d89e33ce5762290c9fdb51ab0c",
   "sharedInputs": [
     [
       ".vitepress/config.mts",
@@ -31,7 +31,7 @@
     ],
     [
       ".vitepress/sidebar.ts",
-      "e994bd7b34b0388416b6b63cca0aa3be0de0d57aabb2bf14c399d5a59984c873"
+      "42ad77bbe797e35ff8499ab9787859cc7dc45036decd01749e9f5fc281011d17"
     ],
     [
       ".vitepress/theme/components/AccumulationLab.vue",
@@ -391,7 +391,7 @@
     ],
     [
       ".vitepress/topics.ts",
-      "8ae24d2bcf06cfc9fb23acd1f25685e79882cf0ec391270347f9348efd1b7eb5"
+      "2227ea1b0b6ea681ce0152fc59349bf6afa609635a0c86bcf48ad5a31133a72d"
     ]
   ],
   "batches": [
@@ -412,7 +412,7 @@
         "projects/delivery-platform.md",
         "projects/dsh-mobile.md"
       ],
-      "bytes": 40862
+      "bytes": 41369
     },
     {
       "id": "B002",
@@ -483,7 +483,7 @@
         "docs/design/architecture/platform/index.md",
         "docs/design/architecture/platform/ios.md"
       ],
-      "bytes": 81930
+      "bytes": 82078
     },
     {
       "id": "B006",
@@ -536,6 +536,21 @@
     },
     {
       "id": "B010",
+      "topic": "01-docs/design/auth",
+      "pages": [
+        "docs/design/auth/01-overview.md",
+        "docs/design/auth/02-authorization-code.md",
+        "docs/design/auth/03-pkce-state-redirect.md",
+        "docs/design/auth/04-openid-connect.md",
+        "docs/design/auth/05-tokens-and-sessions.md",
+        "docs/design/auth/06-sso-and-choices.md",
+        "docs/design/auth/appendix-reference.md",
+        "docs/design/auth/index.md"
+      ],
+      "bytes": 51339
+    },
+    {
+      "id": "B011",
       "topic": "01-docs/design/design-pattern",
       "pages": [
         "docs/design/design-pattern/behavioral/chain-of-responsibility.md",
@@ -553,7 +568,7 @@
       "bytes": 96391
     },
     {
-      "id": "B011",
+      "id": "B012",
       "topic": "01-docs/design/design-pattern",
       "pages": [
         "docs/design/design-pattern/behavioral/visitor.md",
@@ -572,7 +587,7 @@
       "bytes": 53694
     },
     {
-      "id": "B012",
+      "id": "B013",
       "topic": "01-docs/design/design-pattern",
       "pages": [
         "docs/design/design-pattern/principles/law-of-demeter.md",
@@ -591,7 +606,7 @@
       "bytes": 69182
     },
     {
-      "id": "B013",
+      "id": "B014",
       "topic": "01-docs/design/develop-pattern",
       "pages": [
         "docs/design/develop-pattern/agile.md",
@@ -608,7 +623,7 @@
       "bytes": 46138
     },
     {
-      "id": "B014",
+      "id": "B015",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/agent.md",
@@ -627,7 +642,7 @@
       "bytes": 69028
     },
     {
-      "id": "B015",
+      "id": "B016",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/applications/langchain/03-rag-from-zero.md",
@@ -643,7 +658,7 @@
       "bytes": 97127
     },
     {
-      "id": "B016",
+      "id": "B017",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/coding-agent-series/05-executable-task-contract.md",
@@ -658,7 +673,7 @@
       "bytes": 98981
     },
     {
-      "id": "B017",
+      "id": "B018",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/coding-agent-series/13-ai-coding-security-governance.md",
@@ -677,7 +692,7 @@
       "bytes": 83179
     },
     {
-      "id": "B018",
+      "id": "B019",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/deepseek/05-training-systems.md",
@@ -696,7 +711,7 @@
       "bytes": 79080
     },
     {
-      "id": "B019",
+      "id": "B020",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/domains/nlp.md",
@@ -715,7 +730,7 @@
       "bytes": 68975
     },
     {
-      "id": "B020",
+      "id": "B021",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/first-ai-app.md",
@@ -734,7 +749,7 @@
       "bytes": 74858
     },
     {
-      "id": "B021",
+      "id": "B022",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/foundations/index.md",
@@ -748,7 +763,7 @@
       "bytes": 95543
     },
     {
-      "id": "B022",
+      "id": "B023",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/inference-engines/02-sglang.md",
@@ -757,7 +772,7 @@
       "bytes": 96236
     },
     {
-      "id": "B023",
+      "id": "B024",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/inference-engines/04-lmdeploy.md",
@@ -767,7 +782,7 @@
       "bytes": 88851
     },
     {
-      "id": "B024",
+      "id": "B025",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/inference-engines/07-local-and-edge.md",
@@ -786,7 +801,7 @@
       "bytes": 80501
     },
     {
-      "id": "B025",
+      "id": "B026",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/inference-series/09-sglang.md",
@@ -805,7 +820,7 @@
       "bytes": 14077
     },
     {
-      "id": "B026",
+      "id": "B027",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/llm-architecture/01-transformer.md",
@@ -823,7 +838,7 @@
       "bytes": 86465
     },
     {
-      "id": "B027",
+      "id": "B028",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/llm-architecture/07-ffn.md",
@@ -840,7 +855,7 @@
       "bytes": 94614
     },
     {
-      "id": "B028",
+      "id": "B029",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/llm-architecture/12-efficient-attention.md",
@@ -856,7 +871,7 @@
       "bytes": 83315
     },
     {
-      "id": "B029",
+      "id": "B030",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/llm-architecture/16-qwen.md",
@@ -871,7 +886,7 @@
       "bytes": 90978
     },
     {
-      "id": "B030",
+      "id": "B031",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/llm-architecture/index.md",
@@ -887,7 +902,7 @@
       "bytes": 92993
     },
     {
-      "id": "B031",
+      "id": "B032",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/llm-inference/08-paged-attention.md",
@@ -902,7 +917,7 @@
       "bytes": 91578
     },
     {
-      "id": "B032",
+      "id": "B033",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/llm-inference/16-distributed.md",
@@ -915,7 +930,7 @@
       "bytes": 94693
     },
     {
-      "id": "B033",
+      "id": "B034",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/llm-inference/21.1-scale-out-realtime-speech.md",
@@ -929,7 +944,7 @@
       "bytes": 93077
     },
     {
-      "id": "B034",
+      "id": "B035",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/llm/rag-tools.md",
@@ -945,7 +960,7 @@
       "bytes": 93461
     },
     {
-      "id": "B035",
+      "id": "B036",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/model-training/05-training-curves.md",
@@ -957,7 +972,7 @@
       "bytes": 90453
     },
     {
-      "id": "B036",
+      "id": "B037",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/model-training/10-lora-qlora.md",
@@ -970,7 +985,7 @@
       "bytes": 89089
     },
     {
-      "id": "B037",
+      "id": "B038",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/model-training/16-tts-training.md",
@@ -983,7 +998,7 @@
       "bytes": 92531
     },
     {
-      "id": "B038",
+      "id": "B039",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/model-training/22-engineering.md",
@@ -1001,7 +1016,7 @@
       "bytes": 95579
     },
     {
-      "id": "B039",
+      "id": "B040",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/precision/04-mixed-precision.md",
@@ -1020,7 +1035,7 @@
       "bytes": 92271
     },
     {
-      "id": "B040",
+      "id": "B041",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/speech-engineering/evidence-driven-validation.md",
@@ -1039,7 +1054,7 @@
       "bytes": 53233
     },
     {
-      "id": "B041",
+      "id": "B042",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/study-map/basic.md",
@@ -1058,7 +1073,7 @@
       "bytes": 4659
     },
     {
-      "id": "B042",
+      "id": "B043",
       "topic": "docs/ai",
       "pages": [
         "docs/ai/vibe-coding/context-engineering.md",
@@ -1074,7 +1089,7 @@
       "bytes": 64428
     },
     {
-      "id": "B043",
+      "id": "B044",
       "topic": "docs/algorithm",
       "pages": [
         "docs/algorithm/backtracking.md",
@@ -1092,7 +1107,7 @@
       "bytes": 95287
     },
     {
-      "id": "B044",
+      "id": "B045",
       "topic": "docs/basic/acoustics",
       "pages": [
         "docs/basic/acoustics/asr-models.md",
@@ -1109,7 +1124,7 @@
       "bytes": 96665
     },
     {
-      "id": "B045",
+      "id": "B046",
       "topic": "docs/basic/acoustics",
       "pages": [
         "docs/basic/acoustics/npu-asr/verdict.md",
@@ -1125,7 +1140,7 @@
       "bytes": 97732
     },
     {
-      "id": "B046",
+      "id": "B047",
       "topic": "docs/basic/acoustics",
       "pages": [
         "docs/basic/acoustics/structure.md",
@@ -1137,7 +1152,7 @@
       "bytes": 56449
     },
     {
-      "id": "B047",
+      "id": "B048",
       "topic": "docs/basic/protocol",
       "pages": [
         "docs/basic/protocol/application-realtime.md",
@@ -1156,7 +1171,7 @@
       "bytes": 97293
     },
     {
-      "id": "B048",
+      "id": "B049",
       "topic": "docs/basic/protocol",
       "pages": [
         "docs/basic/protocol/network-foundations.md",
@@ -1167,7 +1182,7 @@
       "bytes": 39590
     },
     {
-      "id": "B049",
+      "id": "B050",
       "topic": "docs/container",
       "pages": [
         "docs/container/basic/concepts.md",
@@ -1186,7 +1201,7 @@
       "bytes": 65086
     },
     {
-      "id": "B050",
+      "id": "B051",
       "topic": "docs/container",
       "pages": [
         "docs/container/kubernetes/advanced/ecosystem.md",
@@ -1205,7 +1220,7 @@
       "bytes": 91597
     },
     {
-      "id": "B051",
+      "id": "B052",
       "topic": "docs/container",
       "pages": [
         "docs/container/kubernetes/resources/configmap.md",
@@ -1224,7 +1239,7 @@
       "bytes": 59759
     },
     {
-      "id": "B052",
+      "id": "B053",
       "topic": "docs/container",
       "pages": [
         "docs/container/kubernetes/resources/pod.md",
@@ -1243,7 +1258,7 @@
       "bytes": 75747
     },
     {
-      "id": "B053",
+      "id": "B054",
       "topic": "docs/container",
       "pages": [
         "docs/container/kubernetes/video-series.md",
@@ -1254,7 +1269,7 @@
       "bytes": 25018
     },
     {
-      "id": "B054",
+      "id": "B055",
       "topic": "docs/database",
       "pages": [
         "docs/database/bigdata/apache-flink.md",
@@ -1270,7 +1285,7 @@
       "bytes": 99744
     },
     {
-      "id": "B055",
+      "id": "B056",
       "topic": "docs/database",
       "pages": [
         "docs/database/elasticsearch.md",
@@ -1283,7 +1298,7 @@
       "bytes": 83081
     },
     {
-      "id": "B056",
+      "id": "B057",
       "topic": "docs/database",
       "pages": [
         "docs/database/mysql/basic-syntax.md",
@@ -1297,7 +1312,7 @@
       "bytes": 89719
     },
     {
-      "id": "B057",
+      "id": "B058",
       "topic": "docs/database",
       "pages": [
         "docs/database/mysql/query-optimization.md",
@@ -1311,7 +1326,7 @@
       "bytes": 94414
     },
     {
-      "id": "B058",
+      "id": "B059",
       "topic": "docs/devlanguage",
       "pages": [
         "docs/devlanguage/index.md"
@@ -1319,7 +1334,7 @@
       "bytes": 2701
     },
     {
-      "id": "B059",
+      "id": "B060",
       "topic": "docs/devlanguage/flutter",
       "pages": [
         "docs/devlanguage/flutter/architecture.md",
@@ -1333,7 +1348,7 @@
       "bytes": 35227
     },
     {
-      "id": "B060",
+      "id": "B061",
       "topic": "docs/devlanguage/front",
       "pages": [
         "docs/devlanguage/front/deployment/index.md",
@@ -1352,7 +1367,7 @@
       "bytes": 46465
     },
     {
-      "id": "B061",
+      "id": "B062",
       "topic": "docs/devlanguage/front",
       "pages": [
         "docs/devlanguage/front/framework/angular.md",
@@ -1371,7 +1386,7 @@
       "bytes": 65552
     },
     {
-      "id": "B062",
+      "id": "B063",
       "topic": "docs/devlanguage/front",
       "pages": [
         "docs/devlanguage/front/frontend-foundations-series/01-modern-frontend-overview.md",
@@ -1390,7 +1405,7 @@
       "bytes": 49318
     },
     {
-      "id": "B063",
+      "id": "B064",
       "topic": "docs/devlanguage/front",
       "pages": [
         "docs/devlanguage/front/frontend-foundations-series/13-browser-event-system.md",
@@ -1409,7 +1424,7 @@
       "bytes": 57590
     },
     {
-      "id": "B064",
+      "id": "B065",
       "topic": "docs/devlanguage/front",
       "pages": [
         "docs/devlanguage/front/frontend-foundations-series/25-frontend-application-architecture.md",
@@ -1428,7 +1443,7 @@
       "bytes": 66015
     },
     {
-      "id": "B065",
+      "id": "B066",
       "topic": "docs/devlanguage/front",
       "pages": [
         "docs/devlanguage/front/package-managers/corepack.md",
@@ -1445,7 +1460,7 @@
       "bytes": 44995
     },
     {
-      "id": "B066",
+      "id": "B067",
       "topic": "docs/devlanguage/java",
       "pages": [
         "docs/devlanguage/java/basic/base-class.md",
@@ -1460,7 +1475,7 @@
       "bytes": 86693
     },
     {
-      "id": "B067",
+      "id": "B068",
       "topic": "docs/devlanguage/java",
       "pages": [
         "docs/devlanguage/java/framework/spring/annotations.md",
@@ -1473,7 +1488,7 @@
       "bytes": 97489
     },
     {
-      "id": "B068",
+      "id": "B069",
       "topic": "docs/devlanguage/java",
       "pages": [
         "docs/devlanguage/java/framework/spring/foundation/platform-boundaries.md",
@@ -1486,7 +1501,7 @@
       "bytes": 96643
     },
     {
-      "id": "B069",
+      "id": "B070",
       "topic": "docs/devlanguage/java",
       "pages": [
         "docs/devlanguage/java/framework/spring/springboot.md",
@@ -1505,7 +1520,7 @@
       "bytes": 96500
     },
     {
-      "id": "B070",
+      "id": "B071",
       "topic": "docs/devlanguage/java",
       "pages": [
         "docs/devlanguage/java/jvm/gc/parallel.md",
@@ -1524,7 +1539,7 @@
       "bytes": 56236
     },
     {
-      "id": "B071",
+      "id": "B072",
       "topic": "docs/devlanguage/java",
       "pages": [
         "docs/devlanguage/java/jvm/runtime-area/index.md",
@@ -1540,7 +1555,7 @@
       "bytes": 72914
     },
     {
-      "id": "B072",
+      "id": "B073",
       "topic": "docs/devlanguage/python",
       "pages": [
         "docs/devlanguage/python/basics-series/00-python-basics-course-map.md",
@@ -1559,7 +1574,7 @@
       "bytes": 36472
     },
     {
-      "id": "B073",
+      "id": "B074",
       "topic": "docs/devlanguage/python",
       "pages": [
         "docs/devlanguage/python/basics-series/12-json-api-shape.md",
@@ -1578,7 +1593,7 @@
       "bytes": 32741
     },
     {
-      "id": "B074",
+      "id": "B075",
       "topic": "docs/devlanguage/python",
       "pages": [
         "docs/devlanguage/python/basics-series/24-delivery-package.md",
@@ -1597,7 +1612,7 @@
       "bytes": 58591
     },
     {
-      "id": "B075",
+      "id": "B076",
       "topic": "docs/devlanguage/python",
       "pages": [
         "docs/devlanguage/python/concurrency-series/08-sync-blocking-in-async-system.md",
@@ -1616,7 +1631,7 @@
       "bytes": 51376
     },
     {
-      "id": "B076",
+      "id": "B077",
       "topic": "docs/devlanguage/python",
       "pages": [
         "docs/devlanguage/python/index.md"
@@ -1624,7 +1639,7 @@
       "bytes": 3797
     },
     {
-      "id": "B077",
+      "id": "B078",
       "topic": "docs/devlanguage/rust",
       "pages": [
         "docs/devlanguage/rust/advantages.md",
@@ -1643,7 +1658,7 @@
       "bytes": 47582
     },
     {
-      "id": "B078",
+      "id": "B079",
       "topic": "docs/devlanguage/rust",
       "pages": [
         "docs/devlanguage/rust/type-system.md",
@@ -1652,7 +1667,7 @@
       "bytes": 8757
     },
     {
-      "id": "B079",
+      "id": "B080",
       "topic": "docs/devlanguage/wechat",
       "pages": [
         "docs/devlanguage/wechat/adjacent-capabilities.md",
@@ -1671,7 +1686,7 @@
       "bytes": 5382
     },
     {
-      "id": "B080",
+      "id": "B081",
       "topic": "docs/embedded",
       "pages": [
         "docs/embedded/c-programming.md",
@@ -1690,7 +1705,7 @@
       "bytes": 53792
     },
     {
-      "id": "B081",
+      "id": "B082",
       "topic": "docs/embedded",
       "pages": [
         "docs/embedded/multimedia/05-ffmpeg-gstreamer-practice.md",
@@ -1704,7 +1719,7 @@
       "bytes": 32798
     },
     {
-      "id": "B082",
+      "id": "B083",
       "topic": "docs/gpu",
       "pages": [
         "docs/gpu/01-foundations.md",
@@ -1722,7 +1737,7 @@
       "bytes": 46425
     },
     {
-      "id": "B083",
+      "id": "B084",
       "topic": "docs/latest-tech",
       "pages": [
         "docs/latest-tech/deepinfer.md",
@@ -1735,7 +1750,7 @@
       "bytes": 37390
     },
     {
-      "id": "B084",
+      "id": "B085",
       "topic": "docs/linux",
       "pages": [
         "docs/linux/command/archive-compress.md",
@@ -1754,7 +1769,7 @@
       "bytes": 70764
     },
     {
-      "id": "B085",
+      "id": "B086",
       "topic": "docs/linux",
       "pages": [
         "docs/linux/command/permissions.md",
@@ -1773,7 +1788,7 @@
       "bytes": 88829
     },
     {
-      "id": "B086",
+      "id": "B087",
       "topic": "docs/linux",
       "pages": [
         "docs/linux/concurrency/05-pool-size-and-queueing.md",
@@ -1792,7 +1807,7 @@
       "bytes": 79857
     },
     {
-      "id": "B087",
+      "id": "B088",
       "topic": "docs/network-proxy",
       "pages": [
         "docs/network-proxy/certificate.md",
@@ -1811,7 +1826,7 @@
       "bytes": 98541
     },
     {
-      "id": "B088",
+      "id": "B089",
       "topic": "docs/network-proxy",
       "pages": [
         "docs/network-proxy/server-systemd.md",
@@ -1821,7 +1836,7 @@
       "bytes": 11479
     },
     {
-      "id": "B089",
+      "id": "B090",
       "topic": "docs/reading",
       "pages": [
         "docs/reading/2022-07-31/高效能人士的7个习惯.md",
@@ -1831,7 +1846,7 @@
       "bytes": 12474
     },
     {
-      "id": "B090",
+      "id": "B091",
       "topic": "docs/superpowers",
       "pages": [
         "docs/superpowers/plans/2026-07-26-togaf-marketing-flow-visuals.md",
@@ -1840,7 +1855,7 @@
       "bytes": 17324
     },
     {
-      "id": "B091",
+      "id": "B092",
       "topic": "docs/tools/editor",
       "pages": [
         "docs/tools/editor/andorid-studio/index.md"
@@ -1848,7 +1863,7 @@
       "bytes": 6275
     },
     {
-      "id": "B092",
+      "id": "B093",
       "topic": "docs/tools/git",
       "pages": [
         "docs/tools/git/advanced.md",
@@ -1865,7 +1880,7 @@
       "bytes": 98889
     },
     {
-      "id": "B093",
+      "id": "B094",
       "topic": "docs/tools/git",
       "pages": [
         "docs/tools/git/repository-strategies.md",
@@ -1876,7 +1891,7 @@
       "bytes": 26010
     },
     {
-      "id": "B094",
+      "id": "B095",
       "topic": "docs/tools/mq",
       "pages": [
         "docs/tools/mq/index.md",
@@ -1888,7 +1903,7 @@
       "bytes": 57859
     },
     {
-      "id": "B095",
+      "id": "B096",
       "topic": "docs/tools/sdkman",
       "pages": [
         "docs/tools/sdkman/index.md"
@@ -1896,7 +1911,7 @@
       "bytes": 4856
     },
     {
-      "id": "B096",
+      "id": "B097",
       "topic": "docs/tools/vfox",
       "pages": [
         "docs/tools/vfox/index.md"
@@ -1904,7 +1919,7 @@
       "bytes": 5211
     },
     {
-      "id": "B097",
+      "id": "B098",
       "topic": "docs/tools/vim",
       "pages": [
         "docs/tools/vim/index.md",
@@ -1915,7 +1930,7 @@
       "bytes": 38942
     },
     {
-      "id": "B098",
+      "id": "B099",
       "topic": "docs/wechat",
       "pages": [
         "docs/wechat/adjacent-capabilities.md",
@@ -1934,7 +1949,7 @@
       "bytes": 44520
     },
     {
-      "id": "B099",
+      "id": "B100",
       "topic": "docs/wechat",
       "pages": [
         "docs/wechat/open-platform-and-identity.md",
@@ -1950,12 +1965,12 @@
   "pages": [
     {
       "file": "AGENTS.md",
-      "contentHash": "b37426b1c43ede2e3271d6d35809c6748d0129620aec8d5da5c8d399300a3e6c",
-      "reviewHash": "36da05721719a2dbf7566fefa177816b3d988f7afffa05a374610e7bdc692567",
+      "contentHash": "71d264c0b0c6d70d156fa9fb4c01e03f47171cbf549210a1c886b51b8793a5b7",
+      "reviewHash": "d4d3636527ba40f14432cd130b4852c9a12594edba22f3269553f490b48e5726",
       "dependencies": [],
-      "bytes": 26952,
+      "bytes": 27186,
       "lines": 133,
-      "proseChars": 10678,
+      "proseChars": 10778,
       "headings": 9,
       "codeLines": 0,
       "visualCount": 0,
@@ -9949,22 +9964,22 @@
     },
     {
       "file": "docs/design/architecture/index.md",
-      "contentHash": "c98fe898bc73318b8807237ee6cf0c3d02fae6959cdf386fc4a6dd48e46787b9",
-      "reviewHash": "c54d97f3bb437defa22342562347b9f78a0c26354ef6fe0c3df78ac52a6937c4",
+      "contentHash": "523cc42a84280d84ed747acfb2244aaea9f0fdd686c8501eee1622ea73287034",
+      "reviewHash": "8d2d2aa40166214cdd3f488208bbd58b00f657d7b4a0508d54a55718c8b75691",
       "dependencies": [
         "public/architecture/architecture-map.svg",
         "public/architecture/decision-flow.svg",
         "public/architecture/evolution-roadmap.svg",
         "public/architecture/selection-matrix.svg"
       ],
-      "bytes": 4972,
-      "lines": 54,
-      "proseChars": 1410,
+      "bytes": 5120,
+      "lines": 55,
+      "proseChars": 1457,
       "headings": 5,
       "codeLines": 0,
       "visualCount": 4,
       "htmlComponents": false,
-      "localReferences": 20,
+      "localReferences": 21,
       "findings": []
     },
     {
@@ -10435,6 +10450,146 @@
       "visualCount": 1,
       "htmlComponents": false,
       "localReferences": 3,
+      "findings": []
+    },
+    {
+      "file": "docs/design/auth/01-overview.md",
+      "contentHash": "0028f21d255ff1357fe3fa270572abad786c7ddeb4ecb33da88ee1ce806f4aaf",
+      "reviewHash": "71a764f31c935481d805a426e3f0d44fb61d2061d20abf14474533ee74c10b81",
+      "dependencies": [
+        "public/auth/four-roles.svg"
+      ],
+      "bytes": 6167,
+      "lines": 89,
+      "proseChars": 1997,
+      "headings": 7,
+      "codeLines": 0,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 3,
+      "findings": []
+    },
+    {
+      "file": "docs/design/auth/02-authorization-code.md",
+      "contentHash": "24c4a1434347c1361e9706e7c8d371057c8033da761f2117bb0c5b64144ac8a4",
+      "reviewHash": "17c9f84e96a6155dda80da0eeccda8ddb0633e35e847a7727fea87e5bffa8ca8",
+      "dependencies": [
+        "public/auth/code-flow.svg"
+      ],
+      "bytes": 7224,
+      "lines": 152,
+      "proseChars": 2079,
+      "headings": 10,
+      "codeLines": 29,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 5,
+      "findings": []
+    },
+    {
+      "file": "docs/design/auth/03-pkce-state-redirect.md",
+      "contentHash": "387cc7c03a2913b88b3657491ec8d602c712376003235867de74301e631ac1ac",
+      "reviewHash": "6ab7920d6253ce8dee24516ab63b0a139c265e76c057b90bf7eb39709fe5324f",
+      "dependencies": [
+        "public/auth/three-attacks.svg"
+      ],
+      "bytes": 7773,
+      "lines": 116,
+      "proseChars": 2487,
+      "headings": 7,
+      "codeLines": 7,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 4,
+      "findings": []
+    },
+    {
+      "file": "docs/design/auth/04-openid-connect.md",
+      "contentHash": "185be3e513ed7b46aa1b2da219d25916fec538d6ee243076d77963507ec5ef76",
+      "reviewHash": "a166dd86a1643fb7e859350b53b4f529f64a4be3c4576b1ecd2fd28f3fa0759a",
+      "dependencies": [
+        "public/auth/two-tokens.svg"
+      ],
+      "bytes": 7755,
+      "lines": 133,
+      "proseChars": 2049,
+      "headings": 9,
+      "codeLines": 31,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 6,
+      "findings": []
+    },
+    {
+      "file": "docs/design/auth/05-tokens-and-sessions.md",
+      "contentHash": "38f910dbcaf5291023bf79cff0d456924ff6359d5a1cae172a76c9cfca88d1c1",
+      "reviewHash": "e69113869c91d9a29dc103297de6e9da082c30f3fd0d56a0001acd089fbefc85",
+      "dependencies": [
+        "public/auth/revoke-window.svg"
+      ],
+      "bytes": 6370,
+      "lines": 97,
+      "proseChars": 1958,
+      "headings": 7,
+      "codeLines": 1,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 4,
+      "findings": []
+    },
+    {
+      "file": "docs/design/auth/06-sso-and-choices.md",
+      "contentHash": "b2865ed71ce1c4ae6e2da0b69cee2107034a20ef2af0638f5cd7bfaba3d98f5f",
+      "reviewHash": "3f74a60efffd1012173c2d01af1954333f3580d6b138ac0c2417f433dfb603c3",
+      "dependencies": [
+        "public/auth/sso.svg"
+      ],
+      "bytes": 7041,
+      "lines": 90,
+      "proseChars": 2204,
+      "headings": 7,
+      "codeLines": 0,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 7,
+      "findings": []
+    },
+    {
+      "file": "docs/design/auth/appendix-reference.md",
+      "contentHash": "02d28e3ef234b02882dfedee7287095dd577e39636ddefe39fdd5780008386da",
+      "reviewHash": "e3ab4a4f181767acff8dfdc2b5dbbd7d16983e394edc079c2c9ae712edc0c29a",
+      "dependencies": [],
+      "bytes": 4398,
+      "lines": 95,
+      "proseChars": 1432,
+      "headings": 8,
+      "codeLines": 0,
+      "visualCount": 0,
+      "htmlComponents": false,
+      "localReferences": 0,
+      "findings": [
+        {
+          "kind": "visual-review",
+          "line": 1,
+          "detail": "需逐页判断图示是否有助于理解，不自动判为缺陷"
+        }
+      ]
+    },
+    {
+      "file": "docs/design/auth/index.md",
+      "contentHash": "f0039c07008818d8ac6d757f9649eb6c62acbb434e33d4ecb66cb781a8dbf539",
+      "reviewHash": "36fa7e3808a65cd06873c3d136db9ab5a8f6fbe8f5a26e211b7b37f45d5ddbbf",
+      "dependencies": [
+        "public/auth/series-map.svg"
+      ],
+      "bytes": 4611,
+      "lines": 54,
+      "proseChars": 1166,
+      "headings": 4,
+      "codeLines": 0,
+      "visualCount": 1,
+      "htmlComponents": false,
+      "localReferences": 9,
       "findings": []
     },
     {
@@ -17518,14 +17673,14 @@
     },
     {
       "file": "miniapp/README.md",
-      "contentHash": "6fc17f1cf9bcb37d20284cb57938830b45eb901bb51d9d7165ba581223a85f70",
-      "reviewHash": "0a7227bd8a60e66fdb4709e296dbfa67f6387e6577f9b4ebaabfef6555f686d4",
+      "contentHash": "faea4025ae92af82e5ff0065557412f824060b37609e6b97a77ef0c8915682f0",
+      "reviewHash": "a3d45a735bb96eaa6280dfa00a7f6e1580c8f05c9d7c6edfe2ae3d26ad1a9575",
       "dependencies": [
         "public/reading/miniapp-content-boundary.svg"
       ],
-      "bytes": 6026,
+      "bytes": 6299,
       "lines": 57,
-      "proseChars": 2631,
+      "proseChars": 2742,
       "headings": 5,
       "codeLines": 4,
       "visualCount": 1,

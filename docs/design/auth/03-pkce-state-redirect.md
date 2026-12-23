@@ -11,7 +11,7 @@ description: 用截走、掉包、送错地址三种攻击，讲清 PKCE、state
 
 <!-- video:start -->
 ::: tip 配套视频 · 3:20
-[课程站观看](https://www.niuwancheng.cn/auth-course/#ep3)　[动手实验：三种攻击的攻防台](https://www.niuwancheng.cn/auth-course/#lab3)
+[B 站观看](https://www.bilibili.com/video/BV1PBU2zCEEt)（12-26 公开）　[课程站观看](https://www.niuwancheng.cn/auth-course/#ep3)　[动手实验：三种攻击的攻防台](https://www.niuwancheng.cn/auth-course/#lab3)
 :::
 <!-- video:end -->
 

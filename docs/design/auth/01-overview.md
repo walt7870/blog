@@ -11,7 +11,7 @@ description: 用一次照片打印讲清认证和授权的区别、OAuth 2.0 的
 
 <!-- video:start -->
 ::: tip 配套视频 · 3:31
-[课程站观看](https://www.niuwancheng.cn/auth-course/#ep1)　[动手实验：交密码和交令牌的区别](https://www.niuwancheng.cn/auth-course/#lab1)
+[B 站观看](https://www.bilibili.com/video/BV1SuUmzHEMq)（12-24 公开）　[课程站观看](https://www.niuwancheng.cn/auth-course/#ep1)　[动手实验：交密码和交令牌的区别](https://www.niuwancheng.cn/auth-course/#lab1)
 :::
 <!-- video:end -->
 

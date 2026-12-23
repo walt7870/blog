@@ -11,7 +11,7 @@ description: 说明单点登录共用的是什么，SAML、SCIM、RBAC、通行�
 
 <!-- video:start -->
 ::: tip 配套视频 · 3:14
-[课程站观看](https://www.niuwancheng.cn/auth-course/#ep6)　[动手实验：单点登录与选型](https://www.niuwancheng.cn/auth-course/#lab6)
+[B 站观看](https://www.bilibili.com/video/BV1NvU2z1E7a)（12-29 公开）　[课程站观看](https://www.niuwancheng.cn/auth-course/#ep6)　[动手实验：单点登录与选型](https://www.niuwancheng.cn/auth-course/#lab6)
 :::
 <!-- video:end -->
 

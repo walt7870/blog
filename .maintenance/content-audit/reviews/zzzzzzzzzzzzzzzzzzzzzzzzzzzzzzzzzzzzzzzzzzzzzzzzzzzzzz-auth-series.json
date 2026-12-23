@@ -1,0 +1,152 @@
+{
+ "pages": [
+  {
+   "file": "docs/design/auth/01-overview.md",
+   "status": "verified",
+   "reviewedHash": "71a764f31c935481d805a426e3f0d44fb61d2061d20abf14474533ee74c10b81",
+   "pageType": "系列正文",
+   "findings": [],
+   "decision": "新增“认证与授权”系列，全文通读；案例注明虚构，配套视频链接写明公开日期。",
+   "validation": [
+    "2026-12-22：node .maintenance/auth-series/verify-examples.mjs 通过（RFC 7636 附录 B 数值一致，六种伪造 ID Token 全部被拒，空窗时长计算一致）。",
+    "关键条款已对照 RFC 6749/7636/9700/9068/7009/7662/8252/9449/8705 与 OpenID Connect Core 原文；OAuth 2.1 按互联网草案表述。",
+    "docs:build 通过；check-pages 在 1440/390 浅深色加载通过并目视截图；配图自动检查无越框重叠并人工看过；线上站内跳转与中文搜索命中。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/design/auth/02-authorization-code.md",
+   "status": "verified",
+   "reviewedHash": "17c9f84e96a6155dda80da0eeccda8ddb0633e35e847a7727fea87e5bffa8ca8",
+   "pageType": "系列正文",
+   "findings": [],
+   "decision": "新增“认证与授权”系列，全文通读；案例注明虚构，配套视频链接写明公开日期。",
+   "validation": [
+    "2026-12-22：node .maintenance/auth-series/verify-examples.mjs 通过（RFC 7636 附录 B 数值一致，六种伪造 ID Token 全部被拒，空窗时长计算一致）。",
+    "关键条款已对照 RFC 6749/7636/9700/9068/7009/7662/8252/9449/8705 与 OpenID Connect Core 原文；OAuth 2.1 按互联网草案表述。",
+    "docs:build 通过；check-pages 在 1440/390 浅深色加载通过并目视截图；配图自动检查无越框重叠并人工看过；线上站内跳转与中文搜索命中。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/design/auth/03-pkce-state-redirect.md",
+   "status": "verified",
+   "reviewedHash": "6ab7920d6253ce8dee24516ab63b0a139c265e76c057b90bf7eb39709fe5324f",
+   "pageType": "系列正文",
+   "findings": [],
+   "decision": "新增“认证与授权”系列，全文通读；案例注明虚构，配套视频链接写明公开日期。",
+   "validation": [
+    "2026-12-22：node .maintenance/auth-series/verify-examples.mjs 通过（RFC 7636 附录 B 数值一致，六种伪造 ID Token 全部被拒，空窗时长计算一致）。",
+    "关键条款已对照 RFC 6749/7636/9700/9068/7009/7662/8252/9449/8705 与 OpenID Connect Core 原文；OAuth 2.1 按互联网草案表述。",
+    "docs:build 通过；check-pages 在 1440/390 浅深色加载通过并目视截图；配图自动检查无越框重叠并人工看过；线上站内跳转与中文搜索命中。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/design/auth/04-openid-connect.md",
+   "status": "verified",
+   "reviewedHash": "a166dd86a1643fb7e859350b53b4f529f64a4be3c4576b1ecd2fd28f3fa0759a",
+   "pageType": "系列正文",
+   "findings": [],
+   "decision": "新增“认证与授权”系列，全文通读；案例注明虚构，配套视频链接写明公开日期。",
+   "validation": [
+    "2026-12-22：node .maintenance/auth-series/verify-examples.mjs 通过（RFC 7636 附录 B 数值一致，六种伪造 ID Token 全部被拒，空窗时长计算一致）。",
+    "关键条款已对照 RFC 6749/7636/9700/9068/7009/7662/8252/9449/8705 与 OpenID Connect Core 原文；OAuth 2.1 按互联网草案表述。",
+    "docs:build 通过；check-pages 在 1440/390 浅深色加载通过并目视截图；配图自动检查无越框重叠并人工看过；线上站内跳转与中文搜索命中。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/design/auth/05-tokens-and-sessions.md",
+   "status": "verified",
+   "reviewedHash": "e69113869c91d9a29dc103297de6e9da082c30f3fd0d56a0001acd089fbefc85",
+   "pageType": "系列正文",
+   "findings": [],
+   "decision": "新增“认证与授权”系列，全文通读；案例注明虚构，配套视频链接写明公开日期。",
+   "validation": [
+    "2026-12-22：node .maintenance/auth-series/verify-examples.mjs 通过（RFC 7636 附录 B 数值一致，六种伪造 ID Token 全部被拒，空窗时长计算一致）。",
+    "关键条款已对照 RFC 6749/7636/9700/9068/7009/7662/8252/9449/8705 与 OpenID Connect Core 原文；OAuth 2.1 按互联网草案表述。",
+    "docs:build 通过；check-pages 在 1440/390 浅深色加载通过并目视截图；配图自动检查无越框重叠并人工看过；线上站内跳转与中文搜索命中。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/design/auth/06-sso-and-choices.md",
+   "status": "verified",
+   "reviewedHash": "3f74a60efffd1012173c2d01af1954333f3580d6b138ac0c2417f433dfb603c3",
+   "pageType": "系列正文",
+   "findings": [],
+   "decision": "新增“认证与授权”系列，全文通读；案例注明虚构，配套视频链接写明公开日期。",
+   "validation": [
+    "2026-12-22：node .maintenance/auth-series/verify-examples.mjs 通过（RFC 7636 附录 B 数值一致，六种伪造 ID Token 全部被拒，空窗时长计算一致）。",
+    "关键条款已对照 RFC 6749/7636/9700/9068/7009/7662/8252/9449/8705 与 OpenID Connect Core 原文；OAuth 2.1 按互联网草案表述。",
+    "docs:build 通过；check-pages 在 1440/390 浅深色加载通过并目视截图；配图自动检查无越框重叠并人工看过；线上站内跳转与中文搜索命中。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/design/auth/appendix-reference.md",
+   "status": "verified",
+   "reviewedHash": "e3ab4a4f181767acff8dfdc2b5dbbd7d16983e394edc079c2c9ae712edc0c29a",
+   "pageType": "速查附录",
+   "findings": [],
+   "decision": "新增“认证与授权”系列，全文通读；案例注明虚构，配套视频链接写明公开日期。附录以表格查阅，不需要配图。",
+   "validation": [
+    "2026-12-22：node .maintenance/auth-series/verify-examples.mjs 通过（RFC 7636 附录 B 数值一致，六种伪造 ID Token 全部被拒，空窗时长计算一致）。",
+    "关键条款已对照 RFC 6749/7636/9700/9068/7009/7662/8252/9449/8705 与 OpenID Connect Core 原文；OAuth 2.1 按互联网草案表述。",
+    "docs:build 通过；check-pages 在 1440/390 浅深色加载通过并目视截图；配图自动检查无越框重叠并人工看过；线上站内跳转与中文搜索命中。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/design/auth/index.md",
+   "status": "verified",
+   "reviewedHash": "36fa7e3808a65cd06873c3d136db9ab5a8f6fbe8f5a26e211b7b37f45d5ddbbf",
+   "pageType": "系列导读",
+   "findings": [],
+   "decision": "新增“认证与授权”系列，全文通读；案例注明虚构，配套视频链接写明公开日期。",
+   "validation": [
+    "2026-12-22：node .maintenance/auth-series/verify-examples.mjs 通过（RFC 7636 附录 B 数值一致，六种伪造 ID Token 全部被拒，空窗时长计算一致）。",
+    "关键条款已对照 RFC 6749/7636/9700/9068/7009/7662/8252/9449/8705 与 OpenID Connect Core 原文；OAuth 2.1 按互联网草案表述。",
+    "docs:build 通过；check-pages 在 1440/390 浅深色加载通过并目视截图；配图自动检查无越框重叠并人工看过；线上站内跳转与中文搜索命中。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "docs/design/architecture/index.md",
+   "status": "verified",
+   "reviewedHash": "8d2d2aa40166214cdd3f488208bbd58b00f657d7b4a0508d54a55718c8b75691",
+   "pageType": "系列导读",
+   "findings": [],
+   "decision": "只加一行指向认证与授权专题的链接，其余正文未改。",
+   "validation": [
+    "构建与 1440/390 浅深色页面检查通过，链接目标存在。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "AGENTS.md",
+   "status": "verified",
+   "reviewedHash": "d4d3636527ba40f14432cd130b4852c9a12594edba22f3269553f490b48e5726",
+   "pageType": "仓库协作规则",
+   "findings": [],
+   "decision": "复核 0316e8b 改动的发布说明段：部署目标改由 deploy.env 或 REMOTE_HOST 提供，与 dep.sh 一致。本次未改该文件。",
+   "validation": [
+    "已对照 dep.sh 第 14–17 行，并用 REMOTE_HOST 方式在 worktree 实际发布成功。"
+   ],
+   "dependencyFiles": []
+  },
+  {
+   "file": "miniapp/README.md",
+   "status": "verified",
+   "reviewedHash": "a3d45a735bb96eaa6280dfa00a7f6e1580c8f05c9d7c6edfe2ae3d26ad1a9575",
+   "pageType": "维护说明",
+   "findings": [],
+   "decision": "复核 2e01fbe 新增的续包说明，与 build-miniapp.mjs 的 PART_BUDGET（1400KB）和续包生成逻辑一致。本次未改该文件。",
+   "validation": [
+    "只做代码对照，没有构建小程序。"
+   ],
+   "dependencyFiles": []
+  }
+ ]
+}

@@ -30,16 +30,16 @@ description: 从“为什么不能把密码交给别的应用”讲到单点登�
 ## 配套视频与实验
 
 <!-- videos:start -->
-六集视频都可以在[课程站](https://www.niuwancheng.cn/auth-course/)直接观看。
+六集收在 B 站合集[《认证与授权：OAuth 2.0 与 OpenID Connect》](https://space.bilibili.com/181407346/lists/9875855?type=season)，每天公开一集，日期写在链接后面；课程站可以直接看完全部六集。
 
 | 集 | 主题 | 时长 | 观看 | 实验 |
 | --- | --- | --- | --- | --- |
-| 01 | 认证与授权全景 | 3:31 | [课程站](https://www.niuwancheng.cn/auth-course/#ep1) | [交密码和交令牌的区别](https://www.niuwancheng.cn/auth-course/#lab1) |
-| 02 | 授权码流程 | 3:39 | [课程站](https://www.niuwancheng.cn/auth-course/#ep2) | [逐步走完授权码流程](https://www.niuwancheng.cn/auth-course/#lab2) |
-| 03 | 三道防护 | 3:20 | [课程站](https://www.niuwancheng.cn/auth-course/#ep3) | [三种攻击的攻防台](https://www.niuwancheng.cn/auth-course/#lab3) |
-| 04 | OpenID Connect 登录 | 3:28 | [课程站](https://www.niuwancheng.cn/auth-course/#ep4) | [检查 ID Token](https://www.niuwancheng.cn/auth-course/#lab4) |
-| 05 | 令牌与会话 | 3:16 | [课程站](https://www.niuwancheng.cn/auth-course/#ep5) | [停用账号后还能用多久](https://www.niuwancheng.cn/auth-course/#lab5) |
-| 06 | 单点登录与方案选择 | 3:14 | [课程站](https://www.niuwancheng.cn/auth-course/#ep6) | [单点登录与选型](https://www.niuwancheng.cn/auth-course/#lab6) |
+| 01 | 认证与授权全景 | 3:31 | [B 站](https://www.bilibili.com/video/BV1SuUmzHEMq)（12-24）· [课程站](https://www.niuwancheng.cn/auth-course/#ep1) | [交密码和交令牌的区别](https://www.niuwancheng.cn/auth-course/#lab1) |
+| 02 | 授权码流程 | 3:39 | [B 站](https://www.bilibili.com/video/BV1TGUmznEit)（12-25）· [课程站](https://www.niuwancheng.cn/auth-course/#ep2) | [逐步走完授权码流程](https://www.niuwancheng.cn/auth-course/#lab2) |
+| 03 | 三道防护 | 3:20 | [B 站](https://www.bilibili.com/video/BV1PBU2zCEEt)（12-26）· [课程站](https://www.niuwancheng.cn/auth-course/#ep3) | [三种攻击的攻防台](https://www.niuwancheng.cn/auth-course/#lab3) |
+| 04 | OpenID Connect 登录 | 3:28 | [B 站](https://www.bilibili.com/video/BV1krU2zrEGR)（12-27）· [课程站](https://www.niuwancheng.cn/auth-course/#ep4) | [检查 ID Token](https://www.niuwancheng.cn/auth-course/#lab4) |
+| 05 | 令牌与会话 | 3:16 | [B 站](https://www.bilibili.com/video/BV1NaU2zmE9U)（12-28）· [课程站](https://www.niuwancheng.cn/auth-course/#ep5) | [停用账号后还能用多久](https://www.niuwancheng.cn/auth-course/#lab5) |
+| 06 | 单点登录与方案选择 | 3:14 | [B 站](https://www.bilibili.com/video/BV1NvU2z1E7a)（12-29）· [课程站](https://www.niuwancheng.cn/auth-course/#ep6) | [单点登录与选型](https://www.niuwancheng.cn/auth-course/#lab6) |
 <!-- videos:end -->
 
 实验都在浏览器里运行，请求和令牌是页面内模拟的，不连接真实账号。建议先看视频或正文，再到实验里故意改错一个参数，看流程断在哪一步。

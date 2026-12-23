@@ -11,7 +11,7 @@ description: 从一次“登录成了别人”的漏洞讲起，说明 ID Token 
 
 <!-- video:start -->
 ::: tip 配套视频 · 3:28
-[课程站观看](https://www.niuwancheng.cn/auth-course/#ep4)　[动手实验：检查 ID Token](https://www.niuwancheng.cn/auth-course/#lab4)
+[B 站观看](https://www.bilibili.com/video/BV1krU2zrEGR)（12-27 公开）　[课程站观看](https://www.niuwancheng.cn/auth-course/#ep4)　[动手实验：检查 ID Token](https://www.niuwancheng.cn/auth-course/#lab4)
 :::
 <!-- video:end -->
 

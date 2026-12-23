@@ -11,7 +11,7 @@ description: 从停用账号后接口仍能访问讲起，说明空窗怎样计�
 
 <!-- video:start -->
 ::: tip 配套视频 · 3:16
-[课程站观看](https://www.niuwancheng.cn/auth-course/#ep5)　[动手实验：停用账号后还能用多久](https://www.niuwancheng.cn/auth-course/#lab5)
+[B 站观看](https://www.bilibili.com/video/BV1NaU2zmE9U)（12-28 公开）　[课程站观看](https://www.niuwancheng.cn/auth-course/#ep5)　[动手实验：停用账号后还能用多久](https://www.niuwancheng.cn/auth-course/#lab5)
 :::
 <!-- video:end -->
 
