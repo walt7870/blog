@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="690" viewBox="0 0 960 690" role="img" aria-labelledby="code-flow-title code-flow-desc" id="code-flow-root">
+<title id="code-flow-title">授权码流程的五步</title>
+<desc id="code-flow-desc">前三步经过浏览器：快印发起请求、小周在拾光登录并同意、授权码随跳转回到快印。后两步由服务器直接完成：快印用授权码换令牌，再带令牌调用相册接口。</desc>
+<defs><style>
+#code-flow-root text { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #172b3a; }
+#code-flow-root .h { font-size: 26px; font-weight: 700; }
+#code-flow-root .t { font-size: 19px; font-weight: 600; }
+#code-flow-root .s { font-size: 15px; fill: #475569; }
+#code-flow-root .k { font-size: 13px; font-weight: 700; letter-spacing: .04em; fill: #64748b; }
+#code-flow-root .node { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+#code-flow-root .blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+#code-flow-root .green { fill: #ecfdf5; stroke: #20a28c; stroke-width: 2; }
+#code-flow-root .red { fill: #fff1f2; stroke: #e88191; stroke-width: 2; }
+#code-flow-root .amber { fill: #fffbeb; stroke: #e0a63a; stroke-width: 2; }
+#code-flow-root .violet { fill: #f5f3ff; stroke: #9b87f5; stroke-width: 2; }
+#code-flow-root .edge { fill: none; stroke: #64748b; stroke-width: 2; marker-end: url(#code-flow-arrow); }
+#code-flow-root .dash { fill: none; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 7 6; marker-end: url(#code-flow-arrow); }
+#code-flow-root .front { fill: none; stroke: #d97706; stroke-width: 2.5; marker-end: url(#code-flow-front); }
+#code-flow-root .back { fill: none; stroke: #3b82f6; stroke-width: 2.5; marker-end: url(#code-flow-back); }
+#code-flow-root .mid { text-anchor: middle; }
+#code-flow-root .line { stroke: #cbd5e1; stroke-width: 1.5; }
+</style><marker id="code-flow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker><marker id="code-flow-front" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d97706"/></marker><marker id="code-flow-back" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3b82f6"/></marker></defs>
+<rect width="960" height="690" fill="#f8fafc"/>
+<text x="32" y="46" class="h">授权码走浏览器，令牌走服务器</text>
+<text x="32" y="78" class="s">橙色经过浏览器，沿途可能被看到；蓝色是服务器之间的直接请求。</text>
+<rect x="32" y="104" width="190" height="48" rx="8" class="amber"/><text x="127" y="135" class="t mid">小周的浏览器</text><path d="M127 152V640" class="line"/><rect x="267" y="104" width="190" height="48" rx="8" class="blue"/><text x="362" y="135" class="t mid">快印服务器</text><path d="M362 152V640" class="line"/><rect x="502" y="104" width="190" height="48" rx="8" class="node"/><text x="597" y="135" class="t mid">拾光登录系统</text><path d="M597 152V640" class="line"/><rect x="737" y="104" width="190" height="48" rx="8" class="green"/><text x="832" y="135" class="t mid">拾光相册接口</text><path d="M832 152V640" class="line"/>
+<path d="M356 206H135" class="front"/><rect x="191.3" y="174" width="106.39999999999999" height="24" rx="4" fill="#f8fafc"/><text x="244.5" y="192" class="s mid">① 跳转到拾光</text>
+<path d="M133 258H589" class="front"/><rect x="50.400000000000034" y="226" width="623.1999999999999" height="24" rx="4" fill="#f8fafc"/><text x="362" y="244" class="s mid">① 带着 client_id、scope、state、code_challenge</text>
+<path d="M133 316H589" class="front"/><rect x="286" y="284" width="152" height="24" rx="4" fill="#f8fafc"/><text x="362" y="302" class="s mid">② 小周登录并点同意</text>
+<path d="M591 374H135" class="front"/><rect x="217.6" y="342" width="288.8" height="24" rx="4" fill="#f8fafc"/><text x="362" y="360" class="s mid">③ 跳转回快印，带授权码和 state</text>
+<path d="M133 426H354" class="front"/><rect x="191.3" y="394" width="106.39999999999999" height="24" rx="4" fill="#f8fafc"/><text x="244.5" y="412" class="s mid">③ 交出授权码</text>
+<path d="M32 456H928" class="line"/>
+<path d="M368 506H589" class="back"/><rect x="319.9" y="474" width="319.2" height="24" rx="4" fill="#f8fafc"/><text x="479.5" y="492" class="s mid">④ 授权码 + 密钥 + verifier</text>
+<path d="M591 554H370" class="back"/><rect x="433.9" y="522" width="91.19999999999999" height="24" rx="4" fill="#f8fafc"/><text x="479.5" y="540" class="s mid">④ 访问令牌</text>
+<path d="M368 608H824" class="back"/><rect x="490.6" y="576" width="212.79999999999998" height="24" rx="4" fill="#f8fafc"/><text x="597" y="594" class="s mid">⑤ 请求头带访问令牌，取照片</text>
+<text x="32" y="668" class="s">令牌只出现在横线以下。浏览器里最多留下一张用过即失效的授权码。</text>
+</svg>

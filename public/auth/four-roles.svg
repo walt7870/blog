@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="four-roles-title four-roles-desc" id="four-roles-root">
+<title id="four-roles-title">OAuth 2.0 的四个角色</title>
+<desc id="four-roles-desc">小周在授权服务器登录并同意，授权服务器把访问令牌签发给快印，快印带着令牌向相册接口取照片；小周的密码只提交给授权服务器。</desc>
+<defs><style>
+#four-roles-root text { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #172b3a; }
+#four-roles-root .h { font-size: 26px; font-weight: 700; }
+#four-roles-root .t { font-size: 19px; font-weight: 600; }
+#four-roles-root .s { font-size: 15px; fill: #475569; }
+#four-roles-root .k { font-size: 13px; font-weight: 700; letter-spacing: .04em; fill: #64748b; }
+#four-roles-root .node { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+#four-roles-root .blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+#four-roles-root .green { fill: #ecfdf5; stroke: #20a28c; stroke-width: 2; }
+#four-roles-root .red { fill: #fff1f2; stroke: #e88191; stroke-width: 2; }
+#four-roles-root .amber { fill: #fffbeb; stroke: #e0a63a; stroke-width: 2; }
+#four-roles-root .violet { fill: #f5f3ff; stroke: #9b87f5; stroke-width: 2; }
+#four-roles-root .edge { fill: none; stroke: #64748b; stroke-width: 2; marker-end: url(#four-roles-arrow); }
+#four-roles-root .dash { fill: none; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 7 6; marker-end: url(#four-roles-arrow); }
+#four-roles-root .front { fill: none; stroke: #d97706; stroke-width: 2.5; marker-end: url(#four-roles-front); }
+#four-roles-root .back { fill: none; stroke: #3b82f6; stroke-width: 2.5; marker-end: url(#four-roles-back); }
+#four-roles-root .mid { text-anchor: middle; }
+#four-roles-root .line { stroke: #cbd5e1; stroke-width: 1.5; }
+</style><marker id="four-roles-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker><marker id="four-roles-front" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d97706"/></marker><marker id="four-roles-back" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3b82f6"/></marker></defs>
+<rect width="960" height="500" fill="#f8fafc"/>
+<text x="32" y="46" class="h">密码只交给拾光，快印拿到的是一张令牌</text>
+<text x="32" y="78" class="s">橙色是小周亲自参与的一步，蓝色是应用与服务器之间的往来。</text>
+<g data-node="user"><rect x="32" y="128" width="250" height="108" rx="8" class="amber"/><text x="50" y="154" class="k">资源所有者</text><text x="50" y="180" class="t">小周</text><text x="50" y="208" class="s">决定给不给、给多少</text></g>
+<g data-node="as"><rect x="630" y="128" width="298" height="108" rx="8" class="node"/><text x="648" y="154" class="k">授权服务器</text><text x="648" y="180" class="t">拾光登录系统</text><text x="648" y="208" class="s">核对身份、征求同意、签发令牌</text></g>
+<g data-node="client"><rect x="32" y="340" width="250" height="108" rx="8" class="blue"/><text x="50" y="366" class="k">客户端</text><text x="50" y="392" class="t">快印</text><text x="50" y="420" class="s">想读照片的应用</text></g>
+<g data-node="rs"><rect x="630" y="340" width="298" height="108" rx="8" class="green"/><text x="648" y="366" class="k">资源服务器</text><text x="648" y="392" class="t">拾光相册接口</text><text x="648" y="420" class="s">保存照片，检查令牌</text></g>
+<path d="M282 172H628" class="front"/>
+<rect x="366" y="142" width="214" height="26" rx="4" fill="#f8fafc"/><text x="372" y="160" class="s">① 登录并同意（密码只到这里）</text>
+<path d="M700 236V288H200V338" class="back"/>
+<rect x="394" y="264" width="122" height="26" rx="4" fill="#f8fafc"/><text x="400" y="282" class="s">② 签发访问令牌</text>
+<path d="M282 382H628" class="back"/>
+<rect x="378" y="354" width="132" height="26" rx="4" fill="#f8fafc"/><text x="384" y="372" class="s">③ 带令牌请求照片</text>
+<path d="M630 422H284" class="back"/>
+<rect x="408" y="426" width="82" height="26" rx="4" fill="#f8fafc"/><text x="414" y="444" class="s">④ 返回照片</text>
+</svg>

@@ -821,6 +821,22 @@ export const sidebar: DefaultTheme.Sidebar = {
   ],
 
   // 架构设计
+  '/docs/design/auth/': [
+    {
+      text: '认证与授权',
+      collapsed: false,
+      items: [
+        { text: '专题导读', link: '/docs/design/auth/' },
+        { text: '01. 认证与授权全景', link: '/docs/design/auth/01-overview' },
+        { text: '02. 授权码流程', link: '/docs/design/auth/02-authorization-code' },
+        { text: '03. 三道防护：PKCE、state 与回调地址', link: '/docs/design/auth/03-pkce-state-redirect' },
+        { text: '04. OpenID Connect 登录', link: '/docs/design/auth/04-openid-connect' },
+        { text: '05. 令牌与会话', link: '/docs/design/auth/05-tokens-and-sessions' },
+        { text: '06. 单点登录与方案选择', link: '/docs/design/auth/06-sso-and-choices' },
+        { text: '附录：术语、错误码与上线清单', link: '/docs/design/auth/appendix-reference' },
+      ],
+    },
+  ],
   '/docs/design/architecture/': [
     {
       text: '架构设计',

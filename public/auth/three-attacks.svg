@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="three-attacks-title three-attacks-desc" id="three-attacks-root">
+<title id="three-attacks-title">授权码路上的三种攻击与防护</title>
+<desc id="three-attacks-desc">截走由 PKCE 防护，因为攻击者没有 code_verifier；掉包由 state 防护，因为会话里没有对应的值；送错地址由授权服务器逐字符比较回调地址来防护。</desc>
+<defs><style>
+#three-attacks-root text { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #172b3a; }
+#three-attacks-root .h { font-size: 26px; font-weight: 700; }
+#three-attacks-root .t { font-size: 19px; font-weight: 600; }
+#three-attacks-root .s { font-size: 15px; fill: #475569; }
+#three-attacks-root .k { font-size: 13px; font-weight: 700; letter-spacing: .04em; fill: #64748b; }
+#three-attacks-root .node { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+#three-attacks-root .blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+#three-attacks-root .green { fill: #ecfdf5; stroke: #20a28c; stroke-width: 2; }
+#three-attacks-root .red { fill: #fff1f2; stroke: #e88191; stroke-width: 2; }
+#three-attacks-root .amber { fill: #fffbeb; stroke: #e0a63a; stroke-width: 2; }
+#three-attacks-root .violet { fill: #f5f3ff; stroke: #9b87f5; stroke-width: 2; }
+#three-attacks-root .edge { fill: none; stroke: #64748b; stroke-width: 2; marker-end: url(#three-attacks-arrow); }
+#three-attacks-root .dash { fill: none; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 7 6; marker-end: url(#three-attacks-arrow); }
+#three-attacks-root .front { fill: none; stroke: #d97706; stroke-width: 2.5; marker-end: url(#three-attacks-front); }
+#three-attacks-root .back { fill: none; stroke: #3b82f6; stroke-width: 2.5; marker-end: url(#three-attacks-back); }
+#three-attacks-root .mid { text-anchor: middle; }
+#three-attacks-root .line { stroke: #cbd5e1; stroke-width: 1.5; }
+</style><marker id="three-attacks-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker><marker id="three-attacks-front" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d97706"/></marker><marker id="three-attacks-back" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3b82f6"/></marker></defs>
+<rect width="960" height="560" fill="#f8fafc"/>
+<text x="32" y="46" class="h">同一张授权码，三种出事的方式</text>
+<text x="32" y="78" class="s">每一行从左到右：攻击者做了什么，本来会怎样，在哪里被拦下。</text>
+<g data-node="截走"><rect x="32" y="112" width="256" height="116" rx="8" class="red"/><text x="50" y="148" class="t">截走</text><text x="50" y="176" class="s">另一个应用抢先接住</text><text x="50" y="199" class="s">小周的授权码</text></g>
+<path d="M288 170H350" class="edge"/>
+<text x="362" y="164" class="s">拿去换令牌，</text>
+<text x="362" y="188" class="s">读到小周的照片</text>
+<path d="M512 170H574" class="dash"/>
+<g data-node="截走-guard"><rect x="584" y="112" width="344" height="116" rx="8" class="green"/><text x="602" y="148" class="t">PKCE</text><text x="602" y="176" class="s">换令牌要交 code_verifier，</text><text x="602" y="199" class="s">攻击者只见过它的哈希值</text></g>
+<g data-node="掉包"><rect x="32" y="258" width="256" height="116" rx="8" class="amber"/><text x="50" y="294" class="t">掉包</text><text x="50" y="322" class="s">攻击者把自己的授权码</text><text x="50" y="345" class="s">做成链接发给小周</text></g>
+<path d="M288 316H350" class="edge"/>
+<text x="362" y="310" class="s">小周的账户绑上了</text>
+<text x="362" y="334" class="s">攻击者的相册</text>
+<path d="M512 316H574" class="dash"/>
+<g data-node="掉包-guard"><rect x="584" y="258" width="344" height="116" rx="8" class="green"/><text x="602" y="294" class="t">state</text><text x="602" y="322" class="s">回调带的值与小周会话里</text><text x="602" y="345" class="s">保存的不一致，流程停止</text></g>
+<g data-node="送错地址"><rect x="32" y="404" width="256" height="116" rx="8" class="violet"/><text x="50" y="440" class="t">送错地址</text><text x="50" y="468" class="s">构造链接，把回调指向</text><text x="50" y="491" class="s">已被接管的旧子域</text></g>
+<path d="M288 462H350" class="edge"/>
+<text x="362" y="456" class="s">拾光亲手把授权码</text>
+<text x="362" y="480" class="s">送到攻击者那里</text>
+<path d="M512 462H574" class="dash"/>
+<g data-node="送错地址-guard"><rect x="584" y="404" width="344" height="116" rx="8" class="green"/><text x="602" y="440" class="t">回调地址精确匹配</text><text x="602" y="468" class="s">与登记的地址逐字符比较，</text><text x="602" y="491" class="s">对不上就不跳转</text></g>
+</svg>

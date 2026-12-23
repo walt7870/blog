@@ -73,6 +73,7 @@
 | --- | --- | --- | --- |
 | WebRTC | basic/protocol/webrtc | 静图 + 回环示例 | 跨网络与中继场景待实测 |
 | 异地组网 | network-proxy/mesh-networking | 静图 | 配置与命令待实测 |
+| 认证与授权（OAuth 2.0、OIDC、令牌、单点登录） | design/auth（wechat 只讲微信自己的参数与审批） | 静图 + 外链课程实验 | OAuth 2.1 与 MCP 授权规范更新时核对；图示由 `.maintenance/auth-series/diagrams.mjs` 生成 |
 | 支付链路 | design/architecture/payment-flow（wechat/wechat-pay 链入） | 静图 | 清算与结算定义待补权威出处 |
 | 项目经验：AI 代人操作的权限设计 | design/architecture/agent-permissions | 静图 | 重新授权、代码仓库真实账号、对话防护的线上验证有结果后更新 |
 | 项目经验：AI 原生统一授权与协作平台（架构、演进、反馈闭环、弯路） | design/architecture/ai-collaboration-platform | 静图 | 反馈闭环端到端指标、事件合并与订阅页有结果后更新 |

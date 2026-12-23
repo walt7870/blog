@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="sso-title sso-desc" id="sso-root">
+<title id="sso-title">单点登录中的会话与票据</title>
+<desc id="sso-desc">小周在身份提供方登录一次并建立会话。打开考勤和报销时，身份提供方分别签发收件人不同的 ID Token，两个系统各自检查并建立自己的会话。</desc>
+<defs><style>
+#sso-root text { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #172b3a; }
+#sso-root .h { font-size: 26px; font-weight: 700; }
+#sso-root .t { font-size: 19px; font-weight: 600; }
+#sso-root .s { font-size: 15px; fill: #475569; }
+#sso-root .k { font-size: 13px; font-weight: 700; letter-spacing: .04em; fill: #64748b; }
+#sso-root .node { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+#sso-root .blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+#sso-root .green { fill: #ecfdf5; stroke: #20a28c; stroke-width: 2; }
+#sso-root .red { fill: #fff1f2; stroke: #e88191; stroke-width: 2; }
+#sso-root .amber { fill: #fffbeb; stroke: #e0a63a; stroke-width: 2; }
+#sso-root .violet { fill: #f5f3ff; stroke: #9b87f5; stroke-width: 2; }
+#sso-root .edge { fill: none; stroke: #64748b; stroke-width: 2; marker-end: url(#sso-arrow); }
+#sso-root .dash { fill: none; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 7 6; marker-end: url(#sso-arrow); }
+#sso-root .front { fill: none; stroke: #d97706; stroke-width: 2.5; marker-end: url(#sso-front); }
+#sso-root .back { fill: none; stroke: #3b82f6; stroke-width: 2.5; marker-end: url(#sso-back); }
+#sso-root .mid { text-anchor: middle; }
+#sso-root .line { stroke: #cbd5e1; stroke-width: 1.5; }
+</style><marker id="sso-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker><marker id="sso-front" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d97706"/></marker><marker id="sso-back" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3b82f6"/></marker></defs>
+<rect width="960" height="560" fill="#f8fafc"/>
+<text x="32" y="46" class="h">登录一次，各拿各的票</text>
+<text x="32" y="78" class="s">共用的只有身份提供方那里的登录；票和会话都由每个系统自己持有。</text>
+<g data-node="user"><rect x="32" y="236" width="200" height="104" rx="8" class="amber"/><text x="50" y="272" class="t">小周的浏览器</text><text x="50" y="300" class="s">只输入一次密码</text></g>
+<g data-node="idp"><rect x="330" y="218" width="260" height="140" rx="8" class="node"/><text x="348" y="254" class="t">身份提供方</text><text x="348" y="282" class="s">自己域名下的登录会话</text><text x="348" y="305" class="s">第二次认出小周，</text><text x="348" y="328" class="s">不再询问密码</text></g>
+<g data-node="hr"><rect x="700" y="112" width="228" height="128" rx="8" class="blue"/><text x="718" y="148" class="t">考勤系统</text><text x="718" y="176" class="s">检查 aud = 考勤</text><text x="718" y="199" class="s">建立自己的会话</text></g>
+<g data-node="exp"><rect x="700" y="336" width="228" height="128" rx="8" class="green"/><text x="718" y="372" class="t">报销系统</text><text x="718" y="400" class="s">检查 aud = 报销</text><text x="718" y="423" class="s">建立自己的会话</text></g>
+<path d="M232 288H328" class="front"/>
+<path d="M590 256H640V176H698" class="back"/>
+<rect x="590" y="142" width="84" height="26" rx="4" fill="#f8fafc"/><text x="596" y="160" class="s">票：给考勤</text>
+<path d="M590 320H640V400H698" class="back"/>
+<rect x="590" y="410" width="84" height="26" rx="4" fill="#f8fafc"/><text x="596" y="428" class="s">票：给报销</text>
+<path d="M814 242V334" class="dash"/>
+<rect x="820" y="276" width="100" height="26" rx="4" fill="#f8fafc"/><text x="826" y="294" class="s">拿错票会被拒</text>
+<text x="32" y="520" class="s">身份提供方失守会影响所有系统，所以它需要最严格的多因素认证和单独的应急入口。</text>
+</svg>

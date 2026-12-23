@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-labelledby="revoke-window-title revoke-window-desc" id="revoke-window-root">
+<title id="revoke-window-title">停用账号后的空窗</title>
+<desc id="revoke-window-desc">访问令牌有效期 10 分钟。续期时检查账号，停用后最多再用一个有效期；续期时不检查账号，令牌会一直续下去。</desc>
+<defs><style>
+#revoke-window-root text { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #172b3a; }
+#revoke-window-root .h { font-size: 26px; font-weight: 700; }
+#revoke-window-root .t { font-size: 19px; font-weight: 600; }
+#revoke-window-root .s { font-size: 15px; fill: #475569; }
+#revoke-window-root .k { font-size: 13px; font-weight: 700; letter-spacing: .04em; fill: #64748b; }
+#revoke-window-root .node { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+#revoke-window-root .blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+#revoke-window-root .green { fill: #ecfdf5; stroke: #20a28c; stroke-width: 2; }
+#revoke-window-root .red { fill: #fff1f2; stroke: #e88191; stroke-width: 2; }
+#revoke-window-root .amber { fill: #fffbeb; stroke: #e0a63a; stroke-width: 2; }
+#revoke-window-root .violet { fill: #f5f3ff; stroke: #9b87f5; stroke-width: 2; }
+#revoke-window-root .edge { fill: none; stroke: #64748b; stroke-width: 2; marker-end: url(#revoke-window-arrow); }
+#revoke-window-root .dash { fill: none; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 7 6; marker-end: url(#revoke-window-arrow); }
+#revoke-window-root .front { fill: none; stroke: #d97706; stroke-width: 2.5; marker-end: url(#revoke-window-front); }
+#revoke-window-root .back { fill: none; stroke: #3b82f6; stroke-width: 2.5; marker-end: url(#revoke-window-back); }
+#revoke-window-root .mid { text-anchor: middle; }
+#revoke-window-root .line { stroke: #cbd5e1; stroke-width: 1.5; }
+</style><marker id="revoke-window-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker><marker id="revoke-window-front" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d97706"/></marker><marker id="revoke-window-back" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3b82f6"/></marker></defs>
+<rect width="960" height="470" fill="#f8fafc"/>
+<text x="32" y="46" class="h">停用以后，还能用多久</text>
+<text x="32" y="78" class="s">每一格是一张有效期 10 分钟的访问令牌，竖线是停用账号的时刻。</text>
+<text x="32" y="126" class="t">续期时检查账号</text>
+<rect x="60" y="146" width="194" height="52" rx="6" class="blue"/><text x="157" y="178" class="s mid">第 1 张</text>
+<rect x="260" y="146" width="194" height="52" rx="6" class="blue"/><text x="357" y="178" class="s mid">第 2 张</text>
+<rect x="460" y="146" width="194" height="52" rx="6" class="amber"/><text x="557" y="178" class="s mid">最后一张</text>
+<rect x="660" y="146" width="268" height="52" rx="6" class="green"/>
+<text x="794" y="178" class="s mid">续期被拒，访问断开</text>
+<path d="M500 134V226" stroke="#e11d48" stroke-width="3"/>
+<text x="500" y="250" class="t mid">停用</text>
+<path d="M504 222H652" class="edge"/>
+<text x="588" y="250" class="s mid">空窗：最多 10 分钟</text>
+<text x="32" y="312" class="t">续期时不检查账号</text>
+<rect x="60" y="332" width="194" height="52" rx="6" class="blue"/><text x="157" y="364" class="s mid">第 1 张</text>
+<rect x="260" y="332" width="194" height="52" rx="6" class="blue"/><text x="357" y="364" class="s mid">第 2 张</text>
+<rect x="460" y="332" width="194" height="52" rx="6" class="red"/><text x="557" y="364" class="s mid">照样续期</text>
+<rect x="660" y="332" width="194" height="52" rx="6" class="red"/><text x="757" y="364" class="s mid">照样续期</text>
+<path d="M862 358H922" class="edge"/>
+<path d="M500 320V404" stroke="#e11d48" stroke-width="3"/>
+<text x="500" y="430" class="t mid">停用</text>
+<text x="700" y="430" class="s mid">没有终点，直到刷新令牌自己过期或被吊销</text>
+</svg>
